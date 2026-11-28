@@ -30,7 +30,7 @@ Common behavior:
 
 - **Theming:** change `ThemeKind` on a parent (for example a `TDaisyPanel` or the form via `TDaisyFormStyler`) and all children set to inherit follow it.
 - **AutoFit / AutoHeight:** on components that have it, the control sizes itself to its content.
-- **Icons:** `SVG` properties take SVG markup; `Emoji` properties take a text character.
+- **Icons:** `SVG` properties take SVG markup; `Emoji` properties take a text character. In the `SVG` property editor, **Load...** and **Save...** default to `.svg` files.
 - **Drawing:** all controls are drawn with anti-aliasing and no flicker.
 - **Visibility:** `Visible` is handled once in `TDaisyControl` (VCL: the control also hides at design time when `Visible` is False; FMX uses the native handling). Setting it back to True repaints the control. On a `TDaisyTabSheet`, `Visible` maps to `TabVisible`, which shows or hides the tab.
 - **Right-to-left:** every component publishes `BiDiMode` and `ParentBiDiMode`. With `bdRightToLeft` (or `bdRightToLeftReadingOnly` for text only) a control mirrors its drawing, text alignment, hit-testing, popups and drop-downs. Directional icons (chevrons, arrows) flip; check marks, logos and emoji stay upright. VCL: set `BiDiMode` on the form, then call `FlipChildren(True)` to mirror the layout. FMX: call `TDaisyControl.ApplyBiDiMode(Form, bdRightToLeft)`.

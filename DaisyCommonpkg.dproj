@@ -154,6 +154,7 @@
         <DCCReference Include="Source\Common\Daisy.Navigation.pas"/>
         <DCCReference Include="Source\Common\Daisy.ThemeController.pas"/>
         <DCCReference Include="Source\Design\Daisy.Design.Menus.pas"/>
+        <DCCReference Include="Source\Design\Daisy.Design.SVG.pas"/>
         <BuildConfiguration Include="Base">
             <Key>Base</Key>
         </BuildConfiguration>

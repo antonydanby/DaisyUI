@@ -24,7 +24,7 @@ uses
   Daisy.VCL.Swap, Daisy.VCL.Stack, Daisy.VCL.ThemeController,
   Daisy.VCL.Breadcrumbs, Daisy.VCL.Dock, Daisy.VCL.Link, Daisy.VCL.Pagination, Daisy.VCL.Steps,
   Daisy.VCL.TitleBarPanel, Daisy.VCL.Loading, Daisy.VCL.Radio,
-  Daisy.VCL.Chart, Daisy.Design.Menus;
+  Daisy.VCL.Chart, Daisy.Design.Menus, Daisy.Design.SVG;
 
 const
   // Pages follow the component groups in the daisyUI documentation
@@ -44,6 +44,8 @@ begin
   UnlistPublishedProperty(TDaisyChart, 'Variant');
   // one window designs the whole menu, sub-items included
   RegisterDaisyMenuEditors([TDaisyMainMenu, TDaisyMenu, TDaisyPopupMenu]);
+  // Load and Save of the SVG properties offer .svg files
+  RegisterDaisySVGEditors;
   RegisterComponents(CPageActions, [TDaisyButton, TDaisySquareButton, TDaisyCircleButton,
     TDaisyLoadingButton, TDaisyAnimationButton, TDaisyBadgeButton, TDaisyDropdownMenu,
     TDaisyFloatingActionButton, TDaisySwap, TDaisyThemeController]);
