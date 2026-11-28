@@ -921,7 +921,8 @@ begin
   if AIcon.IconPath <> '' then
     DrawIconPath(AIcon.IconPath, TRectF.Create(ABox), AColor)
   else
-    DrawEmoji(AIcon.Emoji, ABox, AColor, Round(ABox.Height * 70 / Max(1, ScaleValue(100))));
+    // 80% of the box makes the emoji ink about as large as an SVG icon in the same box
+    DrawEmoji(AIcon.Emoji, ABox, AColor, Round(ABox.Height * 80 / Max(1, ScaleValue(100))));
 end;
 
 procedure TDaisyControl.DrawPolylines(AGraphics: TGPGraphics; const APaths: TDaisyIconPaths;

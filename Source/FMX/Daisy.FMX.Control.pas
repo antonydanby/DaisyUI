@@ -1214,7 +1214,8 @@ begin
   if AIcon.IconPath <> '' then
     DrawIconPath(AIcon.IconPath, ABox, AColor)
   else
-    DrawEmoji(AIcon.Emoji, ABox, AColor, Round(ABox.Height * 0.7));
+    // 80% of the box makes the emoji ink about as large as an SVG icon in the same box
+    DrawEmoji(AIcon.Emoji, ABox, AColor, Round(ABox.Height * 0.8));
 end;
 
 procedure TDaisyControl.DrawPrims(const APrims: TDaisyPrims; const ABounds: TRectF;
