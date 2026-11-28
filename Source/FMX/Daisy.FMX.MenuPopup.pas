@@ -115,7 +115,7 @@ procedure TDaisyFmxMenuSurface.DrawCheckMark(AItem: TDaisyMenuItem; const ABox: 
 var
   LDot: Single;
 begin
-  if not AItem.RadioItem then
+  if not (AItem.RadioItem and (AItem.RadioMark = mrmDot)) then
   begin
     DrawIconPath(CMenuCheckPath, ABox, AColor);
     Exit;

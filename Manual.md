@@ -320,8 +320,9 @@ Each entry of `TDaisyMenu`, `TDaisyMainMenu` and `TDaisyPopupMenu` is a `TDaisyM
 
 - `Checked`: shows a check mark.
 - `AutoCheck`: toggles `Checked` each time the item is clicked.
-- `RadioItem`: makes the item behave like a radio button. Checking it clears the other radio items that share its `GroupIndex` in the same list, and the mark is a dot instead of a check mark. With `AutoCheck`, clicking selects the item and never clears it, so one item of the group stays checked. Use this for choices such as the theme.
+- `RadioItem`: makes the item behave like a radio button. Checking it clears the other radio items that share its `GroupIndex` in the same list, and the mark is a dot by default (see `RadioMark`). With `AutoCheck`, clicking selects the item and never clears it, so one item of the group stays checked. Use this for choices such as the theme.
 - `GroupIndex`: the radio group number (default 0). Radio items with different numbers in the same list form separate groups.
+- `RadioMark`: what a checked radio item shows, `mrmDot` (default) or `mrmTick` for the same check mark as other checked items. Set it on each item of the group.
 - `Action`: links a standard action. The item takes the action's `Caption` (or `Text`), `Enabled`, `Visible`, `ShortCut` and `Checked`, follows every later change to them, and runs the action's `OnExecute` when clicked. If the action has `AutoCheck` set, clicking the item toggles the action's `Checked` and the item shows it, so you do not need `AutoCheck` on the item as well.
 
 #### Menu designer

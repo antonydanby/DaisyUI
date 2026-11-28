@@ -121,7 +121,7 @@ var
   LGraphics: TGPGraphics;
   LDot: Single;
 begin
-  if not AItem.RadioItem then
+  if not (AItem.RadioItem and (AItem.RadioMark = mrmDot)) then
   begin
     DrawIconPath(CMenuCheckPath, TRectF.Create(ABox), AColor);
     Exit;

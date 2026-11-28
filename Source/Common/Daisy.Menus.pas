@@ -53,6 +53,9 @@ type
 
   TDaisyMenuOrientation = (moVertical, moHorizontal);
 
+  // The mark a checked radio item shows
+  TDaisyMenuRadioMark = (mrmDot, mrmTick);
+
   // Implemented by the menu components so the design-time menu designer can lay the top
   // level out the way the menu itself does
   IDaisyMenuDesignInfo = interface
@@ -76,6 +79,7 @@ type
     FAutoCheck: Boolean;
     FRadioItem: Boolean;
     FGroupIndex: Integer;
+    FRadioMark: TDaisyMenuRadioMark;
     FActive: Boolean;
     FExpanded: Boolean;
     FVisible: Boolean;
@@ -95,6 +99,7 @@ type
     procedure SetChecked(const Value: Boolean);
     procedure SetRadioItem(const Value: Boolean);
     procedure SetGroupIndex(const Value: Integer);
+    procedure SetRadioMark(const Value: TDaisyMenuRadioMark);
     procedure TurnSiblingsOff;
     procedure SetActive(const Value: Boolean);
     procedure SetExpanded(const Value: Boolean);
@@ -129,9 +134,11 @@ type
     property Badge: string read FBadge write SetBadge;
     property Enabled: Boolean read FEnabled write SetEnabled default True;
     // Radio items that share a GroupIndex within the same list of items exclude one another:
-    // checking one unchecks the others. A checked radio item shows a dot instead of a check mark.
+    // checking one unchecks the others. A checked radio item shows the RadioMark.
     property RadioItem: Boolean read FRadioItem write SetRadioItem default False;
     property GroupIndex: Integer read FGroupIndex write SetGroupIndex default 0;
+    // What a checked radio item shows: a dot (the default) or a tick like other checked items
+    property RadioMark: TDaisyMenuRadioMark read FRadioMark write SetRadioMark default mrmDot;
     property Checked: Boolean read FChecked write SetChecked default False;
     // Flips Checked when the item is clicked (a radio item is checked instead)
     property AutoCheck: Boolean read FAutoCheck write FAutoCheck default False;
@@ -282,6 +289,7 @@ begin
     FAutoCheck := LSource.FAutoCheck;
     FRadioItem := LSource.FRadioItem;
     FGroupIndex := LSource.FGroupIndex;
+    FRadioMark := LSource.FRadioMark;
     FActive := LSource.FActive;
     FExpanded := LSource.FExpanded;
     FVisible := LSource.FVisible;
@@ -439,6 +447,15 @@ begin
     FGroupIndex := Value;
     if FRadioItem and FChecked then
       TurnSiblingsOff;
+    Changed(False);
+  end;
+end;
+
+procedure TDaisyMenuItem.SetRadioMark(const Value: TDaisyMenuRadioMark);
+begin
+  if FRadioMark <> Value then
+  begin
+    FRadioMark := Value;
     Changed(False);
   end;
 end;
