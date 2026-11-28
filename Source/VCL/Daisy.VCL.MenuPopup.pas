@@ -70,6 +70,7 @@ type
     procedure CreateParams(var Params: TCreateParams); override;
     function DefaultCornerRadius: Integer; override;
     function DefaultStyleColors(AState: TDaisyState): TDaisyColors; override;
+    procedure Paint; override;
     procedure DrawContent(const AColors: TDaisyColors; const ARect: TRect); override;
     procedure MouseDown(Button: TMouseButton; Shift: TShiftState; X, Y: Integer); override;
     procedure MouseUp(Button: TMouseButton; Shift: TShiftState; X, Y: Integer); override;
@@ -366,14 +367,46 @@ end;
 
 function TDaisyMenuPopup.DefaultCornerRadius: Integer;
 begin
-  Result := Theme.RadiusBox;
+  Result := Theme.RadiusField; // the same corner as TDaisySelect and the other fields
+end;
+
+// The window is clipped to a rounded region whose edge is not smoothed, so a smoothed border
+// stroke loses its outer pixels at the corners and breaks up. Instead the whole window is filled
+// with the border colour and the inside is filled with a region shaped like the clip, which keeps
+// the line one connected, solid border-width wide ring all the way round.
+procedure TDaisyMenuPopup.Paint;
+var
+  LColors: TDaisyColors;
+  LBody: TRect;
+  LBorder, LDiameter: Integer;
+  LRing: TAlphaColor;
+  LInner: HRGN;
+begin
+  LColors := ResolveColors;
+  LBody := BodyRect;
+  LBorder := ScaleValue(Theme.BorderWidth);
+  // GDI has no alpha, so lay the translucent border colour over the background
+  LRing := DaisyMix(LColors.Background or $FF000000, LColors.Border or $FF000000,
+    TAlphaColorRec(LColors.Border).A / 255);
+  Canvas.Brush.Color := DaisyToColor(LRing);
+  Canvas.FillRect(LBody);
+  LDiameter := 2 * Max(0, ResolvedCornerRadius - LBorder);
+  LInner := CreateRoundRectRgn(LBody.Left + LBorder, LBody.Top + LBorder,
+    LBody.Right - LBorder + 1, LBody.Bottom - LBorder + 1, LDiameter, LDiameter);
+  try
+    Canvas.Brush.Color := DaisyToColor(LColors.Background or $FF000000);
+    FillRgn(Canvas.Handle, LInner, Canvas.Brush.Handle);
+  finally
+    DeleteObject(LInner);
+  end;
+  DrawContent(LColors, ContentRect);
 end;
 
 function TDaisyMenuPopup.DefaultStyleColors(AState: TDaisyState): TDaisyColors;
 begin
   Result := Default(TDaisyColors);
   Result.Background := Theme.Base100;
-  Result.Border := DaisyWithAlpha(Theme.BaseContent, 0.15);
+  Result.Border := DaisyWithAlpha(Theme.BaseContent, 0.5); // the border a focused TDaisySelect shows
   Result.Text := Theme.BaseContent;
 end;
 

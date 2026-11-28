@@ -299,7 +299,7 @@ end;
 
 function TDaisyFmxMenuPopup.DefaultCornerRadius: Integer;
 begin
-  Result := Theme.RadiusBox;
+  Result := Theme.RadiusField; // the same corner as TDaisyFmxSelect and the other fields
 end;
 
 function TDaisyFmxMenuPopup.DefaultContentPadding: Integer;
@@ -311,7 +311,7 @@ function TDaisyFmxMenuPopup.DefaultStyleColors(AState: TDaisyState): TDaisyColor
 begin
   Result := Default(TDaisyColors);
   Result.Background := Theme.Base100;
-  Result.Border := DaisyWithAlpha(Theme.BaseContent, 0.15);
+  Result.Border := DaisyWithAlpha(Theme.BaseContent, 0.5); // the border a focused TDaisySelect shows
   Result.Text := Theme.BaseContent;
 end;
 
