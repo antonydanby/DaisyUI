@@ -60,6 +60,7 @@ type
     function NowMs: UInt64;
   protected
     function DefaultCornerRadius: Integer; override;
+    function MenuBarHorizontal: Boolean; override;
     function DefaultStyleColors(AState: TDaisyState): TDaisyColors; override;
     procedure SizeChanged; override;
     procedure Loaded; override;
@@ -119,6 +120,11 @@ end;
 function TDaisyFmxMenu.NowMs: UInt64;
 begin
   Result := TStopwatch.GetTimeStamp div (TStopwatch.Frequency div 1000);
+end;
+
+function TDaisyFmxMenu.MenuBarHorizontal: Boolean;
+begin
+  Result := FOrientation = moHorizontal;
 end;
 
 function TDaisyFmxMenu.DefaultCornerRadius: Integer;

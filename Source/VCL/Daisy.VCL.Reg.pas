@@ -24,7 +24,7 @@ uses
   Daisy.VCL.Swap, Daisy.VCL.Stack, Daisy.VCL.ThemeController,
   Daisy.VCL.Breadcrumbs, Daisy.VCL.Dock, Daisy.VCL.Link, Daisy.VCL.Pagination, Daisy.VCL.Steps,
   Daisy.VCL.TitleBarPanel, Daisy.VCL.Loading, Daisy.VCL.Radio,
-  Daisy.VCL.Chart;
+  Daisy.VCL.Chart, Daisy.Design.Menus;
 
 const
   // Pages follow the component groups in the daisyUI documentation
@@ -42,6 +42,8 @@ begin
   // the dock always uses the default (base) colours
   UnlistPublishedProperty(TDaisyDock, 'Variant');
   UnlistPublishedProperty(TDaisyChart, 'Variant');
+  // one window designs the whole menu, sub-items included
+  RegisterDaisyMenuEditors([TDaisyMainMenu, TDaisyMenu, TDaisyPopupMenu]);
   RegisterComponents(CPageActions, [TDaisyButton, TDaisySquareButton, TDaisyCircleButton,
     TDaisyLoadingButton, TDaisyAnimationButton, TDaisyBadgeButton, TDaisyDropdownMenu,
     TDaisyFloatingActionButton, TDaisySwap, TDaisyThemeController]);

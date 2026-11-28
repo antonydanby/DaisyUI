@@ -143,6 +143,29 @@ object FormEdits: TFormEdits
             Caption = 'Disabled option'
             Enabled = False
             Items = <>
+          end
+          item
+            Caption = '-'
+            Items = <>
+          end
+          item
+            Caption = 'Compact'
+            RadioItem = True
+            Checked = True
+            AutoCheck = True
+            Items = <>
+          end
+          item
+            Caption = 'Comfortable'
+            RadioItem = True
+            AutoCheck = True
+            Items = <>
+          end
+          item
+            Caption = 'Spacious'
+            RadioItem = True
+            AutoCheck = True
+            Items = <>
           end>
       end
       item

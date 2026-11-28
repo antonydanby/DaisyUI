@@ -22,13 +22,18 @@ uses
 type
   TDaisyScreenPointEvent = procedure(Sender: TObject; const APoint: TPoint) of object;
 
-  TDaisyMenuSurface = class(TDaisyControl)
+  TDaisyMenuSurface = class(TDaisyControl, IDaisyMenuDesignInfo)
   protected
+    // IDaisyMenuDesignInfo
+    function MenuBarHorizontal: Boolean; virtual;
+    function MenuMirrored: Boolean;
     function MenuRowHeight(AItem: TDaisyMenuItem; AIconPx: Integer): Integer;
     function MenuRowWidth(AItem: TDaisyMenuItem; const AStyle: TDaisyMenuRowStyle): Integer;
     procedure DrawMenuRow(AItem: TDaisyMenuItem; const ARect: TRect;
       const AStyle: TDaisyMenuRowStyle);
     function MenuNeedsIconSlot(AItems: TDaisyMenuItems): Boolean;
+    // A checked item's mark: a dot for radio items, a check mark otherwise
+    procedure DrawCheckMark(AItem: TDaisyMenuItem; const ABox: TRect; AColor: TAlphaColor);
   end;
 
   TDaisyMenuPopup = class(TDaisyMenuSurface)
@@ -88,16 +93,47 @@ implementation
 
 { TDaisyMenuSurface }
 
+function TDaisyMenuSurface.MenuBarHorizontal: Boolean;
+begin
+  Result := False;
+end;
+
+function TDaisyMenuSurface.MenuMirrored: Boolean;
+begin
+  Result := IsRTL;
+end;
+
 function TDaisyMenuSurface.MenuNeedsIconSlot(AItems: TDaisyMenuItems): Boolean;
 var
   I: Integer;
 begin
   Result := False;
   for I := 0 to AItems.Count - 1 do
-    if AItems[I].Visible and (not AItems[I].Icon.IsEmpty or AItems[I].Checked or
-      AItems[I].AutoCheck or ((AItems[I].Items.Count > 0) and
+    if AItems[I].Visible and (not AItems[I].Icon.IsEmpty or AItems[I].Checkable or
+      ((AItems[I].Items.Count > 0) and
       MenuNeedsIconSlot(AItems[I].Items))) then
       Exit(True);
+end;
+
+procedure TDaisyMenuSurface.DrawCheckMark(AItem: TDaisyMenuItem; const ABox: TRect;
+  AColor: TAlphaColor);
+var
+  LGraphics: TGPGraphics;
+  LDot: Single;
+begin
+  if not AItem.RadioItem then
+  begin
+    DrawIconPath(CMenuCheckPath, TRectF.Create(ABox), AColor);
+    Exit;
+  end;
+  LDot := Max(ScaleValue(6), Min(ABox.Width, ABox.Height) * 0.45);
+  LGraphics := NewGraphics;
+  try
+    FillRoundRect(LGraphics, RectF(ABox.CenterPoint.X - LDot / 2, ABox.CenterPoint.Y - LDot / 2,
+      ABox.CenterPoint.X + LDot / 2, ABox.CenterPoint.Y + LDot / 2), LDot / 2, AColor);
+  finally
+    LGraphics.Free;
+  end;
 end;
 
 function TDaisyMenuSurface.MenuRowHeight(AItem: TDaisyMenuItem; AIconPx: Integer): Integer;
@@ -213,7 +249,7 @@ begin
     else if AItem.Checked then
     begin
       InflateRect(LBox, -ScaleValue(AStyle.IconPx div 5), -ScaleValue(AStyle.IconPx div 5));
-      DrawIconPath(CMenuCheckPath, TRectF.Create(LBox), LText);
+      DrawCheckMark(AItem, LBox, LText);
     end;
     Inc(LX, ScaleValue(AStyle.IconPx + 8));
   end;
@@ -243,7 +279,7 @@ begin
     begin
       LBox := Rect(LR - ScaleValue(14), ARect.Top + (ARect.Height - ScaleValue(14)) div 2, LR,
         ARect.Top + (ARect.Height - ScaleValue(14)) div 2 + ScaleValue(14));
-      DrawIconPath(CMenuCheckPath, TRectF.Create(LBox), LText);
+      DrawCheckMark(AItem, LBox, LText);
       Dec(LR, ScaleValue(22));
     end;
     if AItem.ShortCut <> '' then

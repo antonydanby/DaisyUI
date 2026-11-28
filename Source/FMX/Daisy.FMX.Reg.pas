@@ -24,7 +24,7 @@ uses
   Daisy.FMX.Swap, Daisy.FMX.Stack, Daisy.FMX.ThemeController,
   Daisy.FMX.Breadcrumbs, Daisy.FMX.Dock, Daisy.FMX.Link, Daisy.FMX.Pagination, Daisy.FMX.Steps,
   Daisy.FMX.TitleBarPanel, Daisy.FMX.Loading, Daisy.FMX.Radio,
-  Daisy.FMX.Chart;
+  Daisy.FMX.Chart, Daisy.Design.Menus;
 
 const
   // Pages follow the component groups in the daisyUI documentation
@@ -43,6 +43,8 @@ begin
   UnlistPublishedProperty(TDaisyFmxDock, 'Variant');
   UnlistPublishedProperty(TDaisyFmxChart, 'Variant');
   UnlistPublishedProperty(TDaisyFmxTitleBarPanel, 'Variant');
+  // one window designs the whole menu, sub-items included
+  RegisterDaisyMenuEditors([TDaisyFmxMainMenu, TDaisyFmxMenu, TDaisyFmxPopupMenu]);
   RegisterComponents(CPageActions, [TDaisyFmxButton, TDaisyFmxSquareButton,
     TDaisyFmxCircleButton, TDaisyFmxLoadingButton, TDaisyFmxAnimationButton,
     TDaisyFmxBadgeButton, TDaisyFmxDropdownMenu, TDaisyFmxFloatingActionButton, TDaisyFmxSwap,

@@ -21,7 +21,7 @@ The palette pages follow the component groups on [daisyui.com](https://daisyui.c
 
 - Every VCL component descends from `TDaisyControl`; every FMX component descends from `TDaisyFmxControl`. These hold everything common: theme, variant, style, size, corner radius, shadow and padding.
 - VCL and FMX components share the same palette icon.
-- Shared, framework independent logic lives in `Source\Common` (`DaisyCommonpkg`).
+- Shared, framework independent logic lives in `Source\Common` (`DaisyCommonpkg`). The design-time menu designer shared by the VCL and FMX menus lives in `Source\Design`, compiled into the same package, so `DaisyCommonpkg` requires `vcl` and `designide`.
 - Drawing is anti-aliased (GDI+ / Direct2D for VCL, native canvas for FMX).
 
 ## Themes, variants, styles and sizes

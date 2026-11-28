@@ -314,6 +314,26 @@ A menu that can be vertical or horizontal, with icons, separators, titles and ne
 - `AutoActive`: highlights the clicked item.
 - `OnItemClick`: raised when an entry is clicked.
 
+#### Menu items (`TDaisyMenuItem`)
+
+Each entry of `TDaisyMenu`, `TDaisyMainMenu` and `TDaisyPopupMenu` is a `TDaisyMenuItem`. Besides `Caption`, `Icon`, `ShortCut`, `Badge`, `Enabled` and `Items` it has:
+
+- `Checked`: shows a check mark.
+- `AutoCheck`: toggles `Checked` each time the item is clicked.
+- `RadioItem`: makes the item behave like a radio button. Checking it clears the other radio items that share its `GroupIndex` in the same list, and the mark is a dot instead of a check mark. With `AutoCheck`, clicking selects the item and never clears it, so one item of the group stays checked. Use this for choices such as the theme.
+- `GroupIndex`: the radio group number (default 0). Radio items with different numbers in the same list form separate groups.
+- `Action`: links a standard action. The item takes the action's `Caption` (or `Text`), `Enabled`, `Visible`, `ShortCut` and `Checked`, follows every later change to them, and runs the action's `OnExecute` when clicked. If the action has `AutoCheck` set, clicking the item toggles the action's `Checked` and the item shows it, so you do not need `AutoCheck` on the item as well.
+
+#### Menu designer
+
+At design time `TDaisyMainMenu`, `TDaisyMenu` and `TDaisyPopupMenu` (and the FMX versions) have a menu designer that shows the whole menu in one window. You can move from one top level entry to another, or into any sub-menu, without closing and reopening editors.
+
+- The window follows the menu's layout. For a horizontal menu (`TDaisyMainMenu`, or `TDaisyMenu` with `Orientation = moHorizontal`) the top level entries run along a bar across the top of the window, left to right, exactly as they do on the menu. When the menu is mirrored (right-to-left `BiDiMode`) the bar runs right to left. Click an entry on the bar to see its sub-items in the tree underneath. A vertical menu (a popup menu or a vertical `TDaisyMenu`) shows every entry in one tree.
+- Open it by double-clicking the component, with **Menu Designer...** on its right-click menu, or with the **...** button on `Items`. The **...** button on the `Items` of a sub-item opens the same window with that sub-menu's entry selected.
+- Selecting an entry selects its `TDaisyMenuItem` in the Object Inspector, so every other property is edited there. Edit the caption in the box at the bottom (a caption of `-` makes a separator).
+- The toolbar and keys: **New Item** (`Ins`) adds an entry after the selected one, **New Sub-item** (`Ctrl+Ins`) adds one inside it, **Separator** adds a separator line, **Delete** (`Del`) removes the entry and its sub-items, **Move Up** / **Move Down** (`Ctrl+Up` / `Ctrl+Down`) reorder, **Outdent** (`Ctrl+Left`) moves an entry out of its sub-menu and **Indent** (`Ctrl+Right`) moves it into the sub-menu of the entry above.
+- For an entry on the bar, the move buttons read **Move Left** / **Move Right** (`Ctrl+Left` / `Ctrl+Right`) and move it along the bar, following what you see on screen even when the menu is mirrored. **Indent** still moves it into the sub-menu of the entry before it.
+
 ### TDaisyPageControl, TDaisyFmxPageControl
 
 A tabbed container. Add pages with **New Page** at design time; each page is a `TDaisyTabSheet` / `TDaisyFmxTabSheet`. Tab headers are styled by `Variant` and `SizeKind`; `TabStyle` picks the tab look. Pages can be selected at design time by clicking them.

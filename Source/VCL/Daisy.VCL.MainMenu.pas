@@ -41,6 +41,7 @@ type
     procedure SetHot(AIndex: Integer);
   protected
     function DefaultCornerRadius: Integer; override;
+    function MenuBarHorizontal: Boolean; override;
     function DefaultStyleColors(AState: TDaisyState): TDaisyColors; override;
     procedure SizeChanged; override;
     procedure Loaded; override;
@@ -85,6 +86,11 @@ begin
   inherited InitiateAction;
   for I := 0 to FItems.Count - 1 do
     FItems[I].UpdateActions;
+end;
+
+function TDaisyMainMenu.MenuBarHorizontal: Boolean;
+begin
+  Result := True;
 end;
 
 function TDaisyMainMenu.DefaultCornerRadius: Integer;

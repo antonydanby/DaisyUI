@@ -61,6 +61,7 @@ type
     procedure CMFontChanged(var Message: TMessage); message CM_FONTCHANGED;
   protected
     function DefaultCornerRadius: Integer; override;
+    function MenuBarHorizontal: Boolean; override;
     function DefaultStyleColors(AState: TDaisyState): TDaisyColors; override;
     procedure SizeChanged; override;
     procedure Loaded; override;
@@ -119,6 +120,11 @@ begin
   inherited InitiateAction;
   for I := 0 to FItems.Count - 1 do
     FItems[I].UpdateActions;
+end;
+
+function TDaisyMenu.MenuBarHorizontal: Boolean;
+begin
+  Result := FOrientation = moHorizontal;
 end;
 
 function TDaisyMenu.DefaultCornerRadius: Integer;

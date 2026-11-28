@@ -29,7 +29,9 @@ package DaisyCommonpkg;
 {$IMPLICITBUILD ON}
 
 requires
-  rtl;
+  rtl,
+  vcl,
+  designide;
 
 contains
   Daisy.Theme in 'Source\Common\Daisy.Theme.pas',
@@ -49,6 +51,7 @@ contains
   Daisy.Swap in 'Source\Common\Daisy.Swap.pas',
   Daisy.Stack in 'Source\Common\Daisy.Stack.pas',
   Daisy.Navigation in 'Source\Common\Daisy.Navigation.pas',
-  Daisy.ThemeController in 'Source\Common\Daisy.ThemeController.pas';
+  Daisy.ThemeController in 'Source\Common\Daisy.ThemeController.pas',
+  Daisy.Design.Menus in 'Source\Design\Daisy.Design.Menus.pas';
 
 end.

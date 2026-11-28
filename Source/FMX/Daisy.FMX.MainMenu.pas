@@ -40,6 +40,7 @@ type
     procedure SetHot(AIndex: Integer);
   protected
     function DefaultCornerRadius: Integer; override;
+    function MenuBarHorizontal: Boolean; override;
     function DefaultContentPadding: Integer; override;
     function DefaultStyleColors(AState: TDaisyState): TDaisyColors; override;
     procedure SizeChanged; override;
@@ -79,6 +80,11 @@ destructor TDaisyFmxMainMenu.Destroy;
 begin
   FItems.Free;
   inherited Destroy;
+end;
+
+function TDaisyFmxMainMenu.MenuBarHorizontal: Boolean;
+begin
+  Result := True;
 end;
 
 function TDaisyFmxMainMenu.DefaultCornerRadius: Integer;

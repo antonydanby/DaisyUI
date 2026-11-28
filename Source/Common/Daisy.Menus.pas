@@ -9,7 +9,7 @@ unit Daisy.Menus;
 interface
 
 uses
-  System.SysUtils, System.Classes, System.Rtti, System.Generics.Collections,
+  System.SysUtils, System.Classes, System.Rtti, System.Generics.Collections, System.Actions,
   Daisy.Theme, Daisy.Widgets;
 
 type
@@ -25,23 +25,43 @@ type
     constructor Create(AItem: TDaisyMenuItem); reintroduce;
   end;
 
-  // Copies Caption/Text, Enabled, Checked, Visible and ShortCut from the
-  // action into the item. Reads them through RTTI so that it works with both
-  // the VCL and FMX action classes.
-  TDaisyMenuItemActionLink = class(TBasicActionLink)
+  // Keeps Caption/Text, Enabled, Checked, Visible and ShortCut of the item in step
+  // with the action. Sync copies them all when the action is assigned (through RTTI,
+  // so it works with both the VCL and FMX action classes); after that the action
+  // pushes each change through the Set* methods of TContainedActionLink.
+  TDaisyMenuItemActionLink = class(TContainedActionLink)
   strict private
     FItem: TDaisyMenuItem;
+    FActionAutoCheck: Boolean;
   protected
     procedure AssignClient(AClient: TObject); override;
     procedure Change; override;
+    procedure SetAutoCheck(Value: Boolean); override;
+    procedure SetCaption(const Value: string); override;
+    procedure SetChecked(Value: Boolean); override;
+    procedure SetEnabled(Value: Boolean); override;
+    procedure SetShortCut(Value: System.Classes.TShortCut); override;
+    procedure SetVisible(Value: Boolean); override;
   public
     procedure Sync;
+    // The action toggles its own Checked on execute
+    property ActionAutoCheck: Boolean read FActionAutoCheck;
   end;
 
   // Icons in menus are limited to these sizes (pixels)
   TDaisyMenuIconSize = (mis16, mis24, mis32);
 
   TDaisyMenuOrientation = (moVertical, moHorizontal);
+
+  // Implemented by the menu components so the design-time menu designer can lay the top
+  // level out the way the menu itself does
+  IDaisyMenuDesignInfo = interface
+    ['{5B1D7A3C-8E42-4F0A-9C6D-2A71E3B8F540}']
+    // True when the top level entries run left to right (a menu bar), False when they run top to bottom
+    function MenuBarHorizontal: Boolean;
+    // True when the menu is mirrored for right-to-left reading
+    function MenuMirrored: Boolean;
+  end;
 
   TDaisyMenuItems = class;
 
@@ -54,6 +74,8 @@ type
     FEnabled: Boolean;
     FChecked: Boolean;
     FAutoCheck: Boolean;
+    FRadioItem: Boolean;
+    FGroupIndex: Integer;
     FActive: Boolean;
     FExpanded: Boolean;
     FVisible: Boolean;
@@ -71,6 +93,9 @@ type
     procedure SetBadge(const Value: string);
     procedure SetEnabled(const Value: Boolean);
     procedure SetChecked(const Value: Boolean);
+    procedure SetRadioItem(const Value: Boolean);
+    procedure SetGroupIndex(const Value: Integer);
+    procedure TurnSiblingsOff;
     procedure SetActive(const Value: Boolean);
     procedure SetExpanded(const Value: Boolean);
     procedure SetVisible(const Value: Boolean);
@@ -85,7 +110,10 @@ type
     procedure Assign(Source: TPersistent); override;
     function IsSeparator: Boolean;
     function HasChildren: Boolean;
-    // Runs OnClick (and flips Checked when AutoCheck is set)
+    // True when the item can show a mark: checked, AutoCheck, a radio item, or a
+    // linked action that toggles its own Checked. The popup reserves the mark column for these.
+    function Checkable: Boolean;
+    // Runs OnClick (and flips Checked when AutoCheck is set; a radio item is only ever checked)
     procedure Click;
     // Lets the action's OnUpdate refresh this item and its children
     procedure UpdateActions;
@@ -100,7 +128,12 @@ type
     property ShortCut: string read FShortCut write SetShortCut;
     property Badge: string read FBadge write SetBadge;
     property Enabled: Boolean read FEnabled write SetEnabled default True;
+    // Radio items that share a GroupIndex within the same list of items exclude one another:
+    // checking one unchecks the others. A checked radio item shows a dot instead of a check mark.
+    property RadioItem: Boolean read FRadioItem write SetRadioItem default False;
+    property GroupIndex: Integer read FGroupIndex write SetGroupIndex default 0;
     property Checked: Boolean read FChecked write SetChecked default False;
+    // Flips Checked when the item is clicked (a radio item is checked instead)
     property AutoCheck: Boolean read FAutoCheck write FAutoCheck default False;
     // Highlights the item in a TDaisyMenu
     property Active: Boolean read FActive write SetActive default False;
@@ -247,6 +280,8 @@ begin
     FEnabled := LSource.FEnabled;
     FChecked := LSource.FChecked;
     FAutoCheck := LSource.FAutoCheck;
+    FRadioItem := LSource.FRadioItem;
+    FGroupIndex := LSource.FGroupIndex;
     FActive := LSource.FActive;
     FExpanded := LSource.FExpanded;
     FVisible := LSource.FVisible;
@@ -278,10 +313,21 @@ begin
   Result := FItems.Count > 0;
 end;
 
+function TDaisyMenuItem.Checkable: Boolean;
+begin
+  Result := FChecked or FAutoCheck or FRadioItem or
+    (Assigned(FActionLink) and FActionLink.ActionAutoCheck);
+end;
+
 procedure TDaisyMenuItem.Click;
 begin
   if FAutoCheck then
-    SetChecked(not FChecked);
+  begin
+    if FRadioItem then
+      SetChecked(True)
+    else
+      SetChecked(not FChecked);
+  end;
   if Assigned(FOnClick) then
     FOnClick(Self);
   if Assigned(FActionLink) then
@@ -370,6 +416,48 @@ begin
     FChecked := Value;
     Changed(False);
   end;
+  // Also when already checked, so a group that was loaded inconsistent is put right
+  if Value and FRadioItem then
+    TurnSiblingsOff;
+end;
+
+procedure TDaisyMenuItem.SetRadioItem(const Value: Boolean);
+begin
+  if FRadioItem <> Value then
+  begin
+    FRadioItem := Value;
+    if FRadioItem and FChecked then
+      TurnSiblingsOff;
+    Changed(False);
+  end;
+end;
+
+procedure TDaisyMenuItem.SetGroupIndex(const Value: Integer);
+begin
+  if FGroupIndex <> Value then
+  begin
+    FGroupIndex := Value;
+    if FRadioItem and FChecked then
+      TurnSiblingsOff;
+    Changed(False);
+  end;
+end;
+
+// Unchecks the other radio items of this group (those in the same list of items)
+procedure TDaisyMenuItem.TurnSiblingsOff;
+var
+  I: Integer;
+  LSibling: TDaisyMenuItem;
+begin
+  if Collection = nil then
+    Exit;
+  for I := 0 to Collection.Count - 1 do
+  begin
+    LSibling := TDaisyMenuItem(Collection.Items[I]);
+    if (LSibling <> Self) and LSibling.FRadioItem and LSibling.FChecked and
+      (LSibling.FGroupIndex = FGroupIndex) then
+      LSibling.SetChecked(False);
+  end;
 end;
 
 procedure TDaisyMenuItem.SetActive(const Value: Boolean);
@@ -446,11 +534,11 @@ var
   LKey: Integer;
 begin
   Result := '';
-  if AShortCut and $2000 <> 0 then
+  if AShortCut and scCtrl <> 0 then
     Result := Result + 'Ctrl+';
-  if AShortCut and $4000 <> 0 then
+  if AShortCut and scAlt <> 0 then
     Result := Result + 'Alt+';
-  if AShortCut and $1000 <> 0 then
+  if AShortCut and scShift <> 0 then
     Result := Result + 'Shift+';
   LKey := AShortCut and $0FFF;
   case LKey of
@@ -464,6 +552,43 @@ begin
   else
     Result := '';
   end;
+end;
+
+procedure TDaisyMenuItemActionLink.SetAutoCheck(Value: Boolean);
+begin
+  FActionAutoCheck := Value;
+  if FItem <> nil then
+    FItem.Changed(False);
+end;
+
+procedure TDaisyMenuItemActionLink.SetCaption(const Value: string);
+begin
+  if FItem <> nil then
+    FItem.Caption := Value;
+end;
+
+procedure TDaisyMenuItemActionLink.SetChecked(Value: Boolean);
+begin
+  if FItem <> nil then
+    FItem.Checked := Value;
+end;
+
+procedure TDaisyMenuItemActionLink.SetEnabled(Value: Boolean);
+begin
+  if FItem <> nil then
+    FItem.Enabled := Value;
+end;
+
+procedure TDaisyMenuItemActionLink.SetShortCut(Value: System.Classes.TShortCut);
+begin
+  if (FItem <> nil) and (Value <> 0) then
+    FItem.ShortCut := ShortCutText(Value);
+end;
+
+procedure TDaisyMenuItemActionLink.SetVisible(Value: Boolean);
+begin
+  if FItem <> nil then
+    FItem.Visible := Value;
 end;
 
 procedure TDaisyMenuItemActionLink.Sync;
@@ -493,6 +618,8 @@ begin
       FItem.Enabled := LValue.AsBoolean;
     if Find('Checked') then
       FItem.Checked := LValue.AsBoolean;
+    if Find('AutoCheck') then
+      FActionAutoCheck := LValue.AsBoolean;
     if Find('Visible') then
       FItem.Visible := LValue.AsBoolean;
     if Find('ShortCut') and (LValue.AsInteger <> 0) then

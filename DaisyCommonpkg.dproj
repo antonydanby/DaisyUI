@@ -133,6 +133,8 @@
             <MainSource>MainSource</MainSource>
         </DelphiCompile>
         <DCCReference Include="rtl.dcp"/>
+        <DCCReference Include="vcl.dcp"/>
+        <DCCReference Include="designide.dcp"/>
         <DCCReference Include="Source\Common\Daisy.Theme.pas"/>
         <DCCReference Include="Source\Common\Daisy.Items.pas"/>
         <DCCReference Include="Source\Common\Daisy.Charts.pas"/>
@@ -151,6 +153,7 @@
         <DCCReference Include="Source\Common\Daisy.Stack.pas"/>
         <DCCReference Include="Source\Common\Daisy.Navigation.pas"/>
         <DCCReference Include="Source\Common\Daisy.ThemeController.pas"/>
+        <DCCReference Include="Source\Design\Daisy.Design.Menus.pas"/>
         <BuildConfiguration Include="Base">
             <Key>Base</Key>
         </BuildConfiguration>
