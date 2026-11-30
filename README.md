@@ -8,6 +8,10 @@ All of the visual design ideas come from **[daisyUI](https://daisyui.com)**, the
 
 These components are **not an exact copy** of daisyUI. They are *inspired by* it: they aim to look and behave similarly, but pixel perfection is not a goal, some components are named differently, and not every daisyUI component has been implemented.
 
+## Thanks to users
+- A massive thanks to Samer Assil for helping with Arabic RTL code. This has now been merged in main.
+- Thanks also go's to Kenneth Rundt for helping out with menu testing
+
 ## Two identical sets
 
 There is a VCL set and an FMX set, and **they are identical to each other** in appearance, properties and behavior.
