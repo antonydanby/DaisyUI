@@ -155,6 +155,13 @@ end;
 function TDaisyTextModel.IsExtender(ACodePoint: Integer): Boolean;
 begin
   Result := ((ACodePoint >= $0300) and (ACodePoint <= $036F)) // combining marks
+    or ((ACodePoint >= $0610) and (ACodePoint <= $061A)) // Arabic honorifics / signs
+    or ((ACodePoint >= $064B) and (ACodePoint <= $065F)) // Arabic Tashkeel (Fatha, Damma, Kasra, Shadda, Sukun...)
+    or (ACodePoint = $0670) // Arabic superscript Alef
+    or ((ACodePoint >= $06D6) and (ACodePoint <= $06DC)) // Arabic Quranic combining marks
+    or ((ACodePoint >= $06DF) and (ACodePoint <= $06E4))
+    or ((ACodePoint >= $06E7) and (ACodePoint <= $06E8))
+    or ((ACodePoint >= $06EA) and (ACodePoint <= $06ED))
     or ((ACodePoint >= $FE00) and (ACodePoint <= $FE0F)) // variation selectors
     or (ACodePoint = $20E3) // keycap
     or ((ACodePoint >= $1F3FB) and (ACodePoint <= $1F3FF)) // skin tones

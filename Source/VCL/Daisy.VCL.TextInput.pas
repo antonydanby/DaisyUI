@@ -39,7 +39,7 @@ type
     FOnChange: TNotifyEvent;
     FLayoutDirty: Boolean;
     FLayoutWidth: Integer;
-    FScrollPos: Integer;
+    FScrollX: Single;
     FTopLine: Integer;
     FDesiredX: Single;
     FPendingHigh: Char;
@@ -79,6 +79,10 @@ type
     function GetSelText: string;
     function MeasureStr(const AText: string): Single;
     function ScrollOffsetPx: Single;
+    function LineVisualX(ALine, ARelPos: Integer): Single;
+    function LinePosAtVisualX(ALine: Integer; AX: Single): Integer;
+    function LineSelectionSpans(ALine, ARelStart, ARelEnd: Integer): TArray<TPointF>;
+    function IsCaretRTL: Boolean;
     function PosToX(APos: Integer): Single;
     function PosFromPoint(X, Y: Integer): Integer;
     procedure DoLayout(AWidth: Integer);
@@ -219,6 +223,27 @@ implementation
 const
   CBlinkSeconds = 0.53;
   CBarWidth = 10;
+  SSA_FALLBACK = $00000020;
+  SSA_GLYPHS   = $00000080;
+  SSA_RTL      = $00000100;
+
+function ScriptStringAnalyse(hdc: HDC; const pString: Pointer; cString, cGlyphs, iCharset: Integer;
+  dwFlags: DWORD; iReqWidth: Integer; psControl, psState, piDx, pTabdef, pbInClass: Pointer;
+  out pssa: Pointer): HRESULT; stdcall; external 'usp10.dll';
+function ScriptStringCPtoX(ssa: Pointer; icp: Integer; fTrailing: BOOL; out pX: Integer): HRESULT; stdcall; external 'usp10.dll';
+function ScriptStringXtoCP(ssa: Pointer; iX: Integer; out piCh, piTrailing: Integer): HRESULT; stdcall; external 'usp10.dll';
+function ScriptString_pSize(ssa: Pointer): PSize; stdcall; external 'usp10.dll';
+function ScriptStringFree(var pssa: Pointer): HRESULT; stdcall; external 'usp10.dll';
+
+function IsRTLCharCode(ACh: Char): Boolean;
+var
+  LCode: Word;
+begin
+  LCode := Ord(ACh);
+  Result := ((LCode >= $0590) and (LCode <= $08FF))
+    or ((LCode >= $FB50) and (LCode <= $FDFF))
+    or ((LCode >= $FE70) and (LCode <= $FEFF));
+end;
 
 { TDaisyCustomTextEdit }
 
@@ -336,7 +361,7 @@ begin
   FCompLen := 0;
   FModel.Text := Value;
   FModel.Caret := Length(FModel.Text);
-  FScrollPos := 0;
+  FScrollX := 0;
   FTopLine := 0;
   FLayoutDirty := True;
   if not (csLoading in ComponentState) then
@@ -490,19 +515,208 @@ end;
 
 function TDaisyCustomTextEdit.ScrollOffsetPx: Single;
 begin
-  if (not IsMultiLine) and (FScrollPos > 0) then
-    Result := MeasureStr(Copy(FModel.Text, 1, FScrollPos))
+  if not IsMultiLine then
+    Result := FScrollX
   else
     Result := 0;
 end;
 
-function TDaisyCustomTextEdit.PosToX(APos: Integer): Single;
+function TDaisyCustomTextEdit.LineVisualX(ALine, ARelPos: Integer): Single;
+var
+  LText: string;
+  LMask: Char;
+  LFlags: DWORD;
+  LSSA: Pointer;
+  LX, LTotalW: Integer;
+  LSize: PSize;
+begin
+  LText := FModel.LineText(ALine);
+  if LText = '' then
+    Exit(0);
+  LMask := PasswordMask;
+  if LMask <> #0 then
+    LText := StringOfChar(LMask, Length(LText));
+  ARelPos := EnsureRange(ARelPos, 0, Length(LText));
+
+  LFlags := SSA_GLYPHS or SSA_FALLBACK;
+  if IsRTLReading or IsRTLCharCode(LText[1]) then
+    LFlags := LFlags or SSA_RTL;
+
+  if Succeeded(ScriptStringAnalyse(FMeasureBmp.Canvas.Handle, PChar(LText), Length(LText),
+    Length(LText) * 3 div 2 + 16, -1, LFlags, 0, nil, nil, nil, nil, nil, LSSA)) then
+    try
+      LSize := ScriptString_pSize(LSSA);
+      if LSize <> nil then
+        LTotalW := LSize.cx
+      else
+        LTotalW := Round(MeasureStr(LText));
+      if ARelPos >= Length(LText) then
+        ScriptStringCPtoX(LSSA, Length(LText) - 1, True, LX)
+      else
+        ScriptStringCPtoX(LSSA, ARelPos, False, LX);
+      if IsRTL then
+        Result := LTotalW - LX
+      else
+        Result := LX;
+    finally
+      ScriptStringFree(LSSA);
+    end
+  else
+    Result := MeasureStr(Copy(LText, 1, ARelPos));
+end;
+
+function TDaisyCustomTextEdit.LinePosAtVisualX(ALine: Integer; AX: Single): Integer;
 var
   LLine: TDaisyTextLine;
+  LText: string;
+  LMask: Char;
+  LFlags: DWORD;
+  LSSA: Pointer;
+  LSize: PSize;
+  LTotalW, LQueryX, LCh, LTrailing, LRelPos: Integer;
 begin
-  LLine := FModel.Line(FModel.LineOfPos(APos));
-  Result := MeasureStr(Copy(FModel.Text, LLine.Start + 1,
-    Min(APos, LLine.Start + LLine.Length) - LLine.Start)) - ScrollOffsetPx;
+  LLine := FModel.Line(ALine);
+  LText := FModel.LineText(ALine);
+  if LText = '' then
+    Exit(LLine.Start);
+  LMask := PasswordMask;
+  if LMask <> #0 then
+    LText := StringOfChar(LMask, Length(LText));
+
+  LFlags := SSA_GLYPHS or SSA_FALLBACK;
+  if IsRTLReading or IsRTLCharCode(LText[1]) then
+    LFlags := LFlags or SSA_RTL;
+
+  if Succeeded(ScriptStringAnalyse(FMeasureBmp.Canvas.Handle, PChar(LText), Length(LText),
+    Length(LText) * 3 div 2 + 16, -1, LFlags, 0, nil, nil, nil, nil, nil, LSSA)) then
+    try
+      LSize := ScriptString_pSize(LSSA);
+      if LSize <> nil then
+        LTotalW := LSize.cx
+      else
+        LTotalW := Round(MeasureStr(LText));
+      if IsRTL then
+        LQueryX := LTotalW - Round(AX)
+      else
+        LQueryX := Round(AX);
+      if LQueryX <= 0 then
+        ScriptStringXtoCP(LSSA, 0, LCh, LTrailing)
+      else if LQueryX >= LTotalW then
+        ScriptStringXtoCP(LSSA, LTotalW, LCh, LTrailing)
+      else
+        ScriptStringXtoCP(LSSA, LQueryX, LCh, LTrailing);
+      LRelPos := EnsureRange(LCh + LTrailing, 0, Length(LText));
+      Result := LLine.Start + LRelPos;
+    finally
+      ScriptStringFree(LSSA);
+    end
+  else
+    Result := FModel.PosAtX(ALine, AX, FMeasureFn);
+end;
+
+function TDaisyCustomTextEdit.LineSelectionSpans(ALine, ARelStart, ARelEnd: Integer): TArray<TPointF>;
+var
+  LText: string;
+  LMask: Char;
+  LFlags: DWORD;
+  LSSA: Pointer;
+  LSize: PSize;
+  LTotalW, I, X1, X2, J: Integer;
+  LXMin, LXMax, LScroll: Single;
+  LMerged: Boolean;
+begin
+  Result := nil;
+  LText := FModel.LineText(ALine);
+  if (LText = '') or (ARelEnd <= ARelStart) then
+    Exit;
+  LMask := PasswordMask;
+  if LMask <> #0 then
+    LText := StringOfChar(LMask, Length(LText));
+  ARelStart := EnsureRange(ARelStart, 0, Length(LText));
+  ARelEnd := EnsureRange(ARelEnd, ARelStart, Length(LText));
+  if ARelEnd <= ARelStart then
+    Exit;
+
+  LScroll := ScrollOffsetPx;
+  LFlags := SSA_GLYPHS or SSA_FALLBACK;
+  if IsRTLReading or IsRTLCharCode(LText[1]) then
+    LFlags := LFlags or SSA_RTL;
+
+  if Succeeded(ScriptStringAnalyse(FMeasureBmp.Canvas.Handle, PChar(LText), Length(LText),
+    Length(LText) * 3 div 2 + 16, -1, LFlags, 0, nil, nil, nil, nil, nil, LSSA)) then
+    try
+      LSize := ScriptString_pSize(LSSA);
+      if LSize <> nil then
+        LTotalW := LSize.cx
+      else
+        LTotalW := Round(MeasureStr(LText));
+      for I := ARelStart to ARelEnd - 1 do
+      begin
+        ScriptStringCPtoX(LSSA, I, False, X1);
+        ScriptStringCPtoX(LSSA, I, True, X2);
+        if IsRTL then
+        begin
+          LXMin := (LTotalW - Max(X1, X2)) - LScroll;
+          LXMax := (LTotalW - Min(X1, X2)) - LScroll;
+        end
+        else
+        begin
+          LXMin := Min(X1, X2) - LScroll;
+          LXMax := Max(X1, X2) - LScroll;
+        end;
+        if LXMax <= LXMin then
+          Continue;
+        LMerged := False;
+        for J := 0 to High(Result) do
+          if (LXMin <= Result[J].Y + 1) and (LXMax >= Result[J].X - 1) then
+          begin
+            Result[J].X := Min(Result[J].X, LXMin);
+            Result[J].Y := Max(Result[J].Y, LXMax);
+            LMerged := True;
+            Break;
+          end;
+        if not LMerged then
+        begin
+          SetLength(Result, Length(Result) + 1);
+          Result[High(Result)] := PointF(LXMin, LXMax);
+        end;
+      end;
+    finally
+      ScriptStringFree(LSSA);
+    end
+  else
+  begin
+    SetLength(Result, 1);
+    LXMin := LineVisualX(ALine, ARelStart) - LScroll;
+    LXMax := LineVisualX(ALine, ARelEnd) - LScroll;
+    Result[0] := PointF(Min(LXMin, LXMax), Max(LXMin, LXMax));
+  end;
+end;
+
+function TDaisyCustomTextEdit.IsCaretRTL: Boolean;
+var
+  LText: string;
+  LCaret: Integer;
+begin
+  if IsRTLReading then
+    Exit(True);
+  LText := FModel.Text;
+  LCaret := FModel.Caret;
+  if (LCaret > 0) and (LCaret <= Length(LText)) and IsRTLCharCode(LText[LCaret]) then
+    Exit(True);
+  if (LCaret >= 0) and (LCaret < Length(LText)) and IsRTLCharCode(LText[LCaret + 1]) then
+    Exit(True);
+  Result := False;
+end;
+
+function TDaisyCustomTextEdit.PosToX(APos: Integer): Single;
+var
+  LLineIdx: Integer;
+  LLine: TDaisyTextLine;
+begin
+  LLineIdx := FModel.LineOfPos(APos);
+  LLine := FModel.Line(LLineIdx);
+  Result := LineVisualX(LLineIdx, EnsureRange(APos - LLine.Start, 0, LLine.Length)) - ScrollOffsetPx;
 end;
 
 procedure TDaisyCustomTextEdit.DoLayout(AWidth: Integer);
@@ -647,6 +861,7 @@ procedure TDaisyCustomTextEdit.CaretMoved(AKeepDesiredX: Boolean);
 var
   LCaret, LLine: Integer;
   LText: string;
+  LTotalW, LAvail, LCaretRawX: Single;
 begin
   if not AKeepDesiredX then
     FDesiredX := -1;
@@ -664,16 +879,19 @@ begin
   end
   else
   begin
-    if FScrollPos > LCaret then
-      FScrollPos := LCaret;
-    while (FScrollPos < LCaret) and
-      (MeasureStr(Copy(LText, FScrollPos + 1, LCaret - FScrollPos)) > FTextBox.Width - 2) do
-      FScrollPos := FModel.NextBoundary(FScrollPos);
-    // pull the text back when there is room, e.g. after a deletion
-    while (FScrollPos > 0) and
-      (MeasureStr(Copy(LText, FModel.PrevBoundary(FScrollPos) + 1, MaxInt)) <= FTextBox.Width - 2) do
-      FScrollPos := FModel.PrevBoundary(FScrollPos);
-    FScrollPos := Min(FScrollPos, Length(LText));
+    LTotalW := MeasureStr(LText);
+    LAvail := Max(1, FTextBox.Width - 2);
+    if LTotalW <= LAvail then
+      FScrollX := 0
+    else
+    begin
+      LCaretRawX := LineVisualX(0, LCaret);
+      if LCaretRawX < FScrollX then
+        FScrollX := LCaretRawX
+      else if LCaretRawX > FScrollX + LAvail then
+        FScrollX := LCaretRawX - LAvail;
+      FScrollX := EnsureRange(FScrollX, 0, Max(0, LTotalW - LAvail));
+    end;
   end;
   ResetBlink;
   Invalidate;
@@ -839,7 +1057,7 @@ begin
   else if LTarget >= FModel.LineCount then
     FModel.SetCaretPos(Length(FModel.Text), AExtend)
   else
-    FModel.SetCaretPos(FModel.PosAtX(LTarget, FDesiredX, FMeasureFn), AExtend);
+    FModel.SetCaretPos(LinePosAtVisualX(LTarget, FDesiredX), AExtend);
   CaretMoved(True);
 end;
 
@@ -1058,7 +1276,7 @@ var
 
   procedure Underline(AFrom, ATo: Integer; AThick: Boolean);
   var
-    R, LLineIdx, S, E, LX1, LX2, LBottom, LThick: Integer;
+    R, LLineIdx, S, E, LX1, LX2, LTemp, LBottom, LThick: Integer;
     LLine: TDaisyTextLine;
   begin
     LThick := Max(1, ScaleValue(IfThen(AThick, 2, 1)));
@@ -1075,8 +1293,14 @@ var
       E := Min(ATo, LLine.Start + LLine.Length);
       if E <= S then
         Continue;
-      LX1 := FTextBox.Left + Round(MeasureStr(Copy(FModel.Text, LLine.Start + 1, S - LLine.Start)) - ScrollOffsetPx);
-      LX2 := FTextBox.Left + Round(MeasureStr(Copy(FModel.Text, LLine.Start + 1, E - LLine.Start)) - ScrollOffsetPx);
+      LX1 := FTextBox.Left + Round(PosToX(S));
+      LX2 := FTextBox.Left + Round(PosToX(E));
+      if LX1 > LX2 then
+      begin
+        LTemp := LX1;
+        LX1 := LX2;
+        LX2 := LTemp;
+      end;
       LX1 := Max(LX1, FTextBox.Left);
       LX2 := Min(LX2, FTextBox.Right);
       if LX2 <= LX1 then
@@ -1120,8 +1344,24 @@ begin
     VK_LEFT, VK_RIGHT, VK_HOME, VK_END:
       begin
         case Key of
-          VK_LEFT: if LCtrl then LMove := tmWordLeft else LMove := tmLeft;
-          VK_RIGHT: if LCtrl then LMove := tmWordRight else LMove := tmRight;
+          VK_LEFT:
+            if IsCaretRTL then
+            begin
+              if LCtrl then LMove := tmWordRight else LMove := tmRight;
+            end
+            else
+            begin
+              if LCtrl then LMove := tmWordLeft else LMove := tmLeft;
+            end;
+          VK_RIGHT:
+            if IsCaretRTL then
+            begin
+              if LCtrl then LMove := tmWordLeft else LMove := tmLeft;
+            end
+            else
+            begin
+              if LCtrl then LMove := tmWordRight else LMove := tmRight;
+            end;
           VK_HOME: if LCtrl then LMove := tmDocStart else LMove := tmLineStart;
         else
           if LCtrl then LMove := tmDocEnd else LMove := tmLineEnd;
@@ -1269,10 +1509,10 @@ begin
   begin
     LLine := EnsureRange(FTopLine + Floor((Y - FTextBox.Top) / Max(1, FLineH)), 0,
       Max(0, FModel.LineCount - 1));
-    Result := FModel.PosAtX(LLine, X - FTextBox.Left, FMeasureFn);
+    Result := LinePosAtVisualX(LLine, X - FTextBox.Left);
   end
   else
-    Result := FModel.PosAtX(0, X - FTextBox.Left + ScrollOffsetPx, FMeasureFn);
+    Result := LinePosAtVisualX(0, X - FTextBox.Left + ScrollOffsetPx);
 end;
 
 procedure TDaisyCustomTextEdit.ScrollBarTo(Y: Integer);
@@ -1364,13 +1604,14 @@ var
   LGraphics: TGPGraphics;
   LTint, LBorder, LFill, LText, LDim: TAlphaColor;
   LPalette: TDaisyPalette;
-  LRadius, LBorderW, I, LLineIdx, LFirst, LS1, LS2, LCaretX: Integer;
+  LRadius, LBorderW, I, J, LLineIdx, LS1, LS2, LCaretX, LSavedDC: Integer;
   LBordered, LActive, LFloatUp: Boolean;
   LLine: TDaisyTextLine;
   LRow, LSel, LCaretRect: TRect;
   LShown, LMask: string;
   LMaskCh: Char;
   LX1, LX2: Single;
+  LSpans: TArray<TPointF>;
   LFlags: Cardinal;
 begin
   ComputeGeometry;
@@ -1449,20 +1690,32 @@ begin
           (FModel.SelStart <= LLine.Start + LLine.Length) and (LLineIdx < FModel.LineCount - 1)
           and IsMultiLine) then
           Continue;
-        LX1 := FTextBox.Left + PosToX(Max(LS1, LLine.Start));
-        LX2 := FTextBox.Left + PosToX(Max(LS2, LLine.Start));
+        if LS2 > LS1 then
+          LSpans := LineSelectionSpans(LLineIdx, LS1 - LLine.Start, LS2 - LLine.Start)
+        else
+          LSpans := nil;
         if (FModel.SelEnd > LLine.Start + LLine.Length) and IsMultiLine then
-          LX2 := LX2 + ScaleValue(4);
-        LX1 := Max(LX1, FTextBox.Left);
-        LX2 := Min(LX2, FTextBox.Right);
-        if LX2 > LX1 then
         begin
-          if IsMultiLine then
-            LRow := Rect(0, FTextBox.Top + I * FLineH, 0, FTextBox.Top + (I + 1) * FLineH)
+          if Length(LSpans) > 0 then
+            LSpans[High(LSpans)].Y := LSpans[High(LSpans)].Y + ScaleValue(4)
           else
-            LRow := FTextBox;
-          FillRoundRect(LGraphics, RectF(LX1, LRow.Top, LX2, LRow.Bottom), 2,
-            DaisyWithAlpha(Theme.Primary, IfThen(Enabled, 0.3, 0.12)));
+          begin
+            SetLength(LSpans, 1);
+            LX1 := PosToX(LLine.Start + LLine.Length);
+            LSpans[0] := PointF(LX1, LX1 + ScaleValue(4));
+          end;
+        end;
+        if IsMultiLine then
+          LRow := Rect(0, FTextBox.Top + I * FLineH, 0, FTextBox.Top + (I + 1) * FLineH)
+        else
+          LRow := FTextBox;
+        for J := 0 to High(LSpans) do
+        begin
+          LX1 := Max(FTextBox.Left + LSpans[J].X, FTextBox.Left);
+          LX2 := Min(FTextBox.Left + LSpans[J].Y, FTextBox.Right);
+          if LX2 > LX1 then
+            FillRoundRect(LGraphics, RectF(LX1, LRow.Top, LX2, LRow.Bottom), 2,
+              DaisyWithAlpha(Theme.Primary, IfThen(Enabled, 0.3, 0.12)));
         end;
       end;
 
@@ -1515,14 +1768,22 @@ begin
   end
   else
   begin
-    LFirst := FScrollPos;
-    LShown := Copy(FModel.Text, LFirst + 1, MaxInt);
+    LShown := FModel.Text;
     if LMaskCh <> #0 then
     begin
       LMask := StringOfChar(LMaskCh, Length(LShown));
       LShown := LMask;
     end;
-    DrawRichText(LShown, FTextBox, LText, FFontSize, False, LFlags);
+    LRow := FTextBox;
+    Dec(LRow.Left, Round(FScrollX));
+    LSavedDC := SaveDC(Canvas.Handle);
+    try
+      LSel := MirrorRect(FTextBox);
+      IntersectClipRect(Canvas.Handle, LSel.Left, LSel.Top, LSel.Right, LSel.Bottom);
+      DrawRichText(LShown, LRow, LText, FFontSize, False, LFlags);
+    finally
+      RestoreDC(Canvas.Handle, LSavedDC);
+    end;
   end;
 
   // composition underline and caret
