@@ -19,7 +19,12 @@ Loads the persisted Dashboard, Login, Application and Schedule forms from
 `Demos\FeatureDemo-*` in VCL and FMX. Exercises theme selection, title-bar switching, RTL roundtrips, order and
 ticket actions, login validation, sidebar navigation, project creation, local
 replies, event dates, session bookmarks and scrolling a fully saved schedule.
-Checks the collapsed sidebar's icon-row bounds after the drawer animation.
+Checks actual painted SVG pixels and navigation for every collapsed sidebar
+icon after first/repeated collapse, animation reversal, resizing, minimise/restore,
+Light/Dark and LTR/RTL changes. A separate resize-notification suppression case
+ensures icon placement, hit testing and hints use the current menu width rather
+than stale row bounds. Blank-icon failures save `CollapsedMenu.bmp` beside the
+test executable.
 No external service is contacted.
 
 ```powershell

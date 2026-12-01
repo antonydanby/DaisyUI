@@ -47,6 +47,7 @@ type
     procedure ItemsChanged(Sender: TObject);
     function IconPx: Integer;
     function RowStyle(AIndex: Integer): TDaisyMenuRowStyle;
+    function RowRect(AIndex: Integer): TRectF;
     procedure Relayout;
     function ItemAt(const APoint: TPointF): Integer;
     procedure SetHot(AIndex: Integer);
@@ -316,10 +317,7 @@ begin
     if not FAutoFit then
       LWidth := Width;
     for I := 0 to FRows.Count - 1 do
-    begin
       FRects[I].Left := CPad + FRows[I].Level * CIndent;
-      FRects[I].Right := LWidth - CPad;
-    end;
   end;
 
   if FAutoFit and (Align = TAlignLayout.None) and
@@ -334,13 +332,21 @@ begin
   end;
 end;
 
+function TDaisyFmxMenu.RowRect(AIndex: Integer): TRectF;
+begin
+  Result := FRects[AIndex];
+  // Drawer animation can change the client width between layout and painting.
+  if FOrientation = moVertical then
+    Result.Right := Max(Result.Left, Width - CPad);
+end;
+
 function TDaisyFmxMenu.ItemAt(const APoint: TPointF): Integer;
 var
   I: Integer;
 begin
   Result := -1;
   for I := 0 to High(FRects) do
-    if (I < FRows.Count) and FRects[I].Contains(APoint) and not FRows[I].Item.IsSeparator and
+    if (I < FRows.Count) and RowRect(I).Contains(APoint) and not FRows[I].Item.IsSeparator and
       not FRows[I].Item.Title then
       Exit(I);
 end;
@@ -352,8 +358,8 @@ begin
   // Icon-only: the tooltip names the item under the mouse, beside it (a daisyUI tooltip-right)
   if FIconsOnly and (FHotIndex >= 0) and (FHotIndex <= High(FRects)) then
   begin
-    ATarget := FRects[FHotIndex];
-    ACursorRect := FRects[FHotIndex];
+    ATarget := RowRect(FHotIndex);
+    ACursorRect := ATarget;
     if FOrientation = moHorizontal then
       APlacement := dhpBottom
     else if IsRTL then
@@ -433,7 +439,7 @@ begin
   FPopup.ThemeKind := ThemeKind;
   FPopup.SizeKind := SizeKind;
   FPopup.BiDiMode := BiDiMode;
-  LRect := LocalToAbsoluteRect(FRects[AIndex]);
+  LRect := LocalToAbsoluteRect(RowRect(AIndex));
   FPopup.Popup(LForm, FRows[AIndex].Item.Items, IconPx, LRect, FOrientation = moHorizontal, CGap);
   Repaint;
 end;
@@ -520,7 +526,7 @@ begin
   if Length(FRects) <> FRows.Count then
     Exit;
   for I := 0 to FRows.Count - 1 do
-    DrawMenuRow(FRows[I].Item, FRects[I], RowStyle(I));
+    DrawMenuRow(FRows[I].Item, RowRect(I), RowStyle(I));
 end;
 
 end.

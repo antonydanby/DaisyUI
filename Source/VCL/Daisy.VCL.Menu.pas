@@ -47,6 +47,7 @@ type
     function Pad: Integer;
     function IconPx: Integer;
     function RowStyle(AIndex: Integer): TDaisyMenuRowStyle;
+    function RowRect(AIndex: Integer): TRect;
     procedure Relayout;
     function ItemAt(const APoint: TPoint): Integer;
     procedure SetHot(AIndex: Integer);
@@ -331,10 +332,7 @@ begin
     if not FAutoFit then
       LWidth := Width;
     for I := 0 to FRows.Count - 1 do
-    begin
       FRects[I].Left := Pad + FRows[I].Level * LIndent;
-      FRects[I].Right := LWidth - Pad;
-    end;
   end;
 
   if FAutoFit and ((LWidth <> Width) or (LHeight <> Height)) and (Align = alNone) then
@@ -351,13 +349,21 @@ begin
   end;
 end;
 
+function TDaisyMenu.RowRect(AIndex: Integer): TRect;
+begin
+  Result := FRects[AIndex];
+  // Drawer animation can change the client width between layout and painting.
+  if FOrientation = moVertical then
+    Result.Right := Max(Result.Left, ClientWidth - Pad);
+end;
+
 function TDaisyMenu.ItemAt(const APoint: TPoint): Integer;
 var
   I: Integer;
 begin
   Result := -1;
   for I := 0 to High(FRects) do
-    if (I < FRows.Count) and PtInRect(FRects[I], APoint) and not FRows[I].Item.IsSeparator and
+    if (I < FRows.Count) and PtInRect(RowRect(I), APoint) and not FRows[I].Item.IsSeparator and
       not FRows[I].Item.Title then
       Exit(I);
 end;
@@ -369,8 +375,8 @@ begin
   // Icon-only: the tooltip names the item under the mouse, beside it (a daisyUI tooltip-right)
   if FIconsOnly and (FHotIndex >= 0) and (FHotIndex <= High(FRects)) then
   begin
-    ATarget := FRects[FHotIndex];
-    ACursorRect := MirrorRect(FRects[FHotIndex]);
+    ATarget := RowRect(FHotIndex);
+    ACursorRect := MirrorRect(ATarget);
     if FOrientation = moHorizontal then
       APlacement := dhpBottom
     else if IsRTL then
@@ -442,7 +448,7 @@ begin
   FPopup.ThemeKind := ThemeKind;
   FPopup.SizeKind := SizeKind;
   FPopup.Font.Assign(Font);
-  LRect := LogicalToScreenRect(FRects[AIndex]);
+  LRect := LogicalToScreenRect(RowRect(AIndex));
   FPopup.BiDiMode := BiDiMode;
   FPopup.Popup(FRows[AIndex].Item.Items, IconPx, LRect, FOrientation = moHorizontal, 2);
   Invalidate;
@@ -526,7 +532,7 @@ begin
     Exit;
   for I := 0 to FRows.Count - 1 do
   begin
-    LRect := FRects[I];
+    LRect := RowRect(I);
     DrawMenuRow(FRows[I].Item, LRect, RowStyle(I));
   end;
 end;

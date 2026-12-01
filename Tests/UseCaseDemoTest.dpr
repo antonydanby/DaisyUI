@@ -7,12 +7,12 @@ uses
 {$IFDEF DEMO_FMX}
   FMX.Forms, FMX.Types, MainFMX,
 {$IFDEF DEMO_APPLICATION}
-  Daisy.FMX.Menu,
+  Daisy.FMX.Menu, FMX.Graphics,
 {$ENDIF}
 {$ELSE}
   Vcl.Forms, MainVCL,
 {$IFDEF DEMO_APPLICATION}
-  Daisy.VCL.Menu,
+  Daisy.VCL.Menu, Vcl.Graphics,
 {$ENDIF}
 {$ENDIF}
   Daisy.Theme, Daisy.Tooltips;
@@ -20,12 +20,17 @@ uses
 {$IFDEF DEMO_APPLICATION}
 type
 {$IFDEF DEMO_FMX}
-  TMenuAccess = class(TDaisyFmxMenu);
+  TTestMenu = TDaisyFmxMenu;
   TMenuTestRect = TRectF;
 {$ELSE}
-  TMenuAccess = class(TDaisyMenu);
+  TTestMenu = TDaisyMenu;
   TMenuTestRect = TRect;
 {$ENDIF}
+  TMenuAccess = class(TTestMenu);
+  TMenuWithoutResize = class(TTestMenu)
+  protected
+    procedure Resize; override;
+  end;
 {$ENDIF}
 
 procedure Check(ACondition: Boolean; const AMessage: string);
@@ -47,34 +52,150 @@ begin
 end;
 
 {$IFDEF DEMO_APPLICATION}
-procedure CheckRailIcons(F: TUseCaseForm);
+procedure TMenuWithoutResize.Resize;
+begin
+  // Verify drawing and hit testing do not depend on receiving Resize.
+end;
+
+procedure CheckRailIcons(F: TUseCaseForm; Menu: TTestMenu);
 var
   Target, CursorRect: TMenuTestRect;
   Placement: TDaisyHintPlacement;
-  I, X, Y, RowStep: Integer;
+  I, X, Y, RowStep, PX, PY, InkCount: Integer;
+  Bitmap: TBitmap;
+  Background: Cardinal;
+{$IFDEF DEMO_FMX}
+  Data: TBitmapData;
+{$ENDIF}
 begin
   RowStep := 0;
-  X := Round(F.menuNavigation.Width / 2);
+  X := Round(Menu.Width / 2);
   for I := 0 to 2 do
   begin
     Y := 24 + I * RowStep;
-    TMenuAccess(F.menuNavigation).MouseMove([], X, Y);
+    Check(Menu.Items[I].Icon.IconPath <> '', 'Sidebar SVG geometry is missing');
+    TMenuAccess(Menu).MouseMove([], X, Y);
     Target := Default(TMenuTestRect);
     CursorRect := Target;
     Placement := Default(TDaisyHintPlacement);
-    TMenuAccess(F.menuNavigation).DescribeHint(Target, Placement, CursorRect);
-    Check((Target.Width >= 16) and (Target.Left >= 0) and
-      (Target.Right <= F.menuNavigation.Width),
-      Format('Collapsed icon row extends outside the menu: right %.0f, width %.0f',
-        [Double(Target.Right), Double(F.menuNavigation.Width)]));
+    TMenuAccess(Menu).DescribeHint(Target, Placement, CursorRect);
     RowStep := Round(Target.Height) + 2;
 {$IFDEF DEMO_FMX}
-    TMenuAccess(F.menuNavigation).MouseUp(TMouseButton.mbLeft, [], X, Y);
+    Bitmap := Menu.MakeScreenshot;
 {$ELSE}
-    TMenuAccess(F.menuNavigation).MouseDown(TMouseButton.mbLeft, [], X, Y);
+    Bitmap := TBitmap.Create;
+    Bitmap.SetSize(Menu.Width, Menu.Height);
+    Menu.PaintTo(Bitmap.Canvas, 0, 0);
+{$ENDIF}
+    try
+      InkCount := 0;
+{$IFDEF DEMO_FMX}
+      Check(Bitmap.Map(TMapAccess.Read, Data), 'Cannot read collapsed menu pixels');
+      try
+        Background := Data.GetPixel(X, Round(Target.Top) + 3);
+{$ELSE}
+        Background := Cardinal(ColorToRGB(Bitmap.Canvas.Pixels[X, Round(Target.Top) + 3]));
+{$ENDIF}
+        for PY := Round(Target.CenterPoint.Y) - 8 to Round(Target.CenterPoint.Y) + 7 do
+          for PX := X - 8 to X + 7 do
+{$IFDEF DEMO_FMX}
+            if Data.GetPixel(PX, PY) <> Background then
+{$ELSE}
+            if Cardinal(ColorToRGB(Bitmap.Canvas.Pixels[PX, PY])) <> Background then
+{$ENDIF}
+              Inc(InkCount);
+{$IFDEF DEMO_FMX}
+      finally
+        Bitmap.Unmap(Data);
+      end;
+{$ENDIF}
+      if InkCount < 12 then
+        Bitmap.SaveToFile(ExtractFilePath(ParamStr(0)) + 'CollapsedMenu.bmp');
+      Check(InkCount >= 12, Format('Collapsed sidebar row %d has no visible icon (%d pixels)',
+        [I, InkCount]));
+    finally
+      Bitmap.Free;
+    end;
+    Check((Target.Width >= 16) and (Target.Left >= 0) and
+      (Target.Right <= Menu.Width),
+      Format('Collapsed icon row extends outside the menu: right %.0f, width %.0f',
+        [Double(Target.Right), Double(Menu.Width)]));
+{$IFDEF DEMO_FMX}
+    TMenuAccess(Menu).MouseUp(TMouseButton.mbLeft, [], X, Y);
+{$ELSE}
+    TMenuAccess(Menu).MouseDown(TMouseButton.mbLeft, [], X, Y);
 {$ENDIF}
     Check(F.pcMain.ActivePageIndex = I, 'Collapsed sidebar icon did not navigate');
   end;
+end;
+
+procedure TestRailWithoutResize(F: TUseCaseForm);
+const
+  Widths: array[0..3] of Integer = (48, 96, 64, 48);
+var
+  Menu: TMenuWithoutResize;
+  W: Integer;
+begin
+  Menu := TMenuWithoutResize.Create(F);
+  try
+    Menu.Parent := F;
+    Menu.AutoFit := False;
+    Menu.AutoActive := False;
+    Menu.Items.Assign(F.menuNavigation.Items);
+    Menu.IconsOnly := True;
+    Menu.OnItemClick := F.NavigationClick;
+    for W in Widths do
+    begin
+      Menu.SetBounds(0, 140, W, 250);
+      Pump;
+      CheckRailIcons(F, Menu);
+    end;
+  finally
+    Menu.Free;
+  end;
+end;
+
+procedure TestNavigationRail(F: TUseCaseForm);
+var
+  Scenario, N: Integer;
+begin
+  F.drawerNavigation.Animated := True;
+  for Scenario := 0 to 3 do
+  begin
+    F.themeCtl.Checked := Odd(Scenario);
+    F.chkRTL.Checked := Scenario >= 2;
+    Pump;
+    F.btnNavigation.Click;
+    for N := 1 to 8 do Pump;
+    Check(not F.drawerNavigation.Open and F.menuNavigation.IconsOnly,
+      'Sidebar did not collapse to a rail');
+    CheckRailIcons(F, F.menuNavigation);
+    F.Width := F.Width + 32;
+    Pump;
+    CheckRailIcons(F, F.menuNavigation);
+    F.Width := F.Width - 32;
+    if Scenario = 0 then
+    begin
+      F.WindowState := TWindowState.wsMinimized;
+      Pump;
+      F.WindowState := TWindowState.wsNormal;
+      Pump;
+      CheckRailIcons(F, F.menuNavigation);
+    end;
+    // Reverse an in-flight expansion, rather than only testing settled states.
+    F.btnNavigation.Click;
+    Pump;
+    F.btnNavigation.Click;
+    for N := 1 to 8 do Pump;
+    CheckRailIcons(F, F.menuNavigation);
+    F.btnNavigation.Click;
+    for N := 1 to 8 do Pump;
+    Check(F.drawerNavigation.Open and not F.menuNavigation.IconsOnly,
+      'Sidebar did not expand');
+  end;
+  F.themeCtl.Checked := False;
+  F.chkRTL.Checked := False;
+  Pump;
 end;
 {$ENDIF}
 
@@ -91,6 +212,10 @@ begin
   try
     F.Show;
     Pump;
+{$IFDEF DEMO_APPLICATION}
+    TestNavigationRail(F);
+    TestRailWithoutResize(F);
+{$ENDIF}
     for I := 0 to F.pcMain.PageCount - 1 do
     begin
       F.pcMain.ActivePageIndex := I;
@@ -181,14 +306,6 @@ begin
     Check(F.alertReset.Variant = dvSuccess, 'Recovery form did not validate');
 {$ENDIF}
 {$IFDEF DEMO_APPLICATION}
-    F.drawerNavigation.Animated := True;
-    F.ToggleNavigation(F.btnNavigation);
-    for I := 1 to 8 do Pump;
-    Check(not F.drawerNavigation.Open and F.menuNavigation.IconsOnly, 'Sidebar did not collapse to a rail');
-    CheckRailIcons(F);
-    F.ToggleNavigation(F.btnNavigation);
-    for I := 1 to 8 do Pump;
-    Check(F.drawerNavigation.Open and not F.menuNavigation.IconsOnly, 'Sidebar did not expand');
     F.pcMain.ActivePage := F.tabProjects;
     Check(F.menuNavigation.Items[1].Active and not F.menuNavigation.Items[0].Active,
       'Tab selection did not update sidebar highlighting');
