@@ -39,6 +39,11 @@ These are source-linked Windows applications with Win32/Win64 Debug/Release
 configurations, so rebuilding them uses the current library source rather than
 an older installed runtime package.
 
+For example, open `Demos\Demo-Navigation\Demo-Navigation-VCL.dproj` and activate
+**Demo-Navigation-VCL** before pressing F9. Selecting a source tab does not change
+the active project. If the IDE requests a host application, a package is active;
+activate the demo application instead.
+
 ## Common features
 
 All visual components descend from `TDaisyControl` (VCL) or `TDaisyFmxControl` (FMX). The following published properties are therefore available on every component unless stated otherwise.
@@ -683,6 +688,31 @@ An on/off switch.
 - `AutoFit`, `OnChange`.
 
 ## Upgrading and migration
+
+### Replacing the old demo projects
+
+The six palette-category folders replace the removed `Basic-01` through
+`Basic-05`, `Edits-01` and `Charts-01` folders. Each replacement contains both
+`Demo-<Category>-VCL.dproj` and `Demo-<Category>-FMX.dproj`.
+
+| Removed demo | Current locations for its examples |
+| --- | --- |
+| `Basic-01` | Actions: buttons, swap, theme controller; Display: cards; Feedback: alerts; Input: field set; Navigation: breadcrumbs, links, pagination, steps, dock; Layout: indicator, stack, title bar panel |
+| `Basic-02` | Actions: square/circle buttons, dropdown menu, FAB, Loading; Display: accordion; Feedback: toast, Loading; Input: rating, range |
+| `Basic-03` | Display: badges and SVG images; Actions: badge buttons |
+| `Basic-04` | Display: list, stat, chat bubble, countdown; Feedback: progress and radial progress; Navigation: drawer |
+| `Basic-05` | Display: tables, SVG image, animated SVG, status, label; Input: select; Layout: panel |
+| `Edits-01` | Navigation: menus; Input: text input/area, calendar, date picker, toggle, select, radio; Feedback: ToolTip |
+| `Charts-01` | Display: Chart, with nested Line, Column, Bar, Pie, Donut and Radial tabs |
+
+Update build scripts, IDE shortcuts and automation that reference the removed
+project paths. The main `DaisyUIGroup.groupproj` contains three packages and
+twelve applications; `Demos\DaisyPaletteDemos.groupproj` contains only the twelve
+applications. Both use flat per-project targets, not nested project groups.
+No component API or streamed form-property changes are required by this demo move.
+
+The [screenshot gallery](Screenshots.md) follows these categories while retaining
+historical image filenames and clearly identifying the older captured layouts.
 
 ### Breaking changes: shared unit names
 

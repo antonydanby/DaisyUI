@@ -104,10 +104,11 @@ Listed alphabetically. See [Manual.md](Manual.md) for full detail.
 | `Source\VCL` | VCL components and `Daisy.VCL.Reg.pas` registration |
 | `Source\FMX` | FMX components and `Daisy.FMX.Reg.pas` registration |
 | `Icons` | Component palette icons (shared by VCL and FMX) and the script that generates them |
-| `Demos` | Demo applications |
+| `Demos` | Six palette-category folders, each with VCL and FMX applications |
+| `Demos\DaisyPaletteDemos.groupproj` | Demo-only group containing all twelve applications |
 | `Tests` | IME tests (`Tests\RunTests.ps1`) and drawer repaint/animation regressions (`Tests\RunTests.ps1 -Test DrawerTest`) |
 | `DaisyCommonpkg`, `DaisyVCLpkg`, `DaisyFMXpkg` | Runtime/design-time packages |
-| `DaisyUIGroup.groupproj` | Project group containing the packages |
+| `DaisyUIGroup.groupproj` | Main group containing the three packages and twelve palette demo applications |
 
 ## Getting started
 
@@ -115,6 +116,7 @@ Listed alphabetically. See [Manual.md](Manual.md) for full detail.
 2. Build `DaisyCommonpkg`, then install `DaisyVCLpkg` and/or `DaisyFMXpkg`.
 3. Add `Source\Common`, `Source\VCL` and/or `Source\FMX` to your library path.
 4. Drop components from the **DaisyUI - ...** (VCL) or **DaisyUI FMX - ...** (FMX) palette pages (Actions, Display, Feedback, Input, Navigation, Layout) onto a form.
+5. To run a demo, activate its `Demo-<Category>-VCL` or `Demo-<Category>-FMX` application in the Project Manager and press F9. A package project cannot run without a host application.
 
 ## Upgrading: breaking unit renames
 
@@ -142,12 +144,12 @@ Component Palette. Each folder contains `Demo-<Category>-VCL.dproj` and
 
 | Folder under `Demos` | Component tabs |
 | --- | --- |
-| `Demo-Actions` | Button, square/circle/badge buttons, dropdown menu, floating action button, loading and animation buttons, swap, theme controller |
-| `Demo-Display` | Accordion, animated SVG, badge, card, chart, chat bubble, countdown, label, list, stat, status, SVG image, table |
-| `Demo-Feedback` | Alert, loading indicators and buttons, progress, radial progress, toast; also tooltip examples |
-| `Demo-Input` | Calendar, check box, date picker, field set, radio, range, rating, select, text area, text input, toggle |
-| `Demo-Navigation` | Breadcrumbs, dock, drawer, link, main menu, menu, page control, pagination, popup menu, steps, tab sheet |
-| `Demo-Layout` | Form styler, indicator, panel, stack, title bar panel |
+| [`Demo-Actions`](Demos/Demo-Actions) | Button, square/circle/badge buttons, dropdown menu, floating action button, loading and animation buttons, swap, theme controller |
+| [`Demo-Display`](Demos/Demo-Display) | Accordion, animated SVG, badge, card, chart, chat bubble, countdown, label, list, stat, status, SVG image, table |
+| [`Demo-Feedback`](Demos/Demo-Feedback) | Alert, loading indicators and buttons, progress, radial progress, toast; also tooltip examples |
+| [`Demo-Input`](Demos/Demo-Input) | Calendar, check box, date picker, field set, radio, range, rating, select, text area, text input, toggle |
+| [`Demo-Navigation`](Demos/Demo-Navigation) | Breadcrumbs, dock, drawer, link, main menu, menu, page control, pagination, popup menu, steps, tab sheet |
+| [`Demo-Layout`](Demos/Demo-Layout) | Form styler, indicator, panel, stack, title bar panel |
 
 All twelve applications use designer-persisted controls and tab sheets, reusing
 the previous demos' examples. Larger example sets have nested tabs; the **Loading** tabs
@@ -158,13 +160,13 @@ source-link the library and support Win32/Win64 Debug/Release.
 
 The old `Basic-01` through `Basic-05`, `Edits-01` and `Charts-01` projects have
 been replaced by these category demos and removed. Update any scripts or
-shortcuts that reference their old project paths.
-
-Every demo has a Theme Controller to switch between two themes.
+shortcuts that reference their old project paths. The
+[migration table](Manual.md#replacing-the-old-demo-projects) shows where their
+examples moved. Existing application component APIs are unaffected by this demo reorganization.
 
 ## Screenshots
 
-See [Screenshots.md](Screenshots.md) for the historical VCL demo gallery and selected FMX examples. The examples now live in the category demos; the gallery retains the original capture names. Themes are identified in the gallery.
+See [Screenshots.md](Screenshots.md) for the category-organized VCL gallery and selected FMX examples. Historical captures retain their original filenames and show the reused examples, not the current demo headers. Themes are identified in the gallery.
 
 ## Right-to-left (RTL) support
 
