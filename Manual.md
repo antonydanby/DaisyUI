@@ -8,6 +8,7 @@ The designs are inspired by [daisyUI](https://daisyui.com). They are not exact c
 
 - [Common features](#common-features)
 - [Components (A-Z)](#components-a-z)
+- [Upgrading and migration](#upgrading-and-migration)
 - [Tips](#tips)
 
 ## Common features
@@ -36,6 +37,30 @@ Common behavior:
 - **Right-to-left:** every component publishes `BiDiMode` and `ParentBiDiMode`. With `bdRightToLeft` (or `bdRightToLeftReadingOnly` for text only) a control mirrors its drawing, text alignment, hit-testing, popups and drop-downs. Directional icons (chevrons, arrows) flip; check marks, logos and emoji stay upright. VCL: set `BiDiMode` on the form, then call `FlipChildren(True)` to mirror the layout. FMX: call `TDaisyControl.ApplyBiDiMode(Form, bdRightToLeft)`.
 - **Input methods (IME):** the VCL `TDaisyTextInput` and `TDaisyTextArea` support Korean, Japanese and Chinese input. The composition is drawn inline at the caret and the IME windows are placed beside it.
 - **Design time:** animations and timers are not started at design time.
+- **Tooltips:** see [Tooltips](#tooltips). Every component shows a daisyUI tooltip through its normal `Hint` and `ShowHint` properties.
+
+### Tooltips
+
+There is no separate tooltip component. Set `Hint` and `ShowHint` as usual and the control shows a daisyUI tooltip: a rounded bubble with an arrow, drawn in the theme's colours. The bubble supports colour emoji and static or animated SVG. The VCL version draws it with Direct2D, so emoji render in colour.
+
+| Property | Description |
+| --- | --- |
+| `Hint`, `ShowHint` | The text, and whether it shows. `ParentShowHint` works as usual. Long text wraps at 320 pixels. |
+| `HintPlacement` | `dhpTop` (default), `dhpBottom`, `dhpLeft` or `dhpRight`: the side of the control the tooltip opens on (daisyUI `tooltip-top` and so on). |
+| `HintAlign` | `dhaStart`, `dhaCenter` (default) or `dhaEnd`: where the arrow sits along that side (daisyUI `tooltip-start`, `-center`, `-end`). |
+| `HintVariant` | The tooltip colour: `dvDefault` is neutral; `dvNeutral`, `dvPrimary`, `dvSecondary`, `dvAccent`, `dvInfo`, `dvSuccess`, `dvWarning` and `dvError` match daisyUI `tooltip-primary` and the rest. |
+| `HintOpen` | Keeps the tooltip visible while the control is shown (daisyUI `tooltip-open`). It disappears when the control hides, and it does not need `ShowHint`. |
+| `HintSVG` | SVG markup drawn above the `Hint` text. With an empty `Hint` the SVG is shown on its own. `currentColor` is the tooltip's text colour, so one SVG suits every theme and variant. |
+
+Notes:
+
+- Animated SVG works for `animate`, `animateTransform` and `set` (SMIL), with `values`, `from`/`to`, `dur`, `begin` and `repeatCount`. CSS keyframes, `animateMotion`, `by`, `use`, clip paths and masks are not supported and are drawn static.
+- The daisyUI responsive tooltip variants (`sm:tooltip-open` and the like) are not supported: a desktop application has no breakpoints.
+- `TDaisyMenu` with `IconsOnly` shows each item's caption as a tooltip when you point at its icon.
+- The tooltip appears while the application is active, like any VCL or FMX hint. In the VCL the usual `Application.HintPause` applies.
+- FMX: the bubble is a control owned by the form, so it is clamped to the form's client area, and it stays visible for as long as the pointer stays over the control (there is no timeout). It hides when the pointer leaves, on a click, or when the form is deactivated.
+- The shared animation implementation is `Daisy.SVG.Animated` (`Source\Common\Daisy.SVG.Animated.pas`). It supports SVG transforms and SMIL in `HintSVG`; it does not turn the separate `TDaisySVGImage` component into an animated image control.
+- Both Edits-01 demos have a **ToolTip** tab with placement, alignment, colour variants, emoji, wrapped text, static SVG, animated SVG, SVG-only hints and icon-menu hints.
 
 ## Components (A-Z)
 
@@ -202,6 +227,35 @@ A bar of icon buttons with labels (daisyUI "Dock"). It sits at the bottom by def
 - `ShowExpandCollapse`: left and right docks show a `<` / `>` button that steps `VisibleState` between `vsExpanded` (the full `SizeKind` width), `vsCollapsed` (a narrow strip of icons without labels) and `vsFullyCollapsed` (a 16 pixel strip with only the expand button).
 - `OnChange`: raised when `ItemIndex` changes. `OnItemClick`: raised with the clicked index. `OnVisibleStateChange`: raised when `VisibleState` changes.
 - In a right-to-left layout the items run right to left and left and right docks swap sides.
+
+### TDaisyDrawer, TDaisyFmxDrawer
+
+Palette: **DaisyUI - Navigation** (VCL), **DaisyUI FMX - Navigation** (FMX).
+
+The daisyUI *drawer*: a side panel that slides in over the page and dims it, or sits beside the page. The drawer is only the side panel. Drop the sidebar's controls (a `TDaisyMenu`, buttons and so on) on it. The page is whatever else shares the drawer's parent, so put the drawer and the page in the same panel or form and the drawer works on that panel's area.
+
+- `Placement`: `ddpStart` (default) or `ddpEnd`. The start side is the left, or the right in a right-to-left layout; the drawer slides in from there (daisyUI `drawer-end` is `ddpEnd`).
+- `Mode`: `ddmOverlay` (default) slides over the page. `ddmInline` takes its own space and pushes the page aside (a persistent sidebar).
+- `Open`: opens or closes the drawer. At design time the drawer always shows fully open at the size you gave it.
+- `SideWidth`: the width of the open drawer (default 320, daisyUI `w-80`).
+- `RailWidth`: when greater than 0 the drawer is an inline icon rail of that width when closed and expands to `SideWidth` when opened (daisyUI *icon-only drawer*). Default 0.
+- `PinWidth`: when greater than 0 and the parent is at least that wide the drawer is pinned: open, inline and not dismissible (daisyUI `lg:drawer-open`). Narrower than that it is a normal overlay drawer again. Default 0.
+- `Overlay`: dims the rest of the parent while an overlay drawer is open (default True).
+- `CloseOnOverlayClick`: a click on the dimmed area closes the drawer (default True).
+- `Animated`: slides and fades over 0.3 seconds instead of jumping (default True).
+- `OnOpen`, `OnClose`: raised when `Open` becomes True or False. `OnChange`: raised after either.
+- Public: `Toggle`, `OpenDrawer`, `CloseDrawer`, `Pinned` (read only) and `Progress` (0 to 1, how far open it is).
+
+Notes:
+
+- At run time the drawer manages its own `Left`, `Width`, `Align`, `Anchors` and `Visible`. Set `Top` and `Height` (or the page's layout) at design time. A fully closed overlay drawer is hidden.
+- Keep the page's own controls outside the drawer. Controls put inside the drawer scroll in and out with it.
+- The dimmed area covers only the drawer's parent, so a drawer in a panel dims that panel. The scrim follows its parent when the form is resized or the page is hidden (for example when you switch tabs).
+- FMX: when the drawer's parent is not the form itself, set the parent's `ClipChildren` to True so the drawer is clipped to that panel while it slides.
+- The Esc key does not close the drawer. Handle it on the form and call `CloseDrawer` if you want that.
+- In a right-to-left layout `ddpStart` is on the right.
+- VCL repainting: the drawer's parent and child windows are composited together while drawers are attached; the parent's original composition setting is restored when its last drawer is removed. The overlay's opacity and transparent cutout are updated together, without erasing a live window region. A dedicated 15 ms timer drives the 0.3-second slide, including first and repeated openings; actual frame cadence depends on machine load.
+- Both Basic-04 demos have a **Drawer** tab showing start/end overlays, an expandable icon rail and a width-pinned sidebar. The demo controls are placed on the forms at design time.
 
 ### TDaisyDropdownMenu, TDaisyFmxDropdownMenu
 
@@ -560,6 +614,46 @@ An on/off switch.
 - `Caption`: the label.
 - `ShowIcons`: draws tick and cross icons on the switch.
 - `AutoFit`, `OnChange`.
+
+## Upgrading and migration
+
+### Breaking changes: shared unit names
+
+The shared units now use dotted names consistently:
+
+| Previous name | Replacement in `Source\Common` |
+| --- | --- |
+| `Daisy.ThemeController` / `Daisy.ThemeController.pas` | `Daisy.Theme.Controller` / `Daisy.Theme.Controller.pas` |
+| `Daisy.SVGAnim` / `Daisy.SVGAnim.pas` (earlier working copies) | `Daisy.SVG.Animated` / `Daisy.SVG.Animated.pas` |
+
+Update application `uses` clauses, package `contains` entries and `.dproj`
+references. These are source-breaking renames: the old unit names are not aliases.
+`TDaisyThemeController` and `TDaisyFmxThemeController`, their streamed properties,
+and the framework-specific `Daisy.VCL.ThemeController` and
+`Daisy.FMX.ThemeController` unit names are unchanged.
+
+Save all projects, clean stale DCU/DCP/BPL outputs, rebuild `DaisyCommonpkg`, then
+rebuild/reinstall the VCL and/or FMX packages and rebuild dependent applications.
+Restart the IDE when necessary to unload an older installed package. A demo built
+with runtime packages uses the installed package code, not just its rebuilt EXE.
+
+### Drawers and hints
+
+Drawers belong on the **Navigation** palette pages, rather than Layout. This
+palette move does not change existing form files. VCL drawers now coordinate
+parent/child repainting with their alpha overlay and animate first and repeated
+openings instead of exposing intermediate redraws or snapping open.
+
+Daisy controls render their existing `Hint` / `ShowHint` properties as themed
+tooltips; do not add a separate tooltip component. `HintSVG` can contain static or
+supported SMIL-animated SVG, with text or on its own. FMX tooltips stay inside the
+form and have no hover timeout; non-form FMX drawer parents need
+`ClipChildren = True`. See [Tooltips](#tooltips) and
+[TDaisyDrawer, TDaisyFmxDrawer](#tdaisydrawer-tdaisyfmxdrawer) for the full API.
+
+The drawer repaint/animation regressions can be run with
+`.\Tests\RunTests.ps1 -Test DrawerTest`. The existing default IME test invocation
+is unchanged.
 
 ## Tips
 

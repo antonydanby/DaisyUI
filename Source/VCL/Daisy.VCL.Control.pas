@@ -14,7 +14,8 @@ interface
 uses
   Winapi.Windows, Winapi.Messages, Winapi.GDIPAPI, Winapi.GDIPOBJ,
   System.SysUtils, System.Classes, System.Types, System.UITypes, System.Math, System.TypInfo,
-  Vcl.Controls, Vcl.Graphics, Vcl.Direct2D, Daisy.Theme, Daisy.SVG, Daisy.Animation, Daisy.Widgets;
+  Vcl.Controls, Vcl.Graphics, Vcl.Direct2D, Vcl.ExtCtrls, Daisy.Theme, Daisy.SVG, Daisy.Animation, Daisy.Widgets,
+  Daisy.Tooltips, Daisy.VCL.Hint;
 
 type
   TDaisyControl = class(TCustomControl)
@@ -31,7 +32,27 @@ type
     FShowFocus: Boolean;
     FFlipGlyphs: Boolean;
     FTrackedItem: Integer;
+    FHintSVG: TStrings;
+    FHintPlacement: TDaisyHintPlacement;
+    FHintAlign: TDaisyHintAlign;
+    FHintVariant: TDaisyVariant;
+    FHintOpen: Boolean;
+    FHintData: TDaisyHintData;
+    FOpenWindow: TDaisyHintWindow;
+    FOpenTimer: TTimer;
+    FOpenSignature: string;
     procedure SetTrackedItem(const Value: Integer);
+    procedure SetHintSVG(const Value: TStrings);
+    procedure SetHintPlacement(const Value: TDaisyHintPlacement);
+    procedure SetHintAlign(const Value: TDaisyHintAlign);
+    procedure SetHintVariant(const Value: TDaisyVariant);
+    procedure SetHintOpen(const Value: Boolean);
+    procedure HintLookChanged(Sender: TObject);
+    function BuildHintData(out ACursorRect: TRect): TDaisyHintData;
+    procedure SyncOpenHint(Sender: TObject);
+    procedure HideOpenHint;
+    procedure UpdateOpenHint;
+    procedure CMHintShow(var Message: TCMHintShow); message CM_HINTSHOW;
     procedure SetThemeKind(const Value: TDaisyThemeKind);
     procedure SetVariant(const Value: TDaisyVariant);
     procedure SetStyle(const Value: TDaisyStyle);
@@ -124,6 +145,13 @@ type
     function BeginGlyphFlip(AGraphics: TGPGraphics; const ABox: TRectF;
       out AState: GraphicsContainer): Boolean;
 
+    { Tooltips: the standard Hint / ShowHint, drawn as a daisyUI tooltip (see TDaisyHintWindow).
+      Override to aim the tooltip at one part of the control: ATarget is in logical client
+      coordinates (default ClientRect), ACursorRect (physical client coordinates) is the area
+      that keeps the current tooltip - leaving it shows a fresh one. }
+    procedure DescribeHint(var ATarget: TRect; var APlacement: TDaisyHintPlacement;
+      var ACursorRect: TRect); virtual;
+
     { Drawing helpers }
     function NewGraphics: TGPGraphics;
     procedure DrawText(const AText: string; const ARect: TRect; AColor: TAlphaColor;
@@ -191,6 +219,17 @@ type
     property Enabled;
     property Font;
     property Hint;
+    // SVG markup (static or animated) shown in the tooltip, above the Hint text
+    property HintSVG: TStrings read FHintSVG write SetHintSVG;
+    // daisyUI tooltip-top / -bottom / -left / -right
+    property HintPlacement: TDaisyHintPlacement read FHintPlacement write SetHintPlacement
+      default dhpTop;
+    // daisyUI tooltip-start / -center / -end
+    property HintAlign: TDaisyHintAlign read FHintAlign write SetHintAlign default dhaCenter;
+    // The tooltip colour: dvDefault is neutral, the others are tooltip-primary ... tooltip-error
+    property HintVariant: TDaisyVariant read FHintVariant write SetHintVariant default dvDefault;
+    // daisyUI tooltip-open: the tooltip stays visible while the control is
+    property HintOpen: Boolean read FHintOpen write SetHintOpen default False;
     property ParentBiDiMode;
     property ParentShowHint;
     property PopupMenu;
@@ -317,6 +356,11 @@ begin
   FCornerRadius := -1;
   FShadowSize := -1;
   FTrackedItem := -1;
+  FHintSVG := TStringList.Create;
+  TStringList(FHintSVG).OnChange := HintLookChanged;
+  FHintPlacement := dhpTop;
+  FHintAlign := dhaCenter;
+  FHintVariant := dvDefault;
   Font.Name := 'Segoe UI';
   DaisyThemes.AddListener(GlobalThemeChanged);
 end;
@@ -324,17 +368,189 @@ end;
 destructor TDaisyControl.Destroy;
 begin
   DaisyRemoveThemeListener(GlobalThemeChanged);
+  if FOpenTimer <> nil then
+    FOpenTimer.Enabled := False;
+  HideOpenHint;
+  FHintSVG.Free;
+  FHintData.Free;
   inherited;
 end;
 
 procedure TDaisyControl.Loaded;
 begin
   inherited;
+  UpdateOpenHint;
   Invalidate;
+end;
+
+procedure TDaisyControl.SetHintSVG(const Value: TStrings);
+begin
+  FHintSVG.Assign(Value);
+end;
+
+procedure TDaisyControl.SetHintPlacement(const Value: TDaisyHintPlacement);
+begin
+  if FHintPlacement <> Value then
+  begin
+    FHintPlacement := Value;
+    HintLookChanged(nil);
+  end;
+end;
+
+procedure TDaisyControl.SetHintAlign(const Value: TDaisyHintAlign);
+begin
+  if FHintAlign <> Value then
+  begin
+    FHintAlign := Value;
+    HintLookChanged(nil);
+  end;
+end;
+
+procedure TDaisyControl.SetHintVariant(const Value: TDaisyVariant);
+begin
+  if FHintVariant <> Value then
+  begin
+    FHintVariant := Value;
+    HintLookChanged(nil);
+  end;
+end;
+
+procedure TDaisyControl.SetHintOpen(const Value: Boolean);
+begin
+  if FHintOpen <> Value then
+  begin
+    FHintOpen := Value;
+    UpdateOpenHint;
+  end;
+end;
+
+procedure TDaisyControl.HintLookChanged(Sender: TObject);
+begin
+  FOpenSignature := ''; // forces the open tooltip to be drawn again
+  if FHintOpen and (FOpenTimer <> nil) and FOpenTimer.Enabled then
+    SyncOpenHint(nil);
+end;
+
+procedure TDaisyControl.DescribeHint(var ATarget: TRect; var APlacement: TDaisyHintPlacement;
+  var ACursorRect: TRect);
+begin
+  // The whole control, with the placement chosen by HintPlacement
+end;
+
+function TDaisyControl.BuildHintData(out ACursorRect: TRect): TDaisyHintData;
+var
+  LTarget: TRect;
+  LPlacement: TDaisyHintPlacement;
+begin
+  if FHintData = nil then
+    FHintData := TDaisyHintData.Create;
+  Result := FHintData;
+  LTarget := ClientRect;
+  ACursorRect := ClientRect;
+  LPlacement := FHintPlacement;
+  DescribeHint(LTarget, LPlacement, ACursorRect);
+  if Trim(FHintSVG.Text) = '' then
+    Result.SVG := ''
+  else
+    Result.SVG := FHintSVG.Text;
+  Result.ThemeKind := FThemeKind;
+  Result.Variant := FHintVariant;
+  Result.Placement := LPlacement;
+  Result.Align := FHintAlign;
+  Result.Target := LogicalToScreenRect(LTarget);
+  Result.Scale := CurrentPPI / 96;
+  Result.RTL := IsRTL;
+  Result.RTLReading := IsRTLReading;
+  Result.FontName := Font.Name;
+end;
+
+procedure TDaisyControl.CMHintShow(var Message: TCMHintShow);
+var
+  LData: TDaisyHintData;
+  LCursor: TRect;
+begin
+  inherited; // an action may veto the hint
+  if Message.Result <> 0 then
+    Exit;
+  with Message.HintInfo^ do
+  begin
+    if (HintStr = '') and (Trim(FHintSVG.Text) = '') then
+      Exit;
+    LData := BuildHintData(LCursor);
+    HintWindowClass := TDaisyHintWindow;
+    HintData := TCustomData(LData);
+    CursorRect := LCursor;
+    if HintStr = '' then
+      HintStr := ' '; // the Application shows nothing for an empty hint, but an SVG alone is one
+  end;
+end;
+
+procedure TDaisyControl.UpdateOpenHint;
+begin
+  if (csLoading in ComponentState) or (csDesigning in ComponentState) then
+    Exit;
+  if FHintOpen then
+  begin
+    if FOpenTimer = nil then
+    begin
+      FOpenTimer := TTimer.Create(Self);
+      FOpenTimer.Interval := 100;
+      FOpenTimer.OnTimer := SyncOpenHint;
+    end;
+    FOpenTimer.Enabled := True;
+    SyncOpenHint(nil);
+  end
+  else
+  begin
+    if FOpenTimer <> nil then
+      FOpenTimer.Enabled := False;
+    HideOpenHint;
+  end;
+end;
+
+procedure TDaisyControl.HideOpenHint;
+begin
+  if FOpenWindow <> nil then
+    FOpenWindow.HidePinned;
+  FOpenSignature := '';
+end;
+
+procedure TDaisyControl.SyncOpenHint(Sender: TObject);
+var
+  LData: TDaisyHintData;
+  LCursor: TRect;
+  LText, LSignature: string;
+  LRoot: HWND;
+begin
+  LText := GetShortHint(Hint);
+  if (csDestroying in ComponentState) or not FHintOpen or not HandleAllocated or
+    not IsWindowVisible(Handle) or ((LText = '') and (Trim(FHintSVG.Text) = '')) then
+  begin
+    HideOpenHint;
+    Exit;
+  end;
+  LRoot := GetAncestor(Handle, GA_ROOT);
+  if (LRoot = 0) or IsIconic(LRoot) then
+  begin
+    HideOpenHint;
+    Exit;
+  end;
+  LData := BuildHintData(LCursor);
+  LSignature := Format('%s|%d,%d,%d,%d|%d|%d|%d|%d|%d|%d', [LText, LData.Target.Left,
+    LData.Target.Top, LData.Target.Right, LData.Target.Bottom, Ord(LData.Variant),
+    Ord(LData.Placement), Ord(LData.Align), Ord(LData.ThemeKind), Ord(LData.RTL),
+    Round(LData.Scale * 100)]);
+  if LSignature = FOpenSignature then
+    Exit;
+  if FOpenWindow = nil then
+    FOpenWindow := TDaisyHintWindow.Create(Self);
+  FOpenWindow.ShowPinned(LRoot, LText, LData);
+  FOpenSignature := LSignature;
 end;
 
 procedure TDaisyControl.GlobalThemeChanged(Sender: TObject);
 begin
+  FOpenSignature := '';
   if FThemeKind = dtInherit then
     Invalidate;
 end;
@@ -1011,78 +1227,15 @@ procedure TDaisyControl.DrawSVGLayers(const ALayers: TDaisySVGLayers; const ABox
   AColor: TAlphaColor);
 var
   LGraphics: TGPGraphics;
-  LLayer: TDaisySVGLayer;
-  LPath: TGPGraphicsPath;
-  LBrush: TGPSolidBrush;
-  LPen: TGPPen;
-  LPoints: array of TGPPointF;
-  LScale: Single;
   LFlipped: Boolean;
   LState: GraphicsContainer;
-  I, J: Integer;
-
-  procedure LoadPoints(const APolyline: TDaisyPolyline);
-  var
-    K: Integer;
-  begin
-    SetLength(LPoints, Length(APolyline));
-    for K := 0 to High(APolyline) do
-      LPoints[K] := MakePoint(ABox.Left + APolyline[K].X * LScale, ABox.Top + APolyline[K].Y * LScale);
-  end;
-
 begin
   if (Length(ALayers) = 0) or (ABox.Width <= 0) then
     Exit;
-  LScale := ABox.Width / 24;
   LGraphics := NewGraphics;
   LFlipped := BeginGlyphFlip(LGraphics, ABox, LState);
   try
-    for LLayer in ALayers do
-    begin
-      if LLayer.HasFill then
-      begin
-        if LLayer.EvenOdd then
-          LPath := TGPGraphicsPath.Create(FillModeAlternate)
-        else
-          LPath := TGPGraphicsPath.Create(FillModeWinding);
-        LBrush := TGPSolidBrush.Create(TDaisySVG.LayerColor(LLayer, True, AColor));
-        try
-          for I := 0 to High(LLayer.Paths) do
-          begin
-            if Length(LLayer.Paths[I]) < 3 then
-              Continue;
-            LoadPoints(LLayer.Paths[I]);
-            LPath.StartFigure;
-            LPath.AddPolygon(PGPPointF(@LPoints[0]), Length(LPoints));
-          end;
-          LGraphics.FillPath(LBrush, LPath);
-        finally
-          LBrush.Free;
-          LPath.Free;
-        end;
-      end;
-      if LLayer.HasStroke then
-      begin
-        LPath := TGPGraphicsPath.Create;
-        LPen := TGPPen.Create(TDaisySVG.LayerColor(LLayer, False, AColor), LLayer.StrokeWidth * LScale);
-        try
-          LPen.SetLineCap(LineCapRound, LineCapRound, DashCapRound);
-          LPen.SetLineJoin(LineJoinRound);
-          for J := 0 to High(LLayer.Paths) do
-          begin
-            if Length(LLayer.Paths[J]) < 2 then
-              Continue;
-            LoadPoints(LLayer.Paths[J]);
-            LPath.StartFigure;
-            LPath.AddLines(PGPPointF(@LPoints[0]), Length(LPoints));
-          end;
-          LGraphics.DrawPath(LPen, LPath);
-        finally
-          LPen.Free;
-          LPath.Free;
-        end;
-      end;
-    end;
+    DaisyDrawSVGLayers(LGraphics, ALayers, ABox, AColor);
   finally
     if LFlipped then
       LGraphics.EndContainer(LState);

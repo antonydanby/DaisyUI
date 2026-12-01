@@ -17,7 +17,7 @@ uses
   System.SysUtils, System.Classes, System.Types, System.UITypes, System.Math,
   System.Generics.Collections, System.Diagnostics,
   FMX.Types, FMX.Controls, FMX.Graphics, FMX.Forms,
-  Daisy.Theme, Daisy.Widgets, Daisy.Menus, Daisy.FMX.Control, Daisy.FMX.MenuPopup;
+  Daisy.Theme, Daisy.Widgets, Daisy.Menus, Daisy.Tooltips, Daisy.FMX.Control, Daisy.FMX.MenuPopup;
 
 type
   TDaisyFmxMenu = class(TDaisyFmxMenuSurface)
@@ -68,6 +68,8 @@ type
     procedure MouseUp(Button: TMouseButton; Shift: TShiftState; X, Y: Single); override;
     procedure MouseMove(Shift: TShiftState; X, Y: Single); override;
     procedure DrawContent(const AColors: TDaisyColors; const ARect: TRectF); override;
+    procedure DescribeHint(var ATarget: TRectF; var APlacement: TDaisyHintPlacement;
+      var ACursorRect: TRectF); override;
   public
     constructor Create(AOwner: TComponent); override;
     destructor Destroy; override;
@@ -335,15 +337,39 @@ begin
       Exit(I);
 end;
 
+procedure TDaisyFmxMenu.DescribeHint(var ATarget: TRectF; var APlacement: TDaisyHintPlacement;
+  var ACursorRect: TRectF);
+begin
+  inherited;
+  // Icon-only: the tooltip names the item under the mouse, beside it (a daisyUI tooltip-right)
+  if FIconsOnly and (FHotIndex >= 0) and (FHotIndex <= High(FRects)) then
+  begin
+    ATarget := FRects[FHotIndex];
+    ACursorRect := FRects[FHotIndex];
+    if FOrientation = moHorizontal then
+      APlacement := dhpBottom
+    else if IsRTL then
+      APlacement := dhpLeft
+    else
+      APlacement := dhpRight;
+  end;
+end;
+
 procedure TDaisyFmxMenu.SetHot(AIndex: Integer);
 begin
   if AIndex = FHotIndex then
     Exit;
   FHotIndex := AIndex;
-  if FIconsOnly and (AIndex >= 0) then
+  if FIconsOnly then
   begin
-    Hint := FRows[AIndex].Item.Caption;
-    ShowHint := True;
+    if AIndex >= 0 then
+    begin
+      Hint := FRows[AIndex].Item.Caption;
+      ShowHint := True;
+    end
+    else
+      Hint := '';
+    RestartHint;
   end;
   Repaint;
 end;

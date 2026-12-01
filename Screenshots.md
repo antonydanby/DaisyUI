@@ -1,15 +1,18 @@
 # Screenshots
 
-Every tab of each VCL demo application, captured with the **Corporate** theme on Windows. The FMX demos have identical content. Tabs are listed in the order they appear in each demo.
+The VCL demo gallery and selected FMX examples, captured on Windows. Existing VCL
+tab images use **Corporate**; the new Drawer and ToolTip examples are labelled
+**Light**, **Corporate** or **Dim** below. Tabs are grouped by their names rather
+than by a fixed run-time order.
 
 | Demo | Shows |
 | --- | --- |
 | [Basic-01](#basic-01) | Buttons, field sets, cards, variants, indicators, navigation (breadcrumbs, links, pagination, steps), swaps, stacks, sizes, docks, alerts |
 | [Basic-02](#basic-02) | Toasts, accordions, loading indicators and buttons, dropdowns, ratings, ranges, buttons, FABs |
 | [Basic-03](#basic-03) | Badges and badge buttons |
-| [Basic-04](#basic-04) | Countdowns, lists, stats, chat bubbles, progress |
+| [Basic-04](#basic-04) | Countdowns, lists, stats, chat bubbles, progress, drawers |
 | [Basic-05](#basic-05) | Selects, tables, utilities, SVG images, status |
-| [Edits-01](#edits-01) | Menus, text inputs, calendars, toggles, selects, text areas, radio buttons |
+| [Edits-01](#edits-01) | Menus, text inputs, calendars, toggles, selects, text areas, radio buttons, tooltips |
 | [Charts-01](#charts-01) | Line, column, bar, pie, donut and radial charts |
 
 ## Basic-01
@@ -113,6 +116,25 @@ Loading buttons, animation buttons and the standalone `TDaisyLoading` indicator 
 ### Progress
 ![Progress](Screenshots/Basic-04-VCL-Tab05.png)
 
+### Drawer
+
+Start/end overlays, an expandable icon rail and a width-pinned sidebar, placed at
+design time. Drawers are registered on the **Navigation** palette page.
+
+**VCL (Light):** the start overlay is open, the icon rail is expanded and the
+pinned drawer remains beside its page.
+
+![VCL drawer overlays, expanded rail and pinned sidebar](Screenshots/Basic-04-VCL-Drawer.png)
+
+**FMX (Light):** the matching Drawer tab. Its parent panels have `ClipChildren`
+enabled so sliding content stays inside its panel.
+
+![FMX drawer overlays, expanded rail and pinned sidebar](Screenshots/Basic-04-FMX-Drawer.png)
+
+The VCL animation now composites the page and child windows with an alpha
+overlay, avoiding intermediate background erases. Still images show the layout;
+try opening, closing and reversing the drawers in Basic-04 to see the animation.
+
 ## Basic-05
 
 ### Select
@@ -163,6 +185,25 @@ Loading buttons, animation buttons and the standalone `TDaisyLoading` indicator 
 `TDaisyRadio` in groups, sizes, variants and disabled states.
 
 ![Radio](Screenshots/Edits-01-VCL-Tab08.png)
+
+### ToolTip
+
+The standard `Hint` and `ShowHint` properties display themed bubbles. The tab
+demonstrates four placements, start/centre/end alignment, colour variants, an
+always-open hint, emoji, wrapped text, static and animated SVG, SVG-only content,
+and hints on inputs, toggles and icon menus.
+
+**VCL (Corporate):** colour emoji text and an animated SVG hint.
+
+![VCL tooltip with colour emoji](Screenshots/Edits-01-VCL-ToolTip-Emoji.png)
+![VCL tooltip with animated SVG](Screenshots/Edits-01-VCL-ToolTip-SVG.png)
+
+**FMX (Light):** the same ToolTip tab, with a themed SVG bubble drawn inside the form.
+
+![FMX tooltip with animated SVG](Screenshots/Edits-01-FMX-ToolTip-SVG.png)
+
+These are still frames: the spinner and pulse animate in the running demos.
+See the [tooltip manual](Manual.md#tooltips) for the supported SVG animation features.
 
 ## Charts-01
 
@@ -240,6 +281,13 @@ Selected tabs from the demos using the Dim theme.
 
 ### Edits-01 - Radio
 ![Radio (Dim)](Screenshots/Edits-01-VCL-Dark-Tab08.png)
+
+### Edits-01 - ToolTip
+
+The bubble and `currentColor` SVG follow the Dim theme and `HintVariant`.
+
+![VCL tooltip with animated SVG in Dim](Screenshots/Edits-01-VCL-ToolTip-Dim.png)
+![FMX tooltip with animated SVG in Dim](Screenshots/Edits-01-FMX-ToolTip-Dim.png)
 
 ## Right-to-left (FMX)
 

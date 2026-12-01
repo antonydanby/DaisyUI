@@ -14,7 +14,7 @@ uses
   Winapi.Windows, Winapi.Messages, Winapi.GDIPAPI, Winapi.GDIPOBJ,
   System.SysUtils, System.Classes, System.Types, System.UITypes, System.Math,
   System.Diagnostics, Vcl.Controls, Daisy.Theme, Daisy.Widgets, Daisy.Animation, Daisy.Swap,
-  Daisy.ThemeController, Daisy.VCL.Control;
+  Daisy.Theme.Controller, Daisy.VCL.Control;
 
 type
   TDaisyThemeController = class(TDaisyControl)

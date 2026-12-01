@@ -1660,6 +1660,487 @@ object FormEdits: TFormEdits
         OnChange = RadioChange
       end
     end
+    object tsToolTip: TDaisyFmxTabSheet
+      Position.X = 1.000000000000000000
+      Position.Y = 41.000000000000000000
+      Size.Width = 1278.000000000000000000
+      Size.Height = 454.000000000000000000
+      Size.PlatformDefault = False
+      TabOrder = 8
+      Text = 'ToolTip'
+      object lblTipPlacement: TDaisyFmxLabel
+        HitTest = False
+        Position.X = 24.000000000000000000
+        Position.Y = 8.000000000000000000
+        Size.Width = 100.000000000000000000
+        Size.Height = 18.621093750000000000
+        Size.PlatformDefault = False
+        TabOrder = 0
+        Text = 'Placement'
+      end
+      object btnTipTop: TDaisyFmxButton
+        Variant = dvNeutral
+        Cursor = crHandPoint
+        Hint = 'Tooltip on the top'
+        ShowHint = True
+        Position.X = 24.000000000000000000
+        Position.Y = 36.000000000000000000
+        Size.Width = 120.000000000000000000
+        Size.Height = 40.000000000000000000
+        Size.PlatformDefault = False
+        TabOrder = 1
+        Text = 'Top'
+      end
+      object btnTipBottom: TDaisyFmxButton
+        Variant = dvNeutral
+        Cursor = crHandPoint
+        Hint = 'Tooltip on the bottom'
+        HintPlacement = dhpBottom
+        ShowHint = True
+        Position.X = 160.000000000000000000
+        Position.Y = 36.000000000000000000
+        Size.Width = 120.000000000000000000
+        Size.Height = 40.000000000000000000
+        Size.PlatformDefault = False
+        TabOrder = 2
+        Text = 'Bottom'
+      end
+      object btnTipLeft: TDaisyFmxButton
+        Variant = dvNeutral
+        Cursor = crHandPoint
+        Hint = 'Tooltip on the left'
+        HintPlacement = dhpLeft
+        ShowHint = True
+        Position.X = 296.000000000000000000
+        Position.Y = 36.000000000000000000
+        Size.Width = 120.000000000000000000
+        Size.Height = 40.000000000000000000
+        Size.PlatformDefault = False
+        TabOrder = 3
+        Text = 'Left'
+      end
+      object btnTipRight: TDaisyFmxButton
+        Variant = dvNeutral
+        Cursor = crHandPoint
+        Hint = 'Tooltip on the right'
+        HintPlacement = dhpRight
+        ShowHint = True
+        Position.X = 432.000000000000000000
+        Position.Y = 36.000000000000000000
+        Size.Width = 120.000000000000000000
+        Size.Height = 40.000000000000000000
+        Size.PlatformDefault = False
+        TabOrder = 4
+        Text = 'Right'
+      end
+      object lblTipAlign: TDaisyFmxLabel
+        HitTest = False
+        Position.X = 24.000000000000000000
+        Position.Y = 92.000000000000000000
+        Size.Width = 100.000000000000000000
+        Size.Height = 18.621093750000000000
+        Size.PlatformDefault = False
+        TabOrder = 5
+        Text = 'Alignment'
+      end
+      object btnTipStart: TDaisyFmxButton
+        Variant = dvNeutral
+        Cursor = crHandPoint
+        Hint = 'Aligned to the start edge'
+        HintPlacement = dhpBottom
+        HintAlign = dhaStart
+        ShowHint = True
+        Position.X = 24.000000000000000000
+        Position.Y = 120.000000000000000000
+        Size.Width = 100.000000000000000000
+        Size.Height = 40.000000000000000000
+        Size.PlatformDefault = False
+        TabOrder = 6
+        Text = 'Start'
+      end
+      object btnTipCenter: TDaisyFmxButton
+        Variant = dvNeutral
+        Cursor = crHandPoint
+        Hint = 'Aligned to the center'
+        HintPlacement = dhpBottom
+        ShowHint = True
+        Position.X = 160.000000000000000000
+        Position.Y = 120.000000000000000000
+        Size.Width = 100.000000000000000000
+        Size.Height = 40.000000000000000000
+        Size.PlatformDefault = False
+        TabOrder = 7
+        Text = 'Center'
+      end
+      object btnTipEnd: TDaisyFmxButton
+        Variant = dvNeutral
+        Cursor = crHandPoint
+        Hint = 'Aligned to the end edge'
+        HintPlacement = dhpBottom
+        HintAlign = dhaEnd
+        ShowHint = True
+        Position.X = 296.000000000000000000
+        Position.Y = 120.000000000000000000
+        Size.Width = 100.000000000000000000
+        Size.Height = 40.000000000000000000
+        Size.PlatformDefault = False
+        TabOrder = 8
+        Text = 'End'
+      end
+      object lblTipVariants: TDaisyFmxLabel
+        HitTest = False
+        Position.X = 700.000000000000000000
+        Position.Y = 8.000000000000000000
+        Size.Width = 100.000000000000000000
+        Size.Height = 18.621093750000000000
+        Size.PlatformDefault = False
+        TabOrder = 9
+        Text = 'Variants'
+      end
+      object btnTipNeutral: TDaisyFmxButton
+        Variant = dvNeutral
+        Cursor = crHandPoint
+        Hint = 'Neutral tooltip'
+        HintPlacement = dhpBottom
+        HintVariant = dvNeutral
+        ShowHint = True
+        Position.X = 700.000000000000000000
+        Position.Y = 36.000000000000000000
+        Size.Width = 120.000000000000000000
+        Size.Height = 40.000000000000000000
+        Size.PlatformDefault = False
+        TabOrder = 10
+        Text = 'Neutral'
+      end
+      object btnTipPrimary: TDaisyFmxButton
+        Variant = dvPrimary
+        Cursor = crHandPoint
+        Hint = 'Primary tooltip'
+        HintPlacement = dhpBottom
+        HintVariant = dvPrimary
+        ShowHint = True
+        Position.X = 836.000000000000000000
+        Position.Y = 36.000000000000000000
+        Size.Width = 120.000000000000000000
+        Size.Height = 40.000000000000000000
+        Size.PlatformDefault = False
+        TabOrder = 11
+        Text = 'Primary'
+      end
+      object btnTipSecondary: TDaisyFmxButton
+        Variant = dvSecondary
+        Cursor = crHandPoint
+        Hint = 'Secondary tooltip'
+        HintPlacement = dhpBottom
+        HintVariant = dvSecondary
+        ShowHint = True
+        Position.X = 972.000000000000000000
+        Position.Y = 36.000000000000000000
+        Size.Width = 120.000000000000000000
+        Size.Height = 40.000000000000000000
+        Size.PlatformDefault = False
+        TabOrder = 12
+        Text = 'Secondary'
+      end
+      object btnTipAccent: TDaisyFmxButton
+        Variant = dvAccent
+        Cursor = crHandPoint
+        Hint = 'Accent tooltip'
+        HintPlacement = dhpBottom
+        HintVariant = dvAccent
+        ShowHint = True
+        Position.X = 1108.000000000000000000
+        Position.Y = 36.000000000000000000
+        Size.Width = 120.000000000000000000
+        Size.Height = 40.000000000000000000
+        Size.PlatformDefault = False
+        TabOrder = 13
+        Text = 'Accent'
+      end
+      object btnTipInfo: TDaisyFmxButton
+        Variant = dvInfo
+        Cursor = crHandPoint
+        Hint = 'Info tooltip'
+        HintVariant = dvInfo
+        ShowHint = True
+        Position.X = 700.000000000000000000
+        Position.Y = 120.000000000000000000
+        Size.Width = 120.000000000000000000
+        Size.Height = 40.000000000000000000
+        Size.PlatformDefault = False
+        TabOrder = 14
+        Text = 'Info'
+      end
+      object btnTipSuccess: TDaisyFmxButton
+        Variant = dvSuccess
+        Cursor = crHandPoint
+        Hint = 'Success tooltip'
+        HintVariant = dvSuccess
+        ShowHint = True
+        Position.X = 836.000000000000000000
+        Position.Y = 120.000000000000000000
+        Size.Width = 120.000000000000000000
+        Size.Height = 40.000000000000000000
+        Size.PlatformDefault = False
+        TabOrder = 15
+        Text = 'Success'
+      end
+      object btnTipWarning: TDaisyFmxButton
+        Variant = dvWarning
+        Cursor = crHandPoint
+        Hint = 'Warning tooltip'
+        HintVariant = dvWarning
+        ShowHint = True
+        Position.X = 972.000000000000000000
+        Position.Y = 120.000000000000000000
+        Size.Width = 120.000000000000000000
+        Size.Height = 40.000000000000000000
+        Size.PlatformDefault = False
+        TabOrder = 16
+        Text = 'Warning'
+      end
+      object btnTipError: TDaisyFmxButton
+        Variant = dvError
+        Cursor = crHandPoint
+        Hint = 'Error tooltip'
+        HintVariant = dvError
+        ShowHint = True
+        Position.X = 1108.000000000000000000
+        Position.Y = 120.000000000000000000
+        Size.Width = 120.000000000000000000
+        Size.Height = 40.000000000000000000
+        Size.PlatformDefault = False
+        TabOrder = 17
+        Text = 'Error'
+      end
+      object lblTipContent: TDaisyFmxLabel
+        HitTest = False
+        Position.X = 24.000000000000000000
+        Position.Y = 192.000000000000000000
+        Size.Width = 300.000000000000000000
+        Size.Height = 18.621093750000000000
+        Size.PlatformDefault = False
+        TabOrder = 18
+        Text = 'Open, emoji, long text and SVG'
+      end
+      object btnTipOpen: TDaisyFmxButton
+        Variant = dvPrimary
+        Cursor = crHandPoint
+        Hint = 'Always visible'
+        HintPlacement = dhpBottom
+        HintVariant = dvPrimary
+        HintOpen = True
+        ShowHint = True
+        Position.X = 24.000000000000000000
+        Position.Y = 220.000000000000000000
+        Size.Width = 140.000000000000000000
+        Size.Height = 40.000000000000000000
+        Size.PlatformDefault = False
+        TabOrder = 19
+        Text = 'Always open'
+      end
+      object btnTipEmoji: TDaisyFmxButton
+        Variant = dvNeutral
+        Cursor = crHandPoint
+        Hint = #55356#57225' Party time '#55357#56960
+        ShowHint = True
+        Position.X = 184.000000000000000000
+        Position.Y = 220.000000000000000000
+        Size.Width = 140.000000000000000000
+        Size.Height = 40.000000000000000000
+        Size.PlatformDefault = False
+        TabOrder = 20
+        Text = 'Emoji'
+      end
+      object btnTipLong: TDaisyFmxButton
+        Variant = dvNeutral
+        Cursor = crHandPoint
+        Hint =
+          'A long tooltip wraps onto several lines once it reaches its maxi' +
+          'mum width, just like the daisyUI tooltip.'
+        ShowHint = True
+        Position.X = 344.000000000000000000
+        Position.Y = 220.000000000000000000
+        Size.Width = 140.000000000000000000
+        Size.Height = 40.000000000000000000
+        Size.PlatformDefault = False
+        TabOrder = 21
+        Text = 'Long text'
+      end
+      object btnTipSVG: TDaisyFmxButton
+        Variant = dvSuccess
+        Cursor = crHandPoint
+        Hint = 'Saved'
+        HintVariant = dvSuccess
+        HintSVG.Strings = (
+
+            '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strok' +
+            'e-width="2" stroke-linecap="round" stroke-linejoin="round"><circ' +
+            'le cx="12" cy="12" r="9"/><path d="M8 12.5l3 3l5 -6"/></svg>')
+        ShowHint = True
+        Position.X = 504.000000000000000000
+        Position.Y = 220.000000000000000000
+        Size.Width = 140.000000000000000000
+        Size.Height = 40.000000000000000000
+        Size.PlatformDefault = False
+        TabOrder = 22
+        Text = 'Static SVG'
+      end
+      object btnTipSpinner: TDaisyFmxButton
+        Variant = dvNeutral
+        Cursor = crHandPoint
+        Hint = 'Working...'
+        HintSVG.Strings = (
+
+            '<svg width="38" height="38" viewBox="0 0 38 38" xmlns="http://' +
+            'www.w3.org/2000/svg" stroke="currentColor"><g fill="none" fill-' +
+            'rule="evenodd"><g transform="translate(1 1)" stroke-width="2"><' +
+            'circle stroke-opacity=".5" cx="18" cy="18" r="18"/><path d="M36' +
+            ' 18c0-9.94-8.06-18-18-18"><animateTransform attributeName="tran' +
+            'sform" type="rotate" from="0 18 18" to="360 18 18" dur="1s" rep' +
+            'eatCount="indefinite"/></path></g></g></svg>')
+        ShowHint = True
+        Position.X = 664.000000000000000000
+        Position.Y = 220.000000000000000000
+        Size.Width = 140.000000000000000000
+        Size.Height = 40.000000000000000000
+        Size.PlatformDefault = False
+        TabOrder = 23
+        Text = 'Animated SVG'
+      end
+      object btnTipPulse: TDaisyFmxButton
+        Variant = dvInfo
+        Cursor = crHandPoint
+        Hint = 'Live'
+        HintVariant = dvInfo
+        HintSVG.Strings = (
+
+            '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4" fill="cur' +
+            'rentColor"><animate attributeName="r" values="4;10;4" dur="2s" ' +
+            'repeatCount="indefinite"/></circle></svg>')
+        ShowHint = True
+        Position.X = 824.000000000000000000
+        Position.Y = 220.000000000000000000
+        Size.Width = 140.000000000000000000
+        Size.Height = 40.000000000000000000
+        Size.PlatformDefault = False
+        TabOrder = 24
+        Text = 'Pulse'
+      end
+      object btnTipSVGOnly: TDaisyFmxButton
+        Variant = dvNeutral
+        Cursor = crHandPoint
+        HintSVG.Strings = (
+
+            '<svg width="38" height="38" viewBox="0 0 38 38" xmlns="http://' +
+            'www.w3.org/2000/svg" stroke="currentColor"><g fill="none" fill-' +
+            'rule="evenodd"><g transform="translate(1 1)" stroke-width="2"><' +
+            'circle stroke-opacity=".5" cx="18" cy="18" r="18"/><path d="M36' +
+            ' 18c0-9.94-8.06-18-18-18"><animateTransform attributeName="tran' +
+            'sform" type="rotate" from="0 18 18" to="360 18 18" dur="1s" rep' +
+            'eatCount="indefinite"/></path></g></g></svg>')
+        ShowHint = True
+        Position.X = 984.000000000000000000
+        Position.Y = 220.000000000000000000
+        Size.Width = 140.000000000000000000
+        Size.Height = 40.000000000000000000
+        Size.PlatformDefault = False
+        TabOrder = 25
+        Text = 'SVG only'
+      end
+      object lblTipOther: TDaisyFmxLabel
+        HitTest = False
+        Position.X = 24.000000000000000000
+        Position.Y = 330.000000000000000000
+        Size.Width = 150.000000000000000000
+        Size.Height = 18.621093750000000000
+        Size.PlatformDefault = False
+        TabOrder = 26
+        Text = 'Other controls'
+      end
+      object tiTip: TDaisyFmxTextInput
+        Cursor = crIBeam
+        Hint = 'Type your name here'
+        HintPlacement = dhpBottom
+        HintAlign = dhaStart
+        ShowHint = True
+        Position.X = 24.000000000000000000
+        Position.Y = 358.000000000000000000
+        Size.Width = 260.000000000000000000
+        Size.Height = 40.000000000000000000
+        Size.PlatformDefault = False
+        TabOrder = 27
+        Placeholder = 'Hover over me'
+      end
+      object tgTip: TDaisyFmxToggle
+        Cursor = crHandPoint
+        Hint = 'Switches the feature on'
+        HintPlacement = dhpRight
+        ShowHint = True
+        Position.X = 324.000000000000000000
+        Position.Y = 363.000000000000000000
+        Size.Width = 140.000000000000000000
+        Size.Height = 30.000000000000000000
+        Size.PlatformDefault = False
+        TabOrder = 28
+        Text = 'Hover me'
+      end
+      object mnTipIcons: TDaisyFmxMenu
+        ShowHint = True
+        Position.X = 520.000000000000000000
+        Position.Y = 358.000000000000000000
+        Size.Width = 160.000000000000000000
+        Size.Height = 52.000000000000000000
+        Size.PlatformDefault = False
+        TabOrder = 29
+        Items = <
+          item
+            Caption = 'Home'
+            Icon.SVG.Strings = (
+
+                '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strok' +
+                'e-width="2" stroke-linecap="round" stroke-linejoin="round"><path' +
+                ' d="M3 12l9 -9l9 9"/><path d="M5 10v10h14v-10"/></svg>')
+            Active = True
+            Items = <>
+          end
+          item
+            Caption = 'Search'
+            Icon.SVG.Strings = (
+
+                '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strok' +
+                'e-width="2" stroke-linecap="round" stroke-linejoin="round"><circ' +
+                'le cx="11" cy="11" r="7"/><path d="M21 21l-5 -5"/></svg>')
+            Items = <>
+          end
+          item
+            Caption = 'Mail'
+            Icon.SVG.Strings = (
+
+                '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strok' +
+                'e-width="2" stroke-linecap="round" stroke-linejoin="round"><rect' +
+                ' x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6l9 ' +
+                '-6"/></svg>')
+            Items = <>
+          end>
+        IconSize = mis24
+        IconsOnly = True
+        Orientation = moHorizontal
+      end
+      object lblTipNote: TDaisyFmxLabel
+        HitTest = False
+        Position.X = 24.000000000000000000
+        Position.Y = 424.000000000000000000
+        Size.Width = 900.000000000000000000
+        Size.Height = 18.621093750000000000
+        Size.PlatformDefault = False
+        TabOrder = 30
+        Text =
+          'Hover over a control. Tooltips use the standard Hint and ShowHin' +
+          't properties, plus HintPlacement, HintAlign, HintVariant, HintOp' +
+          'en and HintSVG.'
+      end
+    end
   end
   object alMain: TActionList
     Left = 1200

@@ -13,7 +13,7 @@ interface
 uses
   System.SysUtils, System.Classes, System.Types, System.UITypes, System.Math,
   System.Diagnostics, FMX.Types, FMX.Controls, FMX.Graphics, Daisy.Theme, Daisy.Widgets,
-  Daisy.Animation, Daisy.Swap, Daisy.ThemeController, Daisy.FMX.Control;
+  Daisy.Animation, Daisy.Swap, Daisy.Theme.Controller, Daisy.FMX.Control;
 
 type
   TDaisyFmxThemeController = class(TDaisyControl)

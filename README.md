@@ -25,6 +25,7 @@ The palette pages follow the component groups on [daisyui.com](https://daisyui.c
 
 - Every VCL component descends from `TDaisyControl`; every FMX component descends from `TDaisyFmxControl`. These hold everything common: theme, variant, style, size, corner radius, shadow and padding.
 - VCL and FMX components share the same palette icon.
+- Tooltips are not a separate component. Every control shows a daisyUI tooltip through its `Hint` and `ShowHint` properties, with `HintPlacement`, `HintAlign`, `HintVariant`, `HintOpen` and `HintSVG` (static or animated SVG). Emoji work in the text. See [Manual.md](Manual.md#tooltips).
 - Shared, framework independent logic lives in `Source\Common` (`DaisyCommonpkg`). The design-time menu designer shared by the VCL and FMX menus lives in `Source\Design`, compiled into the same package, so `DaisyCommonpkg` requires `vcl` and `designide`.
 - Drawing is anti-aliased (GDI+ / Direct2D for VCL, native canvas for FMX).
 
@@ -55,6 +56,7 @@ Listed alphabetically. See [Manual.md](Manual.md) for full detail.
 - **TDaisyCountdown, TDaisyFmxCountdown:** a segmented countdown display with animated digits.
 - **TDaisyDatePicker, TDaisyFmxDatePicker:** a text input that drops down a calendar and writes the chosen date back into the text.
 - **TDaisyDock, TDaisyFmxDock:** a bottom navigation bar of icon buttons with labels. It can also dock left, right or top. `Spacing` spaces its items evenly or normally (packed with an `IconSpacing` gap), and `DirectionFlow` makes them flow top to bottom, bottom to top, left to right or right to left. A left or right dock shows a `<` / `>` button (`ShowExpandCollapse`) that steps `VisibleState` between `vsExpanded` (the `SizeKind` width), `vsCollapsed` (a narrow strip of icons without labels) and `vsFullyCollapsed` (a 16 px strip with only the expand button). `VisibleBorder` shows or hides the dock's border.
+- **TDaisyDrawer, TDaisyFmxDrawer:** on the **Navigation** palette page. A side panel that slides in over the page and dims it (the daisyUI drawer), from the start or end side. It can also sit inline beside the page, shrink to an icon rail (`RailWidth`) or pin open when its parent is wide enough (`PinWidth`). The VCL drawer composites the page and its children with the fading overlay to avoid repaint flashes during animation.
 - **TDaisyDropdownMenu, TDaisyFmxDropdownMenu:** a button that opens a popup list of items.
 - **TDaisyFieldSet, TDaisyFmxFieldSet:** a grouping container with a legend and description.
 - **TDaisyFloatingActionButton, TDaisyFmxFloatingActionButton:** a round button that expands into a set of action buttons.
@@ -102,7 +104,7 @@ Listed alphabetically. See [Manual.md](Manual.md) for full detail.
 | `Source\FMX` | FMX components and `Daisy.FMX.Reg.pas` registration |
 | `Icons` | Component palette icons (shared by VCL and FMX) and the script that generates them |
 | `Demos` | Demo applications |
-| `Tests` | Automated tests, such as the IME tests (`Tests\RunTests.ps1`) |
+| `Tests` | IME tests (`Tests\RunTests.ps1`) and drawer repaint/animation regressions (`Tests\RunTests.ps1 -Test DrawerTest`) |
 | `DaisyCommonpkg`, `DaisyVCLpkg`, `DaisyFMXpkg` | Runtime/design-time packages |
 | `DaisyUIGroup.groupproj` | Project group containing the packages |
 
@@ -113,6 +115,21 @@ Listed alphabetically. See [Manual.md](Manual.md) for full detail.
 3. Add `Source\Common`, `Source\VCL` and/or `Source\FMX` to your library path.
 4. Drop components from the **DaisyUI - ...** (VCL) or **DaisyUI FMX - ...** (FMX) palette pages (Actions, Display, Feedback, Input, Navigation, Layout) onto a form.
 
+## Upgrading: breaking unit renames
+
+The shared units have been renamed for consistent dotted names:
+
+| Old unit/file | New unit/file |
+| --- | --- |
+| `Daisy.ThemeController.pas` | `Daisy.Theme.Controller.pas` |
+| `Daisy.SVGAnim.pas` (earlier working copies) | `Daisy.SVG.Animated.pas` |
+
+**Breaking change:** update your `uses` clauses, package `contains` entries and project file references to the new names in `Source\Common`. No compatibility units are supplied. The component class names and streamed form properties are unchanged; the framework units `Daisy.VCL.ThemeController` and `Daisy.FMX.ThemeController` keep their names.
+
+Clean stale build outputs, rebuild `DaisyCommonpkg` first, then rebuild/reinstall `DaisyVCLpkg` and/or `DaisyFMXpkg`, and rebuild applications that use them. Restart RAD Studio if it still has an older package loaded. When a demo uses runtime packages, rebuilding only its executable will not update the installed component code.
+
+The new drawers are registered under **Navigation**, not Layout. Existing forms do not need to be recreated. See the [manual's migration notes](Manual.md#upgrading-and-migration) for tooltip and SVG details.
+
 ## Demos
 
 Each demo exists as a VCL and an FMX application with identical content.
@@ -122,16 +139,16 @@ Each demo exists as a VCL and an FMX application with identical content.
 | `Basic-01` | Styles, sizes, cards, alerts, indicators, field sets, stacks, swaps, variants, navigation (breadcrumbs, links, pagination, steps) and docks; the title bar is a `TDaisyTitleBarPanel` / `TDaisyFmxTitleBarPanel` hosting a badge, text input and toggle |
 | `Basic-02` | FAB, toasts, accordion, loading buttons, dropdown, rating, range, buttons |
 | `Basic-03` | Badges, styles, badge buttons, SVG icons |
-| `Basic-04` | Countdown, list, stat, chat, progress |
+| `Basic-04` | Countdown, list, stat, chat, progress and drawers |
 | `Basic-05` | Utilities, SVG, status, select, tables |
-| `Edits-01` | Menus, text input, text area, select, toggle, calendar and date picker |
+| `Edits-01` | Menus, text input, text area, select, toggle, calendar, date picker and tooltips |
 | `Charts-01` | Line, column, bar, pie, donut and radial charts, one tab per chart type |
 
 Every demo has a Theme Controller to switch between two themes.
 
 ## Screenshots
 
-See [Screenshots.md](Screenshots.md) for a gallery of the VCL demo applications. Each demo is shown with the Corporate theme, with a screenshot of every tab, so you can see the components in action.
+See [Screenshots.md](Screenshots.md) for the VCL demo gallery and selected FMX examples, including the Basic-04 Drawer and Edits-01 ToolTip tabs. Themes are identified in the gallery.
 
 ## Right-to-left (RTL) support
 

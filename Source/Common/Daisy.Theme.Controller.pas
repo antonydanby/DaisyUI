@@ -1,4 +1,4 @@
-unit Daisy.ThemeController;
+unit Daisy.Theme.Controller;
 
 {
   Shared parts of the DaisyUI "theme controller": the looks a controller can take and

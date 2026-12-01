@@ -18,6 +18,7 @@ unit Daisy.SVG;
   the control; a gradient is drawn as its first stop colour).
 
   Not supported: transform attributes, CSS style blocks, real gradients, text.
+  Daisy.SVG.Animated builds on this unit and adds transform attributes and SMIL animation.
 }
 
 interface
@@ -52,14 +53,17 @@ type
     class function EllipsePath(CX, CY, RX, RY: Double): string; static;
     class function RectPath(const ATag: string): string; static;
     class function PointsPath(const APoints: string; AClose: Boolean): string; static;
-    class procedure ReadViewBox(const ATag: string; out AX, AY, AW, AH: Double); static;
     class function Prop(const ATag, AName: string): string; static;
     class procedure ApplyStyle(var AStyle: TStyle; const ATag: string); static;
-    class function NextTag(const AText: string; var P: Integer; out ATag: string): Boolean; static;
-    class function ParseColor(const AText, AValue: string; out AColor: TAlphaColor;
-      out ACurrent: Boolean): Boolean; static;
     class function NamedColor(const AName: string; out AColor: TAlphaColor): Boolean; static;
   public
+    // Building blocks Daisy.SVG.Animated shares with this unit
+    class procedure ReadViewBox(const ATag: string; out AX, AY, AW, AH: Double); static;
+    // The next element tag at or after P (without the angle brackets); P moves past it
+    class function NextTag(const AText: string; var P: Integer; out ATag: string): Boolean; static;
+    // False means "paint nothing"; ACurrent is set for currentColor
+    class function ParseColor(const AText, AValue: string; out AColor: TAlphaColor;
+      out ACurrent: Boolean): Boolean; static;
     // Converts SVG markup to coloured layers (see the unit notes). Bare path
     // data gives one stroked layer in the control colour.
     class function Layers(const ASVG: string): TDaisySVGLayers; static;

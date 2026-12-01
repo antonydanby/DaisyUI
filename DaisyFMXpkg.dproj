@@ -163,6 +163,7 @@
         <DCCReference Include="Source\FMX\Daisy.FMX.Reg.pas"/>
         <DCCReference Include="Source\FMX\Daisy.FMX.Alert.pas"/>
         <DCCReference Include="Source\FMX\Daisy.FMX.Button.pas"/>
+        <DCCReference Include="Source\FMX\Daisy.FMX.Hint.pas"/>
         <DCCReference Include="Source\FMX\Daisy.FMX.Control.pas"/>
         <DCCReference Include="Source\FMX\Daisy.FMX.IconButton.pas"/>
         <DCCReference Include="Source\FMX\Daisy.FMX.LoadingButton.pas"/>
@@ -206,6 +207,7 @@
         <DCCReference Include="Source\FMX\Daisy.FMX.Stack.pas"/>
         <DCCReference Include="Source\FMX\Daisy.FMX.Breadcrumbs.pas"/>
         <DCCReference Include="Source\FMX\Daisy.FMX.Dock.pas"/>
+        <DCCReference Include="Source\FMX\Daisy.FMX.Drawer.pas"/>
         <DCCReference Include="Source\FMX\Daisy.FMX.Link.pas"/>
         <DCCReference Include="Source\FMX\Daisy.FMX.Pagination.pas"/>
         <DCCReference Include="Source\FMX\Daisy.FMX.Steps.pas"/>

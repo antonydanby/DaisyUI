@@ -37,6 +37,7 @@ requires
 
 contains
   Daisy.VCL.Reg in 'Source\VCL\Daisy.VCL.Reg.pas',
+  Daisy.VCL.Hint in 'Source\VCL\Daisy.VCL.Hint.pas',
   Daisy.VCL.Control in 'Source\VCL\Daisy.VCL.Control.pas',
   Daisy.VCL.Alert in 'Source\VCL\Daisy.VCL.Alert.pas',
   Daisy.VCL.Card in 'Source\VCL\Daisy.VCL.Card.pas',
@@ -83,6 +84,7 @@ contains
   Daisy.VCL.Stack in 'Source\VCL\Daisy.VCL.Stack.pas',
   Daisy.VCL.Breadcrumbs in 'Source\VCL\Daisy.VCL.Breadcrumbs.pas',
   Daisy.VCL.Dock in 'Source\VCL\Daisy.VCL.Dock.pas',
+  Daisy.VCL.Drawer in 'Source\VCL\Daisy.VCL.Drawer.pas',
   Daisy.VCL.Link in 'Source\VCL\Daisy.VCL.Link.pas',
   Daisy.VCL.Pagination in 'Source\VCL\Daisy.VCL.Pagination.pas',
   Daisy.VCL.Steps in 'Source\VCL\Daisy.VCL.Steps.pas',

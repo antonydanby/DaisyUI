@@ -1657,6 +1657,474 @@ object FormEdits: TFormEdits
         OnChange = RadioChange
       end
     end
+    object tsToolTip: TDaisyTabSheet
+      Left = 1
+      Top = 41
+      Width = 1282
+      Height = 460
+      TabOrder = 8
+      Caption = 'ToolTip'
+      object lblTipPlacement: TDaisyLabel
+        Left = 24
+        Top = 8
+        Width = 62
+        Height = 19
+        TabOrder = 0
+        Caption = 'Placement'
+      end
+      object btnTipTop: TDaisyButton
+        Left = 24
+        Top = 36
+        Width = 120
+        Height = 40
+        Cursor = crHandPoint
+        Hint = 'Tooltip on the top'
+        Variant = dvNeutral
+        ShowHint = True
+        TabOrder = 1
+        TabStop = True
+        Caption = 'Top'
+      end
+      object btnTipBottom: TDaisyButton
+        Left = 160
+        Top = 36
+        Width = 120
+        Height = 40
+        Cursor = crHandPoint
+        Hint = 'Tooltip on the bottom'
+        Variant = dvNeutral
+        ShowHint = True
+        TabOrder = 2
+        TabStop = True
+        Caption = 'Bottom'
+        HintPlacement = dhpBottom
+      end
+      object btnTipLeft: TDaisyButton
+        Left = 296
+        Top = 36
+        Width = 120
+        Height = 40
+        Cursor = crHandPoint
+        Hint = 'Tooltip on the left'
+        Variant = dvNeutral
+        ShowHint = True
+        TabOrder = 3
+        TabStop = True
+        Caption = 'Left'
+        HintPlacement = dhpLeft
+      end
+      object btnTipRight: TDaisyButton
+        Left = 432
+        Top = 36
+        Width = 120
+        Height = 40
+        Cursor = crHandPoint
+        Hint = 'Tooltip on the right'
+        Variant = dvNeutral
+        ShowHint = True
+        TabOrder = 4
+        TabStop = True
+        Caption = 'Right'
+        HintPlacement = dhpRight
+      end
+      object lblTipAlign: TDaisyLabel
+        Left = 24
+        Top = 92
+        Width = 62
+        Height = 19
+        TabOrder = 5
+        Caption = 'Alignment'
+      end
+      object btnTipStart: TDaisyButton
+        Left = 24
+        Top = 120
+        Width = 100
+        Height = 40
+        Cursor = crHandPoint
+        Hint = 'Aligned to the start edge'
+        Variant = dvNeutral
+        ShowHint = True
+        TabOrder = 6
+        TabStop = True
+        Caption = 'Start'
+        HintPlacement = dhpBottom
+        HintAlign = dhaStart
+      end
+      object btnTipCenter: TDaisyButton
+        Left = 160
+        Top = 120
+        Width = 100
+        Height = 40
+        Cursor = crHandPoint
+        Hint = 'Aligned to the center'
+        Variant = dvNeutral
+        ShowHint = True
+        TabOrder = 7
+        TabStop = True
+        Caption = 'Center'
+        HintPlacement = dhpBottom
+      end
+      object btnTipEnd: TDaisyButton
+        Left = 296
+        Top = 120
+        Width = 100
+        Height = 40
+        Cursor = crHandPoint
+        Hint = 'Aligned to the end edge'
+        Variant = dvNeutral
+        ShowHint = True
+        TabOrder = 8
+        TabStop = True
+        Caption = 'End'
+        HintPlacement = dhpBottom
+        HintAlign = dhaEnd
+      end
+      object lblTipVariants: TDaisyLabel
+        Left = 700
+        Top = 8
+        Width = 51
+        Height = 19
+        TabOrder = 9
+        Caption = 'Variants'
+      end
+      object btnTipNeutral: TDaisyButton
+        Left = 700
+        Top = 36
+        Width = 120
+        Height = 40
+        Cursor = crHandPoint
+        Hint = 'Neutral tooltip'
+        Variant = dvNeutral
+        ShowHint = True
+        TabOrder = 10
+        TabStop = True
+        Caption = 'Neutral'
+        HintPlacement = dhpBottom
+        HintVariant = dvNeutral
+      end
+      object btnTipPrimary: TDaisyButton
+        Left = 836
+        Top = 36
+        Width = 120
+        Height = 40
+        Cursor = crHandPoint
+        Hint = 'Primary tooltip'
+        Variant = dvPrimary
+        ShowHint = True
+        TabOrder = 11
+        TabStop = True
+        Caption = 'Primary'
+        HintPlacement = dhpBottom
+        HintVariant = dvPrimary
+      end
+      object btnTipSecondary: TDaisyButton
+        Left = 972
+        Top = 36
+        Width = 120
+        Height = 40
+        Cursor = crHandPoint
+        Hint = 'Secondary tooltip'
+        Variant = dvSecondary
+        ShowHint = True
+        TabOrder = 12
+        TabStop = True
+        Caption = 'Secondary'
+        HintPlacement = dhpBottom
+        HintVariant = dvSecondary
+      end
+      object btnTipAccent: TDaisyButton
+        Left = 1108
+        Top = 36
+        Width = 120
+        Height = 40
+        Cursor = crHandPoint
+        Hint = 'Accent tooltip'
+        Variant = dvAccent
+        ShowHint = True
+        TabOrder = 13
+        TabStop = True
+        Caption = 'Accent'
+        HintPlacement = dhpBottom
+        HintVariant = dvAccent
+      end
+      object btnTipInfo: TDaisyButton
+        Left = 700
+        Top = 120
+        Width = 120
+        Height = 40
+        Cursor = crHandPoint
+        Hint = 'Info tooltip'
+        Variant = dvInfo
+        ShowHint = True
+        TabOrder = 14
+        TabStop = True
+        Caption = 'Info'
+        HintVariant = dvInfo
+      end
+      object btnTipSuccess: TDaisyButton
+        Left = 836
+        Top = 120
+        Width = 120
+        Height = 40
+        Cursor = crHandPoint
+        Hint = 'Success tooltip'
+        Variant = dvSuccess
+        ShowHint = True
+        TabOrder = 15
+        TabStop = True
+        Caption = 'Success'
+        HintVariant = dvSuccess
+      end
+      object btnTipWarning: TDaisyButton
+        Left = 972
+        Top = 120
+        Width = 120
+        Height = 40
+        Cursor = crHandPoint
+        Hint = 'Warning tooltip'
+        Variant = dvWarning
+        ShowHint = True
+        TabOrder = 16
+        TabStop = True
+        Caption = 'Warning'
+        HintVariant = dvWarning
+      end
+      object btnTipError: TDaisyButton
+        Left = 1108
+        Top = 120
+        Width = 120
+        Height = 40
+        Cursor = crHandPoint
+        Hint = 'Error tooltip'
+        Variant = dvError
+        ShowHint = True
+        TabOrder = 17
+        TabStop = True
+        Caption = 'Error'
+        HintVariant = dvError
+      end
+      object lblTipContent: TDaisyLabel
+        Left = 24
+        Top = 192
+        Width = 199
+        Height = 19
+        TabOrder = 18
+        Caption = 'Open, emoji, long text and SVG'
+      end
+      object btnTipOpen: TDaisyButton
+        Left = 24
+        Top = 220
+        Width = 140
+        Height = 40
+        Cursor = crHandPoint
+        Hint = 'Always visible'
+        Variant = dvPrimary
+        ShowHint = True
+        TabOrder = 19
+        TabStop = True
+        Caption = 'Always open'
+        HintPlacement = dhpBottom
+        HintVariant = dvPrimary
+        HintOpen = True
+      end
+      object btnTipEmoji: TDaisyButton
+        Left = 184
+        Top = 220
+        Width = 140
+        Height = 40
+        Cursor = crHandPoint
+        Hint = #55356#57225' Party time '#55357#56960
+        Variant = dvNeutral
+        ShowHint = True
+        TabOrder = 20
+        TabStop = True
+        Caption = 'Emoji'
+      end
+      object btnTipLong: TDaisyButton
+        Left = 344
+        Top = 220
+        Width = 140
+        Height = 40
+        Cursor = crHandPoint
+        Hint =
+          'A long tooltip wraps onto several lines once it reaches its maxi' +
+          'mum width, just like the daisyUI tooltip.'
+        Variant = dvNeutral
+        ShowHint = True
+        TabOrder = 21
+        TabStop = True
+        Caption = 'Long text'
+      end
+      object btnTipSVG: TDaisyButton
+        Left = 504
+        Top = 220
+        Width = 140
+        Height = 40
+        Cursor = crHandPoint
+        Hint = 'Saved'
+        Variant = dvSuccess
+        ShowHint = True
+        TabOrder = 22
+        TabStop = True
+        Caption = 'Static SVG'
+        HintVariant = dvSuccess
+        HintSVG.Strings = (
+
+            '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strok' +
+            'e-width="2" stroke-linecap="round" stroke-linejoin="round"><circ' +
+            'le cx="12" cy="12" r="9"/><path d="M8 12.5l3 3l5 -6"/></svg>')
+      end
+      object btnTipSpinner: TDaisyButton
+        Left = 664
+        Top = 220
+        Width = 140
+        Height = 40
+        Cursor = crHandPoint
+        Hint = 'Working...'
+        Variant = dvNeutral
+        ShowHint = True
+        TabOrder = 23
+        TabStop = True
+        Caption = 'Animated SVG'
+        HintSVG.Strings = (
+
+            '<svg width="38" height="38" viewBox="0 0 38 38" xmlns="http://' +
+            'www.w3.org/2000/svg" stroke="currentColor"><g fill="none" fill-' +
+            'rule="evenodd"><g transform="translate(1 1)" stroke-width="2"><' +
+            'circle stroke-opacity=".5" cx="18" cy="18" r="18"/><path d="M36' +
+            ' 18c0-9.94-8.06-18-18-18"><animateTransform attributeName="tran' +
+            'sform" type="rotate" from="0 18 18" to="360 18 18" dur="1s" rep' +
+            'eatCount="indefinite"/></path></g></g></svg>')
+      end
+      object btnTipPulse: TDaisyButton
+        Left = 824
+        Top = 220
+        Width = 140
+        Height = 40
+        Cursor = crHandPoint
+        Hint = 'Live'
+        Variant = dvInfo
+        ShowHint = True
+        TabOrder = 24
+        TabStop = True
+        Caption = 'Pulse'
+        HintVariant = dvInfo
+        HintSVG.Strings = (
+
+            '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4" fill="cur' +
+            'rentColor"><animate attributeName="r" values="4;10;4" dur="2s" ' +
+            'repeatCount="indefinite"/></circle></svg>')
+      end
+      object btnTipSVGOnly: TDaisyButton
+        Left = 984
+        Top = 220
+        Width = 140
+        Height = 40
+        Cursor = crHandPoint
+        Variant = dvNeutral
+        ShowHint = True
+        TabOrder = 25
+        TabStop = True
+        Caption = 'SVG only'
+        HintSVG.Strings = (
+
+            '<svg width="38" height="38" viewBox="0 0 38 38" xmlns="http://' +
+            'www.w3.org/2000/svg" stroke="currentColor"><g fill="none" fill-' +
+            'rule="evenodd"><g transform="translate(1 1)" stroke-width="2"><' +
+            'circle stroke-opacity=".5" cx="18" cy="18" r="18"/><path d="M36' +
+            ' 18c0-9.94-8.06-18-18-18"><animateTransform attributeName="tran' +
+            'sform" type="rotate" from="0 18 18" to="360 18 18" dur="1s" rep' +
+            'eatCount="indefinite"/></path></g></g></svg>')
+      end
+      object lblTipOther: TDaisyLabel
+        Left = 24
+        Top = 330
+        Width = 91
+        Height = 19
+        TabOrder = 26
+        Caption = 'Other controls'
+      end
+      object tiTip: TDaisyTextInput
+        Left = 24
+        Top = 358
+        Width = 260
+        Height = 40
+        Cursor = crIBeam
+        Hint = 'Type your name here'
+        ShowHint = True
+        TabOrder = 27
+        TabStop = True
+        Text = ''
+        Placeholder = 'Hover over me'
+        HintPlacement = dhpBottom
+        HintAlign = dhaStart
+      end
+      object tgTip: TDaisyToggle
+        Left = 324
+        Top = 363
+        Width = 140
+        Height = 30
+        Cursor = crHandPoint
+        Hint = 'Switches the feature on'
+        ShowHint = True
+        TabOrder = 28
+        TabStop = True
+        Caption = 'Hover me'
+        HintPlacement = dhpRight
+      end
+      object mnTipIcons: TDaisyMenu
+        Left = 520
+        Top = 358
+        Width = 160
+        Height = 52
+        ShowHint = True
+        TabOrder = 29
+        Items = <
+          item
+            Caption = 'Home'
+            Icon.SVG.Strings = (
+
+                '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strok' +
+                'e-width="2" stroke-linecap="round" stroke-linejoin="round"><path' +
+                ' d="M3 12l9 -9l9 9"/><path d="M5 10v10h14v-10"/></svg>')
+            Active = True
+            Items = <>
+          end
+          item
+            Caption = 'Search'
+            Icon.SVG.Strings = (
+
+                '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strok' +
+                'e-width="2" stroke-linecap="round" stroke-linejoin="round"><circ' +
+                'le cx="11" cy="11" r="7"/><path d="M21 21l-5 -5"/></svg>')
+            Items = <>
+          end
+          item
+            Caption = 'Mail'
+            Icon.SVG.Strings = (
+
+                '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strok' +
+                'e-width="2" stroke-linecap="round" stroke-linejoin="round"><rect' +
+                ' x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6l9 ' +
+                '-6"/></svg>')
+            Items = <>
+          end>
+        IconSize = mis24
+        IconsOnly = True
+        Orientation = moHorizontal
+      end
+      object lblTipNote: TDaisyLabel
+        Left = 24
+        Top = 424
+        Width = 700
+        Height = 19
+        TabOrder = 30
+        Caption =
+          'Hover over a control. Tooltips use the standard Hint and ShowHin' +
+          't properties, plus HintPlacement, HintAlign, HintVariant, HintOp' +
+          'en and HintSVG.'
+      end
+    end
   end
   object alMain: TActionList
     Left = 1200

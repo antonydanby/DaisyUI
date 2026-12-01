@@ -39,6 +39,9 @@ contains
   Daisy.Charts in 'Source\Common\Daisy.Charts.pas',
   Daisy.Animation in 'Source\Common\Daisy.Animation.pas',
   Daisy.SVG in 'Source\Common\Daisy.SVG.pas',
+  Daisy.SVG.Animated in 'Source\Common\Daisy.SVG.Animated.pas',
+  Daisy.Tooltips in 'Source\Common\Daisy.Tooltips.pas',
+  Daisy.Drawers in 'Source\Common\Daisy.Drawers.pas',
   Daisy.Widgets in 'Source\Common\Daisy.Widgets.pas',
   Daisy.Tables in 'Source\Common\Daisy.Tables.pas',
   Daisy.TextEdit in 'Source\Common\Daisy.TextEdit.pas',
@@ -51,7 +54,7 @@ contains
   Daisy.Swap in 'Source\Common\Daisy.Swap.pas',
   Daisy.Stack in 'Source\Common\Daisy.Stack.pas',
   Daisy.Navigation in 'Source\Common\Daisy.Navigation.pas',
-  Daisy.ThemeController in 'Source\Common\Daisy.ThemeController.pas',
+  Daisy.Theme.Controller in 'Source\Common\Daisy.Theme.Controller.pas',
   Daisy.Design.Menus in 'Source\Design\Daisy.Design.Menus.pas',
   Daisy.Design.SVG in 'Source\Design\Daisy.Design.SVG.pas';
 

@@ -161,6 +161,7 @@
         <DCCReference Include="designide.dcp"/>
         <DCCReference Include="DaisyCommonpkg.dcp"/>
         <DCCReference Include="Source\VCL\Daisy.VCL.Reg.pas"/>
+        <DCCReference Include="Source\VCL\Daisy.VCL.Hint.pas"/>
         <DCCReference Include="Source\VCL\Daisy.VCL.Control.pas"/>
         <DCCReference Include="Source\VCL\Daisy.VCL.Alert.pas"/>
         <DCCReference Include="Source\VCL\Daisy.VCL.Card.pas"/>
@@ -207,6 +208,7 @@
         <DCCReference Include="Source\VCL\Daisy.VCL.Stack.pas"/>
         <DCCReference Include="Source\VCL\Daisy.VCL.Breadcrumbs.pas"/>
         <DCCReference Include="Source\VCL\Daisy.VCL.Dock.pas"/>
+        <DCCReference Include="Source\VCL\Daisy.VCL.Drawer.pas"/>
         <DCCReference Include="Source\VCL\Daisy.VCL.Link.pas"/>
         <DCCReference Include="Source\VCL\Daisy.VCL.Pagination.pas"/>
         <DCCReference Include="Source\VCL\Daisy.VCL.Steps.pas"/>

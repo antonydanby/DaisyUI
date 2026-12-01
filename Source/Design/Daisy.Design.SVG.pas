@@ -27,7 +27,7 @@ type
 
 const
   CSVGFilter = 'SVG files (*.svg)|*.svg|All files (*.*)|*.*';
-  CSVGProperties: array[0..3] of string = ('SVG', 'StartSVG', 'EndSVG', 'BadgeSVG');
+  CSVGProperties: array[0..4] of string = ('SVG', 'StartSVG', 'EndSVG', 'BadgeSVG', 'HintSVG');
 
 function TDaisySVGProperty.EditDialog: TStrEditDlg;
 begin

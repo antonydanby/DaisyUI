@@ -16,7 +16,7 @@ interface
 uses
   Winapi.Windows, Winapi.Messages, System.SysUtils, System.Classes, System.Types,
   System.Math, System.Generics.Collections, Vcl.Controls, Vcl.Graphics, Vcl.Forms,
-  Daisy.Theme, Daisy.Widgets, Daisy.Menus, Daisy.VCL.Control, Daisy.VCL.MenuPopup;
+  Daisy.Theme, Daisy.Widgets, Daisy.Menus, Daisy.Tooltips, Daisy.VCL.Control, Daisy.VCL.MenuPopup;
 
 type
   TDaisyMenu = class(TDaisyMenuSurface)
@@ -64,6 +64,8 @@ type
     function MenuBarHorizontal: Boolean; override;
     function DefaultStyleColors(AState: TDaisyState): TDaisyColors; override;
     procedure SizeChanged; override;
+    procedure DescribeHint(var ATarget: TRect; var APlacement: TDaisyHintPlacement;
+      var ACursorRect: TRect); override;
     procedure Loaded; override;
     procedure MouseDown(Button: TMouseButton; Shift: TShiftState; X, Y: Integer); override;
     procedure MouseMove(Shift: TShiftState; X, Y: Integer); override;
@@ -350,6 +352,24 @@ begin
     if (I < FRows.Count) and PtInRect(FRects[I], APoint) and not FRows[I].Item.IsSeparator and
       not FRows[I].Item.Title then
       Exit(I);
+end;
+
+procedure TDaisyMenu.DescribeHint(var ATarget: TRect; var APlacement: TDaisyHintPlacement;
+  var ACursorRect: TRect);
+begin
+  inherited;
+  // Icon-only: the tooltip names the item under the mouse, beside it (a daisyUI tooltip-right)
+  if FIconsOnly and (FHotIndex >= 0) and (FHotIndex <= High(FRects)) then
+  begin
+    ATarget := FRects[FHotIndex];
+    ACursorRect := MirrorRect(FRects[FHotIndex]);
+    if FOrientation = moHorizontal then
+      APlacement := dhpBottom
+    else if IsRTL then
+      APlacement := dhpLeft
+    else
+      APlacement := dhpRight;
+  end;
 end;
 
 procedure TDaisyMenu.SetHot(AIndex: Integer);

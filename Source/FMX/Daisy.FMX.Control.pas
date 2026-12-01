@@ -15,7 +15,8 @@ interface
 uses
   System.SysUtils, System.Classes, System.Types, System.UITypes, System.Math, System.Math.Vectors,
   System.TypInfo,
-  FMX.Types, FMX.Controls, FMX.Forms, FMX.Graphics, FMX.TextLayout, Daisy.Theme, Daisy.SVG, Daisy.Animation, Daisy.Widgets;
+  FMX.Types, FMX.Controls, FMX.Forms, FMX.Graphics, FMX.TextLayout, Daisy.Theme, Daisy.SVG, Daisy.Animation, Daisy.Widgets,
+  Daisy.Tooltips, Daisy.FMX.Hint;
 
 type
   TDaisyControl = class(TControl)
@@ -35,6 +36,31 @@ type
     FFlipGlyphs: Boolean;
     FUprightDepth: Integer;
     FTrackedItem: Integer;
+    FHintSVG: TStrings;
+    FHintPlacement: TDaisyHintPlacement;
+    FHintAlign: TDaisyHintAlign;
+    FHintVariant: TDaisyVariant;
+    FHintOpen: Boolean;
+    FHintData: TDaisyHintData;
+    FHintTimer: TTimer;
+    FHintCursor: TRectF;
+    FOpenTimer: TTimer;
+    FOpenBubble: TDaisyHintBubble;
+    FOpenSignature: string;
+    procedure SetHintSVG(const Value: TStrings);
+    procedure SetHintPlacement(const Value: TDaisyHintPlacement);
+    procedure SetHintAlign(const Value: TDaisyHintAlign);
+    procedure SetHintVariant(const Value: TDaisyVariant);
+    procedure SetHintOpen(const Value: Boolean);
+    procedure HintLookChanged(Sender: TObject);
+    function BuildHintData(out ACursorRect: TRectF): TDaisyHintData;
+    function HoverHintText(out AText: string): Boolean;
+    procedure ArmHint;
+    procedure CancelHint;
+    procedure HintTimerFired(Sender: TObject);
+    procedure SyncOpenHint(Sender: TObject);
+    procedure UpdateOpenHint;
+    procedure HideOpenHint;
     procedure SetTrackedItem(const Value: Integer);
     function GetBiDiMode: TBiDiMode;
     procedure SetBiDiMode(const Value: TBiDiMode);
@@ -66,6 +92,18 @@ type
     procedure MouseDown(Button: TMouseButton; Shift: TShiftState; X, Y: Single); override;
     procedure MouseUp(Button: TMouseButton; Shift: TShiftState; X, Y: Single); override;
     procedure MouseMove(Shift: TShiftState; X, Y: Single); override;
+    procedure Notification(AComponent: TComponent; Operation: TOperation); override;
+
+    { Tooltips: the standard Hint / ShowHint, drawn as a daisyUI tooltip (see TDaisyHintBubble).
+      The native Windows hint is turned off for Daisy controls. }
+    function HasHint: Boolean; override;
+    // Describes what the tooltip points at: ATarget (default: the whole control) and its
+    // APlacement, in the control's own coordinates. The tooltip goes away once the mouse leaves
+    // ACursorRect (default: the whole control). Override for controls made of several items.
+    procedure DescribeHint(var ATarget: TRectF; var APlacement: TDaisyHintPlacement;
+      var ACursorRect: TRectF); virtual;
+    // The tooltip changed (another item under the mouse, another text): wait for it again
+    procedure RestartHint;
 
     // Only controls whose look has solid / outline / dash / soft / ghost forms (buttons, badges,
     // fields, panels, alerts ...) redeclare Style as published; elsewhere it would do nothing.
@@ -184,10 +222,23 @@ type
 
     property Align;
     property Anchors;
+    // Needed on a container that holds a TDaisyFmxDrawer so the sliding drawer is not drawn outside it
+    property ClipChildren;
     property Cursor;
     property Enabled;
     property Height;
     property Hint;
+    // SVG markup (static or animated) shown in the tooltip, above the Hint text
+    property HintSVG: TStrings read FHintSVG write SetHintSVG;
+    // The side of the control the tooltip sits on (tooltip-top / -bottom / -left / -right)
+    property HintPlacement: TDaisyHintPlacement read FHintPlacement write SetHintPlacement
+      default dhpTop;
+    // Where along that side it lines up (tooltip-start / -center / -end)
+    property HintAlign: TDaisyHintAlign read FHintAlign write SetHintAlign default dhaCenter;
+    // The tooltip colour (dvDefault = neutral)
+    property HintVariant: TDaisyVariant read FHintVariant write SetHintVariant default dvDefault;
+    // The tooltip stays visible while the control is (tooltip-open); ignores ShowHint
+    property HintOpen: Boolean read FHintOpen write SetHintOpen default False;
     property HitTest default True;
     property Margins;
     property Opacity;
@@ -211,10 +262,16 @@ type
 
 implementation
 
-{$IFDEF MSWINDOWS}
 uses
-  FMX.Platform.Win;
+{$IFDEF MSWINDOWS}
+  FMX.Platform.Win,
 {$ENDIF}
+  FMX.Utils;
+
+const
+  // The mouse rests this long before a tooltip shows, much shorter right after another one
+  CHintDelay = 500;
+  CHintReshowDelay = 50;
 
 type
   TTitleBarHook = class
@@ -297,6 +354,11 @@ begin
   FCornerRadius := -1;
   FShadowSize := -1;
   FTrackedItem := -1;
+  FHintSVG := TStringList.Create;
+  TStringList(FHintSVG).OnChange := HintLookChanged;
+  FHintPlacement := dhpTop;
+  FHintAlign := dhaCenter;
+  FHintVariant := dvDefault;
   FBiDiMode := bdLeftToRight;
   FParentBiDiMode := True;
   AutoCapture := True; // keeps the pressed state correct when the mouse leaves
@@ -306,6 +368,18 @@ end;
 destructor TDaisyControl.Destroy;
 begin
   DaisyRemoveThemeListener(GlobalThemeChanged);
+  if FHintTimer <> nil then
+    FHintTimer.Enabled := False;
+  if FOpenTimer <> nil then
+    FOpenTimer.Enabled := False;
+  TDaisyHintBubble.HideHover(Self);
+  if FOpenBubble <> nil then
+  begin
+    FOpenBubble.RemoveFreeNotification(Self);
+    FreeAndNil(FOpenBubble);
+  end;
+  FHintSVG.Free;
+  FHintData.Free;
   inherited;
 end;
 
@@ -314,13 +388,230 @@ begin
   inherited;
   if FThemedTitleBar then
     TThread.ForceQueue(nil, ApplyTitleBars); // the form window exists only after it is shown
+  UpdateOpenHint;
   Repaint;
 end;
 
 procedure TDaisyControl.GlobalThemeChanged(Sender: TObject);
 begin
+  FOpenSignature := ''; // forces the open tooltip to be drawn again
   if FThemeKind = dtInherit then
     Repaint;
+end;
+
+procedure TDaisyControl.Notification(AComponent: TComponent; Operation: TOperation);
+begin
+  inherited;
+  if (Operation = opRemove) and (AComponent <> nil) and (AComponent = FOpenBubble) then
+    FOpenBubble := nil;
+end;
+
+{ Tooltips }
+
+procedure TDaisyControl.SetHintSVG(const Value: TStrings);
+begin
+  FHintSVG.Assign(Value);
+end;
+
+procedure TDaisyControl.SetHintPlacement(const Value: TDaisyHintPlacement);
+begin
+  if FHintPlacement <> Value then
+  begin
+    FHintPlacement := Value;
+    HintLookChanged(nil);
+  end;
+end;
+
+procedure TDaisyControl.SetHintAlign(const Value: TDaisyHintAlign);
+begin
+  if FHintAlign <> Value then
+  begin
+    FHintAlign := Value;
+    HintLookChanged(nil);
+  end;
+end;
+
+procedure TDaisyControl.SetHintVariant(const Value: TDaisyVariant);
+begin
+  if FHintVariant <> Value then
+  begin
+    FHintVariant := Value;
+    HintLookChanged(nil);
+  end;
+end;
+
+procedure TDaisyControl.SetHintOpen(const Value: Boolean);
+begin
+  if FHintOpen <> Value then
+  begin
+    FHintOpen := Value;
+    UpdateOpenHint;
+  end;
+end;
+
+procedure TDaisyControl.HintLookChanged(Sender: TObject);
+begin
+  FOpenSignature := '';
+  if FHintOpen and (FOpenTimer <> nil) and FOpenTimer.Enabled then
+    SyncOpenHint(nil);
+end;
+
+procedure TDaisyControl.DescribeHint(var ATarget: TRectF; var APlacement: TDaisyHintPlacement;
+  var ACursorRect: TRectF);
+begin
+  // The whole control, with the placement chosen by HintPlacement
+end;
+
+function TDaisyControl.HasHint: Boolean;
+begin
+  inherited HasHint; // keeps the hint text of an action current
+  Result := False;
+end;
+
+function TDaisyControl.BuildHintData(out ACursorRect: TRectF): TDaisyHintData;
+var
+  LTarget: TRectF;
+  LPlacement: TDaisyHintPlacement;
+begin
+  if FHintData = nil then
+    FHintData := TDaisyHintData.Create;
+  Result := FHintData;
+  LTarget := LocalRect;
+  ACursorRect := LocalRect;
+  LPlacement := FHintPlacement;
+  DescribeHint(LTarget, LPlacement, ACursorRect);
+  if Trim(FHintSVG.Text) = '' then
+    Result.SVG := ''
+  else
+    Result.SVG := FHintSVG.Text;
+  Result.ThemeKind := FThemeKind;
+  Result.Variant := FHintVariant;
+  Result.Placement := LPlacement;
+  Result.Align := FHintAlign;
+  Result.Target := LocalToAbsoluteRect(LTarget);
+  Result.RTL := IsRTL;
+  Result.RTLReading := IsRTLReading;
+end;
+
+// The text of the tooltip the mouse waits for; an SVG alone is a tooltip as well
+function TDaisyControl.HoverHintText(out AText: string): Boolean;
+begin
+  AText := '';
+  Result := False;
+  if (csDesigning in ComponentState) or FHintOpen or not Application.ShowHint then
+    Exit;
+  HasHint;
+  if not CanShowHint then
+    Exit;
+  AText := Trim(GetShortHint(GetHintString));
+  Result := (AText <> '') or (Trim(FHintSVG.Text) <> '');
+end;
+
+procedure TDaisyControl.CancelHint;
+begin
+  if FHintTimer <> nil then
+    FHintTimer.Enabled := False;
+  TDaisyHintBubble.HideHover(Self);
+end;
+
+procedure TDaisyControl.ArmHint;
+var
+  LText: string;
+begin
+  CancelHint;
+  if not HoverHintText(LText) then
+    Exit;
+  if FHintTimer = nil then
+  begin
+    FHintTimer := TTimer.Create(Self);
+    FHintTimer.Enabled := False;
+    FHintTimer.OnTimer := HintTimerFired;
+  end;
+  if TDaisyHintBubble.RecentlyHidden then
+    FHintTimer.Interval := CHintReshowDelay
+  else
+    FHintTimer.Interval := CHintDelay;
+  FHintTimer.Enabled := True;
+end;
+
+procedure TDaisyControl.RestartHint;
+begin
+  if FHot then
+    ArmHint
+  else
+    CancelHint;
+end;
+
+procedure TDaisyControl.HintTimerFired(Sender: TObject);
+var
+  LText: string;
+begin
+  FHintTimer.Enabled := False;
+  if not (FHot and ParentedVisible and HoverHintText(LText)) then
+    Exit;
+  TDaisyHintBubble.ShowHover(Self, LText, BuildHintData(FHintCursor));
+end;
+
+procedure TDaisyControl.UpdateOpenHint;
+begin
+  if (csLoading in ComponentState) or (csDesigning in ComponentState) then
+    Exit;
+  if FHintOpen then
+  begin
+    CancelHint;
+    if FOpenTimer = nil then
+    begin
+      FOpenTimer := TTimer.Create(Self);
+      FOpenTimer.Interval := 100;
+      FOpenTimer.OnTimer := SyncOpenHint;
+    end;
+    FOpenTimer.Enabled := True;
+    SyncOpenHint(nil);
+  end
+  else
+  begin
+    if FOpenTimer <> nil then
+      FOpenTimer.Enabled := False;
+    HideOpenHint;
+  end;
+end;
+
+procedure TDaisyControl.HideOpenHint;
+begin
+  if FOpenBubble <> nil then
+    FOpenBubble.Dismiss;
+  FOpenSignature := '';
+end;
+
+procedure TDaisyControl.SyncOpenHint(Sender: TObject);
+var
+  LData: TDaisyHintData;
+  LCursor: TRectF;
+  LText, LSignature: string;
+  LForm: TCommonCustomForm;
+begin
+  LText := GetShortHint(Hint);
+  LForm := DaisyHintForm(Self);
+  if (csDestroying in ComponentState) or not FHintOpen or (LForm = nil) or not ParentedVisible or
+    not LForm.Visible or (LForm.WindowState = TWindowState.wsMinimized) or
+    ((LText = '') and (Trim(FHintSVG.Text) = '')) then
+  begin
+    HideOpenHint;
+    Exit;
+  end;
+  LData := BuildHintData(LCursor);
+  LSignature := Format('%s|%.1f,%.1f,%.1f,%.1f|%d|%d|%d|%d|%d', [LText, LData.Target.Left,
+    LData.Target.Top, LData.Target.Right, LData.Target.Bottom, Ord(LData.Variant),
+    Ord(LData.Placement), Ord(LData.Align), Ord(LData.ThemeKind), Ord(LData.RTL)]);
+  if (LSignature = FOpenSignature) and (FOpenBubble <> nil) and FOpenBubble.Showing then
+    Exit;
+  if FOpenBubble = nil then
+  begin
+    FOpenBubble := TDaisyHintBubble.Create(LForm);
+    FOpenBubble.FreeNotification(Self);
+  end;
+  FOpenBubble.ShowPinned(Self, LText, LData);
+  FOpenSignature := LSignature;
 end;
 
 { Properties }
@@ -981,67 +1272,16 @@ end;
 procedure TDaisyControl.DrawSVGLayers(const ALayers: TDaisySVGLayers; const ABox: TRectF;
   AColor: TAlphaColor);
 var
-  LLayer: TDaisySVGLayer;
-  LData: TPathData;
-  LScale: Single;
-  LPoint: TPointF;
   LBox: TRectF;
   LUpright: Boolean;
-
-  procedure BuildPath(AClose: Boolean);
-  var
-    K, L: Integer;
-  begin
-    LData.Clear;
-    for K := 0 to High(LLayer.Paths) do
-    begin
-      if Length(LLayer.Paths[K]) < 2 then
-        Continue;
-      for L := 0 to High(LLayer.Paths[K]) do
-      begin
-        LPoint := PointF(LBox.Left + LLayer.Paths[K][L].X * LScale,
-          LBox.Top + LLayer.Paths[K][L].Y * LScale);
-        if L = 0 then
-          LData.MoveTo(LPoint)
-        else
-          LData.LineTo(LPoint);
-      end;
-      if AClose then
-        LData.ClosePath;
-    end;
-  end;
-
 begin
   if (Length(ALayers) = 0) or (ABox.Width <= 0) then
     Exit;
-  LScale := ABox.Width / 24;
   LBox := ABox;
   LUpright := BeginUpright(LBox, True);
-  LData := TPathData.Create;
   try
-    for LLayer in ALayers do
-    begin
-      if LLayer.HasFill then
-      begin
-        BuildPath(True);
-        Canvas.Fill.Kind := TBrushKind.Solid;
-        Canvas.Fill.Color := TDaisySVG.LayerColor(LLayer, True, AColor);
-        Canvas.FillPath(LData, AbsoluteOpacity);
-      end;
-      if LLayer.HasStroke then
-      begin
-        BuildPath(False);
-        Canvas.Stroke.Kind := TBrushKind.Solid;
-        Canvas.Stroke.Color := TDaisySVG.LayerColor(LLayer, False, AColor);
-        Canvas.Stroke.Thickness := LLayer.StrokeWidth * LScale;
-        Canvas.Stroke.Cap := TStrokeCap.Round;
-        Canvas.Stroke.Join := TStrokeJoin.Round;
-        Canvas.Stroke.Dash := TStrokeDash.Solid;
-        Canvas.DrawPath(LData, AbsoluteOpacity);
-      end;
-    end;
+    DaisyDrawSVGLayers(Canvas, ALayers, LBox, AColor, AbsoluteOpacity);
   finally
-    LData.Free;
     EndUpright(LUpright);
   end;
 end;
@@ -1277,6 +1517,7 @@ begin
   FHot := True;
   if IsInteractive then
     Repaint;
+  ArmHint;
 end;
 
 function TDaisyControl.TrackedItemAt(const APoint: TPointF): Integer;
@@ -1319,13 +1560,18 @@ procedure TDaisyControl.MouseMove(Shift: TShiftState; X, Y: Single);
 begin
   inherited;
   if not (csDesigning in ComponentState) then
+  begin
     SetTrackedItem(TrackedItemAt(PointF(X, Y)));
+    if TDaisyHintBubble.HoverShowing(Self) and not FHintCursor.Contains(PointF(X, Y)) then
+      RestartHint;
+  end;
 end;
 
 procedure TDaisyControl.DoMouseLeave;
 begin
   inherited;
   FHot := False;
+  CancelHint;
   SetTrackedItem(-1);
   if IsInteractive then
     Repaint;
@@ -1347,6 +1593,7 @@ end;
 
 procedure TDaisyControl.MouseDown(Button: TMouseButton; Shift: TShiftState; X, Y: Single);
 begin
+  CancelHint;
   inherited;
   if Button = TMouseButton.mbLeft then
   begin

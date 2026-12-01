@@ -24,7 +24,7 @@ uses
   Daisy.VCL.Swap, Daisy.VCL.Stack, Daisy.VCL.ThemeController,
   Daisy.VCL.Breadcrumbs, Daisy.VCL.Dock, Daisy.VCL.Link, Daisy.VCL.Pagination, Daisy.VCL.Steps,
   Daisy.VCL.TitleBarPanel, Daisy.VCL.Loading, Daisy.VCL.Radio,
-  Daisy.VCL.Chart, Daisy.Design.Menus, Daisy.Design.SVG;
+  Daisy.VCL.Chart, Daisy.VCL.Drawer, Daisy.Design.Menus, Daisy.Design.SVG;
 
 const
   // Pages follow the component groups in the daisyUI documentation
@@ -57,9 +57,9 @@ begin
   RegisterComponents(CPageInput, [TDaisyCalendar, TDaisyCheckBox, TDaisyDatePicker,
     TDaisyFieldSet, TDaisyRadio, TDaisyRange, TDaisyRating, TDaisySelect, TDaisyTextArea,
     TDaisyTextInput, TDaisyToggle]);
-  RegisterComponents(CPageNavigation, [TDaisyBreadcrumbs, TDaisyDock, TDaisyLink, TDaisyMainMenu,
-    TDaisyMenu, TDaisyPageControl, TDaisyPagination, TDaisyPopupMenu, TDaisySteps,
-    TDaisyTabSheet]);
+  RegisterComponents(CPageNavigation, [TDaisyBreadcrumbs, TDaisyDock, TDaisyDrawer,
+    TDaisyLink, TDaisyMainMenu, TDaisyMenu, TDaisyPageControl, TDaisyPagination,
+    TDaisyPopupMenu, TDaisySteps, TDaisyTabSheet]);
   RegisterComponents(CPageLayout, [TDaisyFormStyler, TDaisyIndicator, TDaisyPanel, TDaisyStack,
     TDaisyTitleBarPanel]);
 end;

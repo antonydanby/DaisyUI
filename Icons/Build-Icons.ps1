@@ -240,6 +240,13 @@ $draw['Chart'] = {
     Ln 4 11 9 7 $G; Ln 9 7 15 10 $G; Ln 15 10 20 3 $G
     P 4 11 $K; P 9 7 $K; P 15 10 $K
 }
+$draw['Drawer'] = {
+    RRc 2 3 21 20 $K
+    FRc 3 4 10 19 $D; HL 5 8 7 $W; HL 5 8 10 $W; HL 5 8 13 $W; HL 5 7 16 $W
+    VL 10 4 19 $K
+    HL 13 19 6 $K; HL 13 19 8 $K; HL 13 19 10 $K
+    HL 13 19 14 $G; HL 13 17 17 $G
+}
 $draw['Radio'] = {
     Ci 5.5 6 3.6 $K; FCi 5.5 6 1.6 $D; HL 12 20 5 $G; HL 12 17 7 $G
     Ci 5.5 16.5 3.6 $G; HL 12 20 15 $G; HL 12 18 17 $G
@@ -358,7 +365,7 @@ $groups = @(
         'Calendar', 'DatePicker', 'FieldSet', 'Indicator', 'Progress', 'RadialProgress', 'Range', 'Rating', 'Stack',
         'Swap', 'ThemeController', 'Toast') },
     @{ Vcl = 'Daisy.VCL.Reg3.dcr'; Fmx = 'Daisy.FMX.Reg3.dcr'; Items = @(
-        'Breadcrumbs', 'Dock', 'Link', 'Pagination', 'Steps', 'TitleBarPanel', 'Loading', 'Radio', 'Chart') }
+        'Breadcrumbs', 'Dock', 'Link', 'Pagination', 'Steps', 'TitleBarPanel', 'Loading', 'Radio', 'Chart', 'Drawer') }
 )
 
 $images = [ordered]@{}

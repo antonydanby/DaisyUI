@@ -8,7 +8,8 @@ uses
   Daisy.VCL.Button, Daisy.VCL.Chat, Daisy.VCL.Countdown, Daisy.VCL.List, Daisy.VCL.Stat, Daisy.VCL.Select, Daisy.VCL.FormStyler,
   Daisy.VCL.CheckBox, Daisy.VCL.PageControl, Daisy.VCL.Labels,
   Daisy.VCL.TextInput, Daisy.VCL.Progress, Daisy.VCL.RadialProgress,
-  Daisy.VCL.ThemeController;
+  Daisy.VCL.ThemeController, Daisy.Menus, Daisy.VCL.Panel, Daisy.VCL.Toggle, Daisy.VCL.Menu, Daisy.VCL.Drawer,
+  Daisy.VCL.MenuPopup, System.Actions;
 
 type
   TForm16 = class(TForm)
@@ -95,6 +96,36 @@ type
     radThick: TDaisyRadialProgress;
     radText: TDaisyRadialProgress;
     radLive: TDaisyRadialProgress;
+    tsDrawer: TDaisyTabSheet;
+    pnlDrawerOverlay: TDaisyPanel;
+    btnDrawerStart: TDaisyButton;
+    btnDrawerEnd: TDaisyButton;
+    lblDrawerOverlay: TDaisyLabel;
+    lblDrawerOverlayText: TDaisyLabel;
+    togDrawerPage: TDaisyToggle;
+    prgDrawerPage: TDaisyProgress;
+    drwStart: TDaisyDrawer;
+    mnDrawerStart: TDaisyMenu;
+    drwEnd: TDaisyDrawer;
+    lblDrawerDetails: TDaisyLabel;
+    togDrawerNotify: TDaisyToggle;
+    togDrawerSync: TDaisyToggle;
+    btnDrawerEndClose: TDaisyButton;
+    pnlDrawerRail: TDaisyPanel;
+    pnlRailPage: TDaisyPanel;
+    btnRailToggle: TDaisyButton;
+    lblRailTitle: TDaisyLabel;
+    lblRailText: TDaisyLabel;
+    drwRail: TDaisyDrawer;
+    mnDrawerRail: TDaisyMenu;
+    pnlDrawerPinned: TDaisyPanel;
+    pnlPinnedPage: TDaisyPanel;
+    btnPinnedToggle: TDaisyButton;
+    lblPinnedTitle: TDaisyLabel;
+    lblPinnedText: TDaisyLabel;
+    lblPinnedText2: TDaisyLabel;
+    drwPinned: TDaisyDrawer;
+    mnDrawerPinned: TDaisyMenu;
     procedure ProgressAddClick(Sender: TObject);
     procedure ProgressResetClick(Sender: TObject);
     procedure actProgResetUpdate(Sender: TObject);
@@ -108,6 +139,14 @@ type
     procedure CountdownFinished(Sender: TObject);
     procedure CountdownClick(Sender: TObject);
     procedure ChatEditChange(Sender: TObject);
+    procedure DrawerStartClick(Sender: TObject);
+    procedure DrawerEndClick(Sender: TObject);
+    procedure DrawerEndCloseClick(Sender: TObject);
+    procedure RailToggleClick(Sender: TObject);
+    procedure PinnedToggleClick(Sender: TObject);
+    procedure DrawerChange(Sender: TObject);
+    procedure RailChange(Sender: TObject);
+    procedure DrawerMenuItemClick(Sender: TObject; AItem: TDaisyMenuItem);
   end;
 
 var
@@ -206,6 +245,55 @@ procedure TForm16.ChatEditChange(Sender: TObject);
 begin
   chatStart.Caption := edtChatText.Text;
   chatStart.Header := edtChatHeader.Text;
+end;
+
+procedure TForm16.DrawerStartClick(Sender: TObject);
+begin
+  drwStart.Toggle;
+end;
+
+procedure TForm16.DrawerEndClick(Sender: TObject);
+begin
+  drwEnd.Toggle;
+end;
+
+procedure TForm16.DrawerEndCloseClick(Sender: TObject);
+begin
+  drwEnd.CloseDrawer;
+end;
+
+procedure TForm16.RailToggleClick(Sender: TObject);
+begin
+  drwRail.Toggle;
+end;
+
+procedure TForm16.PinnedToggleClick(Sender: TObject);
+begin
+  drwPinned.Toggle;
+end;
+
+procedure TForm16.DrawerChange(Sender: TObject);
+const
+  States: array[Boolean] of string = ('closed', 'opened');
+begin
+  lblStatus.Caption := Format('%s %s', [(Sender as TDaisyDrawer).Name, States[(Sender as TDaisyDrawer).Open]]);
+end;
+
+procedure TForm16.RailChange(Sender: TObject);
+begin
+  // the rail shows icons only until the drawer is expanded
+  mnDrawerRail.IconsOnly := not drwRail.Open;
+  DrawerChange(Sender);
+end;
+
+procedure TForm16.DrawerMenuItemClick(Sender: TObject; AItem: TDaisyMenuItem);
+begin
+  lblStatus.Caption := Format('%s: "%s" chosen', [(Sender as TDaisyMenu).Name, AItem.Caption]);
+  // a drawer that sits over the page closes after a choice
+  if Sender = mnDrawerStart then
+    drwStart.CloseDrawer
+  else if Sender = mnDrawerPinned then
+    drwPinned.CloseDrawer;
 end;
 
 end.

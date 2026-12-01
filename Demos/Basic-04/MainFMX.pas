@@ -9,7 +9,8 @@ uses
   Daisy.FMX.Countdown, Daisy.FMX.List, Daisy.FMX.Stat, Daisy.FMX.Select, Daisy.FMX.FormStyler,
   Daisy.FMX.CheckBox, Daisy.FMX.PageControl, Daisy.FMX.TextInput,
   Daisy.FMX.Labels, Daisy.FMX.Progress, Daisy.FMX.RadialProgress,
-  Daisy.FMX.ThemeController;
+  Daisy.FMX.ThemeController, Daisy.Menus, Daisy.FMX.Panel, Daisy.FMX.Toggle, Daisy.FMX.Menu,
+  Daisy.FMX.Drawer;
 
 type
   TForm17 = class(TForm)
@@ -96,6 +97,36 @@ type
     radText: TDaisyFmxRadialProgress;
     radLive: TDaisyFmxRadialProgress;
     chkRTL: TDaisyFmxCheckBox;
+    tsDrawer: TDaisyFmxTabSheet;
+    pnlDrawerOverlay: TDaisyFmxPanel;
+    btnDrawerStart: TDaisyFmxButton;
+    btnDrawerEnd: TDaisyFmxButton;
+    lblDrawerOverlay: TDaisyFmxLabel;
+    lblDrawerOverlayText: TDaisyFmxLabel;
+    togDrawerPage: TDaisyFmxToggle;
+    prgDrawerPage: TDaisyFmxProgress;
+    drwStart: TDaisyFmxDrawer;
+    mnDrawerStart: TDaisyFmxMenu;
+    drwEnd: TDaisyFmxDrawer;
+    lblDrawerDetails: TDaisyFmxLabel;
+    togDrawerNotify: TDaisyFmxToggle;
+    togDrawerSync: TDaisyFmxToggle;
+    btnDrawerEndClose: TDaisyFmxButton;
+    pnlDrawerRail: TDaisyFmxPanel;
+    pnlRailPage: TDaisyFmxPanel;
+    btnRailToggle: TDaisyFmxButton;
+    lblRailTitle: TDaisyFmxLabel;
+    lblRailText: TDaisyFmxLabel;
+    drwRail: TDaisyFmxDrawer;
+    mnDrawerRail: TDaisyFmxMenu;
+    pnlDrawerPinned: TDaisyFmxPanel;
+    pnlPinnedPage: TDaisyFmxPanel;
+    btnPinnedToggle: TDaisyFmxButton;
+    lblPinnedTitle: TDaisyFmxLabel;
+    lblPinnedText: TDaisyFmxLabel;
+    lblPinnedText2: TDaisyFmxLabel;
+    drwPinned: TDaisyFmxDrawer;
+    mnDrawerPinned: TDaisyFmxMenu;
     procedure RTLChange(Sender: TObject);
     procedure ProgressAddClick(Sender: TObject);
     procedure ProgressResetClick(Sender: TObject);
@@ -109,6 +140,14 @@ type
     procedure CountdownFinished(Sender: TObject);
     procedure CountdownClick(Sender: TObject);
     procedure ChatEditChange(Sender: TObject);
+    procedure DrawerStartClick(Sender: TObject);
+    procedure DrawerEndClick(Sender: TObject);
+    procedure DrawerEndCloseClick(Sender: TObject);
+    procedure RailToggleClick(Sender: TObject);
+    procedure PinnedToggleClick(Sender: TObject);
+    procedure DrawerChange(Sender: TObject);
+    procedure RailChange(Sender: TObject);
+    procedure DrawerMenuItemClick(Sender: TObject; AItem: TDaisyMenuItem);
   end;
 
 var
@@ -205,6 +244,55 @@ procedure TForm17.ChatEditChange(Sender: TObject);
 begin
   chatStart.Text := edtChatText.Text;
   chatStart.Header := edtChatHeader.Text;
+end;
+
+procedure TForm17.DrawerStartClick(Sender: TObject);
+begin
+  drwStart.Toggle;
+end;
+
+procedure TForm17.DrawerEndClick(Sender: TObject);
+begin
+  drwEnd.Toggle;
+end;
+
+procedure TForm17.DrawerEndCloseClick(Sender: TObject);
+begin
+  drwEnd.CloseDrawer;
+end;
+
+procedure TForm17.RailToggleClick(Sender: TObject);
+begin
+  drwRail.Toggle;
+end;
+
+procedure TForm17.PinnedToggleClick(Sender: TObject);
+begin
+  drwPinned.Toggle;
+end;
+
+procedure TForm17.DrawerChange(Sender: TObject);
+const
+  States: array[Boolean] of string = ('closed', 'opened');
+begin
+  lblStatus.Text := Format('%s %s', [(Sender as TDaisyFmxDrawer).Name, States[(Sender as TDaisyFmxDrawer).Open]]);
+end;
+
+procedure TForm17.RailChange(Sender: TObject);
+begin
+  // the rail shows icons only until the drawer is expanded
+  mnDrawerRail.IconsOnly := not drwRail.Open;
+  DrawerChange(Sender);
+end;
+
+procedure TForm17.DrawerMenuItemClick(Sender: TObject; AItem: TDaisyMenuItem);
+begin
+  lblStatus.Text := Format('%s: "%s" chosen', [(Sender as TDaisyFmxMenu).Name, AItem.Caption]);
+  // a drawer that sits over the page closes after a choice
+  if Sender = mnDrawerStart then
+    drwStart.CloseDrawer
+  else if Sender = mnDrawerPinned then
+    drwPinned.CloseDrawer;
 end;
 
 end.
