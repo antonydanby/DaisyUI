@@ -1,341 +1,509 @@
 # Screenshots
 
-## Finding the current demos
+Fresh Windows captures of all twelve current palette-organized demo applications
+(VCL and FMX), taken on **1 December 2026**. Every image below comes from the
+current persisted demo form, including its Theme selector, title-bar switch,
+Light / Dark switch and Right to Left switch. No legacy Basic, Edits or Charts
+demo captures are used.
 
-Open `DaisyUIGroup.groupproj` for the packages and all twelve demo projects, or
-`Demos\DaisyPaletteDemos.groupproj` for just the demos. Each category has VCL and
-FMX applications in the same folder. Activate the application project before F9.
+Open `DaisyUIGroup.groupproj` for packages and demos, or
+`Demos\DaisyPaletteDemos.groupproj` for the twelve demos alone. Activate a demo
+application before pressing F9. See the [demo guide](Manual.md#palette-organized-demos).
 
-| Demo folder | Gallery | Examples |
-| --- | --- | --- |
-| `Demos\Demo-Actions` | [Actions](#actions) | Buttons, dropdowns, FABs and swaps |
-| `Demos\Demo-Display` | [Display](#display) | Badges, cards, charts, lists, SVG and tables |
-| `Demos\Demo-Feedback` | [Feedback](#feedback) | Alerts, loading, progress, toasts and tooltips |
-| `Demos\Demo-Input` | [Input](#input) | Calendar, selection and edit controls |
-| `Demos\Demo-Navigation` | [Navigation](#navigation) | Breadcrumbs, docks, drawers and menus |
-| `Demos\Demo-Layout` | [Layout](#layout) | Indicators, stacks and panels |
+| Category | Examples |
+| --- | --- |
+| [Actions](#actions) | Buttons, dropdowns, FABs, loading, swaps and theme controllers |
+| [Display](#display) | Accordion, badges, cards, charts, chat, countdown, labels, lists, stats, SVG and tables |
+| [Feedback](#feedback) | Alerts, loading, progress, radial progress, toasts and tooltips |
+| [Input](#input) | Calendar, check box, date picker, field set, radio, range, rating, select, text area/input and toggle |
+| [Navigation](#navigation) | Breadcrumbs, dock, drawer, links, menus, page control, pagination, steps and tab sheets |
+| [Layout](#layout) | Form styler, indicator, panel, stack and title-bar panel |
+| [Dark theme](#dark-theme) | A Dark-theme view from every category in both frameworks |
+| [Right-to-left](#right-to-left) | A Light-theme RTL view from every category in both frameworks |
 
-Every current demo has a **Theme** select labelled before the selection, plus
-**Themed title bar**, **Light / Dark** and **Right to Left** switches. See the
-[demo guide](Manual.md#palette-organized-demos) for designer editing and tab layout.
+## About these captures
 
-**Capture provenance:** these Windows screenshots were taken from the previous
-Basic, Edits and Charts demos, which have been removed. They illustrate the
-reused controls, not the current application headers or exact tab layouts.
-The gallery is now organized by the replacement categories; image filenames
-retain their original names. Most VCL captures use **Corporate**; Drawer and
-animated SVG use **Light**, and tooltip themes are labelled below. Sections
-without a capture, such as Page control and Tab sheet, can be explored in the demos.
+The component and nested-example views use **Light**, followed by separate
+**Dark** and **Light / RTL** views. Click an image for full resolution. Animations
+are shown as still frames; run the Loading, Animated SVG and Drawer tabs to see
+motion. Toast and ToolTip include additional captures with messages and hints
+actually open. Components are placed in the form designer, not created for
+these captures.
 
 ## Actions
 
-### Button styles
-![Styles](Screenshots/Basic-01-VCL-Tab01.png)
+`Demos\Demo-Actions` contains `Demo-Actions-VCL.dproj` and `Demo-Actions-FMX.dproj`.
 
-### Sizes
-![Sizes](Screenshots/Basic-01-VCL-Tab09.png)
+The **Loading** tab combines loading buttons, animation buttons and standalone indicators.
 
-### Variants
-![Variants](Screenshots/Basic-01-VCL-Tab04.png)
+### Button
 
-### Buttons
-![Buttons](Screenshots/Basic-02-VCL-Tab07.png)
+| Example | VCL | FMX |
+| --- | --- | --- |
+| Sizes | ![Actions: Button, Sizes, VCL, Light](Screenshots/Demo-Actions-VCL-Light-001.png) | ![Actions: Button, Sizes, FMX, Light](Screenshots/Demo-Actions-FMX-Light-001.png) |
+| Styles | ![Actions: Button, Styles, VCL, Light](Screenshots/Demo-Actions-VCL-Light-002.png) | ![Actions: Button, Styles, FMX, Light](Screenshots/Demo-Actions-FMX-Light-002.png) |
+| Variants | ![Actions: Button, Variants, VCL, Light](Screenshots/Demo-Actions-VCL-Light-003.png) | ![Actions: Button, Variants, FMX, Light](Screenshots/Demo-Actions-FMX-Light-003.png) |
 
-### Badge buttons
-![Badge buttons](Screenshots/Basic-03-VCL-Tab04.png)
+### Square button
 
-### Dropdown
-![Dropdown](Screenshots/Basic-02-VCL-Tab04.png)
+| Example | VCL | FMX |
+| --- | --- | --- |
+| Overview | ![Actions: Square button, Overview, VCL, Light](Screenshots/Demo-Actions-VCL-Light-004.png) | ![Actions: Square button, Overview, FMX, Light](Screenshots/Demo-Actions-FMX-Light-004.png) |
 
-### FAB
-![FAB](Screenshots/Basic-02-VCL-Tab08.png)
+### Circle button
+
+| Example | VCL | FMX |
+| --- | --- | --- |
+| Overview | ![Actions: Circle button, Overview, VCL, Light](Screenshots/Demo-Actions-VCL-Light-005.png) | ![Actions: Circle button, Overview, FMX, Light](Screenshots/Demo-Actions-FMX-Light-005.png) |
+
+### Badge button
+
+| Example | VCL | FMX |
+| --- | --- | --- |
+| Overview | ![Actions: Badge button, Overview, VCL, Light](Screenshots/Demo-Actions-VCL-Light-006.png) | ![Actions: Badge button, Overview, FMX, Light](Screenshots/Demo-Actions-FMX-Light-006.png) |
+
+### Dropdown menu
+
+| Example | VCL | FMX |
+| --- | --- | --- |
+| Overview | ![Actions: Dropdown menu, Overview, VCL, Light](Screenshots/Demo-Actions-VCL-Light-007.png) | ![Actions: Dropdown menu, Overview, FMX, Light](Screenshots/Demo-Actions-FMX-Light-007.png) |
+
+### Floating action button
+
+| Example | VCL | FMX |
+| --- | --- | --- |
+| Overview | ![Actions: Floating action button, Overview, VCL, Light](Screenshots/Demo-Actions-VCL-Light-008.png) | ![Actions: Floating action button, Overview, FMX, Light](Screenshots/Demo-Actions-FMX-Light-008.png) |
+
+### Loading
+
+| Example | VCL | FMX |
+| --- | --- | --- |
+| Overview | ![Actions: Loading, Overview, VCL, Light](Screenshots/Demo-Actions-VCL-Light-009.png) | ![Actions: Loading, Overview, FMX, Light](Screenshots/Demo-Actions-FMX-Light-009.png) |
 
 ### Swap
-![Swap](Screenshots/Basic-01-VCL-Tab07.png)
+
+| Example | VCL | FMX |
+| --- | --- | --- |
+| Overview | ![Actions: Swap, Overview, VCL, Light](Screenshots/Demo-Actions-VCL-Light-010.png) | ![Actions: Swap, Overview, FMX, Light](Screenshots/Demo-Actions-FMX-Light-010.png) |
+
+### Theme controller
+
+| Example | VCL | FMX |
+| --- | --- | --- |
+| Overview | ![Actions: Theme controller, Overview, VCL, Light](Screenshots/Demo-Actions-VCL-Light-011.png) | ![Actions: Theme controller, Overview, FMX, Light](Screenshots/Demo-Actions-FMX-Light-011.png) |
 
 ## Display
 
-Chart examples are nested under **Chart**; table examples are nested under **Table**.
+`Demos\Demo-Display` contains `Demo-Display-VCL.dproj` and `Demo-Display-FMX.dproj`.
+
+Chart, badge and table examples include their nested tabs. **Animated SVG** is separate from **SVG image**. FMX names its first two table examples **Table** and **Table more**.
 
 ### Accordion
-![Accordion](Screenshots/Basic-02-VCL-Tab02.png)
 
-### Badges
-![Badges](Screenshots/Basic-03-VCL-Tab01.png)
+| Example | VCL | FMX |
+| --- | --- | --- |
+| Overview | ![Display: Accordion, Overview, VCL, Light](Screenshots/Demo-Display-VCL-Light-001.png) | ![Display: Accordion, Overview, FMX, Light](Screenshots/Demo-Display-FMX-Light-001.png) |
 
-### Badge styles
-![Styles](Screenshots/Basic-03-VCL-Tab02.png)
+### Animated SVG
 
-### Special
-![Special](Screenshots/Basic-03-VCL-Tab03.png)
+| Example | VCL | FMX |
+| --- | --- | --- |
+| Overview | ![Display: Animated SVG, Overview, VCL, Light](Screenshots/Demo-Display-VCL-Light-002.png) | ![Display: Animated SVG, Overview, FMX, Light](Screenshots/Demo-Display-FMX-Light-002.png) |
 
-### Cards
-![Cards](Screenshots/Basic-01-VCL-Tab03.png)
+### Badge
+
+| Example | VCL | FMX |
+| --- | --- | --- |
+| Badges | ![Display: Badge, Badges, VCL, Light](Screenshots/Demo-Display-VCL-Light-003.png) | ![Display: Badge, Badges, FMX, Light](Screenshots/Demo-Display-FMX-Light-003.png) |
+| Styles | ![Display: Badge, Styles, VCL, Light](Screenshots/Demo-Display-VCL-Light-004.png) | ![Display: Badge, Styles, FMX, Light](Screenshots/Demo-Display-FMX-Light-004.png) |
+| Special | ![Display: Badge, Special, VCL, Light](Screenshots/Demo-Display-VCL-Light-005.png) | ![Display: Badge, Special, FMX, Light](Screenshots/Demo-Display-FMX-Light-005.png) |
+
+### Card
+
+| Example | VCL | FMX |
+| --- | --- | --- |
+| Overview | ![Display: Card, Overview, VCL, Light](Screenshots/Demo-Display-VCL-Light-006.png) | ![Display: Card, Overview, FMX, Light](Screenshots/Demo-Display-FMX-Light-006.png) |
+
+### Chart
+
+| Example | VCL | FMX |
+| --- | --- | --- |
+| Line | ![Display: Chart, Line, VCL, Light](Screenshots/Demo-Display-VCL-Light-007.png) | ![Display: Chart, Line, FMX, Light](Screenshots/Demo-Display-FMX-Light-007.png) |
+| Column | ![Display: Chart, Column, VCL, Light](Screenshots/Demo-Display-VCL-Light-008.png) | ![Display: Chart, Column, FMX, Light](Screenshots/Demo-Display-FMX-Light-008.png) |
+| Bar | ![Display: Chart, Bar, VCL, Light](Screenshots/Demo-Display-VCL-Light-009.png) | ![Display: Chart, Bar, FMX, Light](Screenshots/Demo-Display-FMX-Light-009.png) |
+| Pie | ![Display: Chart, Pie, VCL, Light](Screenshots/Demo-Display-VCL-Light-010.png) | ![Display: Chart, Pie, FMX, Light](Screenshots/Demo-Display-FMX-Light-010.png) |
+| Donut | ![Display: Chart, Donut, VCL, Light](Screenshots/Demo-Display-VCL-Light-011.png) | ![Display: Chart, Donut, FMX, Light](Screenshots/Demo-Display-FMX-Light-011.png) |
+| Radial | ![Display: Chart, Radial, VCL, Light](Screenshots/Demo-Display-VCL-Light-012.png) | ![Display: Chart, Radial, FMX, Light](Screenshots/Demo-Display-FMX-Light-012.png) |
+
+### Chat bubble
+
+| Example | VCL | FMX |
+| --- | --- | --- |
+| Overview | ![Display: Chat bubble, Overview, VCL, Light](Screenshots/Demo-Display-VCL-Light-013.png) | ![Display: Chat bubble, Overview, FMX, Light](Screenshots/Demo-Display-FMX-Light-013.png) |
 
 ### Countdown
-![Countdown](Screenshots/Basic-04-VCL-Tab01.png)
+
+| Example | VCL | FMX |
+| --- | --- | --- |
+| Overview | ![Display: Countdown, Overview, VCL, Light](Screenshots/Demo-Display-VCL-Light-014.png) | ![Display: Countdown, Overview, FMX, Light](Screenshots/Demo-Display-FMX-Light-014.png) |
+
+### Label
+
+| Example | VCL | FMX |
+| --- | --- | --- |
+| Overview | ![Display: Label, Overview, VCL, Light](Screenshots/Demo-Display-VCL-Light-015.png) | ![Display: Label, Overview, FMX, Light](Screenshots/Demo-Display-FMX-Light-015.png) |
 
 ### List
-![List](Screenshots/Basic-04-VCL-Tab02.png)
+
+| Example | VCL | FMX |
+| --- | --- | --- |
+| Overview | ![Display: List, Overview, VCL, Light](Screenshots/Demo-Display-VCL-Light-016.png) | ![Display: List, Overview, FMX, Light](Screenshots/Demo-Display-FMX-Light-016.png) |
 
 ### Stat
-![Stat](Screenshots/Basic-04-VCL-Tab03.png)
 
-### Chat
-![Chat](Screenshots/Basic-04-VCL-Tab04.png)
-
-### Tables
-![Tables](Screenshots/Basic-05-VCL-Tab02.png)
-
-### Table features
-![Table features](Screenshots/Basic-05-VCL-Tab03.png)
-
-### Table sizes
-![Table sizes](Screenshots/Basic-05-VCL-Tab04.png)
-
-### SVG
-![SVG](Screenshots/Basic-05-VCL-Tab06.png)
-
-The current **Animated SVG** tab has design-time animated clock and shuffling-block
-controls, separate from **SVG image**, with an **Animate SVG** checkbox to pause/resume and a **Restart**
-button. The new controls derive from the static SVG image controls and share
-their theme/variant and colour options. These still frames show the Light theme;
-the hands rotate and the blocks follow chained end events in the running demos.
-
-![VCL animated SVG clock and blocks (Light)](Screenshots/Basic-05-VCL-AnimatedSVG.png)
-![FMX animated SVG clock and blocks (Light)](Screenshots/Basic-05-FMX-AnimatedSVG.png)
-
-### SVG icons
-![SVG icons](Screenshots/Basic-03-VCL-Tab05.png)
+| Example | VCL | FMX |
+| --- | --- | --- |
+| Overview | ![Display: Stat, Overview, VCL, Light](Screenshots/Demo-Display-VCL-Light-017.png) | ![Display: Stat, Overview, FMX, Light](Screenshots/Demo-Display-FMX-Light-017.png) |
 
 ### Status
-![Status](Screenshots/Basic-05-VCL-Tab07.png)
 
-### Line
-![Line](Screenshots/Charts-01-VCL-Tab01.png)
+| Example | VCL | FMX |
+| --- | --- | --- |
+| Overview | ![Display: Status, Overview, VCL, Light](Screenshots/Demo-Display-VCL-Light-018.png) | ![Display: Status, Overview, FMX, Light](Screenshots/Demo-Display-FMX-Light-018.png) |
 
-### Column
-![Column](Screenshots/Charts-01-VCL-Tab02.png)
+### SVG image
 
-### Bar
-![Bar](Screenshots/Charts-01-VCL-Tab03.png)
+| Example | VCL | FMX |
+| --- | --- | --- |
+| Overview | ![Display: SVG image, Overview, VCL, Light](Screenshots/Demo-Display-VCL-Light-019.png) | ![Display: SVG image, Overview, FMX, Light](Screenshots/Demo-Display-FMX-Light-019.png) |
 
-### Pie
-![Pie](Screenshots/Charts-01-VCL-Tab04.png)
+### Table
 
-### Donut
-![Donut](Screenshots/Charts-01-VCL-Tab05.png)
-
-### Radial
-![Radial](Screenshots/Charts-01-VCL-Tab06.png)
+| Example | VCL | FMX |
+| --- | --- | --- |
+| Tables | ![Display: Table, Tables, VCL, Light](Screenshots/Demo-Display-VCL-Light-020.png) | ![Display: Table, Tables, FMX, Light](Screenshots/Demo-Display-FMX-Light-020.png) |
+| Table features | ![Display: Table, Table features, VCL, Light](Screenshots/Demo-Display-VCL-Light-021.png) | ![Display: Table, Table features, FMX, Light](Screenshots/Demo-Display-FMX-Light-021.png) |
+| Table sizes | ![Display: Table, Table sizes, VCL, Light](Screenshots/Demo-Display-VCL-Light-022.png) | ![Display: Table, Table sizes, FMX, Light](Screenshots/Demo-Display-FMX-Light-022.png) |
 
 ## Feedback
 
-The **Loading** tab is also available in Actions and combines loading indicators,
-loading buttons and animation buttons. Linear and radial progress now have separate tabs.
+`Demos\Demo-Feedback` contains `Demo-Feedback-VCL.dproj` and `Demo-Feedback-FMX.dproj`.
 
-### Alerts
-![Alerts](Screenshots/Basic-01-VCL-Tab11.png)
+The **Loading** tab combines loading buttons, animation buttons and standalone indicators.
+
+### Alert
+
+| Example | VCL | FMX |
+| --- | --- | --- |
+| Overview | ![Feedback: Alert, Overview, VCL, Light](Screenshots/Demo-Feedback-VCL-Light-001.png) | ![Feedback: Alert, Overview, FMX, Light](Screenshots/Demo-Feedback-FMX-Light-001.png) |
 
 ### Loading
-Loading buttons, animation buttons and the standalone `TDaisyLoading` indicator in every kind, size and variant.
 
-![Loading](Screenshots/Basic-02-VCL-Tab03.png)
+| Example | VCL | FMX |
+| --- | --- | --- |
+| Overview | ![Feedback: Loading, Overview, VCL, Light](Screenshots/Demo-Feedback-VCL-Light-002.png) | ![Feedback: Loading, Overview, FMX, Light](Screenshots/Demo-Feedback-FMX-Light-002.png) |
 
 ### Progress
-![Progress](Screenshots/Basic-04-VCL-Tab05.png)
+
+| Example | VCL | FMX |
+| --- | --- | --- |
+| Overview | ![Feedback: Progress, Overview, VCL, Light](Screenshots/Demo-Feedback-VCL-Light-003.png) | ![Feedback: Progress, Overview, FMX, Light](Screenshots/Demo-Feedback-FMX-Light-003.png) |
+
+### Radial progress
+
+| Example | VCL | FMX |
+| --- | --- | --- |
+| Overview | ![Feedback: Radial progress, Overview, VCL, Light](Screenshots/Demo-Feedback-VCL-Light-004.png) | ![Feedback: Radial progress, Overview, FMX, Light](Screenshots/Demo-Feedback-FMX-Light-004.png) |
 
 ### Toast
-![Toast](Screenshots/Basic-02-VCL-Tab01.png)
+
+| Example | VCL | FMX |
+| --- | --- | --- |
+| Overview | ![Feedback: Toast, Overview, VCL, Light](Screenshots/Demo-Feedback-VCL-Light-005.png) | ![Feedback: Toast, Overview, FMX, Light](Screenshots/Demo-Feedback-FMX-Light-005.png) |
+| Visible messages | ![Feedback: Toast, Visible messages, VCL, Light](Screenshots/Demo-Feedback-VCL-Light-007.png) | ![Feedback: Toast, Visible messages, FMX, Light](Screenshots/Demo-Feedback-FMX-Light-007.png) |
 
 ### ToolTip
 
-The standard `Hint` and `ShowHint` properties display themed bubbles. The tab
-demonstrates four placements, start/centre/end alignment, colour variants, an
-always-open hint, emoji, wrapped text, static and animated SVG, SVG-only content,
-and hints on inputs, toggles and icon menus.
-
-**VCL (Corporate):** colour emoji text and an animated SVG hint.
-
-![VCL tooltip with colour emoji](Screenshots/Edits-01-VCL-ToolTip-Emoji.png)
-![VCL tooltip with animated SVG](Screenshots/Edits-01-VCL-ToolTip-SVG.png)
-
-**FMX (Light):** the same ToolTip tab, with a themed SVG bubble drawn inside the form.
-
-![FMX tooltip with animated SVG](Screenshots/Edits-01-FMX-ToolTip-SVG.png)
-
-These are still frames: the spinner and pulse animate in the running demos.
-See the [tooltip manual](Manual.md#tooltips) for the supported SVG animation features.
+| Example | VCL | FMX |
+| --- | --- | --- |
+| Overview | ![Feedback: ToolTip, Overview, VCL, Light](Screenshots/Demo-Feedback-VCL-Light-006.png) | ![Feedback: ToolTip, Overview, FMX, Light](Screenshots/Demo-Feedback-FMX-Light-006.png) |
+| Animated SVG hint | ![Feedback: ToolTip, Animated SVG hint, VCL, Light](Screenshots/Demo-Feedback-VCL-Light-008.png) | ![Feedback: ToolTip, Animated SVG hint, FMX, Light](Screenshots/Demo-Feedback-FMX-Light-008.png) |
+| Colour emoji hint | ![Feedback: ToolTip, Colour emoji hint, VCL, Light](Screenshots/Demo-Feedback-VCL-Light-009.png) | ![Feedback: ToolTip, Colour emoji hint, FMX, Light](Screenshots/Demo-Feedback-FMX-Light-009.png) |
 
 ## Input
 
-Calendar and Date picker now have separate tabs. The Select captures show earlier
-example sets; the current Select tab reuses the Basic-05 examples.
-
-### FieldSet
-![FieldSet](Screenshots/Basic-01-VCL-Tab02.png)
-
-### Rating
-![Rating](Screenshots/Basic-02-VCL-Tab05.png)
-
-### Range
-![Range](Screenshots/Basic-02-VCL-Tab06.png)
-
-### Select
-![Select](Screenshots/Basic-05-VCL-Tab01.png)
-
-### Select (additional historical examples)
-![Select](Screenshots/Edits-01-VCL-Tab05.png)
-
-### Text input
-![Text input](Screenshots/Edits-01-VCL-Tab02.png)
-
-### Text area
-![Text area](Screenshots/Edits-01-VCL-Tab06.png)
+`Demos\Demo-Input` contains `Demo-Input-VCL.dproj` and `Demo-Input-FMX.dproj`.
 
 ### Calendar
-![Calendar](Screenshots/Edits-01-VCL-Tab03.png)
 
-### Toggle
-![Toggle](Screenshots/Edits-01-VCL-Tab04.png)
+| Example | VCL | FMX |
+| --- | --- | --- |
+| Overview | ![Input: Calendar, Overview, VCL, Light](Screenshots/Demo-Input-VCL-Light-001.png) | ![Input: Calendar, Overview, FMX, Light](Screenshots/Demo-Input-FMX-Light-001.png) |
+
+### Check box
+
+| Example | VCL | FMX |
+| --- | --- | --- |
+| Overview | ![Input: Check box, Overview, VCL, Light](Screenshots/Demo-Input-VCL-Light-002.png) | ![Input: Check box, Overview, FMX, Light](Screenshots/Demo-Input-FMX-Light-002.png) |
+
+### Date picker
+
+| Example | VCL | FMX |
+| --- | --- | --- |
+| Overview | ![Input: Date picker, Overview, VCL, Light](Screenshots/Demo-Input-VCL-Light-003.png) | ![Input: Date picker, Overview, FMX, Light](Screenshots/Demo-Input-FMX-Light-003.png) |
+
+### Field set
+
+| Example | VCL | FMX |
+| --- | --- | --- |
+| Overview | ![Input: Field set, Overview, VCL, Light](Screenshots/Demo-Input-VCL-Light-004.png) | ![Input: Field set, Overview, FMX, Light](Screenshots/Demo-Input-FMX-Light-004.png) |
 
 ### Radio
-`TDaisyRadio` in groups, sizes, variants and disabled states.
 
-![Radio](Screenshots/Edits-01-VCL-Tab08.png)
+| Example | VCL | FMX |
+| --- | --- | --- |
+| Overview | ![Input: Radio, Overview, VCL, Light](Screenshots/Demo-Input-VCL-Light-005.png) | ![Input: Radio, Overview, FMX, Light](Screenshots/Demo-Input-FMX-Light-005.png) |
+
+### Range
+
+| Example | VCL | FMX |
+| --- | --- | --- |
+| Overview | ![Input: Range, Overview, VCL, Light](Screenshots/Demo-Input-VCL-Light-006.png) | ![Input: Range, Overview, FMX, Light](Screenshots/Demo-Input-FMX-Light-006.png) |
+
+### Rating
+
+| Example | VCL | FMX |
+| --- | --- | --- |
+| Overview | ![Input: Rating, Overview, VCL, Light](Screenshots/Demo-Input-VCL-Light-007.png) | ![Input: Rating, Overview, FMX, Light](Screenshots/Demo-Input-FMX-Light-007.png) |
+
+### Select
+
+| Example | VCL | FMX |
+| --- | --- | --- |
+| Overview | ![Input: Select, Overview, VCL, Light](Screenshots/Demo-Input-VCL-Light-008.png) | ![Input: Select, Overview, FMX, Light](Screenshots/Demo-Input-FMX-Light-008.png) |
+
+### Text area
+
+| Example | VCL | FMX |
+| --- | --- | --- |
+| Overview | ![Input: Text area, Overview, VCL, Light](Screenshots/Demo-Input-VCL-Light-009.png) | ![Input: Text area, Overview, FMX, Light](Screenshots/Demo-Input-FMX-Light-009.png) |
+
+### Text input
+
+| Example | VCL | FMX |
+| --- | --- | --- |
+| Overview | ![Input: Text input, Overview, VCL, Light](Screenshots/Demo-Input-VCL-Light-010.png) | ![Input: Text input, Overview, FMX, Light](Screenshots/Demo-Input-FMX-Light-010.png) |
+
+### Toggle
+
+| Example | VCL | FMX |
+| --- | --- | --- |
+| Overview | ![Input: Toggle, Overview, VCL, Light](Screenshots/Demo-Input-VCL-Light-011.png) | ![Input: Toggle, Overview, FMX, Light](Screenshots/Demo-Input-FMX-Light-011.png) |
 
 ## Navigation
 
-The combined navigation capture is now split into **Breadcrumbs**, **Link**,
-**Pagination** and **Steps** tabs. **Main menu**, **Popup menu**, **Page control**
-and **Tab sheet** have dedicated tabs too.
+`Demos\Demo-Navigation` contains `Demo-Navigation-VCL.dproj` and `Demo-Navigation-FMX.dproj`.
 
-### Navigation
-Breadcrumbs, links, pagination and steps.
+Page control includes all four tab styles and their sample pages. The hidden Tab sheet example is intentionally not shown. FMX calls the second Menu example **Menu more**.
 
-![Navigation](Screenshots/Basic-01-VCL-Tab06.png)
+### Breadcrumbs
+
+| Example | VCL | FMX |
+| --- | --- | --- |
+| Overview | ![Navigation: Breadcrumbs, Overview, VCL, Light](Screenshots/Demo-Navigation-VCL-Light-001.png) | ![Navigation: Breadcrumbs, Overview, FMX, Light](Screenshots/Demo-Navigation-FMX-Light-001.png) |
 
 ### Dock
-Docks at the bottom, left and right, with evenly spaced and normally spaced items.
 
-![Dock](Screenshots/Basic-01-VCL-Tab10.png)
+| Example | VCL | FMX |
+| --- | --- | --- |
+| Overview | ![Navigation: Dock, Overview, VCL, Light](Screenshots/Demo-Navigation-VCL-Light-002.png) | ![Navigation: Dock, Overview, FMX, Light](Screenshots/Demo-Navigation-FMX-Light-002.png) |
 
 ### Drawer
 
-Start/end overlays, an expandable icon rail and a width-pinned sidebar, placed at
-design time. Drawers are registered on the **Navigation** palette page.
+| Example | VCL | FMX |
+| --- | --- | --- |
+| Overview | ![Navigation: Drawer, Overview, VCL, Light](Screenshots/Demo-Navigation-VCL-Light-003.png) | ![Navigation: Drawer, Overview, FMX, Light](Screenshots/Demo-Navigation-FMX-Light-003.png) |
 
-**VCL (Light):** the start overlay is open, the icon rail is expanded and the
-pinned drawer remains beside its page.
+### Link
 
-![VCL drawer overlays, expanded rail and pinned sidebar](Screenshots/Basic-04-VCL-Drawer.png)
+| Example | VCL | FMX |
+| --- | --- | --- |
+| Overview | ![Navigation: Link, Overview, VCL, Light](Screenshots/Demo-Navigation-VCL-Light-004.png) | ![Navigation: Link, Overview, FMX, Light](Screenshots/Demo-Navigation-FMX-Light-004.png) |
 
-**FMX (Light):** the matching Drawer tab. Its parent panels have `ClipChildren`
-enabled so sliding content stays inside its panel.
+### Main menu
 
-![FMX drawer overlays, expanded rail and pinned sidebar](Screenshots/Basic-04-FMX-Drawer.png)
-
-The VCL animation now composites the page and child windows with an alpha
-overlay, avoiding intermediate background erases. Still images show the layout;
-try opening, closing and reversing the drawers in Demo-Navigation to see the animation.
+| Example | VCL | FMX |
+| --- | --- | --- |
+| Overview | ![Navigation: Main menu, Overview, VCL, Light](Screenshots/Demo-Navigation-VCL-Light-005.png) | ![Navigation: Main menu, Overview, FMX, Light](Screenshots/Demo-Navigation-FMX-Light-005.png) |
 
 ### Menu
-![Menu](Screenshots/Edits-01-VCL-Tab01.png)
 
-### Menu badges
-![Menu badges](Screenshots/Edits-01-VCL-Tab07.png)
+| Example | VCL | FMX |
+| --- | --- | --- |
+| Menu | ![Navigation: Menu, Menu, VCL, Light](Screenshots/Demo-Navigation-VCL-Light-006.png) | ![Navigation: Menu, Menu, FMX, Light](Screenshots/Demo-Navigation-FMX-Light-006.png) |
+| Menu badges | ![Navigation: Menu, Menu badges, VCL, Light](Screenshots/Demo-Navigation-VCL-Light-007.png) | ![Navigation: Menu, Menu badges, FMX, Light](Screenshots/Demo-Navigation-FMX-Light-007.png) |
+
+### Page control
+
+| Example | VCL | FMX |
+| --- | --- | --- |
+| Plain / Overview | ![Navigation: Page control, Plain / Overview, VCL, Light](Screenshots/Demo-Navigation-VCL-Light-008.png) | ![Navigation: Page control, Plain / Overview, FMX, Light](Screenshots/Demo-Navigation-FMX-Light-008.png) |
+| Plain / Details | ![Navigation: Page control, Plain / Details, VCL, Light](Screenshots/Demo-Navigation-VCL-Light-009.png) | ![Navigation: Page control, Plain / Details, FMX, Light](Screenshots/Demo-Navigation-FMX-Light-009.png) |
+| Plain / Settings | ![Navigation: Page control, Plain / Settings, VCL, Light](Screenshots/Demo-Navigation-VCL-Light-010.png) | ![Navigation: Page control, Plain / Settings, FMX, Light](Screenshots/Demo-Navigation-FMX-Light-010.png) |
+| Box / Overview | ![Navigation: Page control, Box / Overview, VCL, Light](Screenshots/Demo-Navigation-VCL-Light-011.png) | ![Navigation: Page control, Box / Overview, FMX, Light](Screenshots/Demo-Navigation-FMX-Light-011.png) |
+| Box / Details | ![Navigation: Page control, Box / Details, VCL, Light](Screenshots/Demo-Navigation-VCL-Light-012.png) | ![Navigation: Page control, Box / Details, FMX, Light](Screenshots/Demo-Navigation-FMX-Light-012.png) |
+| Box / Settings | ![Navigation: Page control, Box / Settings, VCL, Light](Screenshots/Demo-Navigation-VCL-Light-013.png) | ![Navigation: Page control, Box / Settings, FMX, Light](Screenshots/Demo-Navigation-FMX-Light-013.png) |
+| Border / Overview | ![Navigation: Page control, Border / Overview, VCL, Light](Screenshots/Demo-Navigation-VCL-Light-014.png) | ![Navigation: Page control, Border / Overview, FMX, Light](Screenshots/Demo-Navigation-FMX-Light-014.png) |
+| Border / Details | ![Navigation: Page control, Border / Details, VCL, Light](Screenshots/Demo-Navigation-VCL-Light-015.png) | ![Navigation: Page control, Border / Details, FMX, Light](Screenshots/Demo-Navigation-FMX-Light-015.png) |
+| Border / Settings | ![Navigation: Page control, Border / Settings, VCL, Light](Screenshots/Demo-Navigation-VCL-Light-016.png) | ![Navigation: Page control, Border / Settings, FMX, Light](Screenshots/Demo-Navigation-FMX-Light-016.png) |
+| Lift / Overview | ![Navigation: Page control, Lift / Overview, VCL, Light](Screenshots/Demo-Navigation-VCL-Light-017.png) | ![Navigation: Page control, Lift / Overview, FMX, Light](Screenshots/Demo-Navigation-FMX-Light-017.png) |
+| Lift / Details | ![Navigation: Page control, Lift / Details, VCL, Light](Screenshots/Demo-Navigation-VCL-Light-018.png) | ![Navigation: Page control, Lift / Details, FMX, Light](Screenshots/Demo-Navigation-FMX-Light-018.png) |
+| Lift / Settings | ![Navigation: Page control, Lift / Settings, VCL, Light](Screenshots/Demo-Navigation-VCL-Light-019.png) | ![Navigation: Page control, Lift / Settings, FMX, Light](Screenshots/Demo-Navigation-FMX-Light-019.png) |
+
+### Pagination
+
+| Example | VCL | FMX |
+| --- | --- | --- |
+| Overview | ![Navigation: Pagination, Overview, VCL, Light](Screenshots/Demo-Navigation-VCL-Light-020.png) | ![Navigation: Pagination, Overview, FMX, Light](Screenshots/Demo-Navigation-FMX-Light-020.png) |
+
+### Popup menu
+
+| Example | VCL | FMX |
+| --- | --- | --- |
+| Overview | ![Navigation: Popup menu, Overview, VCL, Light](Screenshots/Demo-Navigation-VCL-Light-021.png) | ![Navigation: Popup menu, Overview, FMX, Light](Screenshots/Demo-Navigation-FMX-Light-021.png) |
+
+### Steps
+
+| Example | VCL | FMX |
+| --- | --- | --- |
+| Overview | ![Navigation: Steps, Overview, VCL, Light](Screenshots/Demo-Navigation-VCL-Light-022.png) | ![Navigation: Steps, Overview, FMX, Light](Screenshots/Demo-Navigation-FMX-Light-022.png) |
+
+### Tab sheet
+
+| Example | VCL | FMX |
+| --- | --- | --- |
+| Plain | ![Navigation: Tab sheet, Plain, VCL, Light](Screenshots/Demo-Navigation-VCL-Light-023.png) | ![Navigation: Tab sheet, Plain, FMX, Light](Screenshots/Demo-Navigation-FMX-Light-023.png) |
+| Custom color | ![Navigation: Tab sheet, Custom color, VCL, Light](Screenshots/Demo-Navigation-VCL-Light-024.png) | ![Navigation: Tab sheet, Custom color, FMX, Light](Screenshots/Demo-Navigation-FMX-Light-024.png) |
+| Disabled content | ![Navigation: Tab sheet, Disabled content, VCL, Light](Screenshots/Demo-Navigation-VCL-Light-025.png) | ![Navigation: Tab sheet, Disabled content, FMX, Light](Screenshots/Demo-Navigation-FMX-Light-025.png) |
+
+### Drawer open
+
+| Example | VCL | FMX |
+| --- | --- | --- |
+| Start drawer and expanded rail | ![Navigation: Drawer open, Start drawer and expanded rail, VCL, Light](Screenshots/Demo-Navigation-VCL-Light-026.png) | ![Navigation: Drawer open, Start drawer and expanded rail, FMX, Light](Screenshots/Demo-Navigation-FMX-Light-026.png) |
 
 ## Layout
 
-The old Utilities capture includes panels (now **Layout / Panel**) and themed
-labels (now **Display / Label**). Form styler and Title bar panel have their own
-Layout tabs; the latter is an in-tab preview, separate from the form title bar.
+`Demos\Demo-Layout` contains `Demo-Layout-VCL.dproj` and `Demo-Layout-FMX.dproj`.
+
+Title bar panel shows the in-tab preview; the header switch controls the actual form title bar.
+
+### Form styler
+
+| Example | VCL | FMX |
+| --- | --- | --- |
+| Overview | ![Layout: Form styler, Overview, VCL, Light](Screenshots/Demo-Layout-VCL-Light-001.png) | ![Layout: Form styler, Overview, FMX, Light](Screenshots/Demo-Layout-FMX-Light-001.png) |
 
 ### Indicator
-![Indicator](Screenshots/Basic-01-VCL-Tab05.png)
+
+| Example | VCL | FMX |
+| --- | --- | --- |
+| Overview | ![Layout: Indicator, Overview, VCL, Light](Screenshots/Demo-Layout-VCL-Light-002.png) | ![Layout: Indicator, Overview, FMX, Light](Screenshots/Demo-Layout-FMX-Light-002.png) |
+
+### Panel
+
+| Example | VCL | FMX |
+| --- | --- | --- |
+| Overview | ![Layout: Panel, Overview, VCL, Light](Screenshots/Demo-Layout-VCL-Light-003.png) | ![Layout: Panel, Overview, FMX, Light](Screenshots/Demo-Layout-FMX-Light-003.png) |
 
 ### Stack
-![Stack](Screenshots/Basic-01-VCL-Tab08.png)
 
-### Utilities
-![Utilities](Screenshots/Basic-05-VCL-Tab05.png)
+| Example | VCL | FMX |
+| --- | --- | --- |
+| Overview | ![Layout: Stack, Overview, VCL, Light](Screenshots/Demo-Layout-VCL-Light-004.png) | ![Layout: Stack, Overview, FMX, Light](Screenshots/Demo-Layout-FMX-Light-004.png) |
 
-## Dark Theme
+### Title bar panel
 
-Historical **Dim** captures, labelled with the current demo category.
+| Example | VCL | FMX |
+| --- | --- | --- |
+| Overview | ![Layout: Title bar panel, Overview, VCL, Light](Screenshots/Demo-Layout-VCL-Light-005.png) | ![Layout: Title bar panel, Overview, FMX, Light](Screenshots/Demo-Layout-FMX-Light-005.png) |
 
-### Actions - Styles
-![Styles (Dim)](Screenshots/Basic-01-VCL-Dark-Tab01.png)
+## Dark theme
 
-### Display - Cards
-![Cards (Dim)](Screenshots/Basic-01-VCL-Dark-Tab03.png)
+The header controller is switched to **Dark**, with the Theme selector synchronized.
 
-### Navigation - Navigation
-![Navigation (Dim)](Screenshots/Basic-01-VCL-Dark-Tab06.png)
+### Actions
 
-### Navigation - Dock
-![Dock (Dim)](Screenshots/Basic-01-VCL-Dark-Tab10.png)
+| Example | VCL | FMX |
+| --- | --- | --- |
+| Overview | ![Actions: Button, Overview, VCL, Dark](Screenshots/Demo-Actions-VCL-Dark-012.png) | ![Actions: Button, Overview, FMX, Dark](Screenshots/Demo-Actions-FMX-Dark-012.png) |
 
-### Feedback - Toast
-![Toast (Dim)](Screenshots/Basic-02-VCL-Dark-Tab01.png)
+### Display
 
-### Display - Accordion
-![Accordion (Dim)](Screenshots/Basic-02-VCL-Dark-Tab02.png)
+| Example | VCL | FMX |
+| --- | --- | --- |
+| Overview | ![Display: Accordion, Overview, VCL, Dark](Screenshots/Demo-Display-VCL-Dark-023.png) | ![Display: Accordion, Overview, FMX, Dark](Screenshots/Demo-Display-FMX-Dark-023.png) |
 
-### Feedback - Loading
-![Loading (Dim)](Screenshots/Basic-02-VCL-Dark-Tab03.png)
+### Feedback
 
-### Actions - FAB
-![FAB (Dim)](Screenshots/Basic-02-VCL-Dark-Tab08.png)
+| Example | VCL | FMX |
+| --- | --- | --- |
+| Overview | ![Feedback: Alert, Overview, VCL, Dark](Screenshots/Demo-Feedback-VCL-Dark-010.png) | ![Feedback: Alert, Overview, FMX, Dark](Screenshots/Demo-Feedback-FMX-Dark-010.png) |
 
-### Display - Badges
-![Badges (Dim)](Screenshots/Basic-03-VCL-Dark-Tab01.png)
+### Input
 
-### Actions - Badge buttons
-![Badge buttons (Dim)](Screenshots/Basic-03-VCL-Dark-Tab04.png)
+| Example | VCL | FMX |
+| --- | --- | --- |
+| Overview | ![Input: Calendar, Overview, VCL, Dark](Screenshots/Demo-Input-VCL-Dark-012.png) | ![Input: Calendar, Overview, FMX, Dark](Screenshots/Demo-Input-FMX-Dark-012.png) |
 
-### Display - Countdown
-![Countdown (Dim)](Screenshots/Basic-04-VCL-Dark-Tab01.png)
+### Navigation
 
-### Display - Stat
-![Stat (Dim)](Screenshots/Basic-04-VCL-Dark-Tab03.png)
+| Example | VCL | FMX |
+| --- | --- | --- |
+| Overview | ![Navigation: Breadcrumbs, Overview, VCL, Dark](Screenshots/Demo-Navigation-VCL-Dark-027.png) | ![Navigation: Breadcrumbs, Overview, FMX, Dark](Screenshots/Demo-Navigation-FMX-Dark-027.png) |
 
-### Layout / Panel and Display / Label - Utilities
-![Utilities (Dim)](Screenshots/Basic-05-VCL-Dark-Tab05.png)
+### Layout
 
-### Display - Status
-![Status (Dim)](Screenshots/Basic-05-VCL-Dark-Tab07.png)
+| Example | VCL | FMX |
+| --- | --- | --- |
+| Overview | ![Layout: Form styler, Overview, VCL, Dark](Screenshots/Demo-Layout-VCL-Dark-006.png) | ![Layout: Form styler, Overview, FMX, Dark](Screenshots/Demo-Layout-FMX-Dark-006.png) |
 
-### Navigation - Menu
-![Menu (Dim)](Screenshots/Edits-01-VCL-Dark-Tab01.png)
+## Right-to-left
 
-### Input - Calendar
-![Calendar (Dim)](Screenshots/Edits-01-VCL-Dark-Tab03.png)
+The **Right to Left** switch is enabled using **Light**. Layout and text direction mirror together.
 
-### Input - Radio
-![Radio (Dim)](Screenshots/Edits-01-VCL-Dark-Tab08.png)
+### Actions
 
-### Feedback - ToolTip
+| Example | VCL | FMX |
+| --- | --- | --- |
+| Overview | ![Actions: Button, Overview, VCL, RTL](Screenshots/Demo-Actions-VCL-RTL-013.png) | ![Actions: Button, Overview, FMX, RTL](Screenshots/Demo-Actions-FMX-RTL-013.png) |
 
-The bubble and `currentColor` SVG follow the Dim theme and `HintVariant`.
+### Display
 
-![VCL tooltip with animated SVG in Dim](Screenshots/Edits-01-VCL-ToolTip-Dim.png)
-![FMX tooltip with animated SVG in Dim](Screenshots/Edits-01-FMX-ToolTip-Dim.png)
+| Example | VCL | FMX |
+| --- | --- | --- |
+| Overview | ![Display: Accordion, Overview, VCL, RTL](Screenshots/Demo-Display-VCL-RTL-024.png) | ![Display: Accordion, Overview, FMX, RTL](Screenshots/Demo-Display-FMX-RTL-024.png) |
 
-## Right-to-left (FMX)
+### Feedback
 
-Historical RTL captures. Use **Right to Left** in each current demo to try it.
+| Example | VCL | FMX |
+| --- | --- | --- |
+| Overview | ![Feedback: Alert, Overview, VCL, RTL](Screenshots/Demo-Feedback-VCL-RTL-011.png) | ![Feedback: Alert, Overview, FMX, RTL](Screenshots/Demo-Feedback-FMX-RTL-011.png) |
 
-### Display - Table
-![Table (RTL)](Screenshots/Basic-05-FMX-RTL-Table.png)
+### Input
 
-### Input - Select
-![Select (RTL)](Screenshots/Basic-05-FMX-RTL-Select.png)
+| Example | VCL | FMX |
+| --- | --- | --- |
+| Overview | ![Input: Calendar, Overview, VCL, RTL](Screenshots/Demo-Input-VCL-RTL-013.png) | ![Input: Calendar, Overview, FMX, RTL](Screenshots/Demo-Input-FMX-RTL-013.png) |
 
-### Navigation - Navigation
-![Navigation (RTL)](Screenshots/Basic-01-FMX-RTL-Navigation.png)
+### Navigation
 
-### Navigation - Dock
-In right-to-left mode the dock items run right to left, and the left and right docks swap sides.
+| Example | VCL | FMX |
+| --- | --- | --- |
+| Overview | ![Navigation: Breadcrumbs, Overview, VCL, RTL](Screenshots/Demo-Navigation-VCL-RTL-028.png) | ![Navigation: Breadcrumbs, Overview, FMX, RTL](Screenshots/Demo-Navigation-FMX-RTL-028.png) |
 
-![Dock (RTL)](Screenshots/Basic-01-FMX-RTL-Dock.png)
+### Layout
+
+| Example | VCL | FMX |
+| --- | --- | --- |
+| Overview | ![Layout: Form styler, Overview, VCL, RTL](Screenshots/Demo-Layout-VCL-RTL-007.png) | ![Layout: Form styler, Overview, FMX, RTL](Screenshots/Demo-Layout-FMX-RTL-007.png) |
