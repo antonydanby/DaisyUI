@@ -1,8 +1,9 @@
 # Screenshots
 
 Fresh Windows captures of the six current palette-organized **VCL** demo
-applications, taken on **1 December 2026**. Every image below comes from the
-current persisted demo form, including its Theme selector, title-bar switch,
+applications, taken on **1 December 2026**. These are captures of running
+executables, not designer previews. Every image uses the current persisted
+demo form, including its Theme selector, title-bar switch,
 Light / Dark switch and Right to Left switch. No legacy Basic, Edits or Charts
 demo captures are used.
 

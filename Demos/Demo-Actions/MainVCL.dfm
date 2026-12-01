@@ -16,6 +16,7 @@
     Align = alTop
     BevelOuter = bvNone
     ParentBackground = True
+    ParentColor = True
     object selTheme: TDaisySelect
       Left = 24
       Top = 16
