@@ -179,6 +179,7 @@
         <DCCReference Include="Source\VCL\Daisy.VCL.Panel.pas"/>
         <DCCReference Include="Source\VCL\Daisy.VCL.Labels.pas"/>
         <DCCReference Include="Source\VCL\Daisy.VCL.SVGImage.pas"/>
+        <DCCReference Include="Source\VCL\Daisy.VCL.AnimatedSVG.pas"/>
         <DCCReference Include="Source\VCL\Daisy.VCL.Status.pas"/>
         <DCCReference Include="Source\VCL\Daisy.VCL.Table.pas"/>
         <DCCReference Include="Source\VCL\Daisy.VCL.Select.pas"/>

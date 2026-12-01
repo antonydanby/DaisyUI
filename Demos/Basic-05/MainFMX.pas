@@ -8,7 +8,7 @@ uses
   FMX.Controls.Presentation, Daisy.Theme, Daisy.Widgets, Daisy.Tables, Daisy.FMX.Control,
   Daisy.FMX.Panel, Daisy.FMX.Labels, Daisy.FMX.SVGImage, Daisy.FMX.Status, Daisy.FMX.Select,
   Daisy.FMX.Table, Daisy.FMX.FormStyler, Daisy.FMX.CheckBox, Daisy.FMX.PageControl,
-  Daisy.FMX.ThemeController;
+  Daisy.FMX.ThemeController, Daisy.FMX.AnimatedSVG, Daisy.FMX.Button;
 
 type
   TForm19 = class(TForm)
@@ -46,6 +46,13 @@ type
     svgCheck: TDaisyFmxSVGImage;
     svgSettings: TDaisyFmxSVGImage;
     svgColor: TDaisyFmxSVGImage;
+    svgClock: TDaisyFmxAnimatedSVG;
+    svgBlocks: TDaisyFmxAnimatedSVG;
+    lblAnimatedSVG: TDaisyFmxLabel;
+    lblClock: TDaisyFmxLabel;
+    lblBlocks: TDaisyFmxLabel;
+    chkSVGActive: TDaisyFmxCheckBox;
+    btnSVGRestart: TDaisyFmxButton;
     stSizeXs: TDaisyFmxStatus;
     stSizeSm: TDaisyFmxStatus;
     stSizeMd: TDaisyFmxStatus;
@@ -104,6 +111,8 @@ type
     tbRtl: TDaisyFmxTable;
     DaisyFmxSVGImage1: TDaisyFmxSVGImage;
     chkRTL: TDaisyFmxCheckBox;
+    procedure SVGActiveChange(Sender: TObject);
+    procedure SVGRestartClick(Sender: TObject);
     procedure RTLChange(Sender: TObject);
     procedure ThemeSelectChange(Sender: TObject);
     procedure ThemeControllerChange(Sender: TObject);
@@ -118,6 +127,18 @@ var
 implementation
 
 {$R *.fmx}
+
+procedure TForm19.SVGActiveChange(Sender: TObject);
+begin
+  svgClock.Active := chkSVGActive.Checked;
+  svgBlocks.Active := chkSVGActive.Checked;
+end;
+
+procedure TForm19.SVGRestartClick(Sender: TObject);
+begin
+  svgClock.Restart;
+  svgBlocks.Restart;
+end;
 
 procedure TForm19.RTLChange(Sender: TObject);
 const

@@ -178,6 +178,7 @@
         <DCCReference Include="Source\FMX\Daisy.FMX.Panel.pas"/>
         <DCCReference Include="Source\FMX\Daisy.FMX.Labels.pas"/>
         <DCCReference Include="Source\FMX\Daisy.FMX.SVGImage.pas"/>
+        <DCCReference Include="Source\FMX\Daisy.FMX.AnimatedSVG.pas"/>
         <DCCReference Include="Source\FMX\Daisy.FMX.Status.pas"/>
         <DCCReference Include="Source\FMX\Daisy.FMX.Table.pas"/>
         <DCCReference Include="Source\FMX\Daisy.FMX.Select.pas"/>

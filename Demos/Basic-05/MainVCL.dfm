@@ -1281,6 +1281,94 @@ object Form18: TForm18
       Height = 608
       TabOrder = 1
       Caption = 'SVG'
+      object lblAnimatedSVG: TDaisyLabel
+        Left = 24
+        Top = 160
+        Width = 800
+        Height = 32
+        Caption = 'Animated SVG - clock and chained blocks'
+        SizeKind = dzLG
+      end
+      object svgClock: TDaisyAnimatedSVG
+        Left = 24
+        Top = 216
+        Width = 96
+        Height = 96
+        Variant = dvPrimary
+        TabOrder = 5
+        SVG.Strings = (
+          '<svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 24 24">'
+          '<title>clock</title>'
+          '<path fill="currentColor" d="M12,1A11,11,0,1,0,23,12,11,11,0,0,0,12,1Zm0,20a9,9,0,1,1,9-9A9,9,0,0,1,12,21Z"/>'
+          '<rect width="2" height="7" x="11" y="6" fill="currentColor" rx="1">'
+          '<animateTransform attributeName="transform" dur="9s" repeatCount="indefinite" type="rotate" values="0 12 12;360 12 12"/>'
+          '</rect>'
+          '<rect width="2" height="9" x="11" y="11" fill="currentColor" rx="1">'
+          '<animateTransform attributeName="transform" dur="0.75s" repeatCount="indefinite" type="rotate" values="0 12 12;360 12 12"/>'
+          '</rect></svg>')
+      end
+      object lblClock: TDaisyLabel
+        Left = 24
+        Top = 324
+        Width = 224
+        Height = 24
+        Caption = 'Clock (9 s / 0.75 s)'
+      end
+      object svgBlocks: TDaisyAnimatedSVG
+        Left = 280
+        Top = 216
+        Width = 96
+        Height = 96
+        Variant = dvSuccess
+        TabOrder = 6
+        SVG.Strings = (
+          '<svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 24 24">'
+          '<title>blocks-shuffle-3</title>'
+          '<rect width="10" height="10" x="1" y="1" fill="currentColor" rx="1">'
+          '<animate id="SVG7WybndBt" fill="freeze" attributeName="x" begin="0;SVGo3aOUHlJ.end" dur="0.2s" values="1;13"/>'
+          '<animate id="SVGVoKldbWM" fill="freeze" attributeName="y" begin="SVGFpk9ncYc.end" dur="0.2s" values="1;13"/>'
+          '<animate id="SVGKsXgPbui" fill="freeze" attributeName="x" begin="SVGaI8owdNK.end" dur="0.2s" values="13;1"/>'
+          '<animate id="SVG7JzAfdGT" fill="freeze" attributeName="y" begin="SVG28A4To9L.end" dur="0.2s" values="13;1"/>'
+          '</rect>'
+          '<rect width="10" height="10" x="1" y="13" fill="currentColor" rx="1">'
+          '<animate id="SVGUiS2jeZq" fill="freeze" attributeName="y" begin="SVG7WybndBt.end" dur="0.2s" values="13;1"/>'
+          '<animate id="SVGU0vu2GEM" fill="freeze" attributeName="x" begin="SVGVoKldbWM.end" dur="0.2s" values="1;13"/>'
+          '<animate id="SVGOIboFeLf" fill="freeze" attributeName="y" begin="SVGKsXgPbui.end" dur="0.2s" values="1;13"/>'
+          '<animate id="SVG14lAaeuv" fill="freeze" attributeName="x" begin="SVG7JzAfdGT.end" dur="0.2s" values="13;1"/>'
+          '</rect>'
+          '<rect width="10" height="10" x="13" y="13" fill="currentColor" rx="1">'
+          '<animate id="SVGFpk9ncYc" fill="freeze" attributeName="x" begin="SVGUiS2jeZq.end" dur="0.2s" values="13;1"/>'
+          '<animate id="SVGaI8owdNK" fill="freeze" attributeName="y" begin="SVGU0vu2GEM.end" dur="0.2s" values="13;1"/>'
+          '<animate id="SVG28A4To9L" fill="freeze" attributeName="x" begin="SVGOIboFeLf.end" dur="0.2s" values="1;13"/>'
+          '<animate id="SVGo3aOUHlJ" fill="freeze" attributeName="y" begin="SVG14lAaeuv.end" dur="0.2s" values="1;13"/>'
+          '</rect></svg>')
+      end
+      object lblBlocks: TDaisyLabel
+        Left = 280
+        Top = 324
+        Width = 320
+        Height = 24
+        Caption = 'Blocks (chained .end events)'
+      end
+      object chkSVGActive: TDaisyCheckBox
+        Left = 24
+        Top = 376
+        Width = 190
+        Height = 40
+        TabOrder = 7
+        Checked = True
+        Caption = 'Animate SVG'
+        OnChange = SVGActiveChange
+      end
+      object btnSVGRestart: TDaisyButton
+        Left = 240
+        Top = 376
+        Width = 120
+        Height = 40
+        TabOrder = 8
+        Caption = 'Restart'
+        OnClick = SVGRestartClick
+      end
       object svgHeart: TDaisySVGImage
         Left = 24
         Top = 16

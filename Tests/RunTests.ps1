@@ -1,6 +1,6 @@
 param(
   [string]$Compiler = 'C:\Program Files (x86)\Embarcadero\Studio\37.0\bin\dcc32.exe',
-  [ValidateSet('ImeTest', 'DrawerTest')]
+  [ValidateSet('ImeTest', 'DrawerTest', 'AnimatedSVGTest', 'TableColumnTest')]
   [string]$Test = 'ImeTest'
 )
 

@@ -7,7 +7,7 @@ uses
   Vcl.Controls, Vcl.ActnList, Vcl.Forms, Vcl.Dialogs, Vcl.StdCtrls, Daisy.Theme, Daisy.Widgets, Daisy.VCL.Control,
   Daisy.VCL.Panel, Daisy.VCL.Labels, Daisy.VCL.SVGImage, Daisy.VCL.Status, Daisy.VCL.Select,
   Daisy.VCL.Table, Daisy.VCL.FormStyler, Daisy.VCL.PageControl, Daisy.VCL.CheckBox,
-  Daisy.VCL.ThemeController, System.Actions;
+  Daisy.VCL.ThemeController, Daisy.VCL.AnimatedSVG, Daisy.VCL.Button, System.Actions;
 
 type
   TForm18 = class(TForm)
@@ -46,6 +46,13 @@ type
     svgCheck: TDaisySVGImage;
     svgSettings: TDaisySVGImage;
     svgColor: TDaisySVGImage;
+    svgClock: TDaisyAnimatedSVG;
+    svgBlocks: TDaisyAnimatedSVG;
+    lblAnimatedSVG: TDaisyLabel;
+    lblClock: TDaisyLabel;
+    lblBlocks: TDaisyLabel;
+    chkSVGActive: TDaisyCheckBox;
+    btnSVGRestart: TDaisyButton;
     stSizeXs: TDaisyStatus;
     stSizeSm: TDaisyStatus;
     stSizeMd: TDaisyStatus;
@@ -103,6 +110,8 @@ type
     tbXl: TDaisyTable;
     tbRtl: TDaisyTable;
     DaisySVGImage1: TDaisySVGImage;
+    procedure SVGActiveChange(Sender: TObject);
+    procedure SVGRestartClick(Sender: TObject);
     procedure RTLChange(Sender: TObject);
     procedure ThemeSelectChange(Sender: TObject);
     procedure ThemeControllerChange(Sender: TObject);
@@ -117,6 +126,18 @@ var
 implementation
 
 {$R *.dfm}
+
+procedure TForm18.SVGActiveChange(Sender: TObject);
+begin
+  svgClock.Active := chkSVGActive.Checked;
+  svgBlocks.Active := chkSVGActive.Checked;
+end;
+
+procedure TForm18.SVGRestartClick(Sender: TObject);
+begin
+  svgClock.Restart;
+  svgBlocks.Restart;
+end;
 
 procedure TForm18.RTLChange(Sender: TObject);
 const

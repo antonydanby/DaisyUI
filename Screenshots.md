@@ -2,7 +2,8 @@
 
 The VCL demo gallery and selected FMX examples, captured on Windows. Existing VCL
 tab images use **Corporate**; the new Drawer and ToolTip examples are labelled
-**Light**, **Corporate** or **Dim** below. Tabs are grouped by their names rather
+**Light**, **Corporate** or **Dim** below. The animated SVG examples use **Light**.
+Tabs are grouped by their names rather
 than by a fixed run-time order.
 
 | Demo | Shows |
@@ -11,7 +12,7 @@ than by a fixed run-time order.
 | [Basic-02](#basic-02) | Toasts, accordions, loading indicators and buttons, dropdowns, ratings, ranges, buttons, FABs |
 | [Basic-03](#basic-03) | Badges and badge buttons |
 | [Basic-04](#basic-04) | Countdowns, lists, stats, chat bubbles, progress, drawers |
-| [Basic-05](#basic-05) | Selects, tables, utilities, SVG images, status |
+| [Basic-05](#basic-05) | Selects, tables, utilities, static/animated SVG images, status |
 | [Edits-01](#edits-01) | Menus, text inputs, calendars, toggles, selects, text areas, radio buttons, tooltips |
 | [Charts-01](#charts-01) | Line, column, bar, pie, donut and radial charts |
 
@@ -154,6 +155,15 @@ try opening, closing and reversing the drawers in Basic-04 to see the animation.
 
 ### SVG
 ![SVG](Screenshots/Basic-05-VCL-Tab06.png)
+
+The same SVG tab now also has design-time animated clock and shuffling-block
+controls, with an **Animate SVG** checkbox to pause/resume and a **Restart**
+button. The new controls derive from the static SVG image controls and share
+their theme/variant and colour options. These still frames show the Light theme;
+the hands rotate and the blocks follow chained end events in the running demos.
+
+![VCL animated SVG clock and blocks (Light)](Screenshots/Basic-05-VCL-AnimatedSVG.png)
+![FMX animated SVG clock and blocks (Light)](Screenshots/Basic-05-FMX-AnimatedSVG.png)
 
 ### Status
 ![Status](Screenshots/Basic-05-VCL-Tab07.png)

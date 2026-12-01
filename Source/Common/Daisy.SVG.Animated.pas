@@ -14,10 +14,11 @@ unit Daisy.SVG.Animated;
     <animateTransform>  translate, scale, rotate, skewX, skewY (replace and additive="sum")
     <set>          a value applied from begin (and for dur, when given)
     timing         from, to, values, keyTimes, keySplines, calcMode (linear, discrete,
-                   spline), dur, begin (clock values), repeatCount, repeatDur, fill="freeze"
+                   spline), dur, begin (clock values and id.begin/id.end with optional
+                   nonnegative offsets), repeatCount, repeatDur, fill="freeze"
 
   Not supported: CSS @keyframes and style blocks, <animateMotion>, begin / end driven by
-  events or other animations, "by", <use>, clip paths and masks.
+  user events or negative syncbase offsets, "by", <use>, clip paths and masks.
 
   Markup that is bare path data or has no animation is handled too: it is simply static.
 }
@@ -39,6 +40,7 @@ type
       end;
       TAnimKind = (akAttribute, akTransform, akSet);
       TAnim = class
+        ID, BeginText: string;
         Kind: TAnimKind;
         AttrName, TransformType: string;
         Items: TArray<string>;
@@ -46,6 +48,16 @@ type
         KeySplines: TArray<TArray<Double>>;
         Discrete, Spline, Sum, Freeze, Never, Indefinite: Boolean;
         Dur, Start, Repeats: Double;
+      end;
+      TTimingEvent = record
+        Anim: TAnim;
+        Time, Instance: Double;
+        AtEnd: Boolean;
+      end;
+      TTimingLink = record
+        Source, Target: TAnim;
+        Offset: Double;
+        AtEnd: Boolean;
       end;
       TNode = class
         Name: string;
@@ -82,12 +94,25 @@ type
     FNodes: TObjectList<TNode>;
     FAnims: TObjectList<TAnim>;
     FShapes: TObjectList<TShape>;
+    FSeeds, FEvents: TList<TTimingEvent>;
+    FLinks: TList<TTimingLink>;
+    FTime: Double;
+    FTimingReady: Boolean;
+    FLoopAnim: TAnim;
+    FLoopTime: Double;
+    FLoopStarts: TArray<Double>;
+    FLoopNever: TArray<Boolean>;
     FDefs, FBox: string;
     FScale, FOffX, FOffY: Double;
     FPlain: TDaisySVGLayers;
     FPlainOnly: Boolean;
     function MakeAnim(const AName: string; const AAttrs: TArray<TAttr>): TAnim;
     procedure Parse(const AText: string);
+    procedure BuildTiming;
+    procedure QueueEvent(const AEvent: TTimingEvent);
+    procedure Seek(ATime: Double);
+    procedure SkipCycles(var AEvent: TTimingEvent; ATime: Double);
+    function OrderedAnims(ANode: TNode): TArray<TAnim>;
     function NodeAttrs(ANode: TNode; ATime: Double): TArray<TAttr>;
     function NodeMatrix(ANode: TNode; ATime: Double): TMat;
     function Fragment(AShape: TShape; ATime: Double): string;
@@ -572,6 +597,9 @@ begin
   FNodes := TObjectList<TNode>.Create(True);
   FAnims := TObjectList<TAnim>.Create(True);
   FShapes := TObjectList<TShape>.Create(True);
+  FSeeds := TList<TTimingEvent>.Create;
+  FEvents := TList<TTimingEvent>.Create;
+  FLinks := TList<TTimingLink>.Create;
   FScale := 1;
   FBox := '0 0 24 24';
   LText := Trim(ASVG);
@@ -584,10 +612,14 @@ begin
     Exit;
   end;
   Parse(LText);
+  BuildTiming;
 end;
 
 destructor TDaisyAnimatedSVG.Destroy;
 begin
+  FLinks.Free;
+  FEvents.Free;
+  FSeeds.Free;
   FShapes.Free;
   FAnims.Free;
   FNodes.Free;
@@ -595,13 +627,8 @@ begin
 end;
 
 function TDaisyAnimatedSVG.GetAnimated: Boolean;
-var
-  LShape: TShape;
 begin
-  for LShape in FShapes do
-    if LShape.Dynamic or LShape.Moves then
-      Exit(True);
-  Result := False;
+  Result := FSeeds.Count > 0;
 end;
 
 function TDaisyAnimatedSVG.MakeAnim(const AName: string; const AAttrs: TArray<TAttr>): TAnim;
@@ -613,6 +640,9 @@ var
 begin
   Result := TAnim.Create;
   FAnims.Add(Result);
+  Result.ID := Find(AAttrs, 'id');
+  Result.BeginText := Trim(Find(AAttrs, 'begin'));
+  Result.Never := True;
   if AName = 'animatetransform' then
     Result.Kind := akTransform
   else if AName = 'set' then
@@ -668,14 +698,7 @@ begin
 
   if Find(AAttrs, 'dur') <> '' then
     ParseTime(Find(AAttrs, 'dur'), Result.Dur);
-  LText := Trim(Find(AAttrs, 'begin'));
-  if Pos(';', LText) > 0 then
-    LText := Trim(Copy(LText, 1, Pos(';', LText) - 1));
-  if LText = 'indefinite' then
-    Result.Never := True
-  else if LText <> '' then
-    ParseTime(LText, Result.Start); // anything else (events, other animations) starts at once
-
+  Result.Dur := Max(0, Result.Dur);
   Result.Repeats := 1;
   LText := Find(AAttrs, 'repeatCount');
   if LText = 'indefinite' then
@@ -694,6 +717,190 @@ begin
       Result.Indefinite := True
     else if (LText <> '') and (Result.Dur > 0) and ParseTime(LText, LSeconds) then
       Result.Repeats := LSeconds / Result.Dur;
+  end;
+end;
+
+procedure TDaisyAnimatedSVG.BuildTiming;
+var
+  LAnim, LSource: TAnim;
+  LPart, LBegin, LText, LSuffix, LMarker: string;
+  LEvent: TTimingEvent;
+  LLink: TTimingLink;
+  LSeconds: Double;
+  LEnd: Boolean;
+begin
+  for LAnim in FAnims do
+  begin
+    LText := LAnim.BeginText;
+    if LText = '' then
+      LText := '0';
+    for LPart in LText.Split([';']) do
+    begin
+      LBegin := Trim(LPart);
+      if ParseTime(LBegin, LSeconds) then
+      begin
+        LEvent := Default(TTimingEvent);
+        LEvent.Anim := LAnim;
+        LEvent.Time := LSeconds;
+        FSeeds.Add(LEvent);
+        Continue;
+      end;
+      for LSource in FAnims do
+        if LSource.ID <> '' then
+          for LEnd in [False, True] do
+          begin
+            if LEnd then
+              LMarker := LSource.ID + '.end'
+            else
+              LMarker := LSource.ID + '.begin';
+            if not LBegin.StartsWith(LMarker) then
+              Continue;
+            LSuffix := Trim(Copy(LBegin, Length(LMarker) + 1, MaxInt));
+            LSeconds := 0;
+            if (LSuffix <> '') and ((LSuffix[1] <> '+') or
+              not ParseTime(Copy(LSuffix, 2, MaxInt), LSeconds) or (LSeconds < 0)) then
+              Continue;
+            LLink.Source := LSource;
+            LLink.Target := LAnim;
+            LLink.Offset := LSeconds;
+            LLink.AtEnd := LEnd;
+            FLinks.Add(LLink);
+          end;
+    end;
+  end;
+end;
+
+procedure TDaisyAnimatedSVG.QueueEvent(const AEvent: TTimingEvent);
+var
+  I: Integer;
+begin
+  I := FEvents.Count;
+  while (I > 0) and (FEvents[I - 1].Time > AEvent.Time) do
+    Dec(I);
+  FEvents.Insert(I, AEvent);
+end;
+
+procedure TDaisyAnimatedSVG.SkipCycles(var AEvent: TTimingEvent; ATime: Double);
+var
+  I: Integer;
+  LPeriod, LShift: Double;
+  LMatches: Boolean;
+begin
+  if FEvents.Count <> 0 then
+    Exit;
+  if FLoopAnim = nil then
+    FLoopAnim := AEvent.Anim;
+  if FLoopAnim <> AEvent.Anim then
+    Exit;
+  LPeriod := AEvent.Time - FLoopTime;
+  LMatches := (Length(FLoopStarts) = FAnims.Count) and (LPeriod > 1E-9);
+  if LMatches then
+    for I := 0 to FAnims.Count - 1 do
+      if (FAnims[I].Never <> FLoopNever[I]) or
+        ((not FAnims[I].Never) and
+        not SameValue(FAnims[I].Start, FLoopStarts[I] + LPeriod, 1E-7)) then
+      begin
+        LMatches := False;
+        Break;
+      end;
+  if LMatches then
+  begin
+    // An empty event queue and identical relative begin times identify a whole cycle.
+    LShift := Floor((ATime - AEvent.Time) / LPeriod) * LPeriod;
+    if LShift > 0 then
+    begin
+      for I := 0 to FAnims.Count - 1 do
+        if not FAnims[I].Never then
+          FAnims[I].Start := FAnims[I].Start + LShift;
+      AEvent.Time := AEvent.Time + LShift;
+    end;
+  end;
+  FLoopTime := AEvent.Time;
+  SetLength(FLoopStarts, FAnims.Count);
+  SetLength(FLoopNever, FAnims.Count);
+  for I := 0 to FAnims.Count - 1 do
+  begin
+    FLoopStarts[I] := FAnims[I].Start;
+    FLoopNever[I] := FAnims[I].Never;
+  end;
+end;
+
+procedure TDaisyAnimatedSVG.Seek(ATime: Double);
+var
+  LAnim: TAnim;
+  LEvent, LNext: TTimingEvent;
+  LLink: TTimingLink;
+begin
+  if (not FTimingReady) or (ATime < FTime) then
+  begin
+    FEvents.Clear;
+    FLoopAnim := nil;
+    FLoopStarts := nil;
+    for LAnim in FAnims do
+    begin
+      LAnim.Never := True;
+      LAnim.Start := 0;
+    end;
+    for LEvent in FSeeds do
+      QueueEvent(LEvent);
+    FTimingReady := True;
+  end;
+  while (FEvents.Count > 0) and (FEvents[0].Time <= ATime) do
+  begin
+    LEvent := FEvents[0];
+    FEvents.Delete(0);
+    LAnim := LEvent.Anim;
+    if LEvent.AtEnd then
+    begin
+      if LAnim.Never or (LAnim.Start <> LEvent.Instance) then
+        Continue;
+    end
+    else
+    begin
+      if (not LAnim.Never) and SameValue(LAnim.Start, LEvent.Time, 1E-9) then
+        Continue;
+      LAnim.Never := False;
+      LAnim.Start := LEvent.Time;
+      SkipCycles(LEvent, ATime);
+      if not LAnim.Indefinite and
+        ((LAnim.Kind <> akSet) or (LAnim.Dur > 0)) then
+      begin
+        LNext := Default(TTimingEvent);
+        LNext.Anim := LAnim;
+        LNext.AtEnd := True;
+        LNext.Instance := LAnim.Start;
+        LNext.Time := LAnim.Start + LAnim.Dur * LAnim.Repeats;
+        QueueEvent(LNext);
+      end;
+    end;
+    for LLink in FLinks do
+      if (LLink.Source = LAnim) and (LLink.AtEnd = LEvent.AtEnd) then
+      begin
+        LNext := Default(TTimingEvent);
+        LNext.Anim := LLink.Target;
+        LNext.Time := LEvent.Time + LLink.Offset;
+        QueueEvent(LNext);
+      end;
+  end;
+  FTime := ATime;
+end;
+
+function TDaisyAnimatedSVG.OrderedAnims(ANode: TNode): TArray<TAnim>;
+var
+  I, J: Integer;
+  LAnim: TAnim;
+begin
+  Result := Copy(ANode.Anims);
+  for I := 1 to High(Result) do
+  begin
+    LAnim := Result[I];
+    J := I - 1;
+    while (J >= 0) and (Result[J].Start > LAnim.Start) do
+    begin
+      Result[J + 1] := Result[J];
+      Dec(J);
+    end;
+    Result[J + 1] := LAnim;
   end;
 end;
 
@@ -838,7 +1045,7 @@ begin
   for LAttr in ANode.Attrs do
     if not SkipAttribute(ANode.Name, LAttr.Name) then
       SetAttr(Result, LAttr.Name, LAttr.Value);
-  for LAnim in ANode.Anims do
+  for LAnim in OrderedAnims(ANode) do
   begin
     if (LAnim.Kind = akTransform) or (LAnim.AttrName = '') or (LAnim.AttrName = 'transform') then
       Continue;
@@ -867,7 +1074,7 @@ var
   LValues: TArray<Double>;
 begin
   Result := ANode.Transform;
-  for LAnim in ANode.Anims do
+  for LAnim in OrderedAnims(ANode) do
   begin
     if (LAnim.Kind <> akTransform) or not Active(LAnim, ATime, LProgress) then
       Continue;
@@ -949,6 +1156,7 @@ var
   LNode: TNode;
   I, LCount: Integer;
 begin
+  Seek(ATime);
   if FPlainOnly then
     Exit(FPlain);
   Result := nil;

@@ -84,7 +84,8 @@ Listed alphabetically. See [Manual.md](Manual.md) for full detail.
 - **TDaisyStat, TDaisyFmxStat:** a statistics panel showing titles, values and descriptions.
 - **TDaisyStatus, TDaisyFmxStatus:** a small status dot, optionally animated.
 - **TDaisySteps, TDaisyFmxSteps:** a process indicator with numbered or icon steps, horizontal or vertical, switching to vertical when too narrow.
-- **TDaisySVGImage, TDaisyFmxSVGImage:** displays an SVG image.
+- **TDaisyAnimatedSVG, TDaisyFmxAnimatedSVG:** derived SVG image controls that play SMIL animation, including chained `id.begin` / `id.end` timings. `Active` pauses/resumes; `Restart` rewinds. Available on the Display palette pages, with clock and shuffling-block examples on Basic-05's SVG tab.
+- **TDaisySVGImage, TDaisyFmxSVGImage:** displays a static SVG image.
 - **TDaisySwap, TDaisyFmxSwap:** toggles between two (or three) states with a fade, rotate or flip effect.
 - **TDaisyTable, TDaisyFmxTable:** a data table with header, footer, zebra rows and hover.
 - **TDaisyTabSheet, TDaisyFmxTabSheet:** a page of a `TDaisyPageControl`.
@@ -140,7 +141,7 @@ Each demo exists as a VCL and an FMX application with identical content.
 | `Basic-02` | FAB, toasts, accordion, loading buttons, dropdown, rating, range, buttons |
 | `Basic-03` | Badges, styles, badge buttons, SVG icons |
 | `Basic-04` | Countdown, list, stat, chat, progress and drawers |
-| `Basic-05` | Utilities, SVG, status, select, tables |
+| `Basic-05` | Utilities, static/animated SVG (clock and chained blocks), status, select, tables |
 | `Edits-01` | Menus, text input, text area, select, toggle, calendar, date picker and tooltips |
 | `Charts-01` | Line, column, bar, pie, donut and radial charts, one tab per chart type |
 

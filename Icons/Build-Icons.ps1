@@ -310,6 +310,13 @@ $draw['SVGImage'] = {
     Ln 5 16 9 10 $G; Ln 9 10 12 14 $G; Ln 12 14 14 12 $G; Ln 14 12 18 16 $G; FCi 15 8 1.4 $D
     Box 2 3 6 7 $D; Box 17 3 21 7 $D; Box 2 16 6 20 $D; Box 17 16 21 20 $D
 }
+$draw['AnimatedSVG'] = {
+    RRc 2 3 19 18 $K
+    Ln 3 16 7 9 $G; Ln 7 9 11 14 $G; Ln 11 14 14 11 $G; FCi 15 7 1.4 $D
+    FRc 12 11 22 22 $W
+    Ci 17 17 5 $D; Ln 17 17 17 13 $K; Ln 17 17 20 18 $K
+    Ln 20 11 22 13 $D; VL 22 11 15 $D; HL 18 22 15 $D
+}
 $draw['Swap'] = {
     HL 3 17 8 $K; Ln 17 8 14 5 $K; Ln 17 8 14 11 $K
     HL 6 20 16 $D; Ln 6 16 9 13 $D; Ln 6 16 9 19 $D
@@ -365,7 +372,8 @@ $groups = @(
         'Calendar', 'DatePicker', 'FieldSet', 'Indicator', 'Progress', 'RadialProgress', 'Range', 'Rating', 'Stack',
         'Swap', 'ThemeController', 'Toast') },
     @{ Vcl = 'Daisy.VCL.Reg3.dcr'; Fmx = 'Daisy.FMX.Reg3.dcr'; Items = @(
-        'Breadcrumbs', 'Dock', 'Link', 'Pagination', 'Steps', 'TitleBarPanel', 'Loading', 'Radio', 'Chart', 'Drawer') }
+        'Breadcrumbs', 'Dock', 'Link', 'Pagination', 'Steps', 'TitleBarPanel', 'Loading', 'Radio', 'Chart', 'Drawer',
+        'AnimatedSVG') }
 )
 
 $images = [ordered]@{}

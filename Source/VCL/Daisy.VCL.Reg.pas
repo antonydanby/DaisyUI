@@ -16,7 +16,7 @@ uses
   Daisy.VCL.IconButton, Daisy.VCL.LoadingButton, Daisy.VCL.Dropdown, Daisy.VCL.Fab,
   Daisy.VCL.Accordion, Daisy.VCL.Badge,
   Daisy.VCL.Chat, Daisy.VCL.Countdown, Daisy.VCL.List, Daisy.VCL.Stat,
-  Daisy.VCL.Panel, Daisy.VCL.Labels, Daisy.VCL.SVGImage, Daisy.VCL.Status,
+  Daisy.VCL.Panel, Daisy.VCL.Labels, Daisy.VCL.SVGImage, Daisy.VCL.AnimatedSVG, Daisy.VCL.Status,
   Daisy.VCL.Table, Daisy.VCL.Select, Daisy.VCL.FormStyler, Daisy.VCL.Toggle,
   Daisy.VCL.TextInput, Daisy.VCL.TextArea, Daisy.VCL.Menu, Daisy.VCL.MainMenu,
   Daisy.VCL.PopupMenu, Daisy.VCL.CheckBox, Daisy.VCL.PageControl,
@@ -49,7 +49,7 @@ begin
   RegisterComponents(CPageActions, [TDaisyButton, TDaisySquareButton, TDaisyCircleButton,
     TDaisyLoadingButton, TDaisyAnimationButton, TDaisyBadgeButton, TDaisyDropdownMenu,
     TDaisyFloatingActionButton, TDaisySwap, TDaisyThemeController]);
-  RegisterComponents(CPageDisplay,   [TDaisyAccordion, TDaisyBadge, TDaisyCard, TDaisyChart,
+  RegisterComponents(CPageDisplay,   [TDaisyAccordion, TDaisyAnimatedSVG, TDaisyBadge, TDaisyCard, TDaisyChart,
       TDaisyChatBubble, TDaisyCountdown, TDaisyLabel, TDaisyList, TDaisyStat, TDaisyStatus, TDaisySVGImage,
     TDaisyTable]);
   RegisterComponents(CPageFeedback, [TDaisyAlert, TDaisyLoading, TDaisyProgress,

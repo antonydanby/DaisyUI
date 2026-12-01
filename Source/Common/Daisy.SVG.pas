@@ -67,6 +67,7 @@ type
     // Converts SVG markup to coloured layers (see the unit notes). Bare path
     // data gives one stroked layer in the control colour.
     class function Layers(const ASVG: string): TDaisySVGLayers; static;
+    class function Monochrome(const ALayers: TDaisySVGLayers): TDaisySVGLayers; static;
     // The colour a layer fill (AFill) or stroke is painted with. ACurrent is
     // the control colour used for currentColor.
     class function LayerColor(const ALayer: TDaisySVGLayer; AFill: Boolean;
@@ -86,6 +87,22 @@ uses
 
 const
   CFilledMark = '!';
+
+class function TDaisySVG.Monochrome(const ALayers: TDaisySVGLayers): TDaisySVGLayers;
+var
+  I: Integer;
+begin
+  Result := Copy(ALayers);
+  for I := 0 to High(Result) do
+  begin
+    if not Result[I].FillCurrent then
+      Result[I].FillOpacity := Result[I].FillOpacity * (TAlphaColorRec(Result[I].FillColor).A / 255);
+    if not Result[I].StrokeCurrent then
+      Result[I].StrokeOpacity := Result[I].StrokeOpacity * (TAlphaColorRec(Result[I].StrokeColor).A / 255);
+    Result[I].FillCurrent := True;
+    Result[I].StrokeCurrent := True;
+  end;
+end;
 
 class function TDaisySVG.Attr(const ATag, AName: string): string;
 var

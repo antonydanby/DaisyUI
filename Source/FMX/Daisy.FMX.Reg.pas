@@ -16,7 +16,7 @@ uses
   Daisy.FMX.IconButton, Daisy.FMX.LoadingButton, Daisy.FMX.Dropdown, Daisy.FMX.Fab,
   Daisy.FMX.Accordion, Daisy.FMX.Badge,
   Daisy.FMX.Chat, Daisy.FMX.Countdown, Daisy.FMX.List, Daisy.FMX.Stat,
-  Daisy.FMX.Panel, Daisy.FMX.Labels, Daisy.FMX.SVGImage, Daisy.FMX.Status,
+  Daisy.FMX.Panel, Daisy.FMX.Labels, Daisy.FMX.SVGImage, Daisy.FMX.AnimatedSVG, Daisy.FMX.Status,
   Daisy.FMX.Table, Daisy.FMX.Select, Daisy.FMX.FormStyler, Daisy.FMX.Toggle,
   Daisy.FMX.TextInput, Daisy.FMX.TextArea, Daisy.FMX.Menu, Daisy.FMX.MainMenu,
   Daisy.FMX.PopupMenu, Daisy.FMX.CheckBox, Daisy.FMX.PageControl,
@@ -51,7 +51,7 @@ begin
     TDaisyFmxCircleButton, TDaisyFmxLoadingButton, TDaisyFmxAnimationButton,
     TDaisyFmxBadgeButton, TDaisyFmxDropdownMenu, TDaisyFmxFloatingActionButton, TDaisyFmxSwap,
     TDaisyFmxThemeController]);
-  RegisterComponents(CPageDisplay, [TDaisyFmxAccordion, TDaisyFmxBadge, TDaisyFmxCard,
+  RegisterComponents(CPageDisplay, [TDaisyFmxAccordion, TDaisyFmxAnimatedSVG, TDaisyFmxBadge, TDaisyFmxCard,
       TDaisyFmxChart, TDaisyFmxChatBubble, TDaisyFmxCountdown, TDaisyFmxLabel, TDaisyFmxList, TDaisyFmxStat,
     TDaisyFmxStatus, TDaisyFmxSVGImage, TDaisyFmxTable]);
   RegisterComponents(CPageFeedback, [TDaisyFmxAlert, TDaisyFmxLoading, TDaisyFmxProgress,

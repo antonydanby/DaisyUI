@@ -17,12 +17,14 @@ type
   TDaisyTableColumn = class(TCollectionItem)
   strict private
     FCaption: string;
+    FUseCaption: Boolean;
     FWidth: Integer;
     FAlignment: TDaisyTextAlign;
     FKind: TDaisyTableColumnKind;
     FPinned: Boolean;
     FVariant: TDaisyVariant;
     procedure SetCaption(const Value: string);
+    procedure SetUseCaption(const Value: Boolean);
     procedure SetWidth(const Value: Integer);
     procedure SetAlignment(const Value: TDaisyTextAlign);
     procedure SetKind(const Value: TDaisyTableColumnKind);
@@ -35,6 +37,8 @@ type
     procedure Assign(Source: TPersistent); override;
   published
     property Caption: string read FCaption write SetCaption;
+    // Replaces the kind-specific heading (such as the select-all checkbox) with Caption
+    property UseCaption: Boolean read FUseCaption write SetUseCaption default False;
     // 0 sizes the column to its content (and shares out spare room)
     property Width: Integer read FWidth write SetWidth default 0;
     property Alignment: TDaisyTextAlign read FAlignment write SetAlignment default taStart;
@@ -179,6 +183,7 @@ begin
   begin
     LSource := TDaisyTableColumn(Source);
     FCaption := LSource.FCaption;
+    FUseCaption := LSource.FUseCaption;
     FWidth := LSource.FWidth;
     FAlignment := LSource.FAlignment;
     FKind := LSource.FKind;
@@ -200,6 +205,15 @@ begin
   if FCaption <> Value then
   begin
     FCaption := Value;
+    Changed(False);
+  end;
+end;
+
+procedure TDaisyTableColumn.SetUseCaption(const Value: Boolean);
+begin
+  if FUseCaption <> Value then
+  begin
+    FUseCaption := Value;
     Changed(False);
   end;
 end;

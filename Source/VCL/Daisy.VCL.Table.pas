@@ -736,7 +736,8 @@ begin
     else
       LHand := PtInRect(CheckRect(LCell, EffectiveAlign(FColumns[LHit.Col])), Point(X, Y));
   end
-  else if (LHit.Row = -1) and (LHit.Col >= 0) and (FColumns[LHit.Col].Kind = ckCheckbox) then
+  else if (LHit.Row = -1) and (LHit.Col >= 0) and (FColumns[LHit.Col].Kind = ckCheckbox) and
+    not FColumns[LHit.Col].UseCaption then
     LHand := True;
   if LHand then
     Cursor := crHandPoint
@@ -758,7 +759,8 @@ begin
   LHit := HitCell(X, Y);
   if LHit.Row = CNoHit then
     Exit;
-  if (LHit.Row = -1) and (LHit.Col >= 0) and (FColumns[LHit.Col].Kind = ckCheckbox) then
+  if (LHit.Row = -1) and (LHit.Col >= 0) and (FColumns[LHit.Col].Kind = ckCheckbox) and
+    not FColumns[LHit.Col].UseCaption then
   begin
     LAll := FRows.Count > 0;
     for I := 0 to FRows.Count - 1 do
@@ -879,7 +881,7 @@ begin
 
   if AHeader then
   begin
-    if LColumn.Kind = ckCheckbox then
+    if (LColumn.Kind = ckCheckbox) and not LColumn.UseCaption then
     begin
       LAll := FRows.Count > 0;
       for I := 0 to FRows.Count - 1 do

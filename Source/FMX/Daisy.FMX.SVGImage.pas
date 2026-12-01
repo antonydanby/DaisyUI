@@ -21,8 +21,9 @@ type
     FColored: Boolean;
     procedure SetSVG(const Value: TStrings);
     procedure SetColored(const Value: Boolean);
-    procedure SVGChanged(Sender: TObject);
   protected
+    procedure SVGChanged(Sender: TObject); virtual;
+    procedure DrawSVG(const AColors: TDaisyColors; const ABox: TRectF); virtual;
     function DefaultCornerRadius: Integer; override;
     function DefaultContentPadding: Integer; override;
     function DefaultStyleColors(AState: TDaisyState): TDaisyColors; override;
@@ -103,17 +104,20 @@ var
   LSide: Single;
   LBox: TRectF;
 begin
-  if (FIconPath = '') and (Length(FLayers) = 0) then
-    Exit;
   LSide := Min(ARect.Width, ARect.Height);
   if LSide <= 0 then
     Exit;
   LBox := RectF(ARect.Left + (ARect.Width - LSide) / 2, ARect.Top + (ARect.Height - LSide) / 2,
     ARect.Left + (ARect.Width - LSide) / 2 + LSide, ARect.Top + (ARect.Height - LSide) / 2 + LSide);
+  DrawSVG(AColors, LBox);
+end;
+
+procedure TDaisyFmxSVGImage.DrawSVG(const AColors: TDaisyColors; const ABox: TRectF);
+begin
   if FColored then
-    DrawSVGLayers(FLayers, LBox, AColors.Text)
+    DrawSVGLayers(FLayers, ABox, AColors.Text)
   else
-    DrawIconPath(FIconPath, LBox, AColors.Text);
+    DrawIconPath(FIconPath, ABox, AColors.Text);
 end;
 
 end.

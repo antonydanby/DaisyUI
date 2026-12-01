@@ -29,3 +29,30 @@ cadence depends on machine load.
 ```
 
 Visual smoothness should also be checked in the Basic-04 VCL Drawer tab.
+
+## AnimatedSVGTest
+
+Checks the supplied clock's two rotation rates and every intermediate shuffle
+step over three blocks cycles, including frozen-value precedence, long seeks and
+rewinding. Also covers unresolved syncbases, zero-offset begin cycles, repeat/end
+offset timing, static transforms and monochrome alpha preservation.
+
+```powershell
+.\Tests\RunTests.ps1 -Test AnimatedSVGTest
+```
+
+The SVG fixtures are in `Tests\Fixtures`. The Basic-05 SVG tabs contain persisted
+copies of both examples, with controls for pausing/resuming and restarting.
+
+## TableColumnTest
+
+Checks checkbox headings versus `UseCaption`, rendered caption text, unchanged row
+checkboxes, select-all/caption mouse behaviour, collection assignment and component
+streaming. No demo form changes are required.
+
+```powershell
+.\Tests\RunTests.ps1 -Test TableColumnTest
+```
+
+The same harness can be compiled with `TABLE_FMX` defined and `Source\Common` /
+`Source\FMX` on the unit search path to exercise `TDaisyFmxTable`.

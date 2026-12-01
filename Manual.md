@@ -59,7 +59,7 @@ Notes:
 - `TDaisyMenu` with `IconsOnly` shows each item's caption as a tooltip when you point at its icon.
 - The tooltip appears while the application is active, like any VCL or FMX hint. In the VCL the usual `Application.HintPause` applies.
 - FMX: the bubble is a control owned by the form, so it is clamped to the form's client area, and it stays visible for as long as the pointer stays over the control (there is no timeout). It hides when the pointer leaves, on a click, or when the form is deactivated.
-- The shared animation implementation is `Daisy.SVG.Animated` (`Source\Common\Daisy.SVG.Animated.pas`). It supports SVG transforms and SMIL in `HintSVG`; it does not turn the separate `TDaisySVGImage` component into an animated image control.
+- The shared animation implementation is `Daisy.SVG.Animated` (`Source\Common\Daisy.SVG.Animated.pas`). It supports SVG transforms and SMIL in `HintSVG` and the derived [animated SVG controls](#tdaisyanimatedsvg-tdaisyfmxanimatedsvg). The original `TDaisySVGImage` remains static.
 - Both Edits-01 demos have a **ToolTip** tab with placement, alignment, colour variants, emoji, wrapped text, static SVG, animated SVG, SVG-only hints and icon-menu hints.
 
 ## Components (A-Z)
@@ -89,6 +89,39 @@ A `TDaisyLoadingButton` that automatically plays its loading animation for a sho
 - `Duration`: how long the animation runs.
 - `OnAnimationFinished`: raised when it stops.
 - Also has everything from `TDaisyLoadingButton`.
+
+### TDaisyAnimatedSVG, TDaisyFmxAnimatedSVG
+
+Palette: **DaisyUI - Display** (VCL), **DaisyUI FMX - Display** (FMX).
+
+Derived from `TDaisySVGImage` / `TDaisyFmxSVGImage`, with the same `SVG`,
+`Colored`, theme, variant and sizing properties. Paste animated SVG into `SVG`
+or use the existing SVG property editor to load a file.
+
+- `Active`: True by default. False pauses at the current frame; True resumes
+  without jumping forward over the paused interval.
+- `Restart`: rewinds to the initial frame. It keeps the current `Active` setting.
+- Changing `SVG` restarts playback. Static SVG and bare path data are also accepted.
+- `Colored = False` uses the resolved theme/variant colour while preserving fill,
+  stroke and opacity; True preserves the SVG colours, with `currentColor` still
+  following the control's colour.
+- Animations use the shared main-thread animation clock. Design-time previews
+  stay at the initial frame and do not subscribe to the clock.
+- Both Basic-05 demos contain the supplied clock and shuffling blocks on the
+  existing **SVG** tab, with design-time Pause/Resume and Restart controls.
+
+The renderer supports numeric/colour `animate`, `animateTransform`, `set`,
+transforms, `values`, `from`/`to`, key times/splines, repeats and frozen end states.
+`begin` can contain semicolon-separated clock values or `id.begin` / `id.end`
+syncbases, optionally followed by a nonnegative offset such as `+0.1s`.
+Chained end events can loop, as in the blocks example; the most recently started
+animation takes precedence over an older frozen value. Unresolved event
+references do not start an animation immediately.
+
+CSS keyframes, user-driven events, negative syncbase offsets, `animateMotion`,
+`by`, `use`, clip paths and masks are not supported. The same renderer improvements
+also apply to animated tooltip SVGs. In code using both the VCL control and shared
+renderer, qualify the latter as `Daisy.SVG.Animated.TDaisyAnimatedSVG`.
 
 ### TDaisyBadge, TDaisyFmxBadge
 
@@ -539,6 +572,7 @@ Displays an SVG image.
 
 - `SVG`: the SVG markup.
 - `Colored`: keeps the SVG's own colours instead of using the theme text colour.
+- This control is static. Use `TDaisyAnimatedSVG` / `TDaisyFmxAnimatedSVG` for animation.
 
 ### TDaisySwap, TDaisyFmxSwap
 
@@ -556,6 +590,11 @@ Toggles between two states (and optionally a third, indeterminate state) by swap
 A data table drawn from `Columns` and `Rows`.
 
 - `Columns`, `Rows`: the content, including cell text, badges, images and buttons.
+- `Columns[i].UseCaption`: False by default preserves the kind-specific heading.
+  Set True to show `Columns[i].Caption` instead of a checkbox column's select-all
+  checkbox (also in the repeated footer). The caption heading is not clickable;
+  the individual row checkboxes still work. For a `ckCheckbox` column captioned
+  `Favorite`, set `UseCaption = True` to display **Favorite** above the checkboxes.
 - `ShowHeader`, `ShowFooter`.
 - `Zebra`: alternating row shading.
 - `HoverRows`: highlights the row under the mouse.
