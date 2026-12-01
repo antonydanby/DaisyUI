@@ -1,0 +1,184 @@
+﻿unit MainFMX;
+
+interface
+
+uses
+  System.SysUtils, System.StrUtils, System.Types, System.UITypes, System.Classes, System.Variants, FMX.Types,
+  FMX.Controls, FMX.ActnList, System.Actions, FMX.Forms, FMX.Graphics, FMX.Dialogs, FMX.StdCtrls, FMX.Layouts,
+  FMX.Objects, Daisy.Theme, Daisy.FMX.Control, Daisy.FMX.Button, Daisy.FMX.Panel, Daisy.FMX.Card,
+  Daisy.FMX.Alert, Daisy.FMX.Select, Daisy.FMX.FormStyler, Daisy.FMX.PageControl, Daisy.FMX.CheckBox,
+  Daisy.FMX.TextInput, Daisy.FMX.Indicator, Daisy.FMX.FieldSet, Daisy.FMX.Swap, Daisy.FMX.Stack,
+  Daisy.FMX.ThemeController, Daisy.Navigation, Daisy.FMX.Breadcrumbs, Daisy.FMX.Dock, Daisy.FMX.Link,
+  Daisy.FMX.Pagination, Daisy.FMX.Steps, Daisy.FMX.Badge, Daisy.FMX.Toggle, Daisy.FMX.TitleBarPanel,
+  FMX.Controls.Presentation, Daisy.Widgets, Daisy.Tables, Daisy.FMX.Labels, Daisy.FMX.SVGImage,
+  Daisy.FMX.Status, Daisy.FMX.Table, Daisy.FMX.AnimatedSVG;
+
+type
+  TPaletteDemoForm = class(TForm)
+    header: TLayout;
+    selTheme: TDaisyFmxSelect;
+    chkTitleBar: TDaisyFmxCheckBox;
+    themeCtl: TDaisyFmxThemeController;
+    chkRTL: TDaisyFmxCheckBox;
+    lblStatusLine: TDaisyFmxLabel;
+    pcMain: TDaisyFmxPageControl;
+    tabFormstyler: TDaisyFmxTabSheet;
+    lblStylerHelp: TDaisyFmxLabel;
+    stylerPreviewPanel: TDaisyFmxPanel;
+    lblStylerThemeHelp: TDaisyFmxLabel;
+    tabIndicator: TDaisyFmxTabSheet;
+    b1_lblIndicator: TLabel;
+    b1_lblIndicatorPlacement: TLabel;
+    b1_lblIndicatorResult: TLabel;
+    b1_indBadge: TDaisyFmxIndicator;
+    b1_pnlBadge: TDaisyFmxPanel;
+    b1_indStatus: TDaisyFmxIndicator;
+    b1_pnlStatus: TDaisyFmxPanel;
+    b1_indButton: TDaisyFmxIndicator;
+    b1_pnlButton: TDaisyFmxPanel;
+    b1_indLarge: TDaisyFmxIndicator;
+    b1_pnlLarge: TDaisyFmxPanel;
+    b1_indNew: TDaisyFmxIndicator;
+    b1_pnlNew: TDaisyFmxPanel;
+    b1_indP1: TDaisyFmxIndicator;
+    b1_pnlP1: TDaisyFmxPanel;
+    b1_indP2: TDaisyFmxIndicator;
+    b1_pnlP2: TDaisyFmxPanel;
+    b1_indP3: TDaisyFmxIndicator;
+    b1_pnlP3: TDaisyFmxPanel;
+    b1_indP4: TDaisyFmxIndicator;
+    b1_pnlP4: TDaisyFmxPanel;
+    b1_indP5: TDaisyFmxIndicator;
+    b1_pnlP5: TDaisyFmxPanel;
+    b1_indP6: TDaisyFmxIndicator;
+    b1_pnlP6: TDaisyFmxPanel;
+    tabPanel: TDaisyFmxTabSheet;
+    b5_pnlPlain: TDaisyFmxPanel;
+    b5_lblPanelTitle: TDaisyFmxLabel;
+    b5_lblPanelText: TDaisyFmxLabel;
+    b5_pnlPrimary: TDaisyFmxPanel;
+    b5_lblPrimaryTitle: TDaisyFmxLabel;
+    b5_lblPrimaryText: TDaisyFmxLabel;
+    tabStack: TDaisyFmxTabSheet;
+    b1_lblStack: TLabel;
+    b1_lblStackBottom: TLabel;
+    b1_lblStackTop: TLabel;
+    b1_lblStackStart: TLabel;
+    b1_lblStackEnd: TLabel;
+    b1_lblStackHint: TLabel;
+    b1_stkBottom: TDaisyFmxStack;
+    b1_stkBottomC: TDaisyFmxCard;
+    b1_stkBottomB: TDaisyFmxCard;
+    b1_stkBottomA: TDaisyFmxCard;
+    b1_stkTop: TDaisyFmxStack;
+    b1_stkTopC: TDaisyFmxCard;
+    b1_stkTopB: TDaisyFmxCard;
+    b1_stkTopA: TDaisyFmxCard;
+    b1_stkStart: TDaisyFmxStack;
+    b1_stkStartC: TDaisyFmxCard;
+    b1_stkStartB: TDaisyFmxCard;
+    b1_stkStartA: TDaisyFmxCard;
+    b1_stkEnd: TDaisyFmxStack;
+    b1_stkEndC: TDaisyFmxCard;
+    b1_stkEndB: TDaisyFmxCard;
+    b1_stkEndA: TDaisyFmxCard;
+    b1_stkPlainBottom: TDaisyFmxStack;
+    b1_stkPlainBottomC: TDaisyFmxCard;
+    b1_stkPlainBottomB: TDaisyFmxCard;
+    b1_stkPlainBottomA: TDaisyFmxCard;
+    b1_stkNeutralTop: TDaisyFmxStack;
+    b1_stkNeutralTopC: TDaisyFmxCard;
+    b1_stkNeutralTopB: TDaisyFmxCard;
+    b1_stkNeutralTopA: TDaisyFmxCard;
+    b1_stkPlainStart: TDaisyFmxStack;
+    b1_stkPlainStartC: TDaisyFmxCard;
+    b1_stkPlainStartB: TDaisyFmxCard;
+    b1_stkPlainStartA: TDaisyFmxCard;
+    b1_stkNeutralEnd: TDaisyFmxStack;
+    b1_stkNeutralEndC: TDaisyFmxCard;
+    b1_stkNeutralEndB: TDaisyFmxCard;
+    b1_stkNeutralEndA: TDaisyFmxCard;
+    tabTitlebarpanel: TDaisyFmxTabSheet;
+    b1_tbpMain: TDaisyFmxTitleBarPanel;
+    b1_badgeTitle: TDaisyFmxBadge;
+    b1_edtTitleSearch: TDaisyFmxTextInput;
+    b1_togTitle: TDaisyFmxToggle;
+    lblTitleBarHelp: TDaisyFmxLabel;
+    Styler: TDaisyFmxFormStyler;
+    procedure b1_IndicatorItemClick(Sender: TObject);
+    procedure FormCreate(Sender: TObject);
+    procedure FormDestroy(Sender: TObject);
+    procedure FormShow(Sender: TObject);
+    procedure ThemeSelectChange(Sender: TObject);
+    procedure ThemeControllerChange(Sender: TObject);
+    procedure TitleBarChange(Sender: TObject);
+    procedure RTLChange(Sender: TObject);
+  private
+    FUpdatingTheme: Boolean;
+    procedure ThemeChanged(Sender: TObject);
+  end;
+
+var
+  PaletteDemoForm: TPaletteDemoForm;
+
+implementation
+
+{$R *.fmx}
+
+procedure TPaletteDemoForm.FormCreate(Sender: TObject);
+begin
+  DaisyThemes.AddListener(ThemeChanged);
+  Styler.ApplyTheme(dtLight);
+  ThemeChanged(Self);
+end;
+
+procedure TPaletteDemoForm.FormDestroy(Sender: TObject);
+begin
+  DaisyRemoveThemeListener(ThemeChanged);
+end;
+
+procedure TPaletteDemoForm.FormShow(Sender: TObject);
+begin
+  TitleBarChange(Sender);
+end;
+
+procedure TPaletteDemoForm.ThemeChanged(Sender: TObject);
+begin
+  FUpdatingTheme := True;
+  try
+    selTheme.ItemIndex := Ord(DaisyThemes.Current) - 1;
+  finally
+    FUpdatingTheme := False;
+  end;
+end;
+
+procedure TPaletteDemoForm.ThemeSelectChange(Sender: TObject);
+begin
+  if FUpdatingTheme or (selTheme.ItemIndex < 0) then
+    Exit;
+  Styler.ApplyTheme(TDaisyThemeKind(selTheme.ItemIndex + 1));
+end;
+
+procedure TPaletteDemoForm.ThemeControllerChange(Sender: TObject);
+begin
+  ThemeChanged(Sender);
+end;
+
+procedure TPaletteDemoForm.TitleBarChange(Sender: TObject);
+begin
+  Styler.ThemedTitleBar := chkTitleBar.Checked;
+end;
+
+procedure TPaletteDemoForm.RTLChange(Sender: TObject);
+const
+  Modes: array[Boolean] of TBiDiMode = (bdLeftToRight, bdRightToLeft);
+begin
+  TDaisyControl.ApplyBiDiMode(Self, Modes[chkRTL.Checked]);
+end;
+
+procedure TPaletteDemoForm.b1_IndicatorItemClick(Sender: TObject);
+begin
+  b1_lblIndicatorResult.Text := 'Inbox clicked at ' + FormatDateTime('hh:nn:ss', Now);
+end;
+
+end.

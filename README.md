@@ -84,7 +84,7 @@ Listed alphabetically. See [Manual.md](Manual.md) for full detail.
 - **TDaisyStat, TDaisyFmxStat:** a statistics panel showing titles, values and descriptions.
 - **TDaisyStatus, TDaisyFmxStatus:** a small status dot, optionally animated.
 - **TDaisySteps, TDaisyFmxSteps:** a process indicator with numbered or icon steps, horizontal or vertical, switching to vertical when too narrow.
-- **TDaisyAnimatedSVG, TDaisyFmxAnimatedSVG:** derived SVG image controls that play SMIL animation, including chained `id.begin` / `id.end` timings. `Active` pauses/resumes; `Restart` rewinds. Available on the Display palette pages, with clock and shuffling-block examples on Basic-05's SVG tab.
+- **TDaisyAnimatedSVG, TDaisyFmxAnimatedSVG:** derived SVG image controls that play SMIL animation, including chained `id.begin` / `id.end` timings. `Active` pauses/resumes; `Restart` rewinds. Available on the Display palette pages, with clock and shuffling-block examples on Demo-Display's Animated SVG tab.
 - **TDaisySVGImage, TDaisyFmxSVGImage:** displays a static SVG image.
 - **TDaisySwap, TDaisyFmxSwap:** toggles between two (or three) states with a fade, rotate or flip effect.
 - **TDaisyTable, TDaisyFmxTable:** a data table with header, footer, zebra rows and hover.
@@ -135,21 +135,36 @@ The new drawers are registered under **Navigation**, not Layout. Existing forms 
 
 Each demo exists as a VCL and an FMX application with identical content.
 
-| Demo | Content |
+The main **`DaisyUIGroup.groupproj`** includes all twelve palette demo projects.
+Use **`Demos\DaisyPaletteDemos.groupproj`** to open just the demos organized like the
+Component Palette. Each folder contains `Demo-<Category>-VCL.dproj` and
+`Demo-<Category>-FMX.dproj`; activate an application project before pressing F9.
+
+| Folder under `Demos` | Component tabs |
 | --- | --- |
-| `Basic-01` | Styles, sizes, cards, alerts, indicators, field sets, stacks, swaps, variants, navigation (breadcrumbs, links, pagination, steps) and docks; the title bar is a `TDaisyTitleBarPanel` / `TDaisyFmxTitleBarPanel` hosting a badge, text input and toggle |
-| `Basic-02` | FAB, toasts, accordion, loading buttons, dropdown, rating, range, buttons |
-| `Basic-03` | Badges, styles, badge buttons, SVG icons |
-| `Basic-04` | Countdown, list, stat, chat, progress and drawers |
-| `Basic-05` | Utilities, static/animated SVG (clock and chained blocks), status, select, tables |
-| `Edits-01` | Menus, text input, text area, select, toggle, calendar, date picker and tooltips |
-| `Charts-01` | Line, column, bar, pie, donut and radial charts, one tab per chart type |
+| `Demo-Actions` | Button, square/circle/badge buttons, dropdown menu, floating action button, loading and animation buttons, swap, theme controller |
+| `Demo-Display` | Accordion, animated SVG, badge, card, chart, chat bubble, countdown, label, list, stat, status, SVG image, table |
+| `Demo-Feedback` | Alert, loading indicators and buttons, progress, radial progress, toast; also tooltip examples |
+| `Demo-Input` | Calendar, check box, date picker, field set, radio, range, rating, select, text area, text input, toggle |
+| `Demo-Navigation` | Breadcrumbs, dock, drawer, link, main menu, menu, page control, pagination, popup menu, steps, tab sheet |
+| `Demo-Layout` | Form styler, indicator, panel, stack, title bar panel |
+
+All twelve applications use designer-persisted controls and tab sheets, reusing
+the previous demos' examples. Larger example sets have nested tabs; the **Loading** tabs
+combine indicators, loading buttons and animation buttons. Every header has a
+`TDaisySelect` / `TDaisyFmxSelect` labelled **Theme** (`LabelMode = slmBefore`),
+plus themed-title-bar, Light / Dark and Right to Left switches. The new projects
+source-link the library and support Win32/Win64 Debug/Release.
+
+The old `Basic-01` through `Basic-05`, `Edits-01` and `Charts-01` projects have
+been replaced by these category demos and removed. Update any scripts or
+shortcuts that reference their old project paths.
 
 Every demo has a Theme Controller to switch between two themes.
 
 ## Screenshots
 
-See [Screenshots.md](Screenshots.md) for the VCL demo gallery and selected FMX examples, including the Basic-04 Drawer and Edits-01 ToolTip tabs. Themes are identified in the gallery.
+See [Screenshots.md](Screenshots.md) for the historical VCL demo gallery and selected FMX examples. The examples now live in the category demos; the gallery retains the original capture names. Themes are identified in the gallery.
 
 ## Right-to-left (RTL) support
 

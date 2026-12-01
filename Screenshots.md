@@ -6,6 +6,17 @@ tab images use **Corporate**; the new Drawer and ToolTip examples are labelled
 Tabs are grouped by their names rather
 than by a fixed run-time order.
 
+For the new palette-organized applications, open
+`Demos\DaisyPaletteDemos.groupproj`; see the [demo list](README.md#demos).
+They reuse the examples pictured here, reorganized into Actions, Display,
+Feedback, Input, Navigation and Layout. The captures below still show the
+original demos, which have since been replaced and removed. The historical
+capture filenames and headings are retained for reference: Actions contains
+buttons and swaps; Display contains badges, cards, charts, lists, SVG and tables;
+Feedback contains alerts, loading, progress, toasts and tooltips; Input contains
+edit controls; Navigation contains menus, drawers and navigation controls;
+Layout contains panels, indicators, stacks and title-bar examples.
+
 | Demo | Shows |
 | --- | --- |
 | [Basic-01](#basic-01) | Buttons, field sets, cards, variants, indicators, navigation (breadcrumbs, links, pagination, steps), swaps, stacks, sizes, docks, alerts |
@@ -134,7 +145,7 @@ enabled so sliding content stays inside its panel.
 
 The VCL animation now composites the page and child windows with an alpha
 overlay, avoiding intermediate background erases. Still images show the layout;
-try opening, closing and reversing the drawers in Basic-04 to see the animation.
+try opening, closing and reversing the drawers in Demo-Navigation to see the animation.
 
 ## Basic-05
 

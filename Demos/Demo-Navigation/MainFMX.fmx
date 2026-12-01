@@ -1,0 +1,2157 @@
+﻿object PaletteDemoForm: TPaletteDemoForm
+  Caption = 'Demo-Navigation-FMX'
+  ClientWidth = 1360
+  ClientHeight = 840
+  Position = ScreenCenter
+  OnCreate = FormCreate
+  OnDestroy = FormDestroy
+  OnShow = FormShow
+  object header: TLayout
+    Align = Top
+    Size.Width = 1360
+    Size.Height = 108
+    Size.PlatformDefault = False
+    object selTheme: TDaisyFmxSelect
+      Position.X = 24
+      Position.Y = 16
+      Size.Width = 300
+      Size.Height = 44
+      Size.PlatformDefault = False
+      LabelMode = slmBefore
+      LabelText = 'Theme'
+      Items.Strings = (
+          'Light'
+          'Dark'
+          'Cupcake'
+          'Dracula'
+          'Corporate'
+          'Pastel'
+          'Wireframe'
+          'CMYK'
+          'Winter'
+          'Dim'
+          'Nord'
+          'Silk'
+          'Bumblebee'
+          'Emerald'
+          'Halloween'
+          'Garden'
+          'Forest'
+          'Lofi'
+          'Fantasy'
+          'Autumn'
+        )
+      ItemIndex = 0
+      OnChange = ThemeSelectChange
+    end
+    object chkTitleBar: TDaisyFmxCheckBox
+      Position.X = 360
+      Position.Y = 20
+      Size.Width = 220
+      Size.Height = 40
+      Size.PlatformDefault = False
+      Checked = True
+      Text = 'Themed title bar'
+      OnChange = TitleBarChange
+    end
+    object themeCtl: TDaisyFmxThemeController
+      Position.X = 620
+      Position.Y = 20
+      Size.Width = 210
+      Size.Height = 40
+      Size.PlatformDefault = False
+      UncheckedTheme = dtLight
+      CheckedTheme = dtDark
+      Text = 'Light / Dark'
+      OnChange = ThemeControllerChange
+    end
+    object chkRTL: TDaisyFmxCheckBox
+      Position.X = 900
+      Position.Y = 20
+      Size.Width = 190
+      Size.Height = 40
+      Size.PlatformDefault = False
+      Text = 'Right to Left'
+      OnChange = RTLChange
+    end
+    object lblStatusLine: TDaisyFmxLabel
+      Position.X = 24
+      Position.Y = 68
+      Size.Width = 1280
+      Size.Height = 36
+      Size.PlatformDefault = False
+      Text = 'Navigation examples - select a component tab; scroll the tab strip if needed.'
+      AutoFit = False
+    end
+  end
+  object pcMain: TDaisyFmxPageControl
+    Position.X = 0
+    Position.Y = 108
+    Size.Width = 1360
+    Size.Height = 732
+    Size.PlatformDefault = False
+    Align = Client
+    ActivePageIndex = 0
+      object tabBreadcrumbs: TDaisyFmxTabSheet
+        TabOrder = 0
+        Text = 'Breadcrumbs'
+        object b1_lblNavCrumbs: TLabel
+          AutoSize = True
+          StyledSettings = [Family, Other]
+          Position.X = 24.0
+          Position.Y = 16.0
+          Size.Width = 100.000000000000000000
+          Size.Height = 22.000000000000000000
+          Size.PlatformDefault = False
+          TextSettings.Font.Size = 16.000000000000000000
+          Text = 'Breadcrumbs'
+          TabOrder = 0
+        end
+        object b1_lblCrumbsScroll: TLabel
+          AutoSize = True
+          Position.X = 280.0
+          Position.Y = 136.0
+          Size.Width = 201.000000000000000000
+          Size.Height = 16.000000000000000000
+          Size.PlatformDefault = False
+          TextSettings.WordWrap = False
+          Text = 'Too wide: scroll with the mouse wheel'
+          TabOrder = 5
+        end
+        object b1_crumbsIcons: TDaisyFmxBreadcrumbs
+          Position.X = 24.0
+          Position.Y = 48.0
+          Size.Width = 440.000000000000000000
+          Size.Height = 32.000000000000000000
+          Size.PlatformDefault = False
+          TabOrder = 7
+          Items = <
+            item
+              Caption = 'Home'
+              Icon.SVG.Strings = (
+
+                  '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strok' +
+                  'e-width="2" stroke-linecap="round" stroke-linejoin="round">'
+                '<path d="M3 12l9 -9l9 9"/><path d="M5 10v10h14v-10"/></svg>')
+            end
+            item
+              Caption = 'Documents'
+              Icon.SVG.Strings = (
+
+                  '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strok' +
+                  'e-width="2" stroke-linecap="round" stroke-linejoin="round">'
+
+                  '<path d="M5 4h4l3 3h7a2 2 0 0 1 2 2v8a2 2 0 0 1 -2 2h-14a2 2 0 0' +
+                  ' 1 -2 -2v-11a2 2 0 0 1 2 -2"/></svg>')
+            end
+            item
+              Caption = 'Add Document'
+              Icon.SVG.Strings = (
+
+                  '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strok' +
+                  'e-width="2" stroke-linecap="round" stroke-linejoin="round">'
+
+                  '<path d="M14 3v4a1 1 0 0 0 1 1h4"/><path d="M17 21h-10a2 2 0 0 1' +
+                  ' -2 -2v-14a2 2 0 0 1 2 -2h7l5 5v11a2 2 0 0 1 -2 2z"/></svg>')
+            end>
+          OnItemClick = b1_CrumbClick
+        end
+        object b1_crumbsSlash: TDaisyFmxBreadcrumbs
+          Position.X = 24.0
+          Position.Y = 88.0
+          Size.Width = 440.000000000000000000
+          Size.Height = 32.000000000000000000
+          Size.PlatformDefault = False
+          TabOrder = 8
+          Items = <
+            item
+              Caption = 'Home'
+            end
+            item
+              Caption = 'Library'
+            end
+            item
+              Caption = 'Data'
+            end>
+          Separator = dbsSlash
+          OnItemClick = b1_CrumbClick
+        end
+        object b1_crumbsScroll: TDaisyFmxBreadcrumbs
+          Variant = dvPrimary
+          Position.X = 24.0
+          Position.Y = 128.0
+          Size.Width = 240.000000000000000000
+          Size.Height = 32.000000000000000000
+          Size.PlatformDefault = False
+          TabOrder = 9
+          Items = <
+            item
+              Caption = 'Home'
+            end
+            item
+              Caption = 'Products'
+            end
+            item
+              Caption = 'Electronics'
+            end
+            item
+              Caption = 'Phones'
+            end
+            item
+              Caption = 'Details'
+            end>
+          OnItemClick = b1_CrumbClick
+        end
+      end
+      object tabDock: TDaisyFmxTabSheet
+        TabOrder = 1
+        Text = 'Dock'
+        object b1_lblDock: TLabel
+          AutoSize = True
+          StyledSettings = [Family, Other]
+          Position.X = 16.000000000000000000
+          Position.Y = 8.000000000000000000
+          Size.Width = 40.000000000000000000
+          Size.Height = 22.000000000000000000
+          Size.PlatformDefault = False
+          TextSettings.Font.Size = 16.000000000000000000
+          Text = 'Dock'
+          TabOrder = 0
+        end
+        object b1_lblDockEven: TLabel
+          AutoSize = True
+          Position.X = 16.000000000000000000
+          Position.Y = 40.000000000000000000
+          Size.Width = 140.000000000000000000
+          Size.Height = 16.000000000000000000
+          Size.PlatformDefault = False
+          Text = 'Bottom, evenly spaced'
+          TabOrder = 1
+        end
+        object b1_lblDockNormal: TLabel
+          AutoSize = True
+          Position.X = 16.000000000000000000
+          Position.Y = 144.000000000000000000
+          Size.Width = 260.000000000000000000
+          Size.Height = 16.000000000000000000
+          Size.PlatformDefault = False
+          Text = 'Bottom, normal spacing (IconSpacing 16)'
+          TabOrder = 2
+        end
+        object b1_lblDockSmall: TLabel
+          AutoSize = True
+          Position.X = 16.000000000000000000
+          Position.Y = 248.000000000000000000
+          Size.Width = 220.000000000000000000
+          Size.Height = 16.000000000000000000
+          Size.PlatformDefault = False
+          Text = 'Small (SM) with labels hidden'
+          TabOrder = 3
+        end
+        object b1_lblDockLarge: TLabel
+          AutoSize = True
+          Position.X = 16.000000000000000000
+          Position.Y = 340.000000000000000000
+          Size.Width = 240.000000000000000000
+          Size.Height = 16.000000000000000000
+          Size.PlatformDefault = False
+          Text = 'Large (LG), right to left'
+          TabOrder = 4
+        end
+        object b1_lblDockLeft: TLabel
+          AutoSize = True
+          Position.X = 520.000000000000000000
+          Position.Y = 40.000000000000000000
+          Size.Width = 70.000000000000000000
+          Size.Height = 16.000000000000000000
+          Size.PlatformDefault = False
+          Text = 'Left (even)'
+          TabOrder = 5
+        end
+        object b1_lblDockLeftNormal: TLabel
+          AutoSize = True
+          Position.X = 620.000000000000000000
+          Position.Y = 40.000000000000000000
+          Size.Width = 85.000000000000000000
+          Size.Height = 16.000000000000000000
+          Size.PlatformDefault = False
+          Text = 'Left, bottom-up'
+          TabOrder = 6
+        end
+        object b1_lblDockRight: TLabel
+          AutoSize = True
+          Position.X = 720.000000000000000000
+          Position.Y = 40.000000000000000000
+          Size.Width = 80.000000000000000000
+          Size.Height = 16.000000000000000000
+          Size.PlatformDefault = False
+          Text = 'Right (even)'
+          TabOrder = 7
+        end
+        object b1_lblDockRightNormal: TLabel
+          AutoSize = True
+          Position.X = 820.000000000000000000
+          Position.Y = 40.000000000000000000
+          Size.Width = 90.000000000000000000
+          Size.Height = 16.000000000000000000
+          Size.PlatformDefault = False
+          Text = 'Right (gap 12)'
+          TabOrder = 8
+        end
+        object b1_lblDockResult: TLabel
+          AutoSize = True
+          Position.X = 16.000000000000000000
+          Position.Y = 444.000000000000000000
+          Size.Width = 100.000000000000000000
+          Size.Height = 16.000000000000000000
+          Size.PlatformDefault = False
+          Text = 'Click a dock item'
+          TabOrder = 9
+        end
+        object b1_dockBottomEven: TDaisyFmxDock
+          Position.X = 16.000000000000000000
+          Position.Y = 64.000000000000000000
+          Size.Width = 440.000000000000000000
+          Size.Height = 64.000000000000000000
+          Size.PlatformDefault = False
+          TabOrder = 10
+          Items = <
+            item
+              Caption = 'Home'
+              Icon.SVG.Strings = (
+
+                  '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strok' +
+                  'e-width="2" stroke-linecap="round" stroke-linejoin="round">'
+                '<path d="M3 12l9 -9l9 9"/><path d="M5 10v10h14v-10"/></svg>')
+            end
+            item
+              Caption = 'Search'
+              Icon.SVG.Strings = (
+
+                  '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strok' +
+                  'e-width="2" stroke-linecap="round" stroke-linejoin="round">'
+                '<circle cx="11" cy="11" r="7"/><path d="M21 21l-5 -5"/></svg>')
+            end
+            item
+              Caption = 'Inbox'
+              Icon.SVG.Strings = (
+
+                  '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strok' +
+                  'e-width="2" stroke-linecap="round" stroke-linejoin="round">'
+
+                  '<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9' +
+                  ' 6l9 -6"/></svg>')
+            end
+            item
+              Caption = 'Settings'
+              Icon.SVG.Strings = (
+
+                  '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strok' +
+                  'e-width="2" stroke-linecap="round" stroke-linejoin="round">'
+
+                  '<path d="M4 8h4m4 0h8"/><circle cx="10" cy="8" r="2"/><path d="M' +
+                  '4 16h10m4 0h2"/><circle cx="16" cy="16" r="2"/></svg>')
+            end>
+          OnChange = b1_DockChange
+        end
+        object b1_dockBottomNormal: TDaisyFmxDock
+          Position.X = 16.000000000000000000
+          Position.Y = 168.000000000000000000
+          Size.Width = 440.000000000000000000
+          Size.Height = 64.000000000000000000
+          Size.PlatformDefault = False
+          TabOrder = 11
+          Items = <
+            item
+              Caption = 'Home'
+              Icon.SVG.Strings = (
+
+                  '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strok' +
+                  'e-width="2" stroke-linecap="round" stroke-linejoin="round">'
+                '<path d="M3 12l9 -9l9 9"/><path d="M5 10v10h14v-10"/></svg>')
+            end
+            item
+              Caption = 'Search'
+              Icon.SVG.Strings = (
+
+                  '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strok' +
+                  'e-width="2" stroke-linecap="round" stroke-linejoin="round">'
+                '<circle cx="11" cy="11" r="7"/><path d="M21 21l-5 -5"/></svg>')
+            end
+            item
+              Caption = 'Inbox'
+              Icon.SVG.Strings = (
+
+                  '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strok' +
+                  'e-width="2" stroke-linecap="round" stroke-linejoin="round">'
+
+                  '<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9' +
+                  ' 6l9 -6"/></svg>')
+            end>
+          Spacing = dspNormal
+          IconSpacing = 16
+          OnChange = b1_DockChange
+        end
+        object b1_dockSmall: TDaisyFmxDock
+          SizeKind = dzSM
+          Position.X = 16.000000000000000000
+          Position.Y = 272.000000000000000000
+          Size.Width = 300.000000000000000000
+          Size.Height = 52.000000000000000000
+          Size.PlatformDefault = False
+          TabOrder = 12
+          Items = <
+            item
+              Caption = 'Home'
+              Icon.SVG.Strings = (
+
+                  '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strok' +
+                  'e-width="2" stroke-linecap="round" stroke-linejoin="round">'
+                '<path d="M3 12l9 -9l9 9"/><path d="M5 10v10h14v-10"/></svg>')
+            end
+            item
+              Caption = 'Search'
+              Icon.SVG.Strings = (
+
+                  '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strok' +
+                  'e-width="2" stroke-linecap="round" stroke-linejoin="round">'
+                '<circle cx="11" cy="11" r="7"/><path d="M21 21l-5 -5"/></svg>')
+            end
+            item
+              Caption = 'Profile'
+              Icon.SVG.Strings = (
+
+                  '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strok' +
+                  'e-width="2" stroke-linecap="round" stroke-linejoin="round">'
+
+                  '<circle cx="12" cy="8" r="4"/><path d="M4 21c0 -4 4 -6 8 -6s8 2 ' +
+                  '8 6"/></svg>')
+            end>
+          ShowLabels = False
+          OnChange = b1_DockChange
+        end
+        object b1_dockLarge: TDaisyFmxDock
+          SizeKind = dzLG
+          Position.X = 16.000000000000000000
+          Position.Y = 364.000000000000000000
+          Size.Width = 440.000000000000000000
+          Size.Height = 72.000000000000000000
+          Size.PlatformDefault = False
+          TabOrder = 13
+          Items = <
+            item
+              Caption = 'Home'
+              Icon.SVG.Strings = (
+
+                  '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strok' +
+                  'e-width="2" stroke-linecap="round" stroke-linejoin="round">'
+                '<path d="M3 12l9 -9l9 9"/><path d="M5 10v10h14v-10"/></svg>')
+            end
+            item
+              Caption = 'Inbox'
+              Icon.SVG.Strings = (
+
+                  '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strok' +
+                  'e-width="2" stroke-linecap="round" stroke-linejoin="round">'
+
+                  '<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9' +
+                  ' 6l9 -6"/></svg>')
+            end
+            item
+              Caption = 'Settings'
+              Icon.SVG.Strings = (
+
+                  '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strok' +
+                  'e-width="2" stroke-linecap="round" stroke-linejoin="round">'
+
+                  '<path d="M4 8h4m4 0h8"/><circle cx="10" cy="8" r="2"/><path d="M' +
+                  '4 16h10m4 0h2"/><circle cx="16" cy="16" r="2"/></svg>')
+            end>
+          DirectionFlow = difRightToLeft
+          OnChange = b1_DockChange
+        end
+        object b1_dockLeft: TDaisyFmxDock
+          Position.X = 520.000000000000000000
+          Position.Y = 64.000000000000000000
+          Size.Width = 64.000000000000000000
+          Size.Height = 300.000000000000000000
+          Size.PlatformDefault = False
+          TabOrder = 14
+          Items = <
+            item
+              Caption = 'Home'
+              Icon.SVG.Strings = (
+
+                  '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strok' +
+                  'e-width="2" stroke-linecap="round" stroke-linejoin="round">'
+                '<path d="M3 12l9 -9l9 9"/><path d="M5 10v10h14v-10"/></svg>')
+            end
+            item
+              Caption = 'Search'
+              Icon.SVG.Strings = (
+
+                  '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strok' +
+                  'e-width="2" stroke-linecap="round" stroke-linejoin="round">'
+                '<circle cx="11" cy="11" r="7"/><path d="M21 21l-5 -5"/></svg>')
+            end
+            item
+              Caption = 'Profile'
+              Icon.SVG.Strings = (
+
+                  '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strok' +
+                  'e-width="2" stroke-linecap="round" stroke-linejoin="round">'
+
+                  '<circle cx="12" cy="8" r="4"/><path d="M4 21c0 -4 4 -6 8 -6s8 2 ' +
+                  '8 6"/></svg>')
+            end>
+          Placement = ddpLeft
+          DirectionFlow = difTopToBottom
+          OnChange = b1_DockChange
+        end
+        object b1_dockLeftNormal: TDaisyFmxDock
+          Position.X = 620.000000000000000000
+          Position.Y = 64.000000000000000000
+          Size.Width = 64.000000000000000000
+          Size.Height = 300.000000000000000000
+          Size.PlatformDefault = False
+          TabOrder = 15
+          Items = <
+            item
+              Caption = 'Home'
+              Icon.SVG.Strings = (
+
+                  '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strok' +
+                  'e-width="2" stroke-linecap="round" stroke-linejoin="round">'
+                '<path d="M3 12l9 -9l9 9"/><path d="M5 10v10h14v-10"/></svg>')
+            end
+            item
+              Caption = 'Search'
+              Icon.SVG.Strings = (
+
+                  '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strok' +
+                  'e-width="2" stroke-linecap="round" stroke-linejoin="round">'
+                '<circle cx="11" cy="11" r="7"/><path d="M21 21l-5 -5"/></svg>')
+            end
+            item
+              Caption = 'Profile'
+              Icon.SVG.Strings = (
+
+                  '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strok' +
+                  'e-width="2" stroke-linecap="round" stroke-linejoin="round">'
+
+                  '<circle cx="12" cy="8" r="4"/><path d="M4 21c0 -4 4 -6 8 -6s8 2 ' +
+                  '8 6"/></svg>')
+            end>
+          Placement = ddpLeft
+          Spacing = dspNormal
+          DirectionFlow = difBottomToTop
+          OnChange = b1_DockChange
+        end
+        object b1_dockRight: TDaisyFmxDock
+          Position.X = 720.000000000000000000
+          Position.Y = 64.000000000000000000
+          Size.Width = 64.000000000000000000
+          Size.Height = 300.000000000000000000
+          Size.PlatformDefault = False
+          TabOrder = 16
+          Items = <
+            item
+              Caption = 'Home'
+              Icon.SVG.Strings = (
+
+                  '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strok' +
+                  'e-width="2" stroke-linecap="round" stroke-linejoin="round">'
+                '<path d="M3 12l9 -9l9 9"/><path d="M5 10v10h14v-10"/></svg>')
+            end
+            item
+              Caption = 'Search'
+              Icon.SVG.Strings = (
+
+                  '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strok' +
+                  'e-width="2" stroke-linecap="round" stroke-linejoin="round">'
+                '<circle cx="11" cy="11" r="7"/><path d="M21 21l-5 -5"/></svg>')
+            end
+            item
+              Caption = 'Profile'
+              Icon.SVG.Strings = (
+
+                  '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strok' +
+                  'e-width="2" stroke-linecap="round" stroke-linejoin="round">'
+
+                  '<circle cx="12" cy="8" r="4"/><path d="M4 21c0 -4 4 -6 8 -6s8 2 ' +
+                  '8 6"/></svg>')
+            end>
+          Placement = ddpRight
+          DirectionFlow = difTopToBottom
+          OnChange = b1_DockChange
+        end
+        object b1_dockRightNormal: TDaisyFmxDock
+          Position.X = 820.000000000000000000
+          Position.Y = 64.000000000000000000
+          Size.Width = 64.000000000000000000
+          Size.Height = 300.000000000000000000
+          Size.PlatformDefault = False
+          TabOrder = 17
+          Items = <
+            item
+              Caption = 'Home'
+              Icon.SVG.Strings = (
+
+                  '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strok' +
+                  'e-width="2" stroke-linecap="round" stroke-linejoin="round">'
+                '<path d="M3 12l9 -9l9 9"/><path d="M5 10v10h14v-10"/></svg>')
+            end
+            item
+              Caption = 'Search'
+              Icon.SVG.Strings = (
+
+                  '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strok' +
+                  'e-width="2" stroke-linecap="round" stroke-linejoin="round">'
+                '<circle cx="11" cy="11" r="7"/><path d="M21 21l-5 -5"/></svg>')
+            end
+            item
+              Caption = 'Profile'
+              Icon.SVG.Strings = (
+
+                  '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strok' +
+                  'e-width="2" stroke-linecap="round" stroke-linejoin="round">'
+
+                  '<circle cx="12" cy="8" r="4"/><path d="M4 21c0 -4 4 -6 8 -6s8 2 ' +
+                  '8 6"/></svg>')
+            end>
+          Placement = ddpRight
+          Spacing = dspNormal
+          IconSpacing = 12
+          DirectionFlow = difTopToBottom
+          OnChange = b1_DockChange
+        end
+      end
+      object tabDrawer: TDaisyFmxTabSheet
+        TabOrder = 2
+        Text = 'Drawer'
+        object b4_pnlDrawerOverlay: TDaisyFmxPanel
+          Style = dsOutline
+          CornerRadius = 0
+          ShadowSize = 0
+          ClipChildren = True
+          Position.X = 16.000000000000000000
+          Position.Y = 8.000000000000000000
+          Size.Width = 590.000000000000000000
+          Size.Height = 220.000000000000000000
+          Size.PlatformDefault = False
+          TabOrder = 0
+          object b4_btnDrawerStart: TDaisyFmxButton
+            Cursor = crHandPoint
+            Position.X = 16.000000000000000000
+            Position.Y = 16.000000000000000000
+            Size.Width = 110.000000000000000000
+            Size.Height = 40.000000000000000000
+            Size.PlatformDefault = False
+            TabOrder = 0
+            Text = 'Menu'
+            SVG.Strings = (
+
+                '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strok' +
+                'e-width="2" stroke-linecap="round" stroke-linejoin="round">' +
+                '<path d="M4 6h16M4 12h16M4 18h16"/></svg>')
+            OnClick = b4_DrawerStartClick
+          end
+          object b4_btnDrawerEnd: TDaisyFmxButton
+            Style = dsOutline
+            Cursor = crHandPoint
+            Anchors = [akTop, akRight]
+            Position.X = 464.000000000000000000
+            Position.Y = 16.000000000000000000
+            Size.Width = 110.000000000000000000
+            Size.Height = 40.000000000000000000
+            Size.PlatformDefault = False
+            TabOrder = 1
+            Text = 'Details'
+            OnClick = b4_DrawerEndClick
+          end
+          object b4_lblDrawerOverlay: TDaisyFmxLabel
+            SizeKind = dzLG
+            HitTest = False
+            Position.X = 16.000000000000000000
+            Position.Y = 76.000000000000000000
+            Size.Width = 135.000000000000000000
+            Size.Height = 25.000000000000000000
+            Size.PlatformDefault = False
+            TabOrder = 2
+            Text = 'Overlay drawers'
+          end
+          object b4_lblDrawerOverlayText: TDaisyFmxLabel
+            HitTest = False
+            Position.X = 16.000000000000000000
+            Position.Y = 108.000000000000000000
+            Size.Width = 400.000000000000000000
+            Size.Height = 19.000000000000000000
+            Size.PlatformDefault = False
+            TabOrder = 3
+            Text = 'Menu slides in from the start, Details from the end.'
+            Muted = True
+          end
+          object b4_togDrawerPage: TDaisyFmxToggle
+            Cursor = crHandPoint
+            Position.X = 16.000000000000000000
+            Position.Y = 150.000000000000000000
+            Size.Width = 160.000000000000000000
+            Size.Height = 28.000000000000000000
+            Size.PlatformDefault = False
+            TabOrder = 4
+            Checked = True
+            Text = 'A live page control'
+          end
+          object b4_prgDrawerPage: TDaisyFmxProgress
+            Variant = dvPrimary
+            Position.X = 216.000000000000000000
+            Position.Y = 160.000000000000000000
+            Size.Width = 340.000000000000000000
+            Size.Height = 8.000000000000000000
+            Size.PlatformDefault = False
+            Value = 60.000000000000000000
+          end
+          object b4_drwStart: TDaisyFmxDrawer
+            Position.X = 0.000000000000000000
+            Position.Y = 0.000000000000000000
+            Size.Width = 240.000000000000000000
+            Size.Height = 220.000000000000000000
+            Size.PlatformDefault = False
+            TabOrder = 5
+            SideWidth = 240
+            OnChange = b4_DrawerChange
+            object b4_mnDrawerStart: TDaisyFmxMenu
+              Align = Client
+              Size.Width = 240.000000000000000000
+              Size.Height = 220.000000000000000000
+              Size.PlatformDefault = False
+              TabOrder = 0
+              Items = <
+                item
+                  Caption = 'Home'
+                  Icon.SVG.Strings = (
+
+                      '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strok' +
+                      'e-width="2" stroke-linecap="round" stroke-linejoin="round"><path' +
+                      ' d="M3 12l9 -9l9 9"/><path d="M5 10v10h14v-10"/></svg>')
+                  Active = True
+                  Items = <>
+                end
+                item
+                  Caption = 'Search'
+                  Icon.SVG.Strings = (
+
+                      '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strok' +
+                      'e-width="2" stroke-linecap="round" stroke-linejoin="round"><circ' +
+                      'le cx="11" cy="11" r="7"/><path d="M21 21l-5 -5"/></svg>')
+                  Items = <>
+                end
+                item
+                  Caption = 'Mail'
+                  Icon.SVG.Strings = (
+
+                      '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strok' +
+                      'e-width="2" stroke-linecap="round" stroke-linejoin="round"><rect' +
+                      ' x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6l9 ' +
+                      '-6"/></svg>')
+                  Badge = '3'
+                  Items = <>
+                end
+                item
+                  Caption = 'Settings'
+                  Icon.SVG.Strings = (
+
+                      '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strok' +
+                      'e-width="2" stroke-linecap="round" stroke-linejoin="round"><circ' +
+                      'le cx="12" cy="12" r="3"/><path d="M12 3v3M12 18v3M3 12h3M18 12h' +
+                      '3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M5.6 18.4l2.1 -2.1M16.3 7.7l' +
+                      '2.1 -2.1"/></svg>')
+                  Items = <>
+                end>
+              OnItemClick = b4_DrawerMenuItemClick
+            end
+          end
+          object b4_drwEnd: TDaisyFmxDrawer
+            Position.X = 350.000000000000000000
+            Position.Y = 0.000000000000000000
+            Size.Width = 240.000000000000000000
+            Size.Height = 220.000000000000000000
+            Size.PlatformDefault = False
+            TabOrder = 6
+            Placement = ddpEnd
+            SideWidth = 240
+            OnChange = b4_DrawerChange
+            object b4_lblDrawerDetails: TDaisyFmxLabel
+              SizeKind = dzLG
+              HitTest = False
+              Position.X = 16.000000000000000000
+              Position.Y = 16.000000000000000000
+              Size.Width = 60.000000000000000000
+              Size.Height = 25.000000000000000000
+              Size.PlatformDefault = False
+              TabOrder = 0
+              Text = 'Details'
+            end
+            object b4_togDrawerNotify: TDaisyFmxToggle
+              Cursor = crHandPoint
+              Position.X = 16.000000000000000000
+              Position.Y = 60.000000000000000000
+              Size.Width = 200.000000000000000000
+              Size.Height = 28.000000000000000000
+              Size.PlatformDefault = False
+              TabOrder = 1
+              Checked = True
+              Text = 'Notifications'
+            end
+            object b4_togDrawerSync: TDaisyFmxToggle
+              Cursor = crHandPoint
+              Position.X = 16.000000000000000000
+              Position.Y = 100.000000000000000000
+              Size.Width = 200.000000000000000000
+              Size.Height = 28.000000000000000000
+              Size.PlatformDefault = False
+              TabOrder = 2
+              Text = 'Sync on start'
+            end
+            object b4_btnDrawerEndClose: TDaisyFmxButton
+              Variant = dvPrimary
+              Cursor = crHandPoint
+              Position.X = 16.000000000000000000
+              Position.Y = 152.000000000000000000
+              Size.Width = 110.000000000000000000
+              Size.Height = 40.000000000000000000
+              Size.PlatformDefault = False
+              TabOrder = 3
+              Text = 'Close'
+              OnClick = b4_DrawerEndCloseClick
+            end
+          end
+        end
+        object b4_pnlDrawerRail: TDaisyFmxPanel
+          Style = dsOutline
+          CornerRadius = 0
+          ShadowSize = 0
+          ClipChildren = True
+          Position.X = 622.000000000000000000
+          Position.Y = 8.000000000000000000
+          Size.Width = 590.000000000000000000
+          Size.Height = 220.000000000000000000
+          Size.PlatformDefault = False
+          TabOrder = 1
+          object b4_pnlRailPage: TDaisyFmxPanel
+            Align = Client
+            Style = dsGhost
+            CornerRadius = 0
+            ShadowSize = 0
+            Size.Width = 390.000000000000000000
+            Size.Height = 220.000000000000000000
+            Size.PlatformDefault = False
+            TabOrder = 0
+            object b4_btnRailToggle: TDaisyFmxButton
+              Cursor = crHandPoint
+              Position.X = 16.000000000000000000
+              Position.Y = 16.000000000000000000
+              Size.Width = 110.000000000000000000
+              Size.Height = 40.000000000000000000
+              Size.PlatformDefault = False
+              TabOrder = 0
+              Text = 'Expand'
+              SVG.Strings = (
+
+                  '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strok' +
+                  'e-width="2" stroke-linecap="round" stroke-linejoin="round">' +
+                  '<path d="M4 6h16M4 12h16M4 18h16"/></svg>')
+              OnClick = b4_RailToggleClick
+            end
+            object b4_lblRailTitle: TDaisyFmxLabel
+              SizeKind = dzLG
+              HitTest = False
+              Position.X = 16.000000000000000000
+              Position.Y = 76.000000000000000000
+              Size.Width = 95.000000000000000000
+              Size.Height = 25.000000000000000000
+              Size.PlatformDefault = False
+              TabOrder = 1
+              Text = 'Icon rail'
+            end
+            object b4_lblRailText: TDaisyFmxLabel
+              HitTest = False
+              Position.X = 16.000000000000000000
+              Position.Y = 108.000000000000000000
+              Size.Width = 330.000000000000000000
+              Size.Height = 19.000000000000000000
+              Size.PlatformDefault = False
+              TabOrder = 2
+              Text = 'The drawer stays beside the page and pushes it.'
+              Muted = True
+            end
+          end
+          object b4_drwRail: TDaisyFmxDrawer
+            Position.X = 0.000000000000000000
+            Position.Y = 0.000000000000000000
+            Size.Width = 200.000000000000000000
+            Size.Height = 220.000000000000000000
+            Size.PlatformDefault = False
+            TabOrder = 1
+            RailWidth = 56
+            SideWidth = 200
+            OnChange = b4_RailChange
+            object b4_mnDrawerRail: TDaisyFmxMenu
+              Align = Client
+              Size.Width = 200.000000000000000000
+              Size.Height = 220.000000000000000000
+              Size.PlatformDefault = False
+              TabOrder = 0
+              Items = <
+                item
+                  Caption = 'Home'
+                  Icon.SVG.Strings = (
+
+                      '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strok' +
+                      'e-width="2" stroke-linecap="round" stroke-linejoin="round"><path' +
+                      ' d="M3 12l9 -9l9 9"/><path d="M5 10v10h14v-10"/></svg>')
+                  Active = True
+                  Items = <>
+                end
+                item
+                  Caption = 'Search'
+                  Icon.SVG.Strings = (
+
+                      '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strok' +
+                      'e-width="2" stroke-linecap="round" stroke-linejoin="round"><circ' +
+                      'le cx="11" cy="11" r="7"/><path d="M21 21l-5 -5"/></svg>')
+                  Items = <>
+                end
+                item
+                  Caption = 'Mail'
+                  Icon.SVG.Strings = (
+
+                      '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strok' +
+                      'e-width="2" stroke-linecap="round" stroke-linejoin="round"><rect' +
+                      ' x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6l9 ' +
+                      '-6"/></svg>')
+                  Items = <>
+                end
+                item
+                  Caption = 'Settings'
+                  Icon.SVG.Strings = (
+
+                      '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strok' +
+                      'e-width="2" stroke-linecap="round" stroke-linejoin="round"><circ' +
+                      'le cx="12" cy="12" r="3"/><path d="M12 3v3M12 18v3M3 12h3M18 12h' +
+                      '3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M5.6 18.4l2.1 -2.1M16.3 7.7l' +
+                      '2.1 -2.1"/></svg>')
+                  Items = <>
+                end>
+              IconsOnly = True
+              OnItemClick = b4_DrawerMenuItemClick
+            end
+          end
+        end
+        object b4_pnlDrawerPinned: TDaisyFmxPanel
+          Anchors = [akLeft, akTop, akRight]
+          Style = dsOutline
+          CornerRadius = 0
+          ShadowSize = 0
+          ClipChildren = True
+          Position.X = 16.000000000000000000
+          Position.Y = 240.000000000000000000
+          Size.Width = 1196.000000000000000000
+          Size.Height = 220.000000000000000000
+          Size.PlatformDefault = False
+          TabOrder = 2
+          object b4_pnlPinnedPage: TDaisyFmxPanel
+            Align = Client
+            Style = dsGhost
+            CornerRadius = 0
+            ShadowSize = 0
+            Size.Width = 940.000000000000000000
+            Size.Height = 220.000000000000000000
+            Size.PlatformDefault = False
+            TabOrder = 0
+            object b4_btnPinnedToggle: TDaisyFmxButton
+              Cursor = crHandPoint
+              Position.X = 16.000000000000000000
+              Position.Y = 16.000000000000000000
+              Size.Width = 110.000000000000000000
+              Size.Height = 40.000000000000000000
+              Size.PlatformDefault = False
+              TabOrder = 0
+              Text = 'Menu'
+              SVG.Strings = (
+
+                  '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strok' +
+                  'e-width="2" stroke-linecap="round" stroke-linejoin="round">' +
+                  '<path d="M4 6h16M4 12h16M4 18h16"/></svg>')
+              OnClick = b4_PinnedToggleClick
+            end
+            object b4_lblPinnedTitle: TDaisyFmxLabel
+              SizeKind = dzLG
+              HitTest = False
+              Position.X = 16.000000000000000000
+              Position.Y = 76.000000000000000000
+              Size.Width = 125.000000000000000000
+              Size.Height = 25.000000000000000000
+              Size.PlatformDefault = False
+              TabOrder = 1
+              Text = 'Pinned drawer'
+            end
+            object b4_lblPinnedText: TDaisyFmxLabel
+              HitTest = False
+              Position.X = 16.000000000000000000
+              Position.Y = 108.000000000000000000
+              Size.Width = 560.000000000000000000
+              Size.Height = 19.000000000000000000
+              Size.PlatformDefault = False
+              TabOrder = 2
+              Text = 'Always shown while this panel is 900 pixels wide or more.'
+              Muted = True
+            end
+            object b4_lblPinnedText2: TDaisyFmxLabel
+              HitTest = False
+              Position.X = 16.000000000000000000
+              Position.Y = 132.000000000000000000
+              Size.Width = 560.000000000000000000
+              Size.Height = 19.000000000000000000
+              Size.PlatformDefault = False
+              TabOrder = 3
+              Text = 'Make the window narrower and it turns into an overlay drawer.'
+              Muted = True
+            end
+          end
+          object b4_drwPinned: TDaisyFmxDrawer
+            Position.X = 0.000000000000000000
+            Position.Y = 0.000000000000000000
+            Size.Width = 256.000000000000000000
+            Size.Height = 220.000000000000000000
+            Size.PlatformDefault = False
+            TabOrder = 1
+            PinWidth = 900
+            SideWidth = 256
+            OnChange = b4_DrawerChange
+            object b4_mnDrawerPinned: TDaisyFmxMenu
+              Align = Client
+              Size.Width = 256.000000000000000000
+              Size.Height = 220.000000000000000000
+              Size.PlatformDefault = False
+              TabOrder = 0
+              Items = <
+                item
+                  Caption = 'Home'
+                  Icon.SVG.Strings = (
+
+                      '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strok' +
+                      'e-width="2" stroke-linecap="round" stroke-linejoin="round"><path' +
+                      ' d="M3 12l9 -9l9 9"/><path d="M5 10v10h14v-10"/></svg>')
+                  Active = True
+                  Items = <>
+                end
+                item
+                  Caption = 'Search'
+                  Icon.SVG.Strings = (
+
+                      '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strok' +
+                      'e-width="2" stroke-linecap="round" stroke-linejoin="round"><circ' +
+                      'le cx="11" cy="11" r="7"/><path d="M21 21l-5 -5"/></svg>')
+                  Items = <>
+                end
+                item
+                  Caption = 'Mail'
+                  Icon.SVG.Strings = (
+
+                      '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strok' +
+                      'e-width="2" stroke-linecap="round" stroke-linejoin="round"><rect' +
+                      ' x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6l9 ' +
+                      '-6"/></svg>')
+                  Items = <>
+                end
+                item
+                  Caption = 'Settings'
+                  Icon.SVG.Strings = (
+
+                      '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strok' +
+                      'e-width="2" stroke-linecap="round" stroke-linejoin="round"><circ' +
+                      'le cx="12" cy="12" r="3"/><path d="M12 3v3M12 18v3M3 12h3M18 12h' +
+                      '3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M5.6 18.4l2.1 -2.1M16.3 7.7l' +
+                      '2.1 -2.1"/></svg>')
+                  Items = <>
+                end>
+              OnItemClick = b4_DrawerMenuItemClick
+            end
+          end
+        end
+      end
+      object tabLink: TDaisyFmxTabSheet
+        TabOrder = 3
+        Text = 'Link'
+        object b1_lblNavLink: TLabel
+          AutoSize = True
+          StyledSettings = [Family, Other]
+          Position.X = 24.0
+          Position.Y = 16.0
+          Size.Width = 40.000000000000000000
+          Size.Height = 22.000000000000000000
+          Size.PlatformDefault = False
+          TextSettings.Font.Size = 16.000000000000000000
+          Text = 'Link'
+          TabOrder = 1
+        end
+        object b1_lnkDefault: TDaisyFmxLink
+          Cursor = crHandPoint
+          Position.X = 24.0
+          Position.Y = 48.0
+          Size.Width = 75.000000000000000000
+          Size.Height = 22.621093750000000000
+          Size.PlatformDefault = False
+          TabOrder = 10
+          Text = 'Default link'
+        end
+        object b1_lnkPrimary: TDaisyFmxLink
+          Variant = dvPrimary
+          Cursor = crHandPoint
+          Position.X = 138.0
+          Position.Y = 48.0
+          Size.Width = 77.000000000000000000
+          Size.Height = 22.621093750000000000
+          Size.PlatformDefault = False
+          TabOrder = 11
+          Text = 'Primary link'
+        end
+        object b1_lnkHover: TDaisyFmxLink
+          Variant = dvSecondary
+          Cursor = crHandPoint
+          Position.X = 268.0
+          Position.Y = 48.0
+          Size.Width = 123.000000000000000000
+          Size.Height = 22.621093750000000000
+          Size.PlatformDefault = False
+          TabOrder = 12
+          Text = 'Underline on hover'
+          Underline = dluHover
+        end
+        object b1_lnkAccent: TDaisyFmxLink
+          Variant = dvAccent
+          Cursor = crHandPoint
+          Position.X = 408.0
+          Position.Y = 48.0
+          Size.Width = 72.000000000000000000
+          Size.Height = 22.621093750000000000
+          Size.PlatformDefault = False
+          TabOrder = 13
+          Text = 'Accent link'
+        end
+        object b1_lnkSuccess: TDaisyFmxLink
+          Variant = dvSuccess
+          Cursor = crHandPoint
+          Position.X = 24.0
+          Position.Y = 80.0
+          Size.Width = 77.000000000000000000
+          Size.Height = 22.621093750000000000
+          Size.PlatformDefault = False
+          TabOrder = 14
+          Text = 'Success link'
+        end
+        object b1_lnkWarning: TDaisyFmxLink
+          Variant = dvWarning
+          Cursor = crHandPoint
+          Position.X = 138.0
+          Position.Y = 80.0
+          Size.Width = 82.000000000000000000
+          Size.Height = 22.621093750000000000
+          Size.PlatformDefault = False
+          TabOrder = 15
+          Text = 'Warning link'
+        end
+        object b1_lnkError: TDaisyFmxLink
+          Variant = dvError
+          Cursor = crHandPoint
+          Position.X = 268.0
+          Position.Y = 80.0
+          Size.Width = 60.000000000000000000
+          Size.Height = 22.621093750000000000
+          Size.PlatformDefault = False
+          TabOrder = 16
+          Text = 'Error link'
+        end
+        object b1_lnkUrl: TDaisyFmxLink
+          Variant = dvInfo
+          Cursor = crHandPoint
+          Position.X = 408.0
+          Position.Y = 80.0
+          Size.Width = 115.000000000000000000
+          Size.Height = 22.621093750000000000
+          Size.PlatformDefault = False
+          TabOrder = 17
+          Text = 'Open daisyui.com'
+          URL = 'https://daisyui.com'
+        end
+      end
+      object tabMainmenu: TDaisyFmxTabSheet
+        TabOrder = 4
+        Text = 'Main menu'
+              object ed_mmMain: TDaisyFmxMainMenu
+                Align = Top
+                Size.Width = 1280.000000000000000000
+                Size.Height = 44.000000000000000000
+                Size.PlatformDefault = False
+                TabOrder = 2
+                Items = <
+                  item
+                    Caption = 'File'
+                    Items = <
+                      item
+                        Caption = 'New'
+                        Icon.SVG.Strings = (
+
+                            '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strok' +
+                            'e-width="2" stroke-linecap="round" stroke-linejoin="round"><path' +
+                            ' d="M14 3v4a1 1 0 0 0 1 1h4"/><path d="M17 21h-10a2 2 0 0 1 -2 -' +
+                            '2v-14a2 2 0 0 1 2 -2h7l5 5v11a2 2 0 0 1 -2 2"/></svg>')
+                        ShortCut = 'Ctrl+N'
+                        Action = ed_actNew
+                        Items = <>
+                      end
+                      item
+                        Caption = 'Open'
+                        Icon.SVG.Strings = (
+
+                            '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strok' +
+                            'e-width="2" stroke-linecap="round" stroke-linejoin="round"><path' +
+                            ' d="M5 4h4l3 3h7a2 2 0 0 1 2 2v8a2 2 0 0 1 -2 2h-14a2 2 0 0 1 -2' +
+                            ' -2v-11a2 2 0 0 1 2 -2"/></svg>')
+                        ShortCut = 'Ctrl+O'
+                        Items = <>
+                      end
+                      item
+                        Caption = 'Save'
+                        Icon.Emoji = #55357#56510
+                        ShortCut = 'Ctrl+S'
+                        Items = <>
+                      end
+                      item
+                        Caption = '-'
+                        Items = <>
+                      end
+                      item
+                        Caption = 'Exit'
+                        ShortCut = 'Alt+F4'
+                        Items = <>
+                      end>
+                  end
+                  item
+                    Caption = 'Edit'
+                    Items = <
+                      item
+                        Caption = 'Cut'
+                        ShortCut = 'Ctrl+X'
+                        Items = <>
+                      end
+                      item
+                        Caption = 'Copy'
+                        ShortCut = 'Ctrl+C'
+                        Items = <>
+                      end
+                      item
+                        Caption = 'Paste'
+                        ShortCut = 'Ctrl+V'
+                        Items = <>
+                      end
+                      item
+                        Caption = 'Auto save'
+                        Checked = True
+                        Action = ed_actAutoSave
+                        Items = <>
+                      end>
+                  end
+                  item
+                    Caption = 'View'
+                    Items = <
+                      item
+                        Caption = 'Zoom in'
+                        Items = <>
+                      end
+                      item
+                        Caption = 'Zoom out'
+                        Items = <>
+                      end
+                      item
+                        Caption = 'Disabled option'
+                        Enabled = False
+                        Items = <>
+                      end
+                      item
+                        Caption = '-'
+                        Items = <>
+                      end
+                      item
+                        Caption = 'Compact'
+                        RadioItem = True
+                        Checked = True
+                        AutoCheck = True
+                        Items = <>
+                      end
+                      item
+                        Caption = 'Comfortable'
+                        RadioItem = True
+                        AutoCheck = True
+                        Items = <>
+                      end
+                      item
+                        Caption = 'Spacious'
+                        RadioItem = True
+                        AutoCheck = True
+                        Items = <>
+                      end>
+                  end
+                  item
+                    Caption = 'Help'
+                    Items = <
+                      item
+                        Caption = 'About'
+                        Icon.Emoji = #8505
+                        Items = <>
+                      end>
+                  end>
+                OnItemClick = ed_MenuItemClick
+              end
+        object lblMainMenuHelp: TDaisyFmxLabel
+          Position.X = 24
+          Position.Y = 80
+          Size.Width = 1100
+          Size.Height = 36
+          Size.PlatformDefault = False
+          Text = 'Open File, Edit, View or Help above. Actions and nested items report to the status line.'
+          AutoFit = False
+        end
+      end
+      object tabMenu: TDaisyFmxTabSheet
+        TabOrder = 5
+        Text = 'Menu'
+        object tabMenuPages: TDaisyFmxPageControl
+          Position.X = 0
+          Position.Y = 0
+          Size.Width = 1358
+          Size.Height = 650
+          Size.PlatformDefault = False
+          Align = Client
+          ActivePageIndex = 0
+            object tabMenuExample1: TDaisyFmxTabSheet
+              TabOrder = 0
+              Text = 'Menu'
+              object ed_mnVertical: TDaisyFmxMenu
+                Position.X = 24.000000000000000000
+                Position.Y = 8.000000000000000000
+                Size.Width = 155.000000000000000000
+                Size.Height = 280.000000000000000000
+                Size.PlatformDefault = False
+                TabOrder = 0
+                Items = <
+                  item
+                    Caption = 'Home'
+                    Icon.SVG.Strings = (
+
+                        '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strok' +
+                        'e-width="2" stroke-linecap="round" stroke-linejoin="round"><path' +
+                        ' d="M3 12l9 -9l9 9"/><path d="M5 10v10h14v-10"/></svg>')
+                    Active = True
+                    Items = <>
+                  end
+                  item
+                    Caption = 'Search'
+                    Icon.SVG.Strings = (
+
+                        '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strok' +
+                        'e-width="2" stroke-linecap="round" stroke-linejoin="round"><circ' +
+                        'le cx="11" cy="11" r="7"/><path d="M21 21l-5 -5"/></svg>')
+                    Badge = 'new'
+                    Items = <>
+                  end
+                  item
+                    Caption = 'Account'
+                    Icon.SVG.Strings = (
+
+                        '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strok' +
+                        'e-width="2" stroke-linecap="round" stroke-linejoin="round"><circ' +
+                        'le cx="12" cy="8" r="4"/><path d="M4 21c0 -4 4 -6 8 -6s8 2 8 6"/' +
+                        '></svg>')
+                    Items = <
+                      item
+                        Caption = 'Profile'
+                        Items = <>
+                      end
+                      item
+                        Caption = 'Security'
+                        Items = <>
+                      end
+                      item
+                        Caption = 'Notifications'
+                        Items = <>
+                      end>
+                  end
+                  item
+                    Caption = 'Disabled'
+                    Icon.SVG.Strings = (
+
+                        '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strok' +
+                        'e-width="2" stroke-linecap="round" stroke-linejoin="round"><rect' +
+                        ' x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6l9 ' +
+                        '-6"/></svg>')
+                    Enabled = False
+                    Items = <>
+                  end>
+                OnItemClick = ed_MenuItemClick
+              end
+              object ed_mnIconsOnly: TDaisyFmxMenu
+                Position.X = 284.000000000000000000
+                Position.Y = 8.000000000000000000
+                Size.Width = 60.000000000000000000
+                Size.Height = 128.000000000000000000
+                Size.PlatformDefault = False
+                TabOrder = 1
+                Items = <
+                  item
+                    Caption = 'Home'
+                    Icon.SVG.Strings = (
+
+                        '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strok' +
+                        'e-width="2" stroke-linecap="round" stroke-linejoin="round"><path' +
+                        ' d="M3 12l9 -9l9 9"/><path d="M5 10v10h14v-10"/></svg>')
+                    Active = True
+                    Items = <>
+                  end
+                  item
+                    Caption = 'Search'
+                    Icon.SVG.Strings = (
+
+                        '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strok' +
+                        'e-width="2" stroke-linecap="round" stroke-linejoin="round"><circ' +
+                        'le cx="11" cy="11" r="7"/><path d="M21 21l-5 -5"/></svg>')
+                    Items = <>
+                  end
+                  item
+                    Caption = 'Mail'
+                    Icon.SVG.Strings = (
+
+                        '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strok' +
+                        'e-width="2" stroke-linecap="round" stroke-linejoin="round"><rect' +
+                        ' x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6l9 ' +
+                        '-6"/></svg>')
+                    Items = <>
+                  end>
+                IconSize = mis24
+                IconsOnly = True
+                OnItemClick = ed_MenuItemClick
+              end
+              object ed_mnHorizontal: TDaisyFmxMenu
+                Position.X = 364.000000000000000000
+                Position.Y = 8.000000000000000000
+                Size.Width = 286.000000000000000000
+                Size.Height = 52.000000000000000000
+                Size.PlatformDefault = False
+                TabOrder = 2
+                Items = <
+                  item
+                    Caption = 'Home'
+                    Active = True
+                    Items = <>
+                  end
+                  item
+                    Caption = 'Products'
+                    Items = <>
+                  end
+                  item
+                    Caption = 'Pricing'
+                    Badge = '3'
+                    Items = <>
+                  end
+                  item
+                    Caption = 'Contact'
+                    Items = <>
+                  end>
+                Orientation = moHorizontal
+                OnItemClick = ed_MenuItemClick
+              end
+              object ed_mnSm: TDaisyFmxMenu
+                SizeKind = dzSM
+                Position.X = 364.000000000000000000
+                Position.Y = 78.000000000000000000
+                Size.Width = 96.000000000000000000
+                Size.Height = 110.000000000000000000
+                Size.PlatformDefault = False
+                TabOrder = 3
+                Items = <
+                  item
+                    Caption = 'Small one'
+                    Active = True
+                    Items = <>
+                  end
+                  item
+                    Caption = 'Small two'
+                    Items = <>
+                  end
+                  item
+                    Caption = 'Small three'
+                    Items = <>
+                  end>
+                OnItemClick = ed_MenuItemClick
+              end
+              object ed_mnLg: TDaisyFmxMenu
+                SizeKind = dzLG
+                Position.X = 584.000000000000000000
+                Position.Y = 78.000000000000000000
+                Size.Width = 127.000000000000000000
+                Size.Height = 152.000000000000000000
+                Size.PlatformDefault = False
+                TabOrder = 4
+                Items = <
+                  item
+                    Caption = 'Large one'
+                    Active = True
+                    Items = <>
+                  end
+                  item
+                    Caption = 'Large two'
+                    Items = <>
+                  end
+                  item
+                    Caption = 'Large three'
+                    Items = <>
+                  end>
+                OnItemClick = ed_MenuItemClick
+              end
+            end
+            object tabMenuExample2: TDaisyFmxTabSheet
+              TabOrder = 1
+              Text = 'Menu more'
+              object ed_mnBadge: TDaisyFmxMenu
+                Position.X = 24.000000000000000000
+                Position.Y = 8.000000000000000000
+                Size.Width = 161.000000000000000000
+                Size.Height = 128.000000000000000000
+                Size.PlatformDefault = False
+                TabOrder = 0
+                Items = <
+                  item
+                    Caption = 'Inbox'
+                    Icon.SVG.Strings = (
+
+                        '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strok' +
+                        'e-width="2" stroke-linecap="round" stroke-linejoin="round"><rect' +
+                        ' x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6l9 ' +
+                        '-6"/></svg>')
+                    Badge = '99+'
+                    Items = <>
+                  end
+                  item
+                    Caption = 'Updates'
+                    Icon.SVG.Strings = (
+
+                        '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strok' +
+                        'e-width="2" stroke-linecap="round" stroke-linejoin="round"><path' +
+                        ' d="M10 5a2 2 0 1 1 4 0a7 7 0 0 1 4 6v3a4 4 0 0 0 2 3h-16a4 4 0 ' +
+                        '0 0 2 -3v-3a7 7 0 0 1 4 -6"/><path d="M9 17v1a3 3 0 0 0 6 0v-1"/' +
+                        '></svg>')
+                    Badge = 'NEW'
+                    Items = <>
+                  end
+                  item
+                    Caption = 'Stats'
+                    Icon.SVG.Strings = (
+
+                        '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strok' +
+                        'e-width="2" stroke-linecap="round" stroke-linejoin="round"><path' +
+                        ' d="M3 12h4l3 8l4 -16l3 8h4"/></svg>')
+                    Badge = 'new'
+                    Items = <>
+                  end>
+                OnItemClick = ed_MenuItemClick
+              end
+              object ed_mnCollapsible: TDaisyFmxMenu
+                Position.X = 304.000000000000000000
+                Position.Y = 8.000000000000000000
+                Size.Width = 127.000000000000000000
+                Size.Height = 318.000000000000000000
+                Size.PlatformDefault = False
+                TabOrder = 1
+                Items = <
+                  item
+                    Caption = 'Item 1'
+                    Items = <>
+                  end
+                  item
+                    Caption = 'Parent'
+                    Items = <
+                      item
+                        Caption = 'Submenu 1'
+                        Items = <>
+                      end
+                      item
+                        Caption = 'Submenu 2'
+                        Items = <>
+                      end
+                      item
+                        Caption = 'Parent 2'
+                        Items = <
+                          item
+                            Caption = 'Deep 1'
+                            Items = <>
+                          end
+                          item
+                            Caption = 'Deep 2'
+                            Items = <>
+                          end>
+                      end>
+                  end
+                  item
+                    Caption = 'Item 3'
+                    Items = <>
+                  end>
+                OnItemClick = ed_MenuItemClick
+              end
+            end
+        end
+      end
+      object tabPagecontrol: TDaisyFmxTabSheet
+        TabOrder = 6
+        Text = 'Page control'
+        object pageStyle0: TDaisyFmxPageControl
+          Position.X = 24
+          Position.Y = 24
+          Size.Width = 620
+          Size.Height = 250
+          Size.PlatformDefault = False
+          TabStyle = dtsNone
+          ActivePageIndex = 0
+            object pageStyle0Sheet0: TDaisyFmxTabSheet
+              TabOrder = 0
+              Text = 'Overview'
+              object pageStyle0Help0: TDaisyFmxLabel
+                Position.X = 24
+                Position.Y = 24
+                Size.Width = 560
+                Size.Height = 36
+                Size.PlatformDefault = False
+                Text = 'None tabs - Overview. These are persisted, editable tab sheets.'
+                AutoFit = False
+              end
+            end
+            object pageStyle0Sheet1: TDaisyFmxTabSheet
+              TabOrder = 1
+              Text = 'Details'
+              object pageStyle0Help1: TDaisyFmxLabel
+                Position.X = 24
+                Position.Y = 24
+                Size.Width = 560
+                Size.Height = 36
+                Size.PlatformDefault = False
+                Text = 'None tabs - Details. These are persisted, editable tab sheets.'
+                AutoFit = False
+              end
+            end
+            object pageStyle0Sheet2: TDaisyFmxTabSheet
+              TabOrder = 2
+              Text = 'Settings'
+              object pageStyle0Help2: TDaisyFmxLabel
+                Position.X = 24
+                Position.Y = 24
+                Size.Width = 560
+                Size.Height = 36
+                Size.PlatformDefault = False
+                Text = 'None tabs - Settings. These are persisted, editable tab sheets.'
+                AutoFit = False
+              end
+            end
+        end
+        object pageStyle1: TDaisyFmxPageControl
+          Position.X = 674
+          Position.Y = 24
+          Size.Width = 620
+          Size.Height = 250
+          Size.PlatformDefault = False
+          TabStyle = dtsBox
+          ActivePageIndex = 0
+            object pageStyle1Sheet0: TDaisyFmxTabSheet
+              TabOrder = 0
+              Text = 'Overview'
+              object pageStyle1Help0: TDaisyFmxLabel
+                Position.X = 24
+                Position.Y = 24
+                Size.Width = 560
+                Size.Height = 36
+                Size.PlatformDefault = False
+                Text = 'Box tabs - Overview. These are persisted, editable tab sheets.'
+                AutoFit = False
+              end
+            end
+            object pageStyle1Sheet1: TDaisyFmxTabSheet
+              TabOrder = 1
+              Text = 'Details'
+              object pageStyle1Help1: TDaisyFmxLabel
+                Position.X = 24
+                Position.Y = 24
+                Size.Width = 560
+                Size.Height = 36
+                Size.PlatformDefault = False
+                Text = 'Box tabs - Details. These are persisted, editable tab sheets.'
+                AutoFit = False
+              end
+            end
+            object pageStyle1Sheet2: TDaisyFmxTabSheet
+              TabOrder = 2
+              Text = 'Settings'
+              object pageStyle1Help2: TDaisyFmxLabel
+                Position.X = 24
+                Position.Y = 24
+                Size.Width = 560
+                Size.Height = 36
+                Size.PlatformDefault = False
+                Text = 'Box tabs - Settings. These are persisted, editable tab sheets.'
+                AutoFit = False
+              end
+            end
+        end
+        object pageStyle2: TDaisyFmxPageControl
+          Position.X = 24
+          Position.Y = 304
+          Size.Width = 620
+          Size.Height = 250
+          Size.PlatformDefault = False
+          TabStyle = dtsBorder
+          ActivePageIndex = 0
+            object pageStyle2Sheet0: TDaisyFmxTabSheet
+              TabOrder = 0
+              Text = 'Overview'
+              object pageStyle2Help0: TDaisyFmxLabel
+                Position.X = 24
+                Position.Y = 24
+                Size.Width = 560
+                Size.Height = 36
+                Size.PlatformDefault = False
+                Text = 'Border tabs - Overview. These are persisted, editable tab sheets.'
+                AutoFit = False
+              end
+            end
+            object pageStyle2Sheet1: TDaisyFmxTabSheet
+              TabOrder = 1
+              Text = 'Details'
+              object pageStyle2Help1: TDaisyFmxLabel
+                Position.X = 24
+                Position.Y = 24
+                Size.Width = 560
+                Size.Height = 36
+                Size.PlatformDefault = False
+                Text = 'Border tabs - Details. These are persisted, editable tab sheets.'
+                AutoFit = False
+              end
+            end
+            object pageStyle2Sheet2: TDaisyFmxTabSheet
+              TabOrder = 2
+              Text = 'Settings'
+              object pageStyle2Help2: TDaisyFmxLabel
+                Position.X = 24
+                Position.Y = 24
+                Size.Width = 560
+                Size.Height = 36
+                Size.PlatformDefault = False
+                Text = 'Border tabs - Settings. These are persisted, editable tab sheets.'
+                AutoFit = False
+              end
+            end
+        end
+        object pageStyle3: TDaisyFmxPageControl
+          Position.X = 674
+          Position.Y = 304
+          Size.Width = 620
+          Size.Height = 250
+          Size.PlatformDefault = False
+          TabStyle = dtsLift
+          ActivePageIndex = 0
+            object pageStyle3Sheet0: TDaisyFmxTabSheet
+              TabOrder = 0
+              Text = 'Overview'
+              object pageStyle3Help0: TDaisyFmxLabel
+                Position.X = 24
+                Position.Y = 24
+                Size.Width = 560
+                Size.Height = 36
+                Size.PlatformDefault = False
+                Text = 'Lift tabs - Overview. These are persisted, editable tab sheets.'
+                AutoFit = False
+              end
+            end
+            object pageStyle3Sheet1: TDaisyFmxTabSheet
+              TabOrder = 1
+              Text = 'Details'
+              object pageStyle3Help1: TDaisyFmxLabel
+                Position.X = 24
+                Position.Y = 24
+                Size.Width = 560
+                Size.Height = 36
+                Size.PlatformDefault = False
+                Text = 'Lift tabs - Details. These are persisted, editable tab sheets.'
+                AutoFit = False
+              end
+            end
+            object pageStyle3Sheet2: TDaisyFmxTabSheet
+              TabOrder = 2
+              Text = 'Settings'
+              object pageStyle3Help2: TDaisyFmxLabel
+                Position.X = 24
+                Position.Y = 24
+                Size.Width = 560
+                Size.Height = 36
+                Size.PlatformDefault = False
+                Text = 'Lift tabs - Settings. These are persisted, editable tab sheets.'
+                AutoFit = False
+              end
+            end
+        end
+      end
+      object tabPagination: TDaisyFmxTabSheet
+        TabOrder = 7
+        Text = 'Pagination'
+        object b1_lblNavPagination: TLabel
+          AutoSize = True
+          StyledSettings = [Family, Other]
+          Position.X = 24.0
+          Position.Y = 16.0
+          Size.Width = 90.000000000000000000
+          Size.Height = 22.000000000000000000
+          Size.PlatformDefault = False
+          TextSettings.Font.Size = 16.000000000000000000
+          Text = 'Pagination'
+          TabOrder = 2
+        end
+        object b1_pagBasic: TDaisyFmxPagination
+          Position.X = 24.0
+          Position.Y = 48.0
+          Size.Width = 470.000000000000000000
+          Size.Height = 40.000000000000000000
+          Size.PlatformDefault = False
+          TabOrder = 18
+          CurrentPage = 4
+          PrevCaption = #171
+          NextCaption = #187
+          OnChange = b1_PageChange
+        end
+        object b1_pagSmall: TDaisyFmxPagination
+          Variant = dvPrimary
+          SizeKind = dzSM
+          Position.X = 24.0
+          Position.Y = 96.0
+          Size.Width = 470.000000000000000000
+          Size.Height = 32.000000000000000000
+          Size.PlatformDefault = False
+          TabOrder = 19
+          PageCount = 20
+          CurrentPage = 10
+          PrevCaption = #171
+          NextCaption = #187
+          OnChange = b1_PageChange
+        end
+        object b1_pagPrevNext: TDaisyFmxPagination
+          Position.X = 24.0
+          Position.Y = 136.0
+          Size.Width = 300.000000000000000000
+          Size.Height = 40.000000000000000000
+          Size.PlatformDefault = False
+          TabOrder = 20
+          PageCount = 5
+          ShowPageNumbers = False
+          PrevCaption = 'Previous'
+          NextCaption = 'Next'
+          OnChange = b1_PageChange
+        end
+        object b1_pagSeparate: TDaisyFmxPagination
+          Variant = dvSecondary
+          Position.X = 24.0
+          Position.Y = 184.0
+          Size.Width = 470.000000000000000000
+          Size.Height = 40.000000000000000000
+          Size.PlatformDefault = False
+          TabOrder = 21
+          PageCount = 7
+          CurrentPage = 2
+          PrevCaption = #171
+          NextCaption = #187
+          Joined = False
+          OnChange = b1_PageChange
+        end
+      end
+      object tabPopupmenu: TDaisyFmxTabSheet
+        TabOrder = 8
+        Text = 'Popup menu'
+        object ed_pnlRightClick: TDaisyFmxPanel
+          Position.X = 24.0
+          Position.Y = 16.0
+          Size.Width = 300.000000000000000000
+          Size.Height = 140.000000000000000000
+          Size.PlatformDefault = False
+          TabOrder = 5
+          object ed_lblRightClick: TDaisyFmxLabel
+            HitTest = False
+            Position.X = 16.000000000000000000
+            Position.Y = 16.000000000000000000
+            Size.Width = 250.000000000000000000
+            Size.Height = 37.242187500000000000
+            Size.PlatformDefault = False
+            Text = 'Right-click this panel for the popup menu'
+            WordWrap = True
+          end
+        end
+        object ed_ppMenu: TDaisyFmxPopupMenu
+          HitTest = False
+          Size.Width = 36.000000000000000000
+          Size.Height = 36.000000000000000000
+          Size.PlatformDefault = False
+          TabOrder = 0
+          Items = <
+            item
+              Caption = 'Cut'
+              Icon.Emoji = #9986
+              ShortCut = 'Ctrl+X'
+              Items = <>
+            end
+            item
+              Caption = 'Copy'
+              Icon.Emoji = #55357#56523
+              ShortCut = 'Ctrl+C'
+              Items = <>
+            end
+            item
+              Caption = 'Paste'
+              Icon.Emoji = #55357#56523
+              ShortCut = 'Ctrl+V'
+              Items = <>
+            end
+            item
+              Caption = '-'
+              Items = <>
+            end
+            item
+              Caption = 'Delete'
+              Icon.Emoji = #55357#56785
+              Items = <>
+            end>
+          Target = ed_pnlRightClick
+          OnItemClick = ed_MenuItemClick
+        end
+      end
+      object tabSteps: TDaisyFmxTabSheet
+        TabOrder = 9
+        Text = 'Steps'
+        object b1_lblNavSteps: TLabel
+          AutoSize = True
+          StyledSettings = [Family, Other]
+          Position.X = 24.0
+          Position.Y = 56.0
+          Size.Width = 50.000000000000000000
+          Size.Height = 22.000000000000000000
+          Size.PlatformDefault = False
+          TextSettings.Font.Size = 16.000000000000000000
+          Text = 'Steps'
+          TabOrder = 3
+        end
+        object b1_lblStepsResponsive: TLabel
+          AutoSize = True
+          Position.X = 738.0
+          Position.Y = 16.0
+          Size.Width = 220.000000000000000000
+          Size.Height = 16.000000000000000000
+          Size.PlatformDefault = False
+          Text = 'Vertical because it is narrower than 300'
+          TabOrder = 6
+        end
+        object b1_stepsIcons: TDaisyFmxSteps
+          Position.X = 24.0
+          Position.Y = 88.0
+          Size.Width = 440.000000000000000000
+          Size.Height = 64.000000000000000000
+          Size.PlatformDefault = False
+          TabOrder = 22
+          Items = <
+            item
+              Caption = 'Register'
+              Icon.SVG.Strings = (
+
+                  '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strok' +
+                  'e-width="2" stroke-linecap="round" stroke-linejoin="round">'
+
+                  '<circle cx="12" cy="8" r="4"/><path d="M4 21c0 -4 4 -6 8 -6s8 2 ' +
+                  '8 6"/></svg>')
+            end
+            item
+              Caption = 'Choose plan'
+              Icon.SVG.Strings = (
+
+                  '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strok' +
+                  'e-width="2" stroke-linecap="round" stroke-linejoin="round">'
+                '<circle cx="11" cy="11" r="7"/><path d="M21 21l-5 -5"/></svg>')
+            end
+            item
+              Caption = 'Purchase'
+              Icon.SVG.Strings = (
+
+                  '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strok' +
+                  'e-width="2" stroke-linecap="round" stroke-linejoin="round">'
+
+                  '<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9' +
+                  ' 6l9 -6"/></svg>')
+            end>
+          ActiveStep = 2
+        end
+        object b1_stepsColors: TDaisyFmxSteps
+          Position.X = 24.0
+          Position.Y = 168.0
+          Size.Width = 440.000000000000000000
+          Size.Height = 64.000000000000000000
+          Size.PlatformDefault = False
+          TabOrder = 23
+          Items = <
+            item
+              Caption = 'Step 1'
+              Content = '$'
+            end
+            item
+              Caption = 'Step 2'
+              Content = '?'
+            end
+            item
+              Caption = 'Step 3'
+              Content = '*'
+            end
+            item
+              Caption = 'Failed'
+              Content = '!'
+              Variant = dvError
+            end>
+          ActiveStep = 3
+          ActiveVariant = dvSecondary
+        end
+        object b1_stepsVertical: TDaisyFmxSteps
+          Position.X = 488.0
+          Position.Y = 40.0
+          Size.Width = 220.000000000000000000
+          Size.Height = 192.000000000000000000
+          Size.PlatformDefault = False
+          TabOrder = 24
+          Items = <
+            item
+              Caption = 'Register'
+            end
+            item
+              Caption = 'Choose plan'
+            end
+            item
+              Caption = 'Purchase'
+            end>
+          Orientation = dsoVertical
+          ActiveStep = 2
+          ActiveVariant = dvAccent
+        end
+        object b1_stepsResponsive: TDaisyFmxSteps
+          Position.X = 738.0
+          Position.Y = 40.0
+          Size.Width = 220.000000000000000000
+          Size.Height = 192.000000000000000000
+          Size.PlatformDefault = False
+          TabOrder = 25
+          Items = <
+            item
+              Caption = 'Cart'
+            end
+            item
+              Caption = 'Address'
+            end
+            item
+              Caption = 'Payment'
+            end>
+          ActiveStep = 2
+          ActiveVariant = dvSuccess
+          BreakWidth = 300
+        end
+      end
+      object tabTabsheet: TDaisyFmxTabSheet
+        TabOrder = 10
+        Text = 'Tab sheet'
+        object sheetExamples: TDaisyFmxPageControl
+          Position.X = 24
+          Position.Y = 24
+          Size.Width = 1000
+          Size.Height = 360
+          Size.PlatformDefault = False
+          TabStyle = dtsBox
+          ActivePageIndex = 0
+            object sheetExample0: TDaisyFmxTabSheet
+              TabOrder = 0
+              Text = 'Plain'
+              object sheetHelp0: TDaisyFmxLabel
+                Position.X = 24
+                Position.Y = 24
+                Size.Width = 920
+                Size.Height = 36
+                Size.PlatformDefault = False
+                Text = 'A standard tab sheet: select another tab to switch pages.'
+                AutoFit = False
+              end
+            end
+            object sheetExample1: TDaisyFmxTabSheet
+              TabColor = xFFFFC080
+              TabOrder = 1
+              Text = 'Custom color'
+              object sheetHelp1: TDaisyFmxLabel
+                Position.X = 24
+                Position.Y = 24
+                Size.Width = 920
+                Size.Height = 36
+                Size.PlatformDefault = False
+                Text = 'This tab sheet sets its own TabColor.'
+                AutoFit = False
+              end
+            end
+            object sheetExample2: TDaisyFmxTabSheet
+              Enabled = False
+              TabOrder = 2
+              Text = 'Disabled content'
+              object sheetHelp2: TDaisyFmxLabel
+                Position.X = 24
+                Position.Y = 24
+                Size.Width = 920
+                Size.Height = 36
+                Size.PlatformDefault = False
+                Text = 'This tab sheet has Enabled = False.'
+                AutoFit = False
+              end
+            end
+            object sheetExample3: TDaisyFmxTabSheet
+              TabVisible = False
+              TabOrder = 3
+              Text = 'Hidden'
+              object sheetHelp3: TDaisyFmxLabel
+                Position.X = 24
+                Position.Y = 24
+                Size.Width = 920
+                Size.Height = 36
+                Size.PlatformDefault = False
+                Text = 'This tab sheet has TabVisible = False. Reveal it in the Object Inspector.'
+                AutoFit = False
+              end
+            end
+        end
+      end
+  end
+  object demoActions: TActionList
+      object ed_actNew: TAction
+        Text = 'New'
+        OnExecute = ed_MenuActionExecute
+      end
+      object ed_actAutoSave: TAction
+        AutoCheck = True
+        Text = 'Auto save'
+        Checked = True
+        OnExecute = ed_MenuActionExecute
+      end
+  end
+  object Styler: TDaisyFmxFormStyler
+  end
+end

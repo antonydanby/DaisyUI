@@ -1,4 +1,4 @@
-﻿<Project xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+<Project xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
     <PropertyGroup>
         <ProjectGuid>{85AEDE34-2651-4D80-98F8-7729BBAEF641}</ProjectGuid>
     </PropertyGroup>
@@ -12,46 +12,40 @@
         <Projects Include="DaisyFMXpkg.dproj">
             <Dependencies/>
         </Projects>
-        <Projects Include="Demos\Basic-01\Basic01FMXDemo.dproj">
+        <Projects Include="Demos\Demo-Actions\Demo-Actions-VCL.dproj">
             <Dependencies/>
         </Projects>
-        <Projects Include="Demos\Basic-01\Basic01VCLDemo.dproj">
+        <Projects Include="Demos\Demo-Actions\Demo-Actions-FMX.dproj">
             <Dependencies/>
         </Projects>
-        <Projects Include="Demos\Basic-02\Basic02VCLDemo.dproj">
+        <Projects Include="Demos\Demo-Display\Demo-Display-VCL.dproj">
             <Dependencies/>
         </Projects>
-        <Projects Include="Demos\Basic-02\Basic02FMXDemo.dproj">
+        <Projects Include="Demos\Demo-Display\Demo-Display-FMX.dproj">
             <Dependencies/>
         </Projects>
-        <Projects Include="Demos\Basic-03\Basic03VCLDemo.dproj">
+        <Projects Include="Demos\Demo-Feedback\Demo-Feedback-VCL.dproj">
             <Dependencies/>
         </Projects>
-        <Projects Include="Demos\Basic-03\Basic03FMXDemo.dproj">
+        <Projects Include="Demos\Demo-Feedback\Demo-Feedback-FMX.dproj">
             <Dependencies/>
         </Projects>
-        <Projects Include="Demos\Basic-04\Basic04VCLDemo.dproj">
+        <Projects Include="Demos\Demo-Input\Demo-Input-VCL.dproj">
             <Dependencies/>
         </Projects>
-        <Projects Include="Demos\Basic-04\Basic04FMXDemo.dproj">
+        <Projects Include="Demos\Demo-Input\Demo-Input-FMX.dproj">
             <Dependencies/>
         </Projects>
-        <Projects Include="Demos\Basic-05\Basic05VCLDemo.dproj">
+        <Projects Include="Demos\Demo-Navigation\Demo-Navigation-VCL.dproj">
             <Dependencies/>
         </Projects>
-        <Projects Include="Demos\Basic-05\Basic05FMXDemo.dproj">
+        <Projects Include="Demos\Demo-Navigation\Demo-Navigation-FMX.dproj">
             <Dependencies/>
         </Projects>
-        <Projects Include="Demos\Edits-01\Edits01VCLDemo.dproj">
+        <Projects Include="Demos\Demo-Layout\Demo-Layout-VCL.dproj">
             <Dependencies/>
         </Projects>
-        <Projects Include="Demos\Edits-01\Edits01FMXDemo.dproj">
-            <Dependencies/>
-        </Projects>
-        <Projects Include="Demos\Charts-01\Charts01VCLDemo.dproj">
-            <Dependencies/>
-        </Projects>
-        <Projects Include="Demos\Charts-01\Charts01FMXDemo.dproj">
+        <Projects Include="Demos\Demo-Layout\Demo-Layout-FMX.dproj">
             <Dependencies/>
         </Projects>
     </ItemGroup>
@@ -89,140 +83,122 @@
     <Target Name="DaisyFMXpkg:Make">
         <MSBuild Projects="DaisyFMXpkg.dproj" Targets="Make"/>
     </Target>
-    <Target Name="Basic01FMXDemo">
-        <MSBuild Projects="Demos\Basic-01\Basic01FMXDemo.dproj"/>
+    <Target Name="Demo-Actions-VCL">
+        <MSBuild Projects="Demos\Demo-Actions\Demo-Actions-VCL.dproj"/>
     </Target>
-    <Target Name="Basic01FMXDemo:Clean">
-        <MSBuild Projects="Demos\Basic-01\Basic01FMXDemo.dproj" Targets="Clean"/>
+    <Target Name="Demo-Actions-VCL:Clean">
+        <MSBuild Projects="Demos\Demo-Actions\Demo-Actions-VCL.dproj" Targets="Clean"/>
     </Target>
-    <Target Name="Basic01FMXDemo:Make">
-        <MSBuild Projects="Demos\Basic-01\Basic01FMXDemo.dproj" Targets="Make"/>
+    <Target Name="Demo-Actions-VCL:Make">
+        <MSBuild Projects="Demos\Demo-Actions\Demo-Actions-VCL.dproj" Targets="Make"/>
     </Target>
-    <Target Name="Basic01VCLDemo">
-        <MSBuild Projects="Demos\Basic-01\Basic01VCLDemo.dproj"/>
+    <Target Name="Demo-Actions-FMX">
+        <MSBuild Projects="Demos\Demo-Actions\Demo-Actions-FMX.dproj"/>
     </Target>
-    <Target Name="Basic01VCLDemo:Clean">
-        <MSBuild Projects="Demos\Basic-01\Basic01VCLDemo.dproj" Targets="Clean"/>
+    <Target Name="Demo-Actions-FMX:Clean">
+        <MSBuild Projects="Demos\Demo-Actions\Demo-Actions-FMX.dproj" Targets="Clean"/>
     </Target>
-    <Target Name="Basic01VCLDemo:Make">
-        <MSBuild Projects="Demos\Basic-01\Basic01VCLDemo.dproj" Targets="Make"/>
+    <Target Name="Demo-Actions-FMX:Make">
+        <MSBuild Projects="Demos\Demo-Actions\Demo-Actions-FMX.dproj" Targets="Make"/>
     </Target>
-    <Target Name="Basic02VCLDemo">
-        <MSBuild Projects="Demos\Basic-02\Basic02VCLDemo.dproj"/>
+    <Target Name="Demo-Display-VCL">
+        <MSBuild Projects="Demos\Demo-Display\Demo-Display-VCL.dproj"/>
     </Target>
-    <Target Name="Basic02VCLDemo:Clean">
-        <MSBuild Projects="Demos\Basic-02\Basic02VCLDemo.dproj" Targets="Clean"/>
+    <Target Name="Demo-Display-VCL:Clean">
+        <MSBuild Projects="Demos\Demo-Display\Demo-Display-VCL.dproj" Targets="Clean"/>
     </Target>
-    <Target Name="Basic02VCLDemo:Make">
-        <MSBuild Projects="Demos\Basic-02\Basic02VCLDemo.dproj" Targets="Make"/>
+    <Target Name="Demo-Display-VCL:Make">
+        <MSBuild Projects="Demos\Demo-Display\Demo-Display-VCL.dproj" Targets="Make"/>
     </Target>
-    <Target Name="Basic02FMXDemo">
-        <MSBuild Projects="Demos\Basic-02\Basic02FMXDemo.dproj"/>
+    <Target Name="Demo-Display-FMX">
+        <MSBuild Projects="Demos\Demo-Display\Demo-Display-FMX.dproj"/>
     </Target>
-    <Target Name="Basic02FMXDemo:Clean">
-        <MSBuild Projects="Demos\Basic-02\Basic02FMXDemo.dproj" Targets="Clean"/>
+    <Target Name="Demo-Display-FMX:Clean">
+        <MSBuild Projects="Demos\Demo-Display\Demo-Display-FMX.dproj" Targets="Clean"/>
     </Target>
-    <Target Name="Basic02FMXDemo:Make">
-        <MSBuild Projects="Demos\Basic-02\Basic02FMXDemo.dproj" Targets="Make"/>
+    <Target Name="Demo-Display-FMX:Make">
+        <MSBuild Projects="Demos\Demo-Display\Demo-Display-FMX.dproj" Targets="Make"/>
     </Target>
-    <Target Name="Basic03VCLDemo">
-        <MSBuild Projects="Demos\Basic-03\Basic03VCLDemo.dproj"/>
+    <Target Name="Demo-Feedback-VCL">
+        <MSBuild Projects="Demos\Demo-Feedback\Demo-Feedback-VCL.dproj"/>
     </Target>
-    <Target Name="Basic03VCLDemo:Clean">
-        <MSBuild Projects="Demos\Basic-03\Basic03VCLDemo.dproj" Targets="Clean"/>
+    <Target Name="Demo-Feedback-VCL:Clean">
+        <MSBuild Projects="Demos\Demo-Feedback\Demo-Feedback-VCL.dproj" Targets="Clean"/>
     </Target>
-    <Target Name="Basic03VCLDemo:Make">
-        <MSBuild Projects="Demos\Basic-03\Basic03VCLDemo.dproj" Targets="Make"/>
+    <Target Name="Demo-Feedback-VCL:Make">
+        <MSBuild Projects="Demos\Demo-Feedback\Demo-Feedback-VCL.dproj" Targets="Make"/>
     </Target>
-    <Target Name="Basic03FMXDemo">
-        <MSBuild Projects="Demos\Basic-03\Basic03FMXDemo.dproj"/>
+    <Target Name="Demo-Feedback-FMX">
+        <MSBuild Projects="Demos\Demo-Feedback\Demo-Feedback-FMX.dproj"/>
     </Target>
-    <Target Name="Basic03FMXDemo:Clean">
-        <MSBuild Projects="Demos\Basic-03\Basic03FMXDemo.dproj" Targets="Clean"/>
+    <Target Name="Demo-Feedback-FMX:Clean">
+        <MSBuild Projects="Demos\Demo-Feedback\Demo-Feedback-FMX.dproj" Targets="Clean"/>
     </Target>
-    <Target Name="Basic03FMXDemo:Make">
-        <MSBuild Projects="Demos\Basic-03\Basic03FMXDemo.dproj" Targets="Make"/>
+    <Target Name="Demo-Feedback-FMX:Make">
+        <MSBuild Projects="Demos\Demo-Feedback\Demo-Feedback-FMX.dproj" Targets="Make"/>
     </Target>
-    <Target Name="Basic04VCLDemo">
-        <MSBuild Projects="Demos\Basic-04\Basic04VCLDemo.dproj"/>
+    <Target Name="Demo-Input-VCL">
+        <MSBuild Projects="Demos\Demo-Input\Demo-Input-VCL.dproj"/>
     </Target>
-    <Target Name="Basic04VCLDemo:Clean">
-        <MSBuild Projects="Demos\Basic-04\Basic04VCLDemo.dproj" Targets="Clean"/>
+    <Target Name="Demo-Input-VCL:Clean">
+        <MSBuild Projects="Demos\Demo-Input\Demo-Input-VCL.dproj" Targets="Clean"/>
     </Target>
-    <Target Name="Basic04VCLDemo:Make">
-        <MSBuild Projects="Demos\Basic-04\Basic04VCLDemo.dproj" Targets="Make"/>
+    <Target Name="Demo-Input-VCL:Make">
+        <MSBuild Projects="Demos\Demo-Input\Demo-Input-VCL.dproj" Targets="Make"/>
     </Target>
-    <Target Name="Basic04FMXDemo">
-        <MSBuild Projects="Demos\Basic-04\Basic04FMXDemo.dproj"/>
+    <Target Name="Demo-Input-FMX">
+        <MSBuild Projects="Demos\Demo-Input\Demo-Input-FMX.dproj"/>
     </Target>
-    <Target Name="Basic04FMXDemo:Clean">
-        <MSBuild Projects="Demos\Basic-04\Basic04FMXDemo.dproj" Targets="Clean"/>
+    <Target Name="Demo-Input-FMX:Clean">
+        <MSBuild Projects="Demos\Demo-Input\Demo-Input-FMX.dproj" Targets="Clean"/>
     </Target>
-    <Target Name="Basic04FMXDemo:Make">
-        <MSBuild Projects="Demos\Basic-04\Basic04FMXDemo.dproj" Targets="Make"/>
+    <Target Name="Demo-Input-FMX:Make">
+        <MSBuild Projects="Demos\Demo-Input\Demo-Input-FMX.dproj" Targets="Make"/>
     </Target>
-    <Target Name="Basic05VCLDemo">
-        <MSBuild Projects="Demos\Basic-05\Basic05VCLDemo.dproj"/>
+    <Target Name="Demo-Navigation-VCL">
+        <MSBuild Projects="Demos\Demo-Navigation\Demo-Navigation-VCL.dproj"/>
     </Target>
-    <Target Name="Basic05VCLDemo:Clean">
-        <MSBuild Projects="Demos\Basic-05\Basic05VCLDemo.dproj" Targets="Clean"/>
+    <Target Name="Demo-Navigation-VCL:Clean">
+        <MSBuild Projects="Demos\Demo-Navigation\Demo-Navigation-VCL.dproj" Targets="Clean"/>
     </Target>
-    <Target Name="Basic05VCLDemo:Make">
-        <MSBuild Projects="Demos\Basic-05\Basic05VCLDemo.dproj" Targets="Make"/>
+    <Target Name="Demo-Navigation-VCL:Make">
+        <MSBuild Projects="Demos\Demo-Navigation\Demo-Navigation-VCL.dproj" Targets="Make"/>
     </Target>
-    <Target Name="Basic05FMXDemo">
-        <MSBuild Projects="Demos\Basic-05\Basic05FMXDemo.dproj"/>
+    <Target Name="Demo-Navigation-FMX">
+        <MSBuild Projects="Demos\Demo-Navigation\Demo-Navigation-FMX.dproj"/>
     </Target>
-    <Target Name="Basic05FMXDemo:Clean">
-        <MSBuild Projects="Demos\Basic-05\Basic05FMXDemo.dproj" Targets="Clean"/>
+    <Target Name="Demo-Navigation-FMX:Clean">
+        <MSBuild Projects="Demos\Demo-Navigation\Demo-Navigation-FMX.dproj" Targets="Clean"/>
     </Target>
-    <Target Name="Basic05FMXDemo:Make">
-        <MSBuild Projects="Demos\Basic-05\Basic05FMXDemo.dproj" Targets="Make"/>
+    <Target Name="Demo-Navigation-FMX:Make">
+        <MSBuild Projects="Demos\Demo-Navigation\Demo-Navigation-FMX.dproj" Targets="Make"/>
     </Target>
-    <Target Name="Edits01VCLDemo">
-        <MSBuild Projects="Demos\Edits-01\Edits01VCLDemo.dproj"/>
+    <Target Name="Demo-Layout-VCL">
+        <MSBuild Projects="Demos\Demo-Layout\Demo-Layout-VCL.dproj"/>
     </Target>
-    <Target Name="Edits01VCLDemo:Clean">
-        <MSBuild Projects="Demos\Edits-01\Edits01VCLDemo.dproj" Targets="Clean"/>
+    <Target Name="Demo-Layout-VCL:Clean">
+        <MSBuild Projects="Demos\Demo-Layout\Demo-Layout-VCL.dproj" Targets="Clean"/>
     </Target>
-    <Target Name="Edits01VCLDemo:Make">
-        <MSBuild Projects="Demos\Edits-01\Edits01VCLDemo.dproj" Targets="Make"/>
+    <Target Name="Demo-Layout-VCL:Make">
+        <MSBuild Projects="Demos\Demo-Layout\Demo-Layout-VCL.dproj" Targets="Make"/>
     </Target>
-    <Target Name="Edits01FMXDemo">
-        <MSBuild Projects="Demos\Edits-01\Edits01FMXDemo.dproj"/>
+    <Target Name="Demo-Layout-FMX">
+        <MSBuild Projects="Demos\Demo-Layout\Demo-Layout-FMX.dproj"/>
     </Target>
-    <Target Name="Edits01FMXDemo:Clean">
-        <MSBuild Projects="Demos\Edits-01\Edits01FMXDemo.dproj" Targets="Clean"/>
+    <Target Name="Demo-Layout-FMX:Clean">
+        <MSBuild Projects="Demos\Demo-Layout\Demo-Layout-FMX.dproj" Targets="Clean"/>
     </Target>
-    <Target Name="Edits01FMXDemo:Make">
-        <MSBuild Projects="Demos\Edits-01\Edits01FMXDemo.dproj" Targets="Make"/>
-    </Target>
-    <Target Name="Charts01VCLDemo">
-        <MSBuild Projects="Demos\Charts-01\Charts01VCLDemo.dproj"/>
-    </Target>
-    <Target Name="Charts01VCLDemo:Clean">
-        <MSBuild Projects="Demos\Charts-01\Charts01VCLDemo.dproj" Targets="Clean"/>
-    </Target>
-    <Target Name="Charts01VCLDemo:Make">
-        <MSBuild Projects="Demos\Charts-01\Charts01VCLDemo.dproj" Targets="Make"/>
-    </Target>
-    <Target Name="Charts01FMXDemo">
-        <MSBuild Projects="Demos\Charts-01\Charts01FMXDemo.dproj"/>
-    </Target>
-    <Target Name="Charts01FMXDemo:Clean">
-        <MSBuild Projects="Demos\Charts-01\Charts01FMXDemo.dproj" Targets="Clean"/>
-    </Target>
-    <Target Name="Charts01FMXDemo:Make">
-        <MSBuild Projects="Demos\Charts-01\Charts01FMXDemo.dproj" Targets="Make"/>
+    <Target Name="Demo-Layout-FMX:Make">
+        <MSBuild Projects="Demos\Demo-Layout\Demo-Layout-FMX.dproj" Targets="Make"/>
     </Target>
     <Target Name="Build">
-        <CallTarget Targets="DaisyCommonpkg;DaisyVCLpkg;DaisyFMXpkg;Basic01FMXDemo;Basic01VCLDemo;Basic02VCLDemo;Basic02FMXDemo;Basic03VCLDemo;Basic03FMXDemo;Basic04VCLDemo;Basic04FMXDemo;Basic05VCLDemo;Basic05FMXDemo;Edits01VCLDemo;Edits01FMXDemo;Charts01VCLDemo;Charts01FMXDemo"/>
+        <CallTarget Targets="DaisyCommonpkg;DaisyVCLpkg;DaisyFMXpkg;Demo-Actions-VCL;Demo-Actions-FMX;Demo-Display-VCL;Demo-Display-FMX;Demo-Feedback-VCL;Demo-Feedback-FMX;Demo-Input-VCL;Demo-Input-FMX;Demo-Navigation-VCL;Demo-Navigation-FMX;Demo-Layout-VCL;Demo-Layout-FMX"/>
     </Target>
     <Target Name="Clean">
-        <CallTarget Targets="DaisyCommonpkg:Clean;DaisyVCLpkg:Clean;DaisyFMXpkg:Clean;Basic01FMXDemo:Clean;Basic01VCLDemo:Clean;Basic02VCLDemo:Clean;Basic02FMXDemo:Clean;Basic03VCLDemo:Clean;Basic03FMXDemo:Clean;Basic04VCLDemo:Clean;Basic04FMXDemo:Clean;Basic05VCLDemo:Clean;Basic05FMXDemo:Clean;Edits01VCLDemo:Clean;Edits01FMXDemo:Clean;Charts01VCLDemo:Clean;Charts01FMXDemo:Clean"/>
+        <CallTarget Targets="DaisyCommonpkg:Clean;DaisyVCLpkg:Clean;DaisyFMXpkg:Clean;Demo-Actions-VCL:Clean;Demo-Actions-FMX:Clean;Demo-Display-VCL:Clean;Demo-Display-FMX:Clean;Demo-Feedback-VCL:Clean;Demo-Feedback-FMX:Clean;Demo-Input-VCL:Clean;Demo-Input-FMX:Clean;Demo-Navigation-VCL:Clean;Demo-Navigation-FMX:Clean;Demo-Layout-VCL:Clean;Demo-Layout-FMX:Clean"/>
     </Target>
     <Target Name="Make">
-        <CallTarget Targets="DaisyCommonpkg:Make;DaisyVCLpkg:Make;DaisyFMXpkg:Make;Basic01FMXDemo:Make;Basic01VCLDemo:Make;Basic02VCLDemo:Make;Basic02FMXDemo:Make;Basic03VCLDemo:Make;Basic03FMXDemo:Make;Basic04VCLDemo:Make;Basic04FMXDemo:Make;Basic05VCLDemo:Make;Basic05FMXDemo:Make;Edits01VCLDemo:Make;Edits01FMXDemo:Make;Charts01VCLDemo:Make;Charts01FMXDemo:Make"/>
+        <CallTarget Targets="DaisyCommonpkg:Make;DaisyVCLpkg:Make;DaisyFMXpkg:Make;Demo-Actions-VCL:Make;Demo-Actions-FMX:Make;Demo-Display-VCL:Make;Demo-Display-FMX:Make;Demo-Feedback-VCL:Make;Demo-Feedback-FMX:Make;Demo-Input-VCL:Make;Demo-Input-FMX:Make;Demo-Navigation-VCL:Make;Demo-Navigation-FMX:Make;Demo-Layout-VCL:Make;Demo-Layout-FMX:Make"/>
     </Target>
     <Import Project="$(BDS)\Bin\CodeGear.Group.Targets" Condition="Exists('$(BDS)\Bin\CodeGear.Group.Targets')"/>
 </Project>

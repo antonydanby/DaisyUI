@@ -1,0 +1,1523 @@
+﻿object PaletteDemoForm: TPaletteDemoForm
+  Caption = 'Demo-Actions-VCL'
+  ClientWidth = 1360
+  ClientHeight = 840
+  Font.Name = 'Segoe UI'
+  Font.Height = -12
+  Position = poScreenCenter
+  OnCreate = FormCreate
+  OnDestroy = FormDestroy
+  OnShow = FormShow
+  object header: TPanel
+    Left = 0
+    Top = 0
+    Width = 1360
+    Height = 108
+    Align = alTop
+    BevelOuter = bvNone
+    ParentBackground = True
+    object selTheme: TDaisySelect
+      Left = 24
+      Top = 16
+      Width = 300
+      Height = 44
+      LabelMode = slmBefore
+      LabelText = 'Theme'
+      Items.Strings = (
+          'Light'
+          'Dark'
+          'Cupcake'
+          'Dracula'
+          'Corporate'
+          'Pastel'
+          'Wireframe'
+          'CMYK'
+          'Winter'
+          'Dim'
+          'Nord'
+          'Silk'
+          'Bumblebee'
+          'Emerald'
+          'Halloween'
+          'Garden'
+          'Forest'
+          'Lofi'
+          'Fantasy'
+          'Autumn'
+        )
+      ItemIndex = 0
+      OnChange = ThemeSelectChange
+    end
+    object chkTitleBar: TDaisyCheckBox
+      Left = 360
+      Top = 20
+      Width = 220
+      Height = 40
+      Checked = True
+      Caption = 'Themed title bar'
+      OnChange = TitleBarChange
+    end
+    object themeCtl: TDaisyThemeController
+      Left = 620
+      Top = 20
+      Width = 210
+      Height = 40
+      UncheckedTheme = dtLight
+      CheckedTheme = dtDark
+      Caption = 'Light / Dark'
+      OnChange = ThemeControllerChange
+    end
+    object chkRTL: TDaisyCheckBox
+      Left = 900
+      Top = 20
+      Width = 190
+      Height = 40
+      Caption = 'Right to Left'
+      OnChange = RTLChange
+    end
+    object lblStatusLine: TDaisyLabel
+      Left = 24
+      Top = 68
+      Width = 1280
+      Height = 36
+      Caption = 'Actions examples - select a component tab; scroll the tab strip if needed.'
+      AutoFit = False
+    end
+  end
+  object pcMain: TDaisyPageControl
+    Left = 0
+    Top = 108
+    Width = 1360
+    Height = 732
+    Align = alClient
+    ActivePageIndex = 0
+      object tabButton: TDaisyTabSheet
+        TabOrder = 0
+        Caption = 'Button'
+        object tabButtonPages: TDaisyPageControl
+          Left = 0
+          Top = 0
+          Width = 1358
+          Height = 650
+          Align = alClient
+          ActivePageIndex = 0
+            object tabButtonExample1: TDaisyTabSheet
+              TabOrder = 0
+              Caption = 'Sizes'
+              object b1_lblSizes: TLabel
+                Left = 16
+                Top = 8
+                Width = 92
+                Height = 21
+                Caption = 'Button sizes'
+                Font.Charset = DEFAULT_CHARSET
+                Font.Color = clWindowText
+                Font.Height = -16
+                Font.Name = 'Segoe UI'
+                Font.Style = [fsBold]
+                ParentFont = False
+              end
+              object b1_btnXS: TDaisyButton
+                Left = 16
+                Top = 40
+                Width = 96
+                Height = 24
+                Cursor = crHandPoint
+                Variant = dvSecondary
+                SizeKind = dzXS
+                TabOrder = 0
+                TabStop = True
+                Caption = 'XS'
+              end
+              object b1_btnSM: TDaisyButton
+                Left = 120
+                Top = 40
+                Width = 96
+                Height = 32
+                Cursor = crHandPoint
+                Variant = dvSecondary
+                SizeKind = dzSM
+                TabOrder = 1
+                TabStop = True
+                Caption = 'SM'
+              end
+              object b1_btnMD: TDaisyButton
+                Left = 224
+                Top = 40
+                Width = 96
+                Height = 40
+                Cursor = crHandPoint
+                Variant = dvSecondary
+                TabOrder = 2
+                TabStop = True
+                Caption = 'MD'
+              end
+              object b1_btnLG: TDaisyButton
+                Left = 328
+                Top = 40
+                Width = 96
+                Height = 48
+                Cursor = crHandPoint
+                Variant = dvSecondary
+                SizeKind = dzLG
+                TabOrder = 3
+                TabStop = True
+                Caption = 'LG'
+              end
+              object b1_btnXL: TDaisyButton
+                Left = 432
+                Top = 40
+                Width = 96
+                Height = 56
+                Cursor = crHandPoint
+                Variant = dvSecondary
+                SizeKind = dzXL
+                TabOrder = 4
+                TabStop = True
+                Caption = 'XL'
+              end
+            end
+            object tabButtonExample2: TDaisyTabSheet
+              TabOrder = 1
+              Caption = 'Styles'
+              object b1_lblStyles: TLabel
+                Left = 16
+                Top = 8
+                Width = 99
+                Height = 21
+                Caption = 'Button styles'
+                Font.Charset = DEFAULT_CHARSET
+                Font.Color = clWindowText
+                Font.Height = -16
+                Font.Name = 'Segoe UI'
+                Font.Style = [fsBold]
+                ParentFont = False
+              end
+              object b1_btnOutline: TDaisyButton
+                Left = 16
+                Top = 40
+                Width = 96
+                Height = 40
+                Cursor = crHandPoint
+                Variant = dvPrimary
+                Style = dsOutline
+                TabOrder = 0
+                TabStop = True
+                Caption = 'Outline'
+              end
+              object b1_btnDash: TDaisyButton
+                Left = 120
+                Top = 40
+                Width = 96
+                Height = 40
+                Cursor = crHandPoint
+                Variant = dvPrimary
+                Style = dsDash
+                TabOrder = 1
+                TabStop = True
+                Caption = 'Dash'
+              end
+              object b1_btnSoft: TDaisyButton
+                Left = 224
+                Top = 40
+                Width = 96
+                Height = 40
+                Cursor = crHandPoint
+                Variant = dvPrimary
+                Style = dsSoft
+                TabOrder = 2
+                TabStop = True
+                Caption = 'Soft'
+              end
+              object b1_btnGhost: TDaisyButton
+                Left = 328
+                Top = 40
+                Width = 96
+                Height = 40
+                Cursor = crHandPoint
+                Variant = dvPrimary
+                Style = dsGhost
+                TabOrder = 3
+                TabStop = True
+                Caption = 'Ghost'
+              end
+              object b1_btnDisabled: TDaisyButton
+                Left = 432
+                Top = 40
+                Width = 96
+                Height = 40
+                Cursor = crHandPoint
+                Variant = dvPrimary
+                Enabled = False
+                TabOrder = 4
+                TabStop = True
+                Caption = 'Disabled'
+              end
+            end
+            object tabButtonExample3: TDaisyTabSheet
+              TabOrder = 2
+              Caption = 'Variants'
+              object b1_lblVariants: TLabel
+                Left = 16
+                Top = 8
+                Width = 117
+                Height = 21
+                Caption = 'Button variants'
+                Font.Charset = DEFAULT_CHARSET
+                Font.Color = clWindowText
+                Font.Height = -16
+                Font.Name = 'Segoe UI'
+                Font.Style = [fsBold]
+                ParentFont = False
+              end
+              object b1_btnDefault: TDaisyButton
+                Left = 16
+                Top = 40
+                Width = 96
+                Height = 40
+                Cursor = crHandPoint
+                TabOrder = 0
+                TabStop = True
+                Caption = 'Default'
+              end
+              object b1_btnNeutral: TDaisyButton
+                Left = 120
+                Top = 40
+                Width = 96
+                Height = 40
+                Cursor = crHandPoint
+                Variant = dvNeutral
+                TabOrder = 1
+                TabStop = True
+                Caption = 'Neutral'
+              end
+              object b1_btnPrimary: TDaisyButton
+                Left = 224
+                Top = 40
+                Width = 96
+                Height = 40
+                Cursor = crHandPoint
+                Variant = dvPrimary
+                TabOrder = 2
+                TabStop = True
+                Caption = 'Primary'
+              end
+              object b1_btnSecondary: TDaisyButton
+                Left = 328
+                Top = 40
+                Width = 96
+                Height = 40
+                Cursor = crHandPoint
+                Variant = dvSecondary
+                TabOrder = 3
+                TabStop = True
+                Caption = 'Secondary'
+              end
+              object b1_btnAccent: TDaisyButton
+                Left = 432
+                Top = 40
+                Width = 96
+                Height = 40
+                Cursor = crHandPoint
+                Variant = dvAccent
+                TabOrder = 4
+                TabStop = True
+                Caption = 'Accent'
+              end
+              object b1_btnInfo: TDaisyButton
+                Left = 536
+                Top = 40
+                Width = 96
+                Height = 40
+                Cursor = crHandPoint
+                Variant = dvInfo
+                TabOrder = 5
+                TabStop = True
+                Caption = 'Info'
+              end
+              object b1_btnSuccess: TDaisyButton
+                Left = 640
+                Top = 40
+                Width = 96
+                Height = 40
+                Cursor = crHandPoint
+                Variant = dvSuccess
+                TabOrder = 6
+                TabStop = True
+                Caption = 'Success'
+              end
+              object b1_btnWarning: TDaisyButton
+                Left = 744
+                Top = 40
+                Width = 96
+                Height = 40
+                Cursor = crHandPoint
+                Variant = dvWarning
+                TabOrder = 7
+                TabStop = True
+                Caption = 'Warning'
+              end
+              object b1_btnError: TDaisyButton
+                Left = 848
+                Top = 40
+                Width = 96
+                Height = 40
+                Cursor = crHandPoint
+                Variant = dvError
+                TabOrder = 8
+                TabStop = True
+                Caption = 'Error'
+              end
+            end
+        end
+      end
+      object tabSquarebutton: TDaisyTabSheet
+        TabOrder = 1
+        Caption = 'Square button'
+        object b2_lblSquare: TLabel
+          Left = 24
+          Top = 16
+          Width = 116
+          Height = 21
+          Caption = 'Square buttons'
+          Font.Charset = DEFAULT_CHARSET
+          Font.Color = clWindowText
+          Font.Height = -16
+          Font.Name = 'Segoe UI'
+          Font.Style = [fsBold]
+          ParentFont = False
+        end
+        object b2_btnSquareXS: TDaisySquareButton
+          Left = 24
+          Top = 56
+          Width = 24
+          Height = 24
+          Cursor = crHandPoint
+          Variant = dvError
+          SizeKind = dzXS
+          TabOrder = 0
+          TabStop = True
+          Caption = #10084
+        end
+        object b2_btnSquareSM: TDaisySquareButton
+          Left = 72
+          Top = 56
+          Width = 32
+          Height = 32
+          Cursor = crHandPoint
+          Variant = dvNeutral
+          Style = dsOutline
+          SizeKind = dzSM
+          TabOrder = 1
+          TabStop = True
+          Caption = #55357#56589
+        end
+        object b2_btnSquareMD: TDaisySquareButton
+          Left = 128
+          Top = 56
+          Width = 40
+          Height = 40
+          Cursor = crHandPoint
+          Variant = dvPrimary
+          TabOrder = 2
+          TabStop = True
+          Caption = #55357#56596
+        end
+        object b2_btnSquareLG: TDaisySquareButton
+          Left = 192
+          Top = 56
+          Width = 48
+          Height = 48
+          Cursor = crHandPoint
+          Variant = dvSecondary
+          Style = dsSoft
+          SizeKind = dzLG
+          TabOrder = 3
+          TabStop = True
+          Caption = #55357#56960
+        end
+        object b2_btnSquareXL: TDaisySquareButton
+          Left = 264
+          Top = 56
+          Width = 56
+          Height = 56
+          Cursor = crHandPoint
+          Variant = dvAccent
+          Style = dsDash
+          SizeKind = dzXL
+          TabOrder = 4
+          TabStop = True
+          Caption = #9881
+        end
+        object b2_btnSquareGhost: TDaisySquareButton
+          Left = 344
+          Top = 56
+          Width = 40
+          Height = 40
+          Cursor = crHandPoint
+          Style = dsGhost
+          TabOrder = 5
+          TabStop = True
+          Caption = #55357#56397
+        end
+      end
+      object tabCirclebutton: TDaisyTabSheet
+        TabOrder = 2
+        Caption = 'Circle button'
+        object b2_lblCircle: TLabel
+          Left = 24
+          Top = 16
+          Width = 106
+          Height = 21
+          Caption = 'Circle buttons'
+          Font.Charset = DEFAULT_CHARSET
+          Font.Color = clWindowText
+          Font.Height = -16
+          Font.Name = 'Segoe UI'
+          Font.Style = [fsBold]
+          ParentFont = False
+        end
+        object b2_btnCircleXS: TDaisyCircleButton
+          Left = 24
+          Top = 56
+          Width = 24
+          Height = 24
+          Cursor = crHandPoint
+          Variant = dvWarning
+          SizeKind = dzXS
+          TabOrder = 6
+          TabStop = True
+          Caption = #11088
+        end
+        object b2_btnCircleSM: TDaisyCircleButton
+          Left = 72
+          Top = 56
+          Width = 32
+          Height = 32
+          Cursor = crHandPoint
+          Variant = dvNeutral
+          Style = dsOutline
+          SizeKind = dzSM
+          TabOrder = 7
+          TabStop = True
+          Caption = #55357#56832
+        end
+        object b2_btnCircleMD: TDaisyCircleButton
+          Left = 128
+          Top = 56
+          Width = 40
+          Height = 40
+          Cursor = crHandPoint
+          Variant = dvError
+          Style = dsSoft
+          TabOrder = 8
+          TabStop = True
+          Caption = #55357#56613
+        end
+        object b2_btnCircleLG: TDaisyCircleButton
+          Left = 192
+          Top = 56
+          Width = 48
+          Height = 48
+          Cursor = crHandPoint
+          Variant = dvSuccess
+          SizeKind = dzLG
+          TabOrder = 9
+          TabStop = True
+          Caption = #10003
+        end
+        object b2_btnCircleXL: TDaisyCircleButton
+          Left = 264
+          Top = 56
+          Width = 56
+          Height = 56
+          Cursor = crHandPoint
+          Variant = dvPrimary
+          SizeKind = dzXL
+          TabOrder = 10
+          TabStop = True
+          Caption = #55357#56960
+        end
+        object b2_btnCircleGhost: TDaisyCircleButton
+          Left = 344
+          Top = 56
+          Width = 40
+          Height = 40
+          Cursor = crHandPoint
+          Variant = dvError
+          Style = dsGhost
+          TabOrder = 11
+          TabStop = True
+          Caption = #10084
+        end
+      end
+      object tabBadgebutton: TDaisyTabSheet
+        TabOrder = 3
+        Caption = 'Badge button'
+        object b3_lblButton: TLabel
+          Left = 24
+          Top = 8
+          Width = 136
+          Height = 21
+          Caption = 'Badge in a button'
+          Font.Charset = DEFAULT_CHARSET
+          Font.Color = clWindowText
+          Font.Height = -16
+          Font.Name = 'Segoe UI'
+          Font.Style = [fsBold]
+          ParentFont = False
+        end
+        object b3_btnInbox: TDaisyBadgeButton
+          Left = 24
+          Top = 40
+          Width = 136
+          Height = 40
+          Cursor = crHandPoint
+          TabOrder = 0
+          TabStop = True
+          Action = b3_actInbox
+          BadgeText = '+99'
+        end
+        object b3_btnInboxSecondary: TDaisyBadgeButton
+          Left = 176
+          Top = 40
+          Width = 136
+          Height = 40
+          Cursor = crHandPoint
+          TabOrder = 1
+          TabStop = True
+          OnClick = b3_BadgeButtonClick
+          Caption = 'Inbox'
+          BadgeText = '+99'
+          BadgeVariant = dvSecondary
+        end
+        object b3_btnNotify: TDaisyBadgeButton
+          Left = 328
+          Top = 40
+          Width = 200
+          Height = 40
+          Cursor = crHandPoint
+          Variant = dvPrimary
+          TabOrder = 2
+          TabStop = True
+          Action = b3_actNotify
+          BadgeText = '12'
+          BadgeVariant = dvAccent
+        end
+        object b3_btnBadgeIcon: TDaisyBadgeButton
+          Left = 544
+          Top = 40
+          Width = 160
+          Height = 40
+          Cursor = crHandPoint
+          Variant = dvNeutral
+          TabOrder = 3
+          TabStop = True
+          OnClick = b3_BadgeButtonClick
+          Caption = 'Messages'
+          BadgeText = 'New'
+          BadgeVariant = dvSuccess
+          BadgeIcon = diSuccess
+        end
+        object b3_btnBadgeSmall: TDaisyBadgeButton
+          Left = 720
+          Top = 40
+          Width = 136
+          Height = 32
+          Cursor = crHandPoint
+          Style = dsOutline
+          SizeKind = dzSM
+          TabOrder = 4
+          TabStop = True
+          OnClick = b3_BadgeButtonClick
+          Caption = 'Alerts'
+          BadgeText = '3'
+          BadgeVariant = dvError
+          BadgeStyle = dsSoft
+          BadgeSize = dzXS
+        end
+      end
+      object tabDropdownmenu: TDaisyTabSheet
+        TabOrder = 4
+        Caption = 'Dropdown menu'
+        object b2_lblDropdown: TLabel
+          Left = 16
+          Top = 8
+          Width = 81
+          Height = 21
+          Caption = 'Dropdown'
+          Font.Charset = DEFAULT_CHARSET
+          Font.Color = clWindowText
+          Font.Height = -16
+          Font.Name = 'Segoe UI'
+          Font.Style = [fsBold]
+          ParentFont = False
+        end
+        object b2_lblDropResult: TLabel
+          Left = 16
+          Top = 300
+          Width = 77
+          Height = 15
+          Caption = 'Selected: none'
+        end
+        object b2_ddMenu: TDaisyDropdownMenu
+          Left = 16
+          Top = 48
+          Width = 120
+          Height = 40
+          Cursor = crHandPoint
+          Variant = dvPrimary
+          TabOrder = 0
+          TabStop = True
+          Caption = 'File'
+          Items = <
+            item
+              Caption = 'New'
+              Description = 'Ctrl+N'
+            end
+            item
+              Caption = 'Open...'
+              Description = 'Ctrl+O'
+            end
+            item
+              Caption = '-'
+            end
+            item
+              Caption = 'Save'
+              Description = 'Ctrl+S'
+            end
+            item
+              Caption = 'Save as...'
+              Enabled = False
+            end
+            item
+              Caption = '-'
+            end
+            item
+              Caption = 'Exit'
+            end>
+          OnItemClick = b2_DropdownItemClick
+        end
+        object b2_ddEnd: TDaisyDropdownMenu
+          Left = 160
+          Top = 48
+          Width = 140
+          Height = 40
+          Cursor = crHandPoint
+          Variant = dvSecondary
+          Style = dsOutline
+          TabOrder = 1
+          TabStop = True
+          Caption = 'Bottom end'
+          Items = <
+            item
+              Caption = 'Profile'
+            end
+            item
+              Caption = 'Settings'
+            end
+            item
+              Caption = 'Logout'
+            end>
+          Placement = dpBottomEnd
+          OnItemClick = b2_DropdownItemClick
+        end
+        object b2_ddTop: TDaisyDropdownMenu
+          Left = 324
+          Top = 120
+          Width = 120
+          Height = 40
+          Cursor = crHandPoint
+          Variant = dvAccent
+          Style = dsSoft
+          TabOrder = 2
+          TabStop = True
+          Caption = 'Top'
+          Items = <
+            item
+              Caption = 'Alpha'
+            end
+            item
+              Caption = 'Beta'
+            end
+            item
+              Caption = 'Gamma'
+            end>
+          Placement = dpTopStart
+          OnItemClick = b2_DropdownItemClick
+        end
+        object b2_ddSide: TDaisyDropdownMenu
+          Left = 468
+          Top = 48
+          Width = 90
+          Height = 40
+          Cursor = crHandPoint
+          Variant = dvNeutral
+          TabOrder = 3
+          TabStop = True
+          Caption = 'Right'
+          Items = <
+            item
+              Caption = 'One'
+            end
+            item
+              Caption = 'Two'
+            end>
+          Placement = dpRight
+          OnItemClick = b2_DropdownItemClick
+        end
+      end
+      object tabFloatingactionbutton: TDaisyTabSheet
+        TabOrder = 5
+        Caption = 'Floating action button'
+        object b2_lblFab: TLabel
+          Left = 16
+          Top = 8
+          Width = 178
+          Height = 21
+          Caption = 'Floating action buttons'
+          Font.Charset = DEFAULT_CHARSET
+          Font.Color = clWindowText
+          Font.Height = -16
+          Font.Name = 'Segoe UI'
+          Font.Style = [fsBold]
+          ParentFont = False
+        end
+        object b2_lblFabResult: TLabel
+          Left = 16
+          Top = 340
+          Width = 89
+          Height = 15
+          Caption = 'FAB action: none'
+        end
+        object b2_lblArc: TLabel
+          Left = 940
+          Top = 8
+          Width = 120
+          Height = 21
+          Caption = 'FAB flower (arc)'
+          Font.Charset = DEFAULT_CHARSET
+          Font.Color = clWindowText
+          Font.Height = -16
+          Font.Name = 'Segoe UI'
+          Font.Style = [fsBold]
+          ParentFont = False
+        end
+        object b2_fabDown: TDaisyFloatingActionButton
+          Left = 188
+          Top = 48
+          Width = 48
+          Height = 48
+          Variant = dvPrimary
+          TabOrder = 0
+          TabStop = True
+          Caption = '+'
+          Items = <
+            item
+              Caption = #55357#56589
+              Description = 'Search'
+            end
+            item
+              Caption = #55357#56596
+              Description = 'Notify'
+            end
+            item
+              Caption = #9881
+              Description = 'Settings'
+            end>
+          Direction = fdDown
+          OnItemClick = b2_FabItemClick
+        end
+        object b2_fabRight: TDaisyFloatingActionButton
+          Left = 16
+          Top = 48
+          Width = 56
+          Height = 56
+          Variant = dvSecondary
+          SizeKind = dzLG
+          TabOrder = 1
+          TabStop = True
+          Caption = '+'
+          Items = <
+            item
+              Caption = #10084
+            end
+            item
+              Caption = #11088
+            end
+            item
+              Caption = #55357#56832
+            end>
+          Direction = fdRight
+          OnItemClick = b2_FabItemClick
+        end
+        object b2_fabLeft: TDaisyFloatingActionButton
+          Left = 560
+          Top = 48
+          Width = 56
+          Height = 56
+          Variant = dvAccent
+          SizeKind = dzLG
+          TabOrder = 2
+          TabStop = True
+          Caption = '+'
+          Items = <
+            item
+              Caption = #55357#56960
+            end
+            item
+              Caption = #55357#56613
+            end
+            item
+              Caption = #55357#56397
+            end>
+          Direction = fdLeft
+          OnItemClick = b2_FabItemClick
+        end
+        object b2_fabUp: TDaisyFloatingActionButton
+          Left = 760
+          Top = 300
+          Width = 56
+          Height = 56
+          Variant = dvSuccess
+          SizeKind = dzLG
+          TabOrder = 3
+          TabStop = True
+          Caption = #55357#56960
+          Items = <
+            item
+              Caption = #10003
+              Description = 'Done'
+            end
+            item
+              Caption = #55357#56596
+              Description = 'Remind me'
+            end
+            item
+              Caption = #10084
+              Description = 'Favourite'
+            end>
+          OnItemClick = b2_FabItemClick
+        end
+        object b2_fabArc: TDaisyFloatingActionButton
+          Left = 980
+          Top = 300
+          Width = 56
+          Height = 56
+          Variant = dvAccent
+          SizeKind = dzLG
+          TabOrder = 4
+          TabStop = True
+          Caption = '+'
+          Items = <
+            item
+              Caption = #55357#56589
+              Description = 'Search'
+            end
+            item
+              Caption = #55357#56596
+              Description = 'Notify'
+            end
+            item
+              Caption = #10084
+              Description = 'Like'
+            end
+            item
+              Caption = #9881
+              Description = 'Settings'
+            end>
+          Direction = fdArc
+          OnItemClick = b2_FabItemClick
+        end
+      end
+      object tabLoading: TDaisyTabSheet
+        TabOrder = 6
+        Caption = 'Loading'
+        object b2_lblLoading: TLabel
+          Left = 16
+          Top = 8
+          Width = 125
+          Height = 21
+          Caption = 'Loading buttons'
+          Font.Charset = DEFAULT_CHARSET
+          Font.Color = clWindowText
+          Font.Height = -16
+          Font.Name = 'Segoe UI'
+          Font.Style = [fsBold]
+          ParentFont = False
+        end
+        object b2_lblAnimation: TLabel
+          Left = 16
+          Top = 168
+          Width = 144
+          Height = 21
+          Caption = 'Animation buttons'
+          Font.Charset = DEFAULT_CHARSET
+          Font.Color = clWindowText
+          Font.Height = -16
+          Font.Name = 'Segoe UI'
+          Font.Style = [fsBold]
+          ParentFont = False
+        end
+        object b2_lblAnimStatus: TLabel
+          Left = 16
+          Top = 252
+          Width = 81
+          Height = 15
+          Caption = 'Animation: idle'
+        end
+        object b2_btnLoadSpinner: TDaisyLoadingButton
+          Left = 16
+          Top = 48
+          Width = 128
+          Height = 40
+          Cursor = crHandPoint
+          Variant = dvPrimary
+          TabOrder = 0
+          TabStop = True
+          Caption = 'Spinner'
+          Loading = True
+        end
+        object b2_btnLoadRing: TDaisyLoadingButton
+          Left = 156
+          Top = 48
+          Width = 128
+          Height = 40
+          Cursor = crHandPoint
+          Variant = dvSecondary
+          TabOrder = 1
+          TabStop = True
+          Caption = 'Ring'
+          Loading = True
+          LoadingKind = dlRing
+        end
+        object b2_btnLoadDots: TDaisyLoadingButton
+          Left = 296
+          Top = 48
+          Width = 128
+          Height = 40
+          Cursor = crHandPoint
+          Variant = dvAccent
+          TabOrder = 2
+          TabStop = True
+          Caption = 'Dots'
+          Loading = True
+          LoadingKind = dlDots
+        end
+        object b2_btnLoadBars: TDaisyLoadingButton
+          Left = 436
+          Top = 48
+          Width = 128
+          Height = 40
+          Cursor = crHandPoint
+          Variant = dvNeutral
+          TabOrder = 3
+          TabStop = True
+          Caption = 'Bars'
+          Loading = True
+          LoadingKind = dlBars
+        end
+        object b2_btnLoadBall: TDaisyLoadingButton
+          Left = 576
+          Top = 48
+          Width = 128
+          Height = 40
+          Cursor = crHandPoint
+          Variant = dvInfo
+          TabOrder = 4
+          TabStop = True
+          Caption = 'Ball'
+          Loading = True
+          LoadingKind = dlBall
+        end
+        object b2_btnLoadRight: TDaisyLoadingButton
+          Left = 16
+          Top = 104
+          Width = 160
+          Height = 40
+          Cursor = crHandPoint
+          Variant = dvSuccess
+          Style = dsOutline
+          TabOrder = 5
+          TabStop = True
+          Caption = 'Indicator right'
+          Loading = True
+          IndicatorPosition = ipRight
+        end
+        object b2_btnLoadReplace: TDaisyLoadingButton
+          Left = 188
+          Top = 104
+          Width = 120
+          Height = 40
+          Cursor = crHandPoint
+          Variant = dvWarning
+          TabOrder = 6
+          TabStop = True
+          Caption = 'Replace'
+          Loading = True
+          IndicatorPosition = ipReplace
+        end
+        object b2_btnLoadCaption: TDaisyLoadingButton
+          Left = 324
+          Top = 104
+          Width = 160
+          Height = 40
+          Cursor = crHandPoint
+          Variant = dvError
+          Style = dsSoft
+          TabOrder = 7
+          TabStop = True
+          Caption = 'Save'
+          Loading = True
+          LoadingCaption = 'Saving...'
+        end
+        object b2_btnToggleLoading: TDaisyButton
+          Left = 496
+          Top = 104
+          Width = 208
+          Height = 40
+          Cursor = crHandPoint
+          Variant = dvNeutral
+          TabOrder = 8
+          TabStop = True
+          Action = b2_actToggleLoading
+          Caption = 'Toggle loading on all'
+        end
+        object b2_btnAnimDots: TDaisyAnimationButton
+          Left = 16
+          Top = 200
+          Width = 140
+          Height = 40
+          Cursor = crHandPoint
+          Variant = dvPrimary
+          TabOrder = 9
+          TabStop = True
+          Caption = 'Run (dots)'
+          LoadingKind = dlDots
+          OnAnimationFinished = b2_AnimationFinished
+        end
+        object b2_btnAnimBars: TDaisyAnimationButton
+          Left = 172
+          Top = 200
+          Width = 140
+          Height = 40
+          Cursor = crHandPoint
+          Variant = dvSecondary
+          TabOrder = 10
+          TabStop = True
+          Caption = 'Run (bars)'
+          LoadingKind = dlBars
+          Duration = 3000
+          OnAnimationFinished = b2_AnimationFinished
+        end
+        object b2_btnAnimBall: TDaisyAnimationButton
+          Left = 328
+          Top = 200
+          Width = 140
+          Height = 40
+          Cursor = crHandPoint
+          Variant = dvAccent
+          Style = dsOutline
+          TabOrder = 11
+          TabStop = True
+          Caption = 'Run (ball)'
+          LoadingKind = dlBall
+          Duration = 1500
+          OnAnimationFinished = b2_AnimationFinished
+        end
+        object b2_lblLoadingCtl: TLabel
+          Left = 16
+          Top = 288
+          Width = 132
+          Height = 21
+          Caption = 'Loading indicators'
+          Font.Charset = DEFAULT_CHARSET
+          Font.Color = clWindowText
+          Font.Height = -16
+          Font.Name = 'Segoe UI'
+          Font.Style = [fsBold]
+          ParentFont = False
+        end
+        object b2_lblLoadKinds: TLabel
+          Left = 16
+          Top = 376
+          Width = 30
+          Height = 15
+          Caption = 'Kinds'
+        end
+        object b2_lblLoadSizes: TLabel
+          Left = 400
+          Top = 376
+          Width = 27
+          Height = 15
+          Caption = 'Sizes'
+        end
+        object b2_lblLoadVariants: TLabel
+          Left = 700
+          Top = 376
+          Width = 44
+          Height = 15
+          Caption = 'Variants'
+        end
+        object b2_ldSpinner: TDaisyLoading
+          Left = 16
+          Top = 324
+          Width = 40
+          Height = 40
+          Variant = dvPrimary
+          SizeKind = dzXL
+          TabOrder = 12
+        end
+        object b2_ldRing: TDaisyLoading
+          Left = 72
+          Top = 324
+          Width = 40
+          Height = 40
+          Variant = dvPrimary
+          SizeKind = dzXL
+          TabOrder = 13
+          Kind = dlRing
+        end
+        object b2_ldDots: TDaisyLoading
+          Left = 128
+          Top = 324
+          Width = 40
+          Height = 40
+          Variant = dvPrimary
+          SizeKind = dzXL
+          TabOrder = 14
+          Kind = dlDots
+        end
+        object b2_ldBars: TDaisyLoading
+          Left = 184
+          Top = 324
+          Width = 40
+          Height = 40
+          Variant = dvPrimary
+          SizeKind = dzXL
+          TabOrder = 15
+          Kind = dlBars
+        end
+        object b2_ldBall: TDaisyLoading
+          Left = 240
+          Top = 324
+          Width = 40
+          Height = 40
+          Variant = dvPrimary
+          SizeKind = dzXL
+          TabOrder = 16
+          Kind = dlBall
+        end
+        object b2_ldInfinity: TDaisyLoading
+          Left = 296
+          Top = 324
+          Width = 40
+          Height = 40
+          Variant = dvPrimary
+          SizeKind = dzXL
+          TabOrder = 17
+          Kind = dlInfinity
+        end
+        object b2_ldXs: TDaisyLoading
+          Left = 400
+          Top = 336
+          Width = 16
+          Height = 16
+          Variant = dvAccent
+          SizeKind = dzXS
+          TabOrder = 18
+        end
+        object b2_ldSm: TDaisyLoading
+          Left = 456
+          Top = 334
+          Width = 20
+          Height = 20
+          Variant = dvAccent
+          SizeKind = dzSM
+          TabOrder = 19
+        end
+        object b2_ldMd: TDaisyLoading
+          Left = 512
+          Top = 332
+          Width = 24
+          Height = 24
+          Variant = dvAccent
+          TabOrder = 20
+        end
+        object b2_ldLg: TDaisyLoading
+          Left = 568
+          Top = 328
+          Width = 32
+          Height = 32
+          Variant = dvAccent
+          SizeKind = dzLG
+          TabOrder = 21
+        end
+        object b2_ldXl: TDaisyLoading
+          Left = 624
+          Top = 324
+          Width = 40
+          Height = 40
+          Variant = dvAccent
+          SizeKind = dzXL
+          TabOrder = 22
+        end
+        object b2_ldNeutral: TDaisyLoading
+          Left = 700
+          Top = 328
+          Width = 32
+          Height = 32
+          Variant = dvNeutral
+          SizeKind = dzLG
+          TabOrder = 23
+          Kind = dlBars
+        end
+        object b2_ldPrimary: TDaisyLoading
+          Left = 736
+          Top = 328
+          Width = 32
+          Height = 32
+          Variant = dvPrimary
+          SizeKind = dzLG
+          TabOrder = 24
+          Kind = dlBars
+        end
+        object b2_ldSecondary: TDaisyLoading
+          Left = 772
+          Top = 328
+          Width = 32
+          Height = 32
+          Variant = dvSecondary
+          SizeKind = dzLG
+          TabOrder = 25
+          Kind = dlBars
+        end
+        object b2_ldAccent: TDaisyLoading
+          Left = 808
+          Top = 328
+          Width = 32
+          Height = 32
+          Variant = dvAccent
+          SizeKind = dzLG
+          TabOrder = 26
+          Kind = dlBars
+        end
+        object b2_ldInfo: TDaisyLoading
+          Left = 844
+          Top = 328
+          Width = 32
+          Height = 32
+          Variant = dvInfo
+          SizeKind = dzLG
+          TabOrder = 27
+          Kind = dlBars
+        end
+        object b2_ldSuccess: TDaisyLoading
+          Left = 880
+          Top = 328
+          Width = 32
+          Height = 32
+          Variant = dvSuccess
+          SizeKind = dzLG
+          TabOrder = 28
+          Kind = dlBars
+        end
+        object b2_ldWarning: TDaisyLoading
+          Left = 916
+          Top = 328
+          Width = 32
+          Height = 32
+          Variant = dvWarning
+          SizeKind = dzLG
+          TabOrder = 29
+          Kind = dlBars
+        end
+        object b2_ldError: TDaisyLoading
+          Left = 952
+          Top = 328
+          Width = 32
+          Height = 32
+          Variant = dvError
+          SizeKind = dzLG
+          TabOrder = 30
+          Kind = dlBars
+        end
+      end
+      object tabSwap: TDaisyTabSheet
+        TabOrder = 7
+        Caption = 'Swap'
+        object b1_lblSwap: TLabel
+          Left = 16
+          Top = 8
+          Width = 41
+          Height = 21
+          Caption = 'Swap'
+          Font.Charset = DEFAULT_CHARSET
+          Font.Color = clWindowText
+          Font.Height = -16
+          Font.Name = 'Segoe UI'
+          Font.Style = [fsBold]
+          ParentFont = False
+        end
+        object b1_lblSwapText: TLabel
+          Left = 16
+          Top = 48
+          Width = 85
+          Height = 15
+          Caption = 'Text, fade (click)'
+        end
+        object b1_lblSwapVolume: TLabel
+          Left = 216
+          Top = 48
+          Width = 95
+          Height = 15
+          Caption = 'Volume, fade icon'
+        end
+        object b1_lblSwapRotate: TLabel
+          Left = 416
+          Top = 48
+          Width = 100
+          Height = 15
+          Caption = 'Sun / moon, rotate'
+        end
+        object b1_lblSwapFlip: TLabel
+          Left = 616
+          Top = 48
+          Width = 86
+          Height = 15
+          Caption = 'Sun / moon, flip'
+        end
+        object b1_lblSwapInd: TLabel
+          Left = 816
+          Top = 48
+          Width = 74
+          Height = 15
+          Caption = 'Indeterminate'
+        end
+        object b1_lblSwapResult: TLabel
+          Left = 16
+          Top = 176
+          Width = 126
+          Height = 15
+          Caption = 'Click a swap to toggle it'
+        end
+        object b1_swText: TDaisySwap
+          Left = 16
+          Top = 72
+          Width = 64
+          Height = 32
+          Cursor = crHandPoint
+          TabOrder = 0
+          TabStop = True
+          OnText = 'ON'
+          OffText = 'OFF'
+          OnChange = b1_SwapChange
+        end
+        object b1_swVolume: TDaisySwap
+          Left = 216
+          Top = 72
+          Width = 48
+          Height = 48
+          Cursor = crHandPoint
+          TabOrder = 1
+          TabStop = True
+          OnIcon =
+            'M3 9h4l5 -4v14l-5 -4h-4z M15.5 8.5a5 5 0 0 1 0 7 M18.5 5.5a9 9 0' +
+            ' 0 1 0 13'
+          OffIcon = 'M3 9h4l5 -4v14l-5 -4h-4z M16 9l5 6 M21 9l-5 6'
+          OnChange = b1_SwapChange
+        end
+        object b1_swRotate: TDaisySwap
+          Left = 416
+          Top = 72
+          Width = 32
+          Height = 32
+          Cursor = crHandPoint
+          TabOrder = 2
+          TabStop = True
+          Effect = seRotate
+          OnIcon =
+            'M12 8a4 4 0 1 0 0 8a4 4 0 1 0 0 -8z M12 2v2 M12 20v2 M4.93 4.93l' +
+            '1.41 1.41 M17.66 17.66l1.41 1.41 M2 12h2 M20 12h2 M6.34 17.66l-1' +
+            '.41 1.41 M19.07 4.93l-1.41 1.41'
+          OffIcon = 'M12 3a6 6 0 0 0 9 9a9 9 0 1 1 -9 -9z'
+          OnChange = b1_SwapChange
+        end
+        object b1_swFlip: TDaisySwap
+          Left = 616
+          Top = 72
+          Width = 48
+          Height = 48
+          Cursor = crHandPoint
+          TabOrder = 3
+          TabStop = True
+          Effect = seFlip
+          OnIcon =
+            'M12 8a4 4 0 1 0 0 8a4 4 0 1 0 0 -8z M12 2v2 M12 20v2 M4.93 4.93l' +
+            '1.41 1.41 M17.66 17.66l1.41 1.41 M2 12h2 M20 12h2 M6.34 17.66l-1' +
+            '.41 1.41 M19.07 4.93l-1.41 1.41'
+          OffIcon = 'M12 3a6 6 0 0 0 9 9a9 9 0 1 1 -9 -9z'
+          OnChange = b1_SwapChange
+        end
+        object b1_swInd: TDaisySwap
+          Left = 816
+          Top = 72
+          Width = 64
+          Height = 32
+          Cursor = crHandPoint
+          TabOrder = 4
+          TabStop = True
+          Indeterminate = True
+          OnText = 'ON'
+          OffText = 'OFF'
+          IndeterminateText = '?'
+          OnChange = b1_SwapChange
+        end
+      end
+      object tabThemecontroller: TDaisyTabSheet
+        TabOrder = 8
+        Caption = 'Theme controller'
+              object b1_themeCtl: TDaisyThemeController
+                CheckedTheme = dtDark
+                UncheckedTheme = dtLight
+                Left = 24
+                Top = 48
+                Width = 128
+                Height = 30
+                Cursor = crHandPoint
+                TabOrder = 2
+                TabStop = True
+                Caption = 'Light / Dark'
+                OnChange = ThemeControllerChange
+              end
+        object lblControllerHelp: TDaisyLabel
+          Left = 24
+          Top = 112
+          Width = 1100
+          Height = 36
+          Caption = 'This controller and the header switch share Light / Dark themes; the selector offers every theme.'
+          AutoFit = False
+        end
+      end
+  end
+  object demoActions: TActionList
+    Left = 1200
+    Top = 16
+      object b2_actToggleLoading: TAction
+        Caption = 'Toggle loading on all'
+        OnExecute = b2_btnToggleLoadingClick
+      end
+      object b3_actInbox: TAction
+        Caption = 'Inbox'
+        OnExecute = b3_InboxExecute
+      end
+      object b3_actNotify: TAction
+        Caption = 'Notifications'
+        OnExecute = b3_NotifyExecute
+      end
+  end
+  object Styler: TDaisyFormStyler
+    Left = 1280
+    Top = 16
+  end
+end

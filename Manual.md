@@ -7,9 +7,37 @@ The designs are inspired by [daisyUI](https://daisyui.com). They are not exact c
 ## Contents
 
 - [Common features](#common-features)
+- [Palette-organized demos](#palette-organized-demos)
 - [Components (A-Z)](#components-a-z)
 - [Upgrading and migration](#upgrading-and-migration)
 - [Tips](#tips)
+
+## Palette-organized demos
+
+Open `DaisyUIGroup.groupproj` (all projects) or
+`Demos\DaisyPaletteDemos.groupproj` (palette demos only), then activate a **VCL** or **FMX**
+application in one of the six categories: **Actions**, **Display**, **Feedback**,
+**Input**, **Navigation** or **Layout**. Both framework projects share a
+`Demos\Demo-<Category>` folder, with component-named tabs matching the palette.
+The [README demo table](README.md#demos) lists the contents.
+
+The **Theme** select uses `LabelMode = slmBefore` and `LabelText = 'Theme'`.
+Its selection stays synchronized with the **Light / Dark** theme controllers.
+**Themed title bar** and **Right to Left** apply to the demo form. Scroll the tab
+strip horizontally when not all tabs fit. Buttons, badges, charts, menus and
+tables have nested example tabs; Loading groups indicators and button variants.
+
+All visual examples are stored in `MainVCL.dfm` / `MainFMX.fmx` for editing in
+the designer, not created in event handlers. Most content and interactions are
+copied from the original demos, which have now been replaced and removed.
+The Page control tab shows all four tab styles; Tab sheet demonstrates custom
+tab colour, disabled content and a designer-editable hidden sheet. Layout's
+Title bar panel is an in-tab preview, while the header switch controls the
+actual form title bar.
+
+These are source-linked Windows applications with Win32/Win64 Debug/Release
+configurations, so rebuilding them uses the current library source rather than
+an older installed runtime package.
 
 ## Common features
 
@@ -60,7 +88,7 @@ Notes:
 - The tooltip appears while the application is active, like any VCL or FMX hint. In the VCL the usual `Application.HintPause` applies.
 - FMX: the bubble is a control owned by the form, so it is clamped to the form's client area, and it stays visible for as long as the pointer stays over the control (there is no timeout). It hides when the pointer leaves, on a click, or when the form is deactivated.
 - The shared animation implementation is `Daisy.SVG.Animated` (`Source\Common\Daisy.SVG.Animated.pas`). It supports SVG transforms and SMIL in `HintSVG` and the derived [animated SVG controls](#tdaisyanimatedsvg-tdaisyfmxanimatedsvg). The original `TDaisySVGImage` remains static.
-- Both Edits-01 demos have a **ToolTip** tab with placement, alignment, colour variants, emoji, wrapped text, static SVG, animated SVG, SVG-only hints and icon-menu hints.
+- Both Demo-Feedback demos have a **ToolTip** tab with placement, alignment, colour variants, emoji, wrapped text, static SVG, animated SVG, SVG-only hints and icon-menu hints.
 
 ## Components (A-Z)
 
@@ -107,8 +135,8 @@ or use the existing SVG property editor to load a file.
   following the control's colour.
 - Animations use the shared main-thread animation clock. Design-time previews
   stay at the initial frame and do not subscribe to the clock.
-- Both Basic-05 demos contain the supplied clock and shuffling blocks on the
-  existing **SVG** tab, with design-time Pause/Resume and Restart controls.
+- Both Demo-Display demos contain the supplied clock and shuffling blocks on the
+  **Animated SVG** tab, with design-time Pause/Resume and Restart controls.
 
 The renderer supports numeric/colour `animate`, `animateTransform`, `set`,
 transforms, `values`, `from`/`to`, key times/splines, repeats and frozen end states.
@@ -288,7 +316,7 @@ Notes:
 - The Esc key does not close the drawer. Handle it on the form and call `CloseDrawer` if you want that.
 - In a right-to-left layout `ddpStart` is on the right.
 - VCL repainting: the drawer's parent and child windows are composited together while drawers are attached; the parent's original composition setting is restored when its last drawer is removed. The overlay's opacity and transparent cutout are updated together, without erasing a live window region. A dedicated 15 ms timer drives the 0.3-second slide, including first and repeated openings; actual frame cadence depends on machine load.
-- Both Basic-04 demos have a **Drawer** tab showing start/end overlays, an expandable icon rail and a width-pinned sidebar. The demo controls are placed on the forms at design time.
+- Both Demo-Navigation demos have a **Drawer** tab showing start/end overlays, an expandable icon rail and a width-pinned sidebar. The demo controls are placed on the forms at design time.
 
 ### TDaisyDropdownMenu, TDaisyFmxDropdownMenu
 
