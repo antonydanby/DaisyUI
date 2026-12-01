@@ -93,10 +93,18 @@ type
     FMirrored: Boolean;
     FTopItem: TDaisyMenuItem;
     FTopIndex: Integer;
+    // The display scaling that ApplyLayout last sized the controls for
+    FLayoutPPI: Integer;
     procedure AMRefresh(var Msg: TMessage); message AM_REFRESH;
+    function Dpi: Integer;
     function Px(AValue: Integer): Integer;
+    function MeasureCanvas: TCanvas;
     function AddButton(const ACaption, AHint: string; AHandler: TNotifyEvent): TButton;
     procedure BuildControls;
+    procedure ApplyLayout;
+    procedure SizeToolButton(AButton: TButton);
+    procedure SizeBarButton(AButton: TSpeedButton);
+    procedure FitFooter;
     procedure ApplyIDETheme;
     function ReadLayout: Boolean;
     function TopOf(AItem: TDaisyMenuItem): TDaisyMenuItem;
@@ -142,6 +150,9 @@ type
     procedure DesignerClose(Sender: TObject; var Action: TCloseAction);
   protected
     procedure Activated; override;
+    procedure DoShow; override;
+    procedure DoAfterMonitorDpiChanged(OldDPI, NewDPI: Integer); override;
+    procedure Resize; override;
   public
     constructor Create(AOwner: TComponent); override;
     destructor Destroy; override;
@@ -312,14 +323,30 @@ begin
   inherited Destroy;
 end;
 
-function TDaisyMenuDesigner.Px(AValue: Integer): Integer;
-var
-  LPPI: Integer;
+// A form made with CreateNew keeps PixelsPerInch at 96 whatever the display scaling is, while its
+// font follows the system. So the scaling is read from the window rather than from the form.
+function TDaisyMenuDesigner.Dpi: Integer;
 begin
-  LPPI := PixelsPerInch;
-  if LPPI <= 0 then
-    LPPI := 96;
-  Result := MulDiv(AValue, LPPI, 96);
+  if HandleAllocated then
+    Result := CurrentPPI
+  else
+    Result := Screen.PixelsPerInch;
+  if Result <= 0 then
+    Result := 96;
+end;
+
+function TDaisyMenuDesigner.Px(AValue: Integer): Integer;
+begin
+  Result := MulDiv(AValue, Dpi, 96);
+end;
+
+// A canvas set to the form's current font, for sizing controls to their text
+function TDaisyMenuDesigner.MeasureCanvas: TCanvas;
+begin
+  if FMeasure = nil then
+    FMeasure := TBitmap.Create;
+  FMeasure.Canvas.Font.Assign(Font);
+  Result := FMeasure.Canvas;
 end;
 
 function TDaisyMenuDesigner.AddButton(const ACaption, AHint: string; AHandler: TNotifyEvent): TButton;
@@ -330,8 +357,6 @@ begin
   Result.Hint := AHint;
   Result.ShowHint := True;
   Result.AlignWithMargins := True;
-  Result.Margins.SetBounds(Px(2), Px(2), Px(2), Px(2));
-  Result.SetBounds(0, 0, Px(80), Px(27));
   Result.OnClick := AHandler;
 end;
 
@@ -339,10 +364,8 @@ procedure TDaisyMenuDesigner.BuildControls;
 begin
   Position := poDefaultPosOnly;
   BorderIcons := [biSystemMenu, biMinimize, biMaximize];
-  ClientWidth := Px(700);
+  ClientWidth := Px(720);
   ClientHeight := Px(520);
-  Constraints.MinWidth := Px(360);
-  Constraints.MinHeight := Px(300);
   Padding.SetBounds(Px(6), Px(6), Px(6), Px(6));
   OnClose := DesignerClose;
 
@@ -365,7 +388,6 @@ begin
   FBar.Align := alTop;
   FBar.BevelOuter := bvNone;
   FBar.AutoSize := True;
-  FBar.Constraints.MinHeight := Px(32);
   FBar.AlignWithMargins := True;
   FBar.Margins.SetBounds(0, Px(4), 0, 0);
   FBar.Visible := False;
@@ -374,14 +396,12 @@ begin
   FFooter.Parent := Self;
   FFooter.Align := alBottom;
   FFooter.BevelOuter := bvNone;
-  FFooter.Height := Px(96);
   FFooter.ShowCaption := False;
 
   FCaptionRow := TPanel.Create(Self);
   FCaptionRow.Parent := FFooter;
   FCaptionRow.Align := alTop;
   FCaptionRow.BevelOuter := bvNone;
-  FCaptionRow.Height := Px(32);
   FCaptionRow.ShowCaption := False;
 
   FCaptionLabel := TLabel.Create(Self);
@@ -389,14 +409,12 @@ begin
   FCaptionLabel.Align := alLeft;
   FCaptionLabel.Layout := tlCenter;
   FCaptionLabel.AutoSize := False;
-  FCaptionLabel.Width := Px(58);
   FCaptionLabel.Caption := 'Caption:';
 
   FCaption := TEdit.Create(Self);
   FCaption.Parent := FCaptionRow;
   FCaption.Align := alClient;
   FCaption.AlignWithMargins := True;
-  FCaption.Margins.SetBounds(0, Px(4), 0, Px(4));
   FCaption.TextHint := 'A caption of - makes a separator';
   FCaption.OnChange := CaptionChange;
   FCaption.OnKeyPress := CaptionKeyPress;
@@ -405,7 +423,6 @@ begin
   FHint.Parent := FFooter;
   FHint.Align := alClient;
   FHint.AlignWithMargins := True;
-  FHint.Margins.SetBounds(0, Px(4), 0, 0);
   FHint.AutoSize := False;
   FHint.WordWrap := True;
   FHint.Caption := 'Select an entry to edit its other properties in the Object Inspector.' + sLineBreak +
@@ -416,7 +433,6 @@ begin
   FTree.Parent := Self;
   FTree.Align := alClient;
   FTree.AlignWithMargins := True;
-  FTree.Margins.SetBounds(0, Px(4), 0, Px(4));
   FTree.ReadOnly := True;
   FTree.HideSelection := False;
   FTree.RowSelect := True;
@@ -424,6 +440,100 @@ begin
   FTree.ShowRoot := True;
   FTree.OnChange := TreeChange;
   FTree.OnKeyDown := TreeKeyDown;
+  ApplyLayout;
+end;
+
+procedure TDaisyMenuDesigner.SizeToolButton(AButton: TButton);
+var
+  LCanvas: TCanvas;
+begin
+  LCanvas := MeasureCanvas;
+  AButton.Margins.SetBounds(Px(2), Px(2), Px(2), Px(2));
+  AButton.SetBounds(AButton.Left, AButton.Top,
+    Max(Px(80), LCanvas.TextWidth(StringReplace(AButton.Caption, '&', '', [rfReplaceAll])) + Px(20)),
+    Max(Px(27), LCanvas.TextHeight('Wg') + Px(12)));
+end;
+
+procedure TDaisyMenuDesigner.SizeBarButton(AButton: TSpeedButton);
+var
+  LCanvas: TCanvas;
+begin
+  LCanvas := MeasureCanvas;
+  AButton.Margins.SetBounds(Px(2), Px(2), Px(2), Px(2));
+  // The button shows the caption with its ampersands doubled so that they are drawn as typed
+  AButton.SetBounds(AButton.Left, AButton.Top,
+    Max(Px(48), LCanvas.TextWidth(StringReplace(AButton.Caption, '&&', '&', [rfReplaceAll])) + Px(28)),
+    Max(Px(27), LCanvas.TextHeight('Wg') + Px(12)));
+end;
+
+// Makes the footer tall enough for the caption row and the whole of the hint at the current width
+procedure TDaisyMenuDesigner.FitFooter;
+var
+  LRect: TRect;
+  LWidth, LHeight: Integer;
+begin
+  if (FFooter = nil) or (FHint = nil) then
+    Exit;
+  LWidth := ClientWidth - Padding.Left - Padding.Right - FHint.Margins.Left - FHint.Margins.Right;
+  if LWidth <= 0 then
+    Exit;
+  LRect := Rect(0, 0, LWidth, 0);
+  DrawText(MeasureCanvas.Handle, PChar(FHint.Caption), Length(FHint.Caption), LRect,
+    DT_CALCRECT or DT_WORDBREAK or DT_NOPREFIX);
+  LHeight := FCaptionRow.Height + FHint.Margins.Top + FHint.Margins.Bottom + (LRect.Bottom - LRect.Top) + Px(4);
+  if FFooter.Height <> LHeight then
+    FFooter.Height := LHeight;
+end;
+
+// Sizes every control for the current display scaling and font. It only sets absolute values,
+// so it can be run again whenever the scaling changes.
+procedure TDaisyMenuDesigner.ApplyLayout;
+var
+  I: Integer;
+  LCanvas: TCanvas;
+begin
+  FLayoutPPI := Dpi;
+  LCanvas := MeasureCanvas;
+  DisableAlign;
+  try
+    Constraints.MinWidth := Px(360);
+    Constraints.MinHeight := Px(300);
+    Padding.SetBounds(Px(6), Px(6), Px(6), Px(6));
+    for I := 0 to FTools.ControlCount - 1 do
+      SizeToolButton(FTools.Controls[I] as TButton);
+    FBar.Constraints.MinHeight := Px(32);
+    FBar.Margins.SetBounds(0, Px(4), 0, 0);
+    for I := 0 to FBar.ControlCount - 1 do
+      SizeBarButton(FBar.Controls[I] as TSpeedButton);
+    FCaptionRow.Height := Max(Px(32), LCanvas.TextHeight('Wg') + Px(16));
+    FCaptionLabel.Width := LCanvas.TextWidth(FCaptionLabel.Caption) + Px(8);
+    FCaption.Margins.SetBounds(0, Px(4), 0, Px(4));
+    FHint.Margins.SetBounds(0, Px(4), 0, 0);
+    FTree.Margins.SetBounds(0, Px(4), 0, Px(4));
+  finally
+    EnableAlign;
+  end;
+  FitFooter;
+end;
+
+procedure TDaisyMenuDesigner.DoShow;
+begin
+  // The window exists now, so its scaling is known
+  if FLayoutPPI <> Dpi then
+    ApplyLayout;
+  inherited DoShow;
+end;
+
+procedure TDaisyMenuDesigner.DoAfterMonitorDpiChanged(OldDPI, NewDPI: Integer);
+begin
+  inherited DoAfterMonitorDpiChanged(OldDPI, NewDPI);
+  ApplyLayout;
+end;
+
+procedure TDaisyMenuDesigner.Resize;
+begin
+  inherited Resize;
+  FitFooter;
 end;
 
 procedure TDaisyMenuDesigner.ApplyIDETheme;
@@ -557,20 +667,14 @@ end;
 
 procedure TDaisyMenuDesigner.SetBarButton(AButton: TSpeedButton; AItem: TDaisyMenuItem);
 var
-  LText, LCaption: string;
+  LText: string;
 begin
   if AItem.IsSeparator then
     LText := '(separator)'
   else
     LText := NodeText(AItem);
-  LCaption := StringReplace(LText, '&', '&&', [rfReplaceAll]);
-  if AButton.Caption = LCaption then
-    Exit;
-  AButton.Caption := LCaption;
-  if FMeasure = nil then
-    FMeasure := TBitmap.Create;
-  FMeasure.Canvas.Font.Assign(Font);
-  AButton.Width := Max(Px(48), FMeasure.Canvas.TextWidth(LText) + Px(28));
+  AButton.Caption := StringReplace(LText, '&', '&&', [rfReplaceAll]);
+  SizeBarButton(AButton);
 end;
 
 procedure TDaisyMenuDesigner.BuildBar;
@@ -589,9 +693,7 @@ begin
       LButton.GroupIndex := 1;
       LButton.AllowAllUp := False;
       LButton.Tag := I;
-      LButton.Height := Px(27);
       LButton.AlignWithMargins := True;
-      LButton.Margins.SetBounds(Px(2), Px(2), Px(2), Px(2));
       LButton.OnClick := BarButtonClick;
       SetBarButton(LButton, FItems[I]);
       LButton.Parent := FBar;
