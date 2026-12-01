@@ -520,12 +520,9 @@ begin
   LLeadGap := 0;
   if (LLead > 0) and (Caption <> '') then
     LLeadGap := IconGapExtent;
-  Canvas.Font.Assign(Font);
-  Canvas.Font.Height := -ScaleValue(DaisyFontSize(SizeKind));
-  LTextWidth := Min(Canvas.TextWidth(Caption),
-    Max(0, LRect.Width - LIcon - LGap - LLead - LLeadGap));
+  LTextWidth := CaptionTextWidth(Caption, LRect.Width - LIcon - LGap - LLead - LLeadGap);
   LTotal := LLead + LLeadGap + LTextWidth + LGap + LIcon;
-  LLeft := LRect.Left + (LRect.Width - LTotal) div 2;
+  LLeft := CaptionGroupLeft(LRect, LTotal);
   if IconPosition = bipLeft then
   begin
     LIconX := LLeft;
@@ -552,8 +549,8 @@ begin
   finally
     LGraphics.Free; // flush before GDI text
   end;
-  DrawText(Caption, Rect(LTextX, LRect.Top, LTextX + LTextWidth, LRect.Bottom), AColors.Text,
-    DaisyFontSize(SizeKind), False, DT_LEFT or DT_VCENTER or DT_SINGLELINE or DT_END_ELLIPSIS);
+  DrawCaptionText(Caption, Rect(LTextX, LRect.Top, LTextX + LTextWidth, LRect.Bottom),
+    AColors.Text);
 end;
 
 end.

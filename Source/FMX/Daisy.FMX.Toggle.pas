@@ -65,6 +65,8 @@ type
     property Indeterminate: Boolean read FIndeterminate write SetIndeterminate default False;
     // Text beside the switch
     property Text: string read FText write SetText;
+    property WordWrap;
+    property CaptionAlignment default caLeftAligned;
     // Draws a cross (off) or tick (on) inside the knob
     property ShowIcons: Boolean read FShowIcons write SetShowIcons default False;
     // The size follows SizeKind and Text; when off the control keeps its own size
@@ -86,6 +88,7 @@ const
 constructor TDaisyFmxToggle.Create(AOwner: TComponent);
 begin
   inherited Create(AOwner);
+  CaptionAlignment := caLeftAligned;
   FAutoFit := True;
   CanFocus := True;
   TabStop := True;
@@ -372,8 +375,7 @@ begin
   if FText <> '' then
   begin
     LText := RectF(LTrack.Right + 8, 0, Width, Height);
-    DrawText(FText, LText, DaisyWithAlpha(Theme.BaseContent, LFade), DaisyFontSize(SizeKind),
-      False, TTextAlign.Leading, TTextAlign.Center, False);
+    DrawCaptionText(FText, LText, DaisyWithAlpha(Theme.BaseContent, LFade));
   end;
 end;
 

@@ -31,6 +31,8 @@ type
 
   TDaisyBadgeIconPosition = (bipLeft, bipRight);
 
+  TDaisyCaptionAlignment = (caLeftAligned, caCentreAligned, caRightAligned);
+
   TDaisyTheme = record
     Name: string;
     IsDark: Boolean;

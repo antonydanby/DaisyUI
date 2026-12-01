@@ -327,7 +327,6 @@ var
   LBody, LBadgeRect: TRectF;
   LBadgeColors: TDaisyColors;
   LIcon: TDaisyIconKind;
-  LFont: Integer;
   LCaptionW, LBadgeW, LBadgeH, LGap, LX, LTop: Single;
   LIconW, LIconGap, LIconX, LCaptionX, LBadgeX: Single;
 begin
@@ -339,21 +338,20 @@ begin
 
   LBody := BodyRect;
   LBody.Inflate(-ResolvedContentPadding, 0);
-  LFont := DaisyFontSize(SizeKind);
   LIcon := ResolvedBadgeIcon;
-  LCaptionW := MeasureTextWidth(Text, LFont, False);
   LBadgeW := BadgeWidth(FBadgeText, FBadgeSize, LIcon, FBadgeIconPath);
   LBadgeH := DaisyBadgeHeight(FBadgeSize);
   LGap := 0;
-  if LCaptionW > 0 then
+  if Text <> '' then
     LGap := 6;
   LIconW := IconExtent;
   LIconGap := 0;
-  if (LIconW > 0) and (LCaptionW > 0) then
+  if (LIconW > 0) and (Text <> '') then
     LIconGap := IconGapExtent;
 
-  // Icon, text and badge are centred together as one group
-  LX := LBody.Left + Max(0, (LBody.Width - (LIconW + LIconGap + LCaptionW + LGap + LBadgeW)) / 2);
+  LCaptionW := CaptionTextWidth(Text,
+    LBody.Width - LIconW - LIconGap - LGap - LBadgeW);
+  LX := CaptionGroupLeft(LBody, LIconW + LIconGap + LCaptionW + LGap + LBadgeW);
   if IconPosition = bipLeft then
   begin
     LIconX := LX;
@@ -365,9 +363,6 @@ begin
     LIconX := LX + LCaptionW + LIconGap;
   end;
   DrawButtonIcon(LIconX, LBody, AColors.Text);
-  DrawText(Text, RectF(LCaptionX, LBody.Top, LCaptionX + LCaptionW + 2, LBody.Bottom), AColors.Text,
-    LFont, False, TTextAlign.Leading, TTextAlign.Center, False);
-
   LBadgeX := LX + LIconW + LIconGap + LCaptionW + LGap;
   LTop := LBody.Top + (LBody.Height - LBadgeH) / 2;
   LBadgeRect := RectF(LBadgeX, LTop, LBadgeX + LBadgeW, LTop + LBadgeH);
@@ -378,6 +373,8 @@ begin
   DrawBadgeShape(LBadgeRect, LBadgeColors, Min(Theme.RadiusSelector, LBadgeH / 2));
   DrawBadgeContent(LBadgeRect, FBadgeText, LBadgeColors.Text, FBadgeSize, LIcon, bipLeft,
     FBadgeIconPath);
+  DrawCaptionText(Text, RectF(LCaptionX, LBody.Top, LCaptionX + LCaptionW, LBody.Bottom),
+    AColors.Text);
 end;
 
 procedure TDaisyFmxBadgeButton.SetBadgeIconPath(const Value: string);

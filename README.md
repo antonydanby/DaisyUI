@@ -46,7 +46,7 @@ Listed alphabetically. See [Manual.md](Manual.md) for full detail.
 - **TDaisyBadge, TDaisyFmxBadge:** a small pill label for counts, tags and status text, with optional icon.
 - **TDaisyBadgeButton, TDaisyFmxBadgeButton:** a button with a badge attached to its corner.
 - **TDaisyBreadcrumbs, TDaisyFmxBreadcrumbs:** a navigation trail of items with optional icons, chevron or slash separators, and mouse-wheel scrolling when it is too wide.
-- **TDaisyButton, TDaisyFmxButton:** the standard button, with variants, styles, sizes and an optional SVG icon.
+- **TDaisyButton, TDaisyFmxButton:** the standard button, with variants, styles, sizes, an optional SVG icon, opt-in `WordWrap` and `CaptionAlignment` (left/centre/right). Badge, dropdown and loading/animation button captions support the same layout options. Check box, radio, toggle and external theme-controller captions also wrap when given fixed bounds (`AutoFit = False`).
 - **TDaisyCalendar, TDaisyFmxCalendar:** a month calendar with single date or date range selection.
 - **TDaisyCard, TDaisyFmxCard:** a titled container with body text and a soft shadow.
 - **TDaisyChart, TDaisyFmxChart:** line, area, column, bar, pie, donut and radial charts in the style of Flowbite (ApexCharts), driven by `ChartType`, `Series`, `Labels` and `DataLabels`, with `ChartWidth` and `ChartHeight`.
@@ -154,6 +154,13 @@ and `FeatureDemo-<Name>-FMX.dproj` in matching folders. Activate an application 
 
 The palette demos reuse the previous demos' examples. Larger example sets have
 nested tabs; the **Loading** tabs combine indicators, loading buttons and animation buttons.
+
+In **Demo-Actions**, open **Button > Wrapping and alignment** for side-by-side
+left/centre/right captions, multiline buttons with SVG icons, badges, dropdowns
+and loading indicators, and wrapped check box, radio, toggle and theme-controller
+captions. All examples are designer-editable in both VCL and FMX. See the
+[caption guide](Manual.md#tdaisybutton-tdaisyfmxbutton) and
+[screenshot](Screenshots.md#button).
 
 The additional demos compose controls into original native application layouts,
 inspired by common daisyUI / Flowbite dashboard, login, shell and schedule patterns:

@@ -473,10 +473,9 @@ begin
   LLeadGap := 0;
   if (LLead > 0) and (Text <> '') then
     LLeadGap := IconGapExtent;
-  LTextWidth := Min(TextWidthOf(Text, DaisyFontSize(SizeKind)),
-    Max(0, LRect.Width - LIcon - LGap - LLead - LLeadGap));
+  LTextWidth := CaptionTextWidth(Text, LRect.Width - LIcon - LGap - LLead - LLeadGap);
   LTotal := LLead + LLeadGap + LTextWidth + LGap + LIcon;
-  LLeft := LRect.Left + (LRect.Width - LTotal) / 2;
+  LLeft := CaptionGroupLeft(LRect, LTotal);
   if IconPosition = bipLeft then
   begin
     LIconX := LLeft;
@@ -496,8 +495,8 @@ begin
   DrawButtonIcon(LIconX, LRect, AColors.Text);
   DrawPolylines(LPath, RectF(LLeft + LTotal - LIcon, LRect.CenterPoint.Y - LIcon / 2,
     LLeft + LTotal, LRect.CenterPoint.Y + LIcon / 2), AColors.Text, 2);
-  DrawText(Text, RectF(LTextX, LRect.Top, LTextX + LTextWidth, LRect.Bottom), AColors.Text,
-    DaisyFontSize(SizeKind), False, TTextAlign.Leading, TTextAlign.Center, False);
+  DrawCaptionText(Text, RectF(LTextX, LRect.Top, LTextX + LTextWidth, LRect.Bottom),
+    AColors.Text);
 end;
 
 end.

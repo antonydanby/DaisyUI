@@ -68,7 +68,7 @@ type
 implementation
 
 uses
-  System.Math, System.UITypes, FMX.TextLayout, FMX.Graphics;
+  System.Math, System.UITypes, FMX.Graphics;
 
 { TDaisyFmxLoadingButton }
 
@@ -164,7 +164,6 @@ var
   LRect, LText, LIndicator: TRectF;
   LCaption: string;
   LSize, LGap, LTextWidth, LTotal, LLeft: Single;
-  LLayout: TTextLayout;
 begin
   if not FLoading then
   begin
@@ -178,18 +177,7 @@ begin
   LSize := DaisyFontSize(SizeKind) + 6;
   LGap := 8;
 
-  LTextWidth := 0;
-  if LCaption <> '' then
-  begin
-    LLayout := TTextLayoutManager.DefaultTextLayout.Create;
-    try
-      LLayout.Text := LCaption;
-      LLayout.Font.Size := DaisyFontSize(SizeKind);
-      LTextWidth := LLayout.TextWidth;
-    finally
-      LLayout.Free;
-    end;
-  end;
+  LTextWidth := CaptionTextWidth(LCaption, LRect.Width - LSize - LGap);
 
   if (FIndicatorPosition = ipReplace) or (LCaption = '') then
   begin
@@ -199,7 +187,7 @@ begin
   else
     LTotal := LSize + LGap + LTextWidth;
   LTotal := Min(LTotal, LRect.Width);
-  LLeft := LRect.Left + (LRect.Width - LTotal) / 2;
+  LLeft := CaptionGroupLeft(LRect, LTotal);
 
   if (FIndicatorPosition = ipRight) and (LTextWidth > 0) then
   begin
@@ -209,7 +197,8 @@ begin
   else
   begin
     LIndicator.Left := LLeft;
-    LText := RectF(LLeft + LSize + LGap, LRect.Top, LRect.Right, LRect.Bottom);
+    LText := RectF(LLeft + LSize + LGap, LRect.Top,
+      LLeft + LSize + LGap + LTextWidth, LRect.Bottom);
   end;
   LIndicator.Top := LRect.Top + (LRect.Height - LSize) / 2;
   LIndicator.Right := LIndicator.Left + LSize;
@@ -217,8 +206,7 @@ begin
 
   DrawPrims(DaisyLoadingPrims(FLoadingKind, DaisyAnimationClock.Time), LIndicator, AColors.Text);
   if LTextWidth > 0 then
-    DrawText(LCaption, LText, AColors.Text, DaisyFontSize(SizeKind), False,
-      TTextAlign.Leading, TTextAlign.Center, False);
+    DrawCaptionText(LCaption, LText, AColors.Text);
 end;
 
 { TDaisyFmxAnimationButton }

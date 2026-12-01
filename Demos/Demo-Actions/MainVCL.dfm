@@ -370,6 +370,182 @@
                 Caption = 'Error'
               end
             end
+            object tabButtonCaptions: TDaisyTabSheet
+              TabOrder = 3
+              Caption = 'Wrapping and alignment'
+              Width = 1356
+              Height = 670
+              object lblCaptionAlignment: TDaisyLabel
+                Left = 24
+                Top = 16
+                Width = 1100
+                Height = 30
+                Caption = 'CaptionAlignment: left / centre / right (mirrored in RTL)'
+                AutoFit = False
+                SizeKind = dzLG
+              end
+              object btnCaptionAlign0: TDaisyButton
+                Left = 24
+                Top = 58
+                Width = 300
+                Height = 40
+                Caption = 'Left aligned'
+                CaptionAlignment = caLeftAligned
+                Variant = dvPrimary
+              end
+              object btnCaptionWrap0: TDaisyButton
+                Left = 24
+                Top = 148
+                Width = 300
+                Height = 100
+                Caption = 'Review and approve the selected customer order before continuing'
+                WordWrap = True
+                CaptionAlignment = caLeftAligned
+                Variant = dvPrimary
+                Style = dsSoft
+              end
+              object btnCaptionAlign1: TDaisyButton
+                Left = 364
+                Top = 58
+                Width = 300
+                Height = 40
+                Caption = 'Centre aligned'
+                CaptionAlignment = caCentreAligned
+                Variant = dvPrimary
+              end
+              object btnCaptionWrap1: TDaisyButton
+                Left = 364
+                Top = 148
+                Width = 300
+                Height = 100
+                Caption = 'Review and approve the selected customer order before continuing'
+                WordWrap = True
+                CaptionAlignment = caCentreAligned
+                Variant = dvPrimary
+                Style = dsSoft
+              end
+              object btnCaptionAlign2: TDaisyButton
+                Left = 704
+                Top = 58
+                Width = 300
+                Height = 40
+                Caption = 'Right aligned'
+                CaptionAlignment = caRightAligned
+                Variant = dvPrimary
+              end
+              object btnCaptionWrap2: TDaisyButton
+                Left = 704
+                Top = 148
+                Width = 300
+                Height = 100
+                Caption = 'Review and approve the selected customer order before continuing'
+                WordWrap = True
+                CaptionAlignment = caRightAligned
+                Variant = dvPrimary
+                Style = dsSoft
+              end
+              object lblCaptionWrapping: TDaisyLabel
+                Left = 24
+                Top = 108
+                Width = 1100
+                Height = 30
+                Caption = 'WordWrap = True; width controls the lines, height is designer-editable'
+                AutoFit = False
+              end
+              object btnCaptionSVG: TDaisyButton
+                Left = 24
+                Top = 276
+                Width = 236
+                Height = 100
+                Caption = 'An SVG icon beside a wrapped caption'
+                WordWrap = True
+                Variant = dvSecondary
+                SVG.Strings = (
+                  '<svg viewBox="0 0 24 24"><path d="M10 3h4v7h7v4h-7v7h-4v-7H3v-4h7z"/></svg>')
+              end
+              object btnCaptionBadge: TDaisyBadgeButton
+                Left = 284
+                Top = 276
+                Width = 236
+                Height = 100
+                Caption = 'Unread messages for the whole team'
+                WordWrap = True
+                BadgeText = '12'
+                Variant = dvPrimary
+              end
+              object btnCaptionDropdown: TDaisyDropdownMenu
+                Left = 544
+                Top = 276
+                Width = 236
+                Height = 100
+                Caption = 'Select an action for the selected customer order'
+                WordWrap = True
+                Variant = dvAccent
+                Items = <
+                  item
+                    Caption = 'Review order'
+                  end
+                  item
+                    Caption = 'Approve order'
+                  end>
+              end
+              object btnCaptionLoading: TDaisyLoadingButton
+                Left = 804
+                Top = 276
+                Width = 236
+                Height = 100
+                Caption = 'Preparing your selected documents'
+                WordWrap = True
+                Loading = True
+                Variant = dvPrimary
+              end
+              object lblCaptionOptions: TDaisyLabel
+                Left = 24
+                Top = 406
+                Width = 1100
+                Height = 30
+                Caption = 'Option captions also wrap: set AutoFit = False and choose the bounds'
+                AutoFit = False
+              end
+              object chkCaptionWrap: TDaisyCheckBox
+                Left = 24
+                Top = 454
+                Width = 236
+                Height = 90
+                Caption = 'I agree to the sample terms and conditions'
+                AutoFit = False
+                WordWrap = True
+              end
+              object radCaptionWrap: TDaisyRadio
+                Left = 284
+                Top = 454
+                Width = 236
+                Height = 90
+                Caption = 'Use the recommended configuration for this project'
+                AutoFit = False
+                WordWrap = True
+              end
+              object tglCaptionWrap: TDaisyToggle
+                Left = 544
+                Top = 454
+                Width = 236
+                Height = 90
+                Caption = 'Notify the team when this operation completes'
+                AutoFit = False
+                WordWrap = True
+              end
+              object themeCaptionWrap: TDaisyThemeController
+                Left = 804
+                Top = 454
+                Width = 236
+                Height = 90
+                Caption = 'Switch between the Light and Dark themes'
+                AutoFit = False
+                WordWrap = True
+                CheckedTheme = dtDark
+                UncheckedTheme = dtLight
+              end
+            end
         end
       end
       object tabSquarebutton: TDaisyTabSheet

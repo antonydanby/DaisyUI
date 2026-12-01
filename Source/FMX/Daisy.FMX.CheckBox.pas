@@ -45,6 +45,8 @@ type
     procedure Toggle;
   published
     property Action;
+    property WordWrap;
+    property CaptionAlignment default caLeftAligned;
     property Checked: Boolean read FChecked write SetChecked default False;
     // Shows a dash; the next click makes the box checked
     property Indeterminate: Boolean read FIndeterminate write SetIndeterminate default False;
@@ -68,6 +70,7 @@ const
 constructor TDaisyFmxCheckBox.Create(AOwner: TComponent);
 begin
   inherited Create(AOwner);
+  CaptionAlignment := caLeftAligned;
   FAutoFit := True;
   CanFocus := True;
   TabStop := True;
@@ -283,8 +286,7 @@ begin
   if FText <> '' then
   begin
     LText := RectF(LBox.Right + 8, 0, Width, Height);
-    DrawText(FText, LText, DaisyWithAlpha(Theme.BaseContent, LFade), DaisyFontSize(SizeKind),
-      False, TTextAlign.Leading, TTextAlign.Center, False);
+    DrawCaptionText(FText, LText, DaisyWithAlpha(Theme.BaseContent, LFade));
   end;
 end;
 

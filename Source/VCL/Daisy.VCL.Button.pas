@@ -45,6 +45,8 @@ type
     property Style;
     property Action;
     property Caption: string read GetCaption write SetCaption;
+    property WordWrap;
+    property CaptionAlignment;
     // Paste SVG markup or load an .svg file; the icon is drawn next to the caption
     property SVG: TStrings read FSVG write SetSVG;
     property IconPosition: TDaisyBadgeIconPosition read FIconPosition write SetIconPosition
@@ -118,32 +120,31 @@ end;
 
 procedure TDaisyButton.SizeChanged;
 begin
-  Height := ScaleValue(DaisyFieldHeight(SizeKind));
+  // WordWrap can be streamed after SizeKind; keep the persisted multiline bounds.
+  if not WordWrap and not (csLoading in ComponentState) then
+    Height := ScaleValue(DaisyFieldHeight(SizeKind));
 end;
 
 procedure TDaisyButton.DrawContent(const AColors: TDaisyColors; const ARect: TRect);
 var
   LRect: TRect;
-  LFont, LIcon, LGap, LTextW, LTotal, LLeft, LTextLeft, LIconLeft: Integer;
+  LIcon, LGap, LTextW, LTotal, LLeft, LTextLeft, LIconLeft: Integer;
 begin
   LRect := BodyRect;
   InflateRect(LRect, -ResolvedContentPadding, 0);
   LIcon := IconExtent;
   if LIcon = 0 then
   begin
-    DrawText(Caption, LRect, AColors.Text, DaisyFontSize(SizeKind), False,
-      DT_CENTER or DT_VCENTER or DT_SINGLELINE or DT_END_ELLIPSIS);
+    DrawCaptionText(Caption, LRect, AColors.Text);
     Exit;
   end;
 
-  LFont := DaisyFontSize(SizeKind);
-  LTextW := MeasureTextWidth(Caption, LFont, False);
   LGap := 0;
-  if LTextW > 0 then
+  if Caption <> '' then
     LGap := IconGapExtent;
-  LTextW := Min(LTextW, Max(0, LRect.Right - LRect.Left - LIcon - LGap));
+  LTextW := CaptionTextWidth(Caption, LRect.Width - LIcon - LGap);
   LTotal := LIcon + LGap + LTextW;
-  LLeft := LRect.Left + Max(0, (LRect.Right - LRect.Left - LTotal) div 2);
+  LLeft := CaptionGroupLeft(LRect, LTotal);
   if FIconPosition = bipLeft then
   begin
     LIconLeft := LLeft;
@@ -156,8 +157,8 @@ begin
   end;
   DrawButtonIcon(LIconLeft, LRect, AColors.Text); // GDI+ first, then GDI text
   if LTextW > 0 then
-    DrawText(Caption, Rect(LTextLeft, LRect.Top, LTextLeft + LTextW, LRect.Bottom), AColors.Text,
-      LFont, False, DT_LEFT or DT_VCENTER or DT_SINGLELINE or DT_END_ELLIPSIS);
+    DrawCaptionText(Caption, Rect(LTextLeft, LRect.Top, LTextLeft + LTextW, LRect.Bottom),
+      AColors.Text);
 end;
 
 procedure TDaisyButton.SetIconPath(const Value: string);

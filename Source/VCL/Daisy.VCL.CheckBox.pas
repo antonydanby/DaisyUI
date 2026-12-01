@@ -49,6 +49,8 @@ type
     procedure Toggle;
   published
     property Action;
+    property WordWrap;
+    property CaptionAlignment default caLeftAligned;
     property Checked: Boolean read FChecked write SetChecked default False;
     // Shows a dash; the next click makes the box checked
     property Indeterminate: Boolean read FIndeterminate write SetIndeterminate default False;
@@ -71,6 +73,7 @@ const
 constructor TDaisyCheckBox.Create(AOwner: TComponent);
 begin
   inherited Create(AOwner);
+  CaptionAlignment := caLeftAligned;
   FAutoFit := True;
   TabStop := True;
   Cursor := crHandPoint;
@@ -303,8 +306,7 @@ begin
   if Caption <> '' then
   begin
     LText := Rect(Round(LBox.Right) + ScaleValue(8), 0, ClientWidth, ClientHeight);
-    DrawRichText(Caption, LText, DaisyWithAlpha(Theme.BaseContent, LFade), DaisyFontSize(SizeKind),
-      False, DT_LEFT or DT_VCENTER or DT_SINGLELINE);
+    DrawCaptionText(Caption, LText, DaisyWithAlpha(Theme.BaseContent, LFade));
   end;
 end;
 

@@ -26,6 +26,8 @@ type
     FStyle: TDaisyStyle;
     FSizeKind: TDaisySize;
     FContentPadding: Integer;
+    FWordWrap: Boolean;
+    FCaptionAlignment: TDaisyCaptionAlignment;
     FCornerRadius: Integer;
     FShadowSize: Integer;
     FHot: Boolean;
@@ -73,6 +75,8 @@ type
     procedure ReadLegacyStyle(Reader: TReader);
     procedure SetSizeKind(const Value: TDaisySize);
     procedure SetContentPadding(const Value: Integer);
+    procedure SetWordWrap(const Value: Boolean);
+    procedure SetCaptionAlignment(const Value: TDaisyCaptionAlignment);
     procedure SetCornerRadius(const Value: Integer);
     procedure SetShadowSize(const Value: Integer);
     procedure SetPressed(const Value: Boolean);
@@ -108,6 +112,9 @@ type
     // Only controls whose look has solid / outline / dash / soft / ghost forms (buttons, badges,
     // fields, panels, alerts ...) redeclare Style as published; elsewhere it would do nothing.
     property Style: TDaisyStyle read FStyle write SetStyle default dsSolid;
+    property WordWrap: Boolean read FWordWrap write SetWordWrap default False;
+    property CaptionAlignment: TDaisyCaptionAlignment read FCaptionAlignment
+      write SetCaptionAlignment default caCentreAligned;
 
     { Hooks for descendants }
     function IsInteractive: Boolean; virtual;
@@ -162,6 +169,9 @@ type
     procedure DrawItemFocus(const ARect: TRectF; ARadius: Single);
 
     { Drawing helpers }
+    function CaptionGroupLeft(const ARect: TRectF; AWidth: Single): Single;
+    function CaptionTextWidth(const AText: string; AAvailableWidth: Single): Single;
+    procedure DrawCaptionText(const AText: string; const ARect: TRectF; AColor: TAlphaColor);
     procedure DrawText(const AText: string; const ARect: TRectF; AColor: TAlphaColor;
       AFontSize: Integer; ABold: Boolean; AHorzAlign, AVertAlign: TTextAlign;
       AWordWrap: Boolean);
@@ -351,6 +361,7 @@ begin
   FStyle := dsSolid;
   FSizeKind := dzMD;
   FContentPadding := -1;
+  FCaptionAlignment := caCentreAligned;
   FCornerRadius := -1;
   FShadowSize := -1;
   FTrackedItem := -1;
@@ -1106,6 +1117,54 @@ begin
   end;
 
   DrawContent(LColors, ContentRect);
+end;
+
+procedure TDaisyControl.SetWordWrap(const Value: Boolean);
+begin
+  if FWordWrap <> Value then
+  begin
+    FWordWrap := Value;
+    Repaint;
+  end;
+end;
+
+procedure TDaisyControl.SetCaptionAlignment(const Value: TDaisyCaptionAlignment);
+begin
+  if FCaptionAlignment <> Value then
+  begin
+    FCaptionAlignment := Value;
+    Repaint;
+  end;
+end;
+
+function TDaisyControl.CaptionGroupLeft(const ARect: TRectF; AWidth: Single): Single;
+begin
+  Result := ARect.Left;
+  case FCaptionAlignment of
+    caCentreAligned: Result := Result + Max(0, (ARect.Width - AWidth) / 2);
+    caRightAligned: Result := Result + Max(0, ARect.Width - AWidth);
+  end;
+end;
+
+function TDaisyControl.CaptionTextWidth(const AText: string; AAvailableWidth: Single): Single;
+begin
+  if AText = '' then
+    Exit(0);
+  if FWordWrap then
+    Result := Max(0, AAvailableWidth)
+  else
+    Result := Min(MeasureTextWidth(AText, DaisyFontSize(SizeKind), False),
+      Max(0, AAvailableWidth));
+end;
+
+procedure TDaisyControl.DrawCaptionText(const AText: string; const ARect: TRectF;
+  AColor: TAlphaColor);
+const
+  Alignments: array[TDaisyCaptionAlignment] of TTextAlign =
+    (TTextAlign.Leading, TTextAlign.Center, TTextAlign.Trailing);
+begin
+  DrawText(AText, ARect, AColor, DaisyFontSize(SizeKind), False,
+    Alignments[FCaptionAlignment], TTextAlign.Center, FWordWrap);
 end;
 
 procedure TDaisyControl.DrawText(const AText: string; const ARect: TRectF; AColor: TAlphaColor;

@@ -81,6 +81,8 @@ type
       default dtCorporate;
     // Text beside a toggle or check box
     property Text: string read FText write SetText;
+    property WordWrap;
+    property CaptionAlignment default caLeftAligned;
     // The size follows Kind, SizeKind and Text; when off the control keeps its own size
     property AutoFit: Boolean read FAutoFit write SetAutoFit default True;
     property OnChange: TNotifyEvent read FOnChange write FOnChange;
@@ -99,6 +101,7 @@ const
 constructor TDaisyFmxThemeController.Create(AOwner: TComponent);
 begin
   inherited Create(AOwner);
+  CaptionAlignment := caLeftAligned;
   FKind := tkToggle;
   FCheckedTheme := dtDim;
   FUncheckedTheme := dtCorporate;
@@ -414,9 +417,8 @@ procedure TDaisyFmxThemeController.DrawCaption(AX: Single);
 begin
   if FText = '' then
     Exit;
-  DrawText(FText, RectF(AX + 8, 0, Width, Height),
-    DaisyWithAlpha(Theme.BaseContent, IfThen(Enabled, 1.0, 0.3)), DaisyFontSize(SizeKind), False,
-    TTextAlign.Leading, TTextAlign.Center, False);
+  DrawCaptionText(FText, RectF(AX + 8, 0, Width, Height),
+    DaisyWithAlpha(Theme.BaseContent, IfThen(Enabled, 1.0, 0.3)));
 end;
 
 procedure TDaisyFmxThemeController.DrawSwitch(AX, AY: Single; AIcons: Boolean);

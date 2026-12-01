@@ -58,6 +58,17 @@ The **Loading** tab combines loading buttons, animation buttons and standalone i
 
 ![Actions: Button, Variants, VCL, Light](Screenshots/Demo-Actions-VCL-Light-003.png)
 
+**Wrapping and alignment**
+
+`WordWrap` and `CaptionAlignment` on plain, SVG, badge, dropdown and busy
+loading buttons, followed by fixed-size multiline check box, radio, toggle and
+theme-controller captions. Open **Button > Wrapping and alignment** in either
+Demo-Actions project to use the examples; the header theme and RTL switches
+apply to the whole page. See the [caption guide](Manual.md#tdaisybutton-tdaisyfmxbutton)
+for defaults, sizing and supported controls.
+
+![Actions: Button, Wrapping and alignment, VCL, Light](Screenshots/Demo-Actions-VCL-CaptionLayout.png)
+
 ### Square button
 
 ![Actions: Square button, Overview, VCL, Light](Screenshots/Demo-Actions-VCL-Light-004.png)

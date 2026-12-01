@@ -25,6 +25,8 @@ type
     FStyle: TDaisyStyle;
     FSize: TDaisySize;
     FContentPadding: Integer;
+    FWordWrap: Boolean;
+    FCaptionAlignment: TDaisyCaptionAlignment;
     FCornerRadius: Integer;
     FShadowSize: Integer;
     FHot: Boolean;
@@ -59,6 +61,8 @@ type
     procedure ReadLegacyStyle(Reader: TReader);
     procedure SetSizeKind(const Value: TDaisySize);
     procedure SetContentPadding(const Value: Integer);
+    procedure SetWordWrap(const Value: Boolean);
+    procedure SetCaptionAlignment(const Value: TDaisyCaptionAlignment);
     procedure SetCornerRadius(const Value: Integer);
     procedure SetShadowSize(const Value: Integer);
     procedure SetHot(const Value: Boolean);
@@ -89,6 +93,9 @@ type
     // Only controls whose look has solid / outline / dash / soft / ghost forms (buttons, badges,
     // fields, panels, alerts ...) redeclare Style as published; elsewhere it would do nothing.
     property Style: TDaisyStyle read FStyle write SetStyle default dsSolid;
+    property WordWrap: Boolean read FWordWrap write SetWordWrap default False;
+    property CaptionAlignment: TDaisyCaptionAlignment read FCaptionAlignment
+      write SetCaptionAlignment default caCentreAligned;
 
     { Hooks for descendants }
     function IsInteractive: Boolean; virtual;
@@ -153,6 +160,9 @@ type
       var ACursorRect: TRect); virtual;
 
     { Drawing helpers }
+    function CaptionGroupLeft(const ARect: TRect; AWidth: Integer): Integer;
+    function CaptionTextWidth(const AText: string; AAvailableWidth: Integer): Integer;
+    procedure DrawCaptionText(const AText: string; const ARect: TRect; AColor: TAlphaColor);
     function NewGraphics: TGPGraphics;
     procedure DrawText(const AText: string; const ARect: TRect; AColor: TAlphaColor;
       AFontSize: Integer; ABold: Boolean; AFlags: Cardinal);
@@ -353,6 +363,7 @@ begin
   FStyle := dsSolid;
   FSize := dzMD;
   FContentPadding := -1;
+  FCaptionAlignment := caCentreAligned;
   FCornerRadius := -1;
   FShadowSize := -1;
   FTrackedItem := -1;
@@ -1014,6 +1025,72 @@ begin
   end;
 
   DrawContent(LColors, ContentRect);
+end;
+
+procedure TDaisyControl.SetWordWrap(const Value: Boolean);
+begin
+  if FWordWrap <> Value then
+  begin
+    FWordWrap := Value;
+    Invalidate;
+  end;
+end;
+
+procedure TDaisyControl.SetCaptionAlignment(const Value: TDaisyCaptionAlignment);
+begin
+  if FCaptionAlignment <> Value then
+  begin
+    FCaptionAlignment := Value;
+    Invalidate;
+  end;
+end;
+
+function TDaisyControl.CaptionGroupLeft(const ARect: TRect; AWidth: Integer): Integer;
+begin
+  Result := ARect.Left;
+  case FCaptionAlignment of
+    caCentreAligned: Inc(Result, Max(0, (ARect.Width - AWidth) div 2));
+    caRightAligned: Inc(Result, Max(0, ARect.Width - AWidth));
+  end;
+end;
+
+function TDaisyControl.CaptionTextWidth(const AText: string; AAvailableWidth: Integer): Integer;
+begin
+  if AText = '' then
+    Exit(0);
+  if FWordWrap then
+    Result := Max(0, AAvailableWidth)
+  else
+    Result := Min(MeasureTextWidth(AText, DaisyFontSize(SizeKind), False),
+      Max(0, AAvailableWidth));
+end;
+
+procedure TDaisyControl.DrawCaptionText(const AText: string; const ARect: TRect;
+  AColor: TAlphaColor);
+const
+  Alignments: array[TDaisyCaptionAlignment] of Cardinal = (DT_LEFT, DT_CENTER, DT_RIGHT);
+var
+  LRect: TRect;
+  LFlags: Cardinal;
+  LHeight: Integer;
+begin
+  if (AText = '') or (ARect.Width <= 0) or (ARect.Height <= 0) then
+    Exit;
+  LRect := ARect;
+  LFlags := Alignments[FCaptionAlignment] or DT_END_ELLIPSIS;
+  if FWordWrap then
+  begin
+    LFlags := LFlags or DT_WORDBREAK;
+    LHeight := MeasureTextHeight(AText, LRect.Width, DaisyFontSize(SizeKind), False);
+    if LHeight < LRect.Height then
+    begin
+      Inc(LRect.Top, (LRect.Height - LHeight) div 2);
+      LRect.Bottom := LRect.Top + LHeight;
+    end;
+  end
+  else
+    LFlags := LFlags or DT_SINGLELINE or DT_VCENTER;
+  DrawRichText(AText, LRect, AColor, DaisyFontSize(SizeKind), False, LFlags);
 end;
 
 procedure TDaisyControl.DrawText(const AText: string; const ARect: TRect; AColor: TAlphaColor;

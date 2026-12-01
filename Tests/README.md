@@ -1,5 +1,18 @@
 # Tests
 
+## CaptionLayoutTest
+
+Renders actual VCL/FMX controls and compares caption pixel bounds for wrapping,
+left/centre/right alignment, explicit line breaks, resizing, SVG placement,
+RTL and component streaming. Exercises badge/dropdown/loading/animation buttons
+and check box, radio, toggle and external theme-controller captions.
+
+```powershell
+.\Tests\RunCaptionLayoutTests.ps1
+```
+
+Both Win32 and Win64 run by default.
+
 ## UseCaseDemoTest
 
 Loads the persisted Dashboard, Login, Application and Schedule forms from

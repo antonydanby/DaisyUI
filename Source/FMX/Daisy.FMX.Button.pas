@@ -44,6 +44,8 @@ type
     property Style;
     property Action;
     property Text: string read FText write SetText;
+    property WordWrap;
+    property CaptionAlignment;
     // Paste SVG markup or load an .svg file; the icon is drawn next to the text
     property SVG: TStrings read FSVG write SetSVG;
     property IconPosition: TDaisyBadgeIconPosition read FIconPosition write SetIconPosition
@@ -125,7 +127,9 @@ end;
 
 procedure TDaisyFmxButton.SizeChanged;
 begin
-  Height := DaisyFieldHeight(SizeKind);
+  // WordWrap can be streamed after SizeKind; keep the persisted multiline bounds.
+  if not WordWrap and not (csLoading in ComponentState) then
+    Height := DaisyFieldHeight(SizeKind);
 end;
 
 procedure TDaisyFmxButton.DrawContent(const AColors: TDaisyColors; const ARect: TRectF);
@@ -138,18 +142,16 @@ begin
   LIcon := IconExtent;
   if LIcon = 0 then
   begin
-    DrawText(FText, LRect, AColors.Text, DaisyFontSize(SizeKind), False,
-      TTextAlign.Center, TTextAlign.Center, False);
+    DrawCaptionText(FText, LRect, AColors.Text);
     Exit;
   end;
 
-  LTextW := MeasureTextWidth(FText, DaisyFontSize(SizeKind), False);
   LGap := 0;
-  if LTextW > 0 then
+  if FText <> '' then
     LGap := IconGapExtent;
-  LTextW := Min(LTextW, Max(0, LRect.Width - LIcon - LGap));
+  LTextW := CaptionTextWidth(FText, LRect.Width - LIcon - LGap);
   LTotal := LIcon + LGap + LTextW;
-  LLeft := LRect.Left + Max(0, (LRect.Width - LTotal) / 2);
+  LLeft := CaptionGroupLeft(LRect, LTotal);
   if FIconPosition = bipLeft then
   begin
     LIconLeft := LLeft;
@@ -162,8 +164,8 @@ begin
   end;
   DrawButtonIcon(LIconLeft, LRect, AColors.Text);
   if LTextW > 0 then
-    DrawText(FText, RectF(LTextLeft, LRect.Top, LTextLeft + LTextW, LRect.Bottom), AColors.Text,
-      DaisyFontSize(SizeKind), False, TTextAlign.Leading, TTextAlign.Center, False);
+    DrawCaptionText(FText, RectF(LTextLeft, LRect.Top, LTextLeft + LTextW, LRect.Bottom),
+      AColors.Text);
 end;
 
 procedure TDaisyFmxButton.SetIconPath(const Value: string);

@@ -69,6 +69,8 @@ type
     property Indeterminate: Boolean read FIndeterminate write SetIndeterminate default False;
     // Text beside the switch
     property Caption: string read GetCaption write SetCaption;
+    property WordWrap;
+    property CaptionAlignment default caLeftAligned;
     // Draws a cross (off) or tick (on) inside the knob
     property ShowIcons: Boolean read FShowIcons write SetShowIcons default False;
     // The size follows SizeKind and Caption; when off the control keeps its own size
@@ -89,6 +91,7 @@ const
 constructor TDaisyToggle.Create(AOwner: TComponent);
 begin
   inherited Create(AOwner);
+  CaptionAlignment := caLeftAligned;
   FAutoFit := True;
   TabStop := True;
   Cursor := crHandPoint;
@@ -396,8 +399,7 @@ begin
   if Caption <> '' then
   begin
     LText := Rect(Round(LTrack.Right) + ScaleValue(8), 0, ClientWidth, ClientHeight);
-    DrawRichText(Caption, LText, DaisyWithAlpha(Theme.BaseContent, LFade), DaisyFontSize(SizeKind),
-      False, DT_LEFT or DT_VCENTER or DT_SINGLELINE);
+    DrawCaptionText(Caption, LText, DaisyWithAlpha(Theme.BaseContent, LFade));
   end;
 end;
 

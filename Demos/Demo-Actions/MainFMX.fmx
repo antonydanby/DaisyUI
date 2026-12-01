@@ -368,6 +368,197 @@
                 Text = 'Error'
               end
             end
+            object tabButtonCaptions: TDaisyFmxTabSheet
+              TabOrder = 3
+              Text = 'Wrapping and alignment'
+              object lblCaptionAlignment: TDaisyFmxLabel
+                Position.X = 24
+                Position.Y = 16
+                Size.Width = 1100
+                Size.Height = 30
+                Size.PlatformDefault = False
+                Text = 'CaptionAlignment: left / centre / right (mirrored in RTL)'
+                AutoFit = False
+                SizeKind = dzLG
+              end
+              object btnCaptionAlign0: TDaisyFmxButton
+                Position.X = 24
+                Position.Y = 58
+                Size.Width = 300
+                Size.Height = 40
+                Size.PlatformDefault = False
+                Text = 'Left aligned'
+                CaptionAlignment = caLeftAligned
+                Variant = dvPrimary
+              end
+              object btnCaptionWrap0: TDaisyFmxButton
+                Position.X = 24
+                Position.Y = 148
+                Size.Width = 300
+                Size.Height = 100
+                Size.PlatformDefault = False
+                Text = 'Review and approve the selected customer order before continuing'
+                WordWrap = True
+                CaptionAlignment = caLeftAligned
+                Variant = dvPrimary
+                Style = dsSoft
+              end
+              object btnCaptionAlign1: TDaisyFmxButton
+                Position.X = 364
+                Position.Y = 58
+                Size.Width = 300
+                Size.Height = 40
+                Size.PlatformDefault = False
+                Text = 'Centre aligned'
+                CaptionAlignment = caCentreAligned
+                Variant = dvPrimary
+              end
+              object btnCaptionWrap1: TDaisyFmxButton
+                Position.X = 364
+                Position.Y = 148
+                Size.Width = 300
+                Size.Height = 100
+                Size.PlatformDefault = False
+                Text = 'Review and approve the selected customer order before continuing'
+                WordWrap = True
+                CaptionAlignment = caCentreAligned
+                Variant = dvPrimary
+                Style = dsSoft
+              end
+              object btnCaptionAlign2: TDaisyFmxButton
+                Position.X = 704
+                Position.Y = 58
+                Size.Width = 300
+                Size.Height = 40
+                Size.PlatformDefault = False
+                Text = 'Right aligned'
+                CaptionAlignment = caRightAligned
+                Variant = dvPrimary
+              end
+              object btnCaptionWrap2: TDaisyFmxButton
+                Position.X = 704
+                Position.Y = 148
+                Size.Width = 300
+                Size.Height = 100
+                Size.PlatformDefault = False
+                Text = 'Review and approve the selected customer order before continuing'
+                WordWrap = True
+                CaptionAlignment = caRightAligned
+                Variant = dvPrimary
+                Style = dsSoft
+              end
+              object lblCaptionWrapping: TDaisyFmxLabel
+                Position.X = 24
+                Position.Y = 108
+                Size.Width = 1100
+                Size.Height = 30
+                Size.PlatformDefault = False
+                Text = 'WordWrap = True; width controls the lines, height is designer-editable'
+                AutoFit = False
+              end
+              object btnCaptionSVG: TDaisyFmxButton
+                Position.X = 24
+                Position.Y = 276
+                Size.Width = 236
+                Size.Height = 100
+                Size.PlatformDefault = False
+                Text = 'An SVG icon beside a wrapped caption'
+                WordWrap = True
+                Variant = dvSecondary
+                SVG.Strings = (
+                  '<svg viewBox="0 0 24 24"><path d="M10 3h4v7h7v4h-7v7h-4v-7H3v-4h7z"/></svg>')
+              end
+              object btnCaptionBadge: TDaisyFmxBadgeButton
+                Position.X = 284
+                Position.Y = 276
+                Size.Width = 236
+                Size.Height = 100
+                Size.PlatformDefault = False
+                Text = 'Unread messages for the whole team'
+                WordWrap = True
+                BadgeText = '12'
+                Variant = dvPrimary
+              end
+              object btnCaptionDropdown: TDaisyFmxDropdownMenu
+                Position.X = 544
+                Position.Y = 276
+                Size.Width = 236
+                Size.Height = 100
+                Size.PlatformDefault = False
+                Text = 'Select an action for the selected customer order'
+                WordWrap = True
+                Variant = dvAccent
+                Items = <
+                  item
+                    Caption = 'Review order'
+                  end
+                  item
+                    Caption = 'Approve order'
+                  end>
+              end
+              object btnCaptionLoading: TDaisyFmxLoadingButton
+                Position.X = 804
+                Position.Y = 276
+                Size.Width = 236
+                Size.Height = 100
+                Size.PlatformDefault = False
+                Text = 'Preparing your selected documents'
+                WordWrap = True
+                Loading = True
+                Variant = dvPrimary
+              end
+              object lblCaptionOptions: TDaisyFmxLabel
+                Position.X = 24
+                Position.Y = 406
+                Size.Width = 1100
+                Size.Height = 30
+                Size.PlatformDefault = False
+                Text = 'Option captions also wrap: set AutoFit = False and choose the bounds'
+                AutoFit = False
+              end
+              object chkCaptionWrap: TDaisyFmxCheckBox
+                Position.X = 24
+                Position.Y = 454
+                Size.Width = 236
+                Size.Height = 90
+                Size.PlatformDefault = False
+                Text = 'I agree to the sample terms and conditions'
+                AutoFit = False
+                WordWrap = True
+              end
+              object radCaptionWrap: TDaisyFmxRadio
+                Position.X = 284
+                Position.Y = 454
+                Size.Width = 236
+                Size.Height = 90
+                Size.PlatformDefault = False
+                Text = 'Use the recommended configuration for this project'
+                AutoFit = False
+                WordWrap = True
+              end
+              object tglCaptionWrap: TDaisyFmxToggle
+                Position.X = 544
+                Position.Y = 454
+                Size.Width = 236
+                Size.Height = 90
+                Size.PlatformDefault = False
+                Text = 'Notify the team when this operation completes'
+                AutoFit = False
+                WordWrap = True
+              end
+              object themeCaptionWrap: TDaisyFmxThemeController
+                Position.X = 804
+                Position.Y = 454
+                Size.Width = 236
+                Size.Height = 90
+                Size.PlatformDefault = False
+                Text = 'Switch between the Light and Dark themes'
+                AutoFit = False
+                WordWrap = True
+                CheckedTheme = dtDark
+                UncheckedTheme = dtLight
+              end
+            end
         end
       end
       object tabSquarebutton: TDaisyFmxTabSheet

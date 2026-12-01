@@ -180,9 +180,7 @@ begin
   LSize := ScaleValue(DaisyFontSize(SizeKind) + 6);
   LGap := ScaleValue(8);
 
-  Canvas.Font.Assign(Font);
-  Canvas.Font.Height := -ScaleValue(DaisyFontSize(SizeKind));
-  LTextWidth := Canvas.TextWidth(LCaption);
+  LTextWidth := CaptionTextWidth(LCaption, LRect.Width - LSize - LGap);
 
   if (FIndicatorPosition = ipReplace) or (LCaption = '') then
   begin
@@ -192,7 +190,7 @@ begin
   else
     LTotal := LSize + LGap + LTextWidth;
   LTotal := Min(LTotal, LRect.Width);
-  LLeft := LRect.Left + (LRect.Width - LTotal) div 2;
+  LLeft := CaptionGroupLeft(LRect, LTotal);
 
   if (FIndicatorPosition = ipRight) and (LTextWidth > 0) then
   begin
@@ -202,7 +200,8 @@ begin
   else
   begin
     LIndicator := Rect(LLeft, 0, 0, 0);
-    LText := Rect(LLeft + LSize + LGap, LRect.Top, LRect.Right, LRect.Bottom);
+    LText := Rect(LLeft + LSize + LGap, LRect.Top,
+      LLeft + LSize + LGap + LTextWidth, LRect.Bottom);
   end;
   LIndicator.Top := LRect.Top + (LRect.Height - LSize) div 2;
   LIndicator.Right := LIndicator.Left + LSize;
@@ -217,8 +216,7 @@ begin
   end;
 
   if LTextWidth > 0 then
-    DrawText(LCaption, LText, AColors.Text, DaisyFontSize(SizeKind), False,
-      DT_LEFT or DT_VCENTER or DT_SINGLELINE or DT_END_ELLIPSIS);
+    DrawCaptionText(LCaption, LText, AColors.Text);
 end;
 
 { TDaisyAnimationButton }

@@ -199,6 +199,48 @@ The standard button. Supports every variant, style and size, hover and pressed s
 - `Caption`: button text.
 - `SVG`, `IconPosition`: optional icon and its placement.
 - `ModalResult`: (VCL) closes a modal form with the given result when clicked.
+- `WordWrap` (default False): wraps the caption within the available width and
+  respects explicit line breaks. Increase `Height` in the designer to fit the
+  required lines; wrapping does not resize the button. Wrapped buttons retain
+  their chosen height when `SizeKind` or RTL changes; single-line buttons keep
+  the usual automatic height when `SizeKind` changes.
+- `CaptionAlignment`: `caLeftAligned`, `caCentreAligned` (default), or
+  `caRightAligned`, from `Daisy.Theme`. Aligns the caption and its adjacent
+  icon/badge/loading indicator as a group; wrapped lines follow the same
+  alignment. Left/right follow the existing mirrored layout in RTL.
+
+The same options apply to badge buttons, dropdown-menu triggers and
+loading/animation buttons, including their busy captions. Icons, badges and
+dropdown chevrons reserve their own space rather than overlapping the text.
+The FMX caption property is named `Text`; the layout properties have identical
+names in both frameworks. See **Demo-Actions > Button > Wrapping and alignment**
+for designer-persisted examples.
+
+To try the examples, run `Demo-Actions-VCL` or `Demo-Actions-FMX`, select
+**Button**, then its fourth subtab, **Wrapping and alignment**. Compare the three
+alignment columns, open the wrapped dropdown, and try the option controls.
+The header's **Light / Dark** and **Right to Left** switches also apply to this
+page. Change the sample controls' width in the designer to see captions reflow;
+allow enough height for the resulting lines.
+
+After updating the library, rebuild and reload the installed design-time
+packages before opening the updated forms in the designer, so the Object
+Inspector and form reader recognise the new published properties.
+
+#### Other caption controls
+
+| Controls | Multiline/alignment support |
+| --- | --- |
+| Check box, radio, toggle | `WordWrap` and `CaptionAlignment`, defaulting to False and `caLeftAligned`. Set `AutoFit = False`, then choose `Width` and `Height` for multiline captions. The checkbox/radio/track stays beside the text. |
+| Theme controller | The same options for the external caption on toggle, toggle-icons and checkbox kinds. Set `AutoFit = False` and allow enough height; icon-only kinds and generated theme names in button/radio kinds are unchanged. |
+| Label | Already has `WordWrap`, `Alignment`, `VerticalAlignment` and `AutoFit`; existing properties and defaults are unchanged. |
+| Alert, chat bubble, toast, card body | Already use multiline text layouts. Their existing sizing/content properties are unchanged. |
+| Icon-only square/circle buttons | Remain icon-only; no multiline caption is drawn. |
+| Links, badges, menu/tab/breadcrumb items and field legends | Remain compact single-line surfaces. Collection-based items and editors retain their existing alignment, ellipsis and scrolling rules rather than inheriting an unrelated caption setting. |
+
+Shared caption layout lives in `TDaisyControl`, but the properties are published
+only by controls that draw these captions. Existing forms retain their previous
+single-line layout unless wrapping is enabled.
 
 ### TDaisyCalendar, TDaisyFmxCalendar
 

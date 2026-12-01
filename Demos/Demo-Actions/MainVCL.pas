@@ -12,7 +12,7 @@ uses
   Daisy.VCL.Steps, Daisy.VCL.Badge, Daisy.VCL.Toggle, Daisy.VCL.TitleBarPanel, Vcl.TitleBarCtrls, Daisy.Items,
   Daisy.VCL.IconButton, Daisy.VCL.LoadingButton, Daisy.VCL.Dropdown, Daisy.VCL.Fab, Daisy.VCL.Accordion,
   Daisy.Toasts, Daisy.VCL.Toast, Daisy.VCL.Range, Daisy.VCL.Rating, Daisy.VCL.Loading, System.Types,
-  Vcl.ExtCtrls, Daisy.Widgets, Daisy.VCL.Labels;
+  Vcl.ExtCtrls, Daisy.Widgets, Daisy.VCL.Labels, Daisy.VCL.Radio;
 
 type
   TPaletteDemoForm = class(TForm)
@@ -50,6 +50,24 @@ type
     b1_btnSuccess: TDaisyButton;
     b1_btnWarning: TDaisyButton;
     b1_btnError: TDaisyButton;
+    tabButtonCaptions: TDaisyTabSheet;
+    lblCaptionAlignment: TDaisyLabel;
+    btnCaptionAlign0: TDaisyButton;
+    btnCaptionWrap0: TDaisyButton;
+    btnCaptionAlign1: TDaisyButton;
+    btnCaptionWrap1: TDaisyButton;
+    btnCaptionAlign2: TDaisyButton;
+    btnCaptionWrap2: TDaisyButton;
+    lblCaptionWrapping: TDaisyLabel;
+    btnCaptionSVG: TDaisyButton;
+    btnCaptionBadge: TDaisyBadgeButton;
+    btnCaptionDropdown: TDaisyDropdownMenu;
+    btnCaptionLoading: TDaisyLoadingButton;
+    lblCaptionOptions: TDaisyLabel;
+    chkCaptionWrap: TDaisyCheckBox;
+    radCaptionWrap: TDaisyRadio;
+    tglCaptionWrap: TDaisyToggle;
+    themeCaptionWrap: TDaisyThemeController;
     tabSquarebutton: TDaisyTabSheet;
     b2_lblSquare: TLabel;
     b2_btnSquareXS: TDaisySquareButton;

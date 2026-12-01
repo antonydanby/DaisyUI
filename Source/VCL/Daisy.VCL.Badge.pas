@@ -350,7 +350,7 @@ var
   LBody, LBadgeRect: TRect;
   LBadgeColors: TDaisyColors;
   LIcon: TDaisyIconKind;
-  LFont, LCaptionW, LBadgeW, LBadgeH, LGap, LX, LTop: Integer;
+  LCaptionW, LBadgeW, LBadgeH, LGap, LX, LTop: Integer;
   LIconW, LIconGap, LIconX, LCaptionX, LBadgeX: Integer;
 begin
   if not FShowBadge then
@@ -361,22 +361,20 @@ begin
 
   LBody := BodyRect;
   InflateRect(LBody, -ResolvedContentPadding, 0);
-  LFont := DaisyFontSize(SizeKind);
   LIcon := ResolvedBadgeIcon;
-  LCaptionW := MeasureTextWidth(Caption, LFont, False);
   LBadgeW := BadgeWidth(FBadgeText, FBadgeSize, LIcon, FBadgeIconPath);
   LBadgeH := ScaleValue(DaisyBadgeHeight(FBadgeSize));
   LGap := 0;
-  if LCaptionW > 0 then
+  if Caption <> '' then
     LGap := ScaleValue(6);
   LIconW := IconExtent;
   LIconGap := 0;
-  if (LIconW > 0) and (LCaptionW > 0) then
+  if (LIconW > 0) and (Caption <> '') then
     LIconGap := IconGapExtent;
 
-  // Icon, caption and badge are centred together as one group
-  LX := LBody.Left + Max(0, (LBody.Right - LBody.Left -
-    (LIconW + LIconGap + LCaptionW + LGap + LBadgeW)) div 2);
+  LCaptionW := CaptionTextWidth(Caption,
+    LBody.Width - LIconW - LIconGap - LGap - LBadgeW);
+  LX := CaptionGroupLeft(LBody, LIconW + LIconGap + LCaptionW + LGap + LBadgeW);
   if IconPosition = bipLeft then
   begin
     LIconX := LX;
@@ -388,9 +386,6 @@ begin
     LIconX := LX + LCaptionW + LIconGap;
   end;
   DrawButtonIcon(LIconX, LBody, AColors.Text);
-  DrawText(Caption, Rect(LCaptionX, LBody.Top, LCaptionX + LCaptionW + 2, LBody.Bottom),
-    AColors.Text, LFont, False, DT_LEFT or DT_VCENTER or DT_SINGLELINE);
-
   LBadgeX := LX + LIconW + LIconGap + LCaptionW + LGap;
   LTop := (LBody.Top + LBody.Bottom - LBadgeH) div 2;
   LBadgeRect := Rect(LBadgeX, LTop, LBadgeX + LBadgeW, LTop + LBadgeH);
@@ -401,6 +396,8 @@ begin
   DrawBadgeShape(LBadgeRect, LBadgeColors, ScaleValue(Theme.RadiusSelector));
   DrawBadgeContent(LBadgeRect, FBadgeText, LBadgeColors.Text, FBadgeSize, LIcon, bipLeft,
     FBadgeIconPath);
+  DrawCaptionText(Caption, Rect(LCaptionX, LBody.Top, LCaptionX + LCaptionW, LBody.Bottom),
+    AColors.Text);
 end;
 
 end.

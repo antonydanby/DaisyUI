@@ -12,7 +12,7 @@ uses
   Daisy.FMX.Pagination, Daisy.FMX.Steps, Daisy.FMX.Badge, Daisy.FMX.Toggle, Daisy.FMX.TitleBarPanel,
   FMX.Controls.Presentation, Daisy.Items, Daisy.FMX.IconButton, Daisy.FMX.LoadingButton, Daisy.FMX.Dropdown,
   Daisy.FMX.Fab, Daisy.FMX.Accordion, Daisy.Toasts, Daisy.FMX.Toast, Daisy.FMX.Range, Daisy.FMX.Rating,
-  Daisy.FMX.Loading, Daisy.Widgets, Daisy.FMX.Labels;
+  Daisy.FMX.Loading, Daisy.Widgets, Daisy.FMX.Labels, Daisy.FMX.Radio;
 
 type
   TPaletteDemoForm = class(TForm)
@@ -50,6 +50,24 @@ type
     b1_btnSuccess: TDaisyFmxButton;
     b1_btnWarning: TDaisyFmxButton;
     b1_btnError: TDaisyFmxButton;
+    tabButtonCaptions: TDaisyFmxTabSheet;
+    lblCaptionAlignment: TDaisyFmxLabel;
+    btnCaptionAlign0: TDaisyFmxButton;
+    btnCaptionWrap0: TDaisyFmxButton;
+    btnCaptionAlign1: TDaisyFmxButton;
+    btnCaptionWrap1: TDaisyFmxButton;
+    btnCaptionAlign2: TDaisyFmxButton;
+    btnCaptionWrap2: TDaisyFmxButton;
+    lblCaptionWrapping: TDaisyFmxLabel;
+    btnCaptionSVG: TDaisyFmxButton;
+    btnCaptionBadge: TDaisyFmxBadgeButton;
+    btnCaptionDropdown: TDaisyFmxDropdownMenu;
+    btnCaptionLoading: TDaisyFmxLoadingButton;
+    lblCaptionOptions: TDaisyFmxLabel;
+    chkCaptionWrap: TDaisyFmxCheckBox;
+    radCaptionWrap: TDaisyFmxRadio;
+    tglCaptionWrap: TDaisyFmxToggle;
+    themeCaptionWrap: TDaisyFmxThemeController;
     tabSquarebutton: TDaisyFmxTabSheet;
     b2_lblSquare: TLabel;
     b2_btnSquareXS: TDaisyFmxSquareButton;
