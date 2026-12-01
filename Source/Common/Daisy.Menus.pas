@@ -188,6 +188,9 @@ type
     IconsOnly: Boolean;
     ShowExtras: Boolean; // short cut and badge
     Chevron: TDaisyMenuChevron;
+    // Caps the corner of the hot / active fill (in pixels) so a drop down keeps it inside its border
+    LimitRadius: Boolean;
+    MaxRadius: Integer;
   end;
 
 const

@@ -86,6 +86,9 @@ type
 
 implementation
 
+const
+  CMenuPopupPad = 6;
+
 { TDaisyFmxMenuSurface }
 
 function TDaisyFmxMenuSurface.MenuBarHorizontal: Boolean;
@@ -161,7 +164,7 @@ procedure TDaisyFmxMenuSurface.DrawMenuRow(AItem: TDaisyMenuItem; const ARect: T
 var
   LText, LFillColor: TAlphaColor;
   LFont: Integer;
-  LX, LR, LTextW, LBadgeW: Single;
+  LX, LR, LTextW, LBadgeW, LRadius: Single;
   LBox: TRectF;
   LFill: Boolean;
   LPath: string;
@@ -198,7 +201,12 @@ begin
     LFillColor := DaisyWithAlpha(Theme.BaseContent, 0.1);
   end;
   if LFill then
-    FillRound(ARect, Theme.RadiusField, LFillColor);
+  begin
+    LRadius := Theme.RadiusField;
+    if AStyle.LimitRadius then
+      LRadius := Min(LRadius, AStyle.MaxRadius);
+    FillRound(ARect, LRadius, LFillColor);
+  end;
   if not AItem.Enabled then
     LText := DaisyWithAlpha(LText, 0.3);
 
@@ -299,7 +307,10 @@ end;
 
 function TDaisyFmxMenuPopup.DefaultCornerRadius: Integer;
 begin
-  Result := Theme.RadiusField; // the same corner as TDaisyFmxSelect and the other fields
+  // daisyUI rounds a menu like a box, and the popup should also match a TDaisyFmxSelect (a field),
+  // so take the smaller radius. They only differ in Cupcake, Pastel and Forest, whose 2rem field
+  // is rounder than the 1rem box.
+  Result := Min(Theme.RadiusField, Theme.RadiusBox);
 end;
 
 function TDaisyFmxMenuPopup.DefaultContentPadding: Integer;
@@ -461,7 +472,7 @@ end;
 procedure TDaisyFmxMenuPopup.Popup(AForm: TCommonCustomForm; AItems: TDaisyMenuItems;
   AIconPx: Integer; const AAnchor: TRectF; ABelow: Boolean; AGap: Single);
 const
-  CPad = 6;
+  CPad = CMenuPopupPad;
 var
   I: Integer;
   LWidth, LY, LHeight: Single;
@@ -588,6 +599,10 @@ begin
   LStyle.IconPx := FIconPx;
   LStyle.ReserveIcon := FReserve;
   LStyle.ShowExtras := True;
+  // keep a hot row's corners concentric with the popup's, but never squarer than a small round
+  LStyle.LimitRadius := True;
+  LStyle.MaxRadius := Round(Max(Min(ResolvedCornerRadius, Min(Width, Height) / 2) - CMenuPopupPad,
+    Min(Theme.RadiusField, 4)));
   for I := 0 to FShown.Count - 1 do
   begin
     LStyle.Hot := I = FHot;

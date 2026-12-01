@@ -55,6 +55,7 @@ type
     procedure WMMouseActivate(var Message: TWMMouseActivate); message WM_MOUSEACTIVATE;
     procedure WMCaptureChanged(var Message: TMessage); message WM_CAPTURECHANGED;
     function Pad: Integer;
+    function PopupRadius: Integer;
     function ItemAt(const APoint: TPoint): Integer;
     function Root: TDaisyMenuPopup;
     function Deepest(const AScreen: TPoint): TDaisyMenuPopup;
@@ -174,7 +175,7 @@ procedure TDaisyMenuSurface.DrawMenuRow(AItem: TDaisyMenuItem; const ARect: TRec
 var
   LGraphics: TGPGraphics;
   LText, LFillColor: TAlphaColor;
-  LPad, LFont, LX, LR, LChevron, LBadgeW, LTextW: Integer;
+  LPad, LFont, LX, LR, LChevron, LBadgeW, LTextW, LRadius: Integer;
   LBox: TRect;
   LFill: Boolean;
   LPath: string;
@@ -216,9 +217,12 @@ begin
   end;
   if LFill then
   begin
+    LRadius := ScaleValue(Theme.RadiusField);
+    if AStyle.LimitRadius then
+      LRadius := Min(LRadius, AStyle.MaxRadius);
     LGraphics := NewGraphics;
     try
-      FillRoundRect(LGraphics, TRectF.Create(ARect), Theme.RadiusField, LFillColor);
+      FillRoundRect(LGraphics, TRectF.Create(ARect), LRadius, LFillColor);
     finally
       LGraphics.Free;
     end;
@@ -367,7 +371,16 @@ end;
 
 function TDaisyMenuPopup.DefaultCornerRadius: Integer;
 begin
-  Result := Theme.RadiusField; // the same corner as TDaisySelect and the other fields
+  // daisyUI rounds a menu like a box, and the popup should also match a TDaisySelect (a field), so
+  // take the smaller radius. They only differ in Cupcake, Pastel and Forest, whose 2rem field is
+  // rounder than the 1rem box.
+  Result := Min(Theme.RadiusField, Theme.RadiusBox);
+end;
+
+// A region corner rounder than half of the window turns into an ellipse, so keep it to that
+function TDaisyMenuPopup.PopupRadius: Integer;
+begin
+  Result := Min(ResolvedCornerRadius, Min(ClientWidth, ClientHeight) div 2);
 end;
 
 // The window is clipped to a rounded region whose edge is not smoothed, so a smoothed border
@@ -390,7 +403,7 @@ begin
     TAlphaColorRec(LColors.Border).A / 255);
   Canvas.Brush.Color := DaisyToColor(LRing);
   Canvas.FillRect(LBody);
-  LDiameter := 2 * Max(0, ResolvedCornerRadius - LBorder);
+  LDiameter := 2 * Max(0, PopupRadius - LBorder);
   LInner := CreateRoundRectRgn(LBody.Left + LBorder, LBody.Top + LBorder,
     LBody.Right - LBorder + 1, LBody.Bottom - LBorder + 1, LDiameter, LDiameter);
   try
@@ -563,7 +576,7 @@ begin
       LY := Max(LWork.Top, LWork.Bottom - LHeight);
   end;
   SetBounds(LX, LY, LWidth, LHeight);
-  LDiameter := 2 * ResolvedCornerRadius;
+  LDiameter := 2 * PopupRadius;
   LRegion := CreateRoundRectRgn(0, 0, LWidth + 1, LHeight + 1, LDiameter, LDiameter);
   SetWindowRgn(Handle, LRegion, False);
   Visible := True;
@@ -695,6 +708,9 @@ begin
   LStyle.IconPx := FIconPx;
   LStyle.ReserveIcon := FReserve;
   LStyle.ShowExtras := True;
+  // keep a hot row's corners concentric with the popup's, but never squarer than a small round
+  LStyle.LimitRadius := True;
+  LStyle.MaxRadius := Max(PopupRadius - Pad, Min(ScaleValue(Theme.RadiusField), ScaleValue(4)));
   for I := 0 to FShown.Count - 1 do
   begin
     LStyle.Hot := I = FHot;
