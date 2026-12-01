@@ -28,7 +28,21 @@ cadence depends on machine load.
 .\Tests\RunTests.ps1 -Test DrawerTest
 ```
 
-Visual smoothness should also be checked in the Basic-04 VCL Drawer tab.
+Visual smoothness should also be checked in the Demo-Navigation VCL Drawer tab.
+
+## NavigationDemoTest
+
+Loads the persisted Navigation demo form and checks that the pinned example fits
+inside its tab, follows window resizing, pins at 900 pixels, unpins below that
+threshold, opens and dismisses as an overlay, and reserves page space again when
+repinned.
+
+```powershell
+.\Tests\RunTests.ps1 -Test NavigationDemoTest
+```
+
+The same harness can be compiled from `Tests` with `NAVIGATION_FMX` defined and `Source\Common` /
+`Source\FMX` on the unit search path to exercise the FMX demo.
 
 ## AnimatedSVGTest
 

@@ -166,7 +166,7 @@ examples moved. Existing application component APIs are unaffected by this demo 
 
 ## Screenshots
 
-See [Screenshots.md](Screenshots.md) for fresh captures of all twelve current VCL/FMX demos, organized by category and component tab. The gallery includes nested example tabs, open drawers, toast messages, tooltip bubbles, and Dark/RTL views. Every capture shows the current demo layout and header; no legacy demo screenshots are used.
+See [Screenshots.md](Screenshots.md) for fresh captures of the six current VCL demos, organized by category and component tab. The identical-looking FMX demos are represented by this single screenshot set. The gallery includes nested example tabs, open drawers, toast messages, tooltip bubbles, and Dark/RTL views. Every capture shows the current demo layout and header; no legacy demo screenshots are used.
 
 ## Right-to-left (RTL) support
 

@@ -1,6 +1,6 @@
 param(
   [string]$Compiler = 'C:\Program Files (x86)\Embarcadero\Studio\37.0\bin\dcc32.exe',
-  [ValidateSet('ImeTest', 'DrawerTest', 'AnimatedSVGTest', 'TableColumnTest')]
+  [ValidateSet('ImeTest', 'DrawerTest', 'AnimatedSVGTest', 'TableColumnTest', 'NavigationDemoTest')]
   [string]$Test = 'ImeTest'
 )
 
@@ -13,7 +13,12 @@ $args = @('-Q', '-B', "-E$out", "-NU$out\dcu",
   '-NSWinapi;System.Win;System;Vcl;Vcl.Imaging;Data',
   "-U$units", "-I$units", "$PSScriptRoot\$Test.dpr")
 
-& $Compiler @args
+Push-Location $PSScriptRoot
+try {
+  & $Compiler @args
+} finally {
+  Pop-Location
+}
 if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
 
 & "$out\$Test.exe"

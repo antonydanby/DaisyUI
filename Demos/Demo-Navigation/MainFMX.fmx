@@ -627,6 +627,9 @@
         end
       end
       object tabDrawer: TDaisyFmxTabSheet
+        Size.Width = 1358.000000000000000000
+        Size.Height = 692.000000000000000000
+        Size.PlatformDefault = False
         TabOrder = 2
         Text = 'Drawer'
         object b4_pnlDrawerOverlay: TDaisyFmxPanel
@@ -956,7 +959,7 @@
           ClipChildren = True
           Position.X = 16.000000000000000000
           Position.Y = 240.000000000000000000
-          Size.Width = 1196.000000000000000000
+          Size.Width = 1326.000000000000000000
           Size.Height = 220.000000000000000000
           Size.PlatformDefault = False
           TabOrder = 2

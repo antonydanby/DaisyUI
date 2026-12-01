@@ -711,8 +711,9 @@ twelve applications; `Demos\DaisyPaletteDemos.groupproj` contains only the twelv
 applications. Both use flat per-project targets, not nested project groups.
 No component API or streamed form-property changes are required by this demo move.
 
-The [screenshot gallery](Screenshots.md) contains fresh captures of the current
-VCL and FMX applications, paired by category, component and nested example tab.
+The [screenshot gallery](Screenshots.md) contains one set of current VCL demo
+captures, organized by category, component and nested example tab. The FMX demos
+have the same appearance, so duplicate FMX screenshots are omitted.
 It also shows open drawers, toast messages, tooltip bubbles, and Dark/RTL views.
 Animations are still frames; run the corresponding tabs to see them in motion.
 

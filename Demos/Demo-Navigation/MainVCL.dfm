@@ -594,6 +594,8 @@
         end
       end
       object tabDrawer: TDaisyTabSheet
+        Width = 1358
+        Height = 692
         TabOrder = 2
         Caption = 'Drawer'
         object b4_pnlDrawerOverlay: TDaisyPanel
@@ -909,14 +911,13 @@
         object b4_pnlDrawerPinned: TDaisyPanel
           Left = 16
           Top = 240
-          Width = 1164
+          Width = 1326
           Height = 220
           CornerRadius = 0
           ShadowSize = 0
           Anchors = [akLeft, akTop, akRight]
           TabOrder = 2
           Style = dsOutline
-          ExplicitWidth = 1196
           object b4_pnlPinnedPage: TDaisyPanel
             Left = 256
             Top = 0

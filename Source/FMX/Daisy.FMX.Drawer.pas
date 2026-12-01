@@ -101,6 +101,7 @@ type
     procedure RaiseDrawer;
     procedure ScrimPressed(Sender: TObject);
     procedure ParentResized(Sender: TObject);
+    procedure RealignParent;
   protected
     procedure Loaded; override;
     procedure Notification(AComponent: TComponent; Operation: TOperation); override;
@@ -236,6 +237,7 @@ end;
 
 destructor TDaisyFmxDrawer.Destroy;
 begin
+  TThread.RemoveQueuedEvents(nil, RealignParent);
   StopAnimation;
   inherited;
 end;
@@ -415,8 +417,19 @@ begin
     FWasPinned := LPinned;
     StopAnimation;
     FProgress := TargetProgress;
+    // The scrim reports resizing during parent alignment; refit siblings afterwards.
+    TThread.RemoveQueuedEvents(nil, RealignParent);
+    TThread.ForceQueue(nil, RealignParent);
   end;
   Relayout;
+end;
+
+procedure TDaisyFmxDrawer.RealignParent;
+var
+  LAlignRoot: IAlignRoot;
+begin
+  if Supports(Parent, IAlignRoot, LAlignRoot) then
+    LAlignRoot.Realign;
 end;
 
 procedure TDaisyFmxDrawer.Loaded;
