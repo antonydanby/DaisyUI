@@ -1,0 +1,732 @@
+﻿object UseCaseForm: TUseCaseForm
+  Caption = 'FeatureDemo-Login-FMX'
+  ClientHeight = 900
+  ClientWidth = 1360
+  Position = ScreenCenter
+  OnCreate = FormCreate
+  OnDestroy = FormDestroy
+  OnShow = FormShow
+  object header: TDaisyFmxPanel
+    Position.X = 0
+    Position.Y = 0
+    Size.Width = 1360
+    Size.Height = 108
+    Size.PlatformDefault = False
+    TabOrder = 0
+    Align = Top
+    CornerRadius = 0
+    ShadowSize = 0
+    Style = dsGhost
+    object selTheme: TDaisyFmxSelect
+      Position.X = 24
+      Position.Y = 18
+      Size.Width = 300
+      Size.Height = 40
+      Size.PlatformDefault = False
+      TabOrder = 0
+      LabelMode = slmBefore
+      LabelText = 'Theme'
+      Items.Strings = (
+        'Light'
+        'Dark'
+        'Cupcake'
+        'Dracula'
+        'Corporate'
+        'Pastel'
+        'Wireframe'
+        'CMYK'
+        'Winter'
+        'Dim'
+        'Nord'
+        'Silk'
+        'Bumblebee'
+        'Emerald'
+        'Halloween'
+        'Garden'
+        'Forest'
+        'Lofi'
+        'Fantasy'
+        'Autumn'
+      )
+      ItemIndex = 0
+      OnChange = ThemeSelectChange
+      AutoFit = False
+      TabStop = True
+    end
+    object chkTitleBar: TDaisyFmxCheckBox
+      Position.X = 360
+      Position.Y = 20
+      Size.Width = 220
+      Size.Height = 40
+      Size.PlatformDefault = False
+      TabOrder = 1
+      Text = 'Themed title bar'
+      Checked = True
+      OnChange = TitleBarChange
+      TabStop = True
+    end
+    object themeCtl: TDaisyFmxThemeController
+      Position.X = 620
+      Position.Y = 20
+      Size.Width = 210
+      Size.Height = 40
+      Size.PlatformDefault = False
+      TabOrder = 2
+      Text = 'Light / Dark'
+      UncheckedTheme = dtLight
+      CheckedTheme = dtDark
+      OnChange = ThemeControllerChange
+      TabStop = True
+    end
+    object chkRTL: TDaisyFmxCheckBox
+      Position.X = 900
+      Position.Y = 20
+      Size.Width = 190
+      Size.Height = 40
+      Size.PlatformDefault = False
+      TabOrder = 3
+      Text = 'Right to Left'
+      OnChange = RTLChange
+      TabStop = True
+    end
+    object lblStatusLine: TDaisyFmxLabel
+      Position.X = 24
+      Position.Y = 68
+      Size.Width = 1280
+      Size.Height = 32
+      Size.PlatformDefault = False
+      TabOrder = 4
+      Text = 'Login / Interactive local sample. Change theme or select another tab.'
+      AutoFit = False
+      SizeKind = dzMD
+      Muted = True
+    end
+  end
+  object pcMain: TDaisyFmxPageControl
+    Position.X = 0
+    Position.Y = 108
+    Size.Width = 1360
+    Size.Height = 792
+    Size.PlatformDefault = False
+    TabOrder = 1
+    Align = Client
+    ActivePageIndex = 0
+    TabStyle = dtsBorder
+    object tabSignIn: TDaisyFmxTabSheet
+      Position.X = 0
+      Position.Y = 0
+      Size.Width = 1358
+      Size.Height = 752
+      Size.PlatformDefault = False
+      TabOrder = 0
+      Text = 'Sign in'
+      object pnlBrand: TDaisyFmxPanel
+        Position.X = 16
+        Position.Y = 16
+        Size.Width = 650
+        Size.Height = 714
+        Size.PlatformDefault = False
+        TabOrder = 0
+        Style = dsSoft
+        Variant = dvPrimary
+        CornerRadius = 12
+        ShadowSize = 0
+        object bdgBrand: TDaisyFmxBadge
+          Position.X = 28
+          Position.Y = 28
+          Size.Width = 230
+          Size.Height = 28
+          Size.PlatformDefault = False
+          TabOrder = 0
+          Text = 'DAISY WORKSPACE'
+          Variant = dvPrimary
+          Style = dsSoft
+          AutoWidth = False
+        end
+        object lblBrandTitle: TDaisyFmxLabel
+          Position.X = 28
+          Position.Y = 86
+          Size.Width = 590
+          Size.Height = 86
+          Size.PlatformDefault = False
+          TabOrder = 1
+          Text = 'A calmer place to do great work.'
+          AutoFit = False
+          SizeKind = dzXL
+          Muted = False
+          Bold = True
+          WordWrap = True
+        end
+        object lblBrandText: TDaisyFmxLabel
+          Position.X = 28
+          Position.Y = 174
+          Size.Width = 580
+          Size.Height = 76
+          Size.PlatformDefault = False
+          TabOrder = 2
+          Text = 'Bring your team, projects and conversations together in one thoughtfully designed workspace.'
+          AutoFit = False
+          SizeKind = dzLG
+          Muted = True
+          WordWrap = True
+        end
+        object imgWorkspace: TDaisyFmxSVGImage
+          Position.X = 28
+          Position.Y = 278
+          Size.Width = 594
+          Size.Height = 320
+          Size.PlatformDefault = False
+          TabOrder = 3
+          SVG.Strings = (
+            '<svg viewBox="0 0 520 280" xmlns="http://www.w3.org/2000/svg">'
+            '<rect x="20" y="20" width="480" height="240" rx="18" fill="#ffffff"/>'
+            '<rect x="20" y="20" width="112" height="240" rx="18" fill="#312e81"/>'
+            '<circle cx="54" cy="56" r="13" fill="#a5b4fc"/><path d="M80 52h30M80 62h20" stroke="#c7d2fe" stroke-width="5"/>'
+            '<path d="M44 108h64M44 138h48M44 168h54M44 198h40" stroke="#818cf8" stroke-width="8" stroke-linecap="round"/>'
+            '<rect x="154" y="46" width="142" height="60" rx="10" fill="#e0e7ff"/>'
+            '<rect x="314" y="46" width="160" height="60" rx="10" fill="#d1fae5"/>'
+            '<rect x="154" y="124" width="320" height="110" rx="10" fill="#eef2ff"/>'
+            '<path d="M176 210l50-30 48 10 54-45 54 18 68-28" fill="none" stroke="#6366f1" stroke-width="7"/>'
+            '<circle cx="450" cy="135" r="7" fill="#10b981"/></svg>'
+          )
+          Colored = True
+        end
+        object lblBrandFoot: TDaisyFmxLabel
+          Position.X = 28
+          Position.Y = 644
+          Size.Width = 590
+          Size.Height = 40
+          Size.PlatformDefault = False
+          TabOrder = 4
+          Text = 'Original sample artwork. Native controls. One shared theme.'
+          AutoFit = False
+          SizeKind = dzMD
+          Muted = True
+        end
+      end
+      object pnlSignIn: TDaisyFmxPanel
+        Position.X = 704
+        Position.Y = 40
+        Size.Width = 638
+        Size.Height = 666
+        Size.PlatformDefault = False
+        TabOrder = 1
+        Style = dsOutline
+        Variant = dvDefault
+        CornerRadius = 12
+        ShadowSize = 0
+        object lblSignTitle: TDaisyFmxLabel
+          Position.X = 40
+          Position.Y = 30
+          Size.Width = 550
+          Size.Height = 38
+          Size.PlatformDefault = False
+          TabOrder = 0
+          Text = 'Welcome back'
+          AutoFit = False
+          SizeKind = dzXL
+          Muted = False
+          Bold = True
+        end
+        object lblSignNote: TDaisyFmxLabel
+          Position.X = 40
+          Position.Y = 76
+          Size.Width = 550
+          Size.Height = 28
+          Size.PlatformDefault = False
+          TabOrder = 1
+          Text = 'Sign in to your demo workspace'
+          AutoFit = False
+          SizeKind = dzMD
+          Muted = True
+        end
+        object edtEmailLabel: TDaisyFmxLabel
+          Position.X = 40
+          Position.Y = 128
+          Size.Width = 558
+          Size.Height = 24
+          Size.PlatformDefault = False
+          TabOrder = 2
+          Text = 'Email address'
+          AutoFit = False
+          SizeKind = dzMD
+          Muted = False
+          Bold = True
+        end
+        object edtEmail: TDaisyFmxTextInput
+          Position.X = 40
+          Position.Y = 158
+          Size.Width = 558
+          Size.Height = 46
+          Size.PlatformDefault = False
+          TabOrder = 3
+          Placeholder = 'Email address'
+          Text = 'morgan@example.test'
+          AutoFit = False
+          TabStop = True
+        end
+        object edtPasswordLabel: TDaisyFmxLabel
+          Position.X = 40
+          Position.Y = 226
+          Size.Width = 558
+          Size.Height = 24
+          Size.PlatformDefault = False
+          TabOrder = 4
+          Text = 'Password'
+          AutoFit = False
+          SizeKind = dzMD
+          Muted = False
+          Bold = True
+        end
+        object edtPassword: TDaisyFmxTextInput
+          Position.X = 40
+          Position.Y = 256
+          Size.Width = 558
+          Size.Height = 46
+          Size.PlatformDefault = False
+          TabOrder = 5
+          Placeholder = 'Password'
+          Text = ''
+          AutoFit = False
+          TabStop = True
+          PasswordChar = '*'
+        end
+        object chkRemember: TDaisyFmxCheckBox
+          Position.X = 40
+          Position.Y = 326
+          Size.Width = 270
+          Size.Height = 36
+          Size.PlatformDefault = False
+          TabOrder = 6
+          Text = 'Remember this device'
+          TabStop = True
+        end
+        object chkShowPassword: TDaisyFmxCheckBox
+          Position.X = 334
+          Position.Y = 326
+          Size.Width = 264
+          Size.Height = 36
+          Size.PlatformDefault = False
+          TabOrder = 7
+          Text = 'Show password'
+          OnChange = ShowPasswordChange
+          TabStop = True
+        end
+        object btnSignIn: TDaisyFmxButton
+          Position.X = 40
+          Position.Y = 386
+          Size.Width = 558
+          Size.Height = 40
+          Size.PlatformDefault = False
+          TabOrder = 8
+          Text = 'Sign in'
+          OnClick = SignInClick
+          Variant = dvPrimary
+          Style = dsSolid
+          Tag = 0
+          TabStop = True
+        end
+        object btnCreateAccount: TDaisyFmxButton
+          Position.X = 40
+          Position.Y = 444
+          Size.Width = 270
+          Size.Height = 40
+          Size.PlatformDefault = False
+          TabOrder = 9
+          Text = 'Create an account'
+          OnClick = ShowCreateClick
+          Variant = dvPrimary
+          Style = dsOutline
+          Tag = 0
+          TabStop = True
+        end
+        object btnForgot: TDaisyFmxButton
+          Position.X = 328
+          Position.Y = 444
+          Size.Width = 270
+          Size.Height = 40
+          Size.PlatformDefault = False
+          TabOrder = 10
+          Text = 'Forgot password?'
+          OnClick = ShowResetClick
+          Variant = dvPrimary
+          Style = dsGhost
+          Tag = 0
+          TabStop = True
+        end
+        object alertSignIn: TDaisyFmxAlert
+          Position.X = 40
+          Position.Y = 526
+          Size.Width = 558
+          Size.Height = 100
+          Size.PlatformDefault = False
+          TabOrder = 11
+          Text = 'Demo only. No account data is sent or saved.'
+          Variant = dvInfo
+          Style = dsSoft
+        end
+      end
+    end
+    object tabCreate: TDaisyFmxTabSheet
+      Position.X = 0
+      Position.Y = 0
+      Size.Width = 1358
+      Size.Height = 752
+      Size.PlatformDefault = False
+      TabOrder = 1
+      Text = 'Create account'
+      object pnlCreateInfo: TDaisyFmxPanel
+        Position.X = 16
+        Position.Y = 16
+        Size.Width = 500
+        Size.Height = 714
+        Size.PlatformDefault = False
+        TabOrder = 0
+        Style = dsSoft
+        Variant = dvDefault
+        CornerRadius = 12
+        ShadowSize = 0
+        object lblCreateTitle: TDaisyFmxLabel
+          Position.X = 32
+          Position.Y = 32
+          Size.Width = 436
+          Size.Height = 80
+          Size.PlatformDefault = False
+          TabOrder = 0
+          Text = 'Start something together.'
+          AutoFit = False
+          SizeKind = dzXL
+          Muted = False
+          Bold = True
+          WordWrap = True
+        end
+        object listBenefits: TDaisyFmxList
+          Position.X = 20
+          Position.Y = 150
+          Size.Width = 460
+          Size.Height = 340
+          Size.PlatformDefault = False
+          TabOrder = 1
+          Header = 'YOUR WORKSPACE INCLUDES'
+          AutoHeight = False
+          UppercaseSubtitle = False
+          Items = <
+            item
+              Title = 'A home for every project'
+              Subtitle = 'Plan with confidence'
+              Description = 'Keep tasks and decisions together.'
+              Icon.SVG.Strings = (
+                '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7">'
+                '<rect x="3" y="3" width="18" height="18" rx="5"/>'
+                '<path d="M7 12l3 3 7-7"/></svg>'
+              )
+            end
+            item
+              Title = 'Conversations in context'
+              Subtitle = 'Stay connected'
+              Description = 'Share updates with your team.'
+              Icon.SVG.Strings = (
+                '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7">'
+                '<rect x="3" y="3" width="18" height="18" rx="5"/>'
+                '<path d="M7 12l3 3 7-7"/></svg>'
+              )
+            end
+            item
+              Title = 'Your theme, everywhere'
+              Subtitle = 'Make it your own'
+              Description = 'Light, Dark and right-to-left layouts.'
+              Icon.SVG.Strings = (
+                '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7">'
+                '<rect x="3" y="3" width="18" height="18" rx="5"/>'
+                '<path d="M7 12l3 3 7-7"/></svg>'
+              )
+            end>
+        end
+        object alertCreateNote: TDaisyFmxAlert
+          Position.X = 24
+          Position.Y = 566
+          Size.Width = 452
+          Size.Height = 108
+          Size.PlatformDefault = False
+          TabOrder = 2
+          Text = 'This is a form-validation example, not an authentication service.'
+          Variant = dvInfo
+          Style = dsSoft
+        end
+      end
+      object pnlCreate: TDaisyFmxPanel
+        Position.X = 548
+        Position.Y = 16
+        Size.Width = 794
+        Size.Height = 714
+        Size.PlatformDefault = False
+        TabOrder = 1
+        Style = dsOutline
+        Variant = dvDefault
+        CornerRadius = 12
+        ShadowSize = 0
+        object lblCreateHeading: TDaisyFmxLabel
+          Position.X = 32
+          Position.Y = 18
+          Size.Width = 730
+          Size.Height = 36
+          Size.PlatformDefault = False
+          TabOrder = 0
+          Text = 'Create your account'
+          AutoFit = False
+          SizeKind = dzXL
+          Muted = False
+          Bold = True
+        end
+        object edtNameLabel: TDaisyFmxLabel
+          Position.X = 32
+          Position.Y = 76
+          Size.Width = 730
+          Size.Height = 24
+          Size.PlatformDefault = False
+          TabOrder = 1
+          Text = 'Full name'
+          AutoFit = False
+          SizeKind = dzMD
+          Muted = False
+          Bold = True
+        end
+        object edtName: TDaisyFmxTextInput
+          Position.X = 32
+          Position.Y = 106
+          Size.Width = 730
+          Size.Height = 46
+          Size.PlatformDefault = False
+          TabOrder = 2
+          Placeholder = 'Full name'
+          Text = ''
+          AutoFit = False
+          TabStop = True
+        end
+        object edtNewEmailLabel: TDaisyFmxLabel
+          Position.X = 32
+          Position.Y = 166
+          Size.Width = 730
+          Size.Height = 24
+          Size.PlatformDefault = False
+          TabOrder = 3
+          Text = 'Email address'
+          AutoFit = False
+          SizeKind = dzMD
+          Muted = False
+          Bold = True
+        end
+        object edtNewEmail: TDaisyFmxTextInput
+          Position.X = 32
+          Position.Y = 196
+          Size.Width = 730
+          Size.Height = 46
+          Size.PlatformDefault = False
+          TabOrder = 4
+          Placeholder = 'Email address'
+          Text = ''
+          AutoFit = False
+          TabStop = True
+        end
+        object edtNewPasswordLabel: TDaisyFmxLabel
+          Position.X = 32
+          Position.Y = 256
+          Size.Width = 730
+          Size.Height = 24
+          Size.PlatformDefault = False
+          TabOrder = 5
+          Text = 'Password (at least 8 characters)'
+          AutoFit = False
+          SizeKind = dzMD
+          Muted = False
+          Bold = True
+        end
+        object edtNewPassword: TDaisyFmxTextInput
+          Position.X = 32
+          Position.Y = 286
+          Size.Width = 730
+          Size.Height = 46
+          Size.PlatformDefault = False
+          TabOrder = 6
+          Placeholder = 'Password (at least 8 characters)'
+          Text = ''
+          AutoFit = False
+          TabStop = True
+          PasswordChar = '*'
+        end
+        object edtConfirmLabel: TDaisyFmxLabel
+          Position.X = 32
+          Position.Y = 346
+          Size.Width = 730
+          Size.Height = 24
+          Size.PlatformDefault = False
+          TabOrder = 7
+          Text = 'Confirm password'
+          AutoFit = False
+          SizeKind = dzMD
+          Muted = False
+          Bold = True
+        end
+        object edtConfirm: TDaisyFmxTextInput
+          Position.X = 32
+          Position.Y = 376
+          Size.Width = 730
+          Size.Height = 46
+          Size.PlatformDefault = False
+          TabOrder = 8
+          Placeholder = 'Confirm password'
+          Text = ''
+          AutoFit = False
+          TabStop = True
+          PasswordChar = '*'
+        end
+        object chkTerms: TDaisyFmxCheckBox
+          Position.X = 32
+          Position.Y = 442
+          Size.Width = 730
+          Size.Height = 38
+          Size.PlatformDefault = False
+          TabOrder = 9
+          Text = 'I accept the sample workspace terms'
+          TabStop = True
+        end
+        object btnRegister: TDaisyFmxButton
+          Position.X = 32
+          Position.Y = 502
+          Size.Width = 730
+          Size.Height = 40
+          Size.PlatformDefault = False
+          TabOrder = 10
+          Text = 'Create demo account'
+          OnClick = RegisterClick
+          Variant = dvPrimary
+          Style = dsSolid
+          Tag = 0
+          TabStop = True
+        end
+        object alertRegister: TDaisyFmxAlert
+          Position.X = 32
+          Position.Y = 576
+          Size.Width = 730
+          Size.Height = 104
+          Size.PlatformDefault = False
+          TabOrder = 11
+          Text = 'Complete the fields above. Nothing will be stored.'
+          Variant = dvInfo
+          Style = dsSoft
+        end
+      end
+    end
+    object tabReset: TDaisyFmxTabSheet
+      Position.X = 0
+      Position.Y = 0
+      Size.Width = 1358
+      Size.Height = 752
+      Size.PlatformDefault = False
+      TabOrder = 2
+      Text = 'Reset password'
+      object pnlReset: TDaisyFmxPanel
+        Position.X = 304
+        Position.Y = 90
+        Size.Width = 750
+        Size.Height = 510
+        Size.PlatformDefault = False
+        TabOrder = 0
+        Style = dsOutline
+        Variant = dvDefault
+        CornerRadius = 12
+        ShadowSize = 0
+        object bdgReset: TDaisyFmxBadge
+          Position.X = 40
+          Position.Y = 32
+          Size.Width = 230
+          Size.Height = 28
+          Size.PlatformDefault = False
+          TabOrder = 0
+          Text = 'ACCOUNT RECOVERY'
+          Variant = dvPrimary
+          Style = dsSoft
+          AutoWidth = False
+        end
+        object lblResetTitle: TDaisyFmxLabel
+          Position.X = 40
+          Position.Y = 92
+          Size.Width = 670
+          Size.Height = 36
+          Size.PlatformDefault = False
+          TabOrder = 1
+          Text = 'Forgot your password?'
+          AutoFit = False
+          SizeKind = dzXL
+          Muted = False
+          Bold = True
+        end
+        object lblResetNote: TDaisyFmxLabel
+          Position.X = 40
+          Position.Y = 144
+          Size.Width = 670
+          Size.Height = 60
+          Size.PlatformDefault = False
+          TabOrder = 2
+          Text = 'A clear recovery flow is just as important as a good sign-in screen.'
+          AutoFit = False
+          SizeKind = dzMD
+          Muted = True
+          WordWrap = True
+        end
+        object edtResetEmailLabel: TDaisyFmxLabel
+          Position.X = 40
+          Position.Y = 228
+          Size.Width = 670
+          Size.Height = 24
+          Size.PlatformDefault = False
+          TabOrder = 3
+          Text = 'Email address'
+          AutoFit = False
+          SizeKind = dzMD
+          Muted = False
+          Bold = True
+        end
+        object edtResetEmail: TDaisyFmxTextInput
+          Position.X = 40
+          Position.Y = 258
+          Size.Width = 670
+          Size.Height = 46
+          Size.PlatformDefault = False
+          TabOrder = 4
+          Placeholder = 'Email address'
+          Text = ''
+          AutoFit = False
+          TabStop = True
+        end
+        object btnReset: TDaisyFmxButton
+          Position.X = 40
+          Position.Y = 330
+          Size.Width = 670
+          Size.Height = 40
+          Size.PlatformDefault = False
+          TabOrder = 5
+          Text = 'Request reset link'
+          OnClick = ResetClick
+          Variant = dvPrimary
+          Style = dsSolid
+          Tag = 0
+          TabStop = True
+        end
+        object alertReset: TDaisyFmxAlert
+          Position.X = 40
+          Position.Y = 398
+          Size.Width = 670
+          Size.Height = 76
+          Size.PlatformDefault = False
+          TabOrder = 6
+          Text = 'Demo only. This form does not send email.'
+          Variant = dvInfo
+          Style = dsSoft
+        end
+      end
+    end
+  end
+  object Styler: TDaisyFmxFormStyler
+  end
+end

@@ -1,0 +1,948 @@
+﻿object UseCaseForm: TUseCaseForm
+  Caption = 'FeatureDemo-Schedule-FMX'
+  ClientHeight = 900
+  ClientWidth = 1360
+  Position = ScreenCenter
+  OnCreate = FormCreate
+  OnDestroy = FormDestroy
+  OnShow = FormShow
+  object header: TDaisyFmxPanel
+    Position.X = 0
+    Position.Y = 0
+    Size.Width = 1360
+    Size.Height = 108
+    Size.PlatformDefault = False
+    TabOrder = 0
+    Align = Top
+    CornerRadius = 0
+    ShadowSize = 0
+    Style = dsGhost
+    object selTheme: TDaisyFmxSelect
+      Position.X = 24
+      Position.Y = 18
+      Size.Width = 300
+      Size.Height = 40
+      Size.PlatformDefault = False
+      TabOrder = 0
+      LabelMode = slmBefore
+      LabelText = 'Theme'
+      Items.Strings = (
+        'Light'
+        'Dark'
+        'Cupcake'
+        'Dracula'
+        'Corporate'
+        'Pastel'
+        'Wireframe'
+        'CMYK'
+        'Winter'
+        'Dim'
+        'Nord'
+        'Silk'
+        'Bumblebee'
+        'Emerald'
+        'Halloween'
+        'Garden'
+        'Forest'
+        'Lofi'
+        'Fantasy'
+        'Autumn'
+      )
+      ItemIndex = 0
+      OnChange = ThemeSelectChange
+      AutoFit = False
+      TabStop = True
+    end
+    object chkTitleBar: TDaisyFmxCheckBox
+      Position.X = 360
+      Position.Y = 20
+      Size.Width = 220
+      Size.Height = 40
+      Size.PlatformDefault = False
+      TabOrder = 1
+      Text = 'Themed title bar'
+      Checked = True
+      OnChange = TitleBarChange
+      TabStop = True
+    end
+    object themeCtl: TDaisyFmxThemeController
+      Position.X = 620
+      Position.Y = 20
+      Size.Width = 210
+      Size.Height = 40
+      Size.PlatformDefault = False
+      TabOrder = 2
+      Text = 'Light / Dark'
+      UncheckedTheme = dtLight
+      CheckedTheme = dtDark
+      OnChange = ThemeControllerChange
+      TabStop = True
+    end
+    object chkRTL: TDaisyFmxCheckBox
+      Position.X = 900
+      Position.Y = 20
+      Size.Width = 190
+      Size.Height = 40
+      Size.PlatformDefault = False
+      TabOrder = 3
+      Text = 'Right to Left'
+      OnChange = RTLChange
+      TabStop = True
+    end
+    object lblStatusLine: TDaisyFmxLabel
+      Position.X = 24
+      Position.Y = 68
+      Size.Width = 1280
+      Size.Height = 32
+      Size.PlatformDefault = False
+      TabOrder = 4
+      Text = 'Schedule / Interactive local sample. Change theme or select another tab.'
+      AutoFit = False
+      SizeKind = dzMD
+      Muted = True
+    end
+  end
+  object pcMain: TDaisyFmxPageControl
+    Position.X = 0
+    Position.Y = 108
+    Size.Width = 1360
+    Size.Height = 792
+    Size.PlatformDefault = False
+    TabOrder = 1
+    Align = Client
+    ActivePageIndex = 0
+    TabStyle = dtsBorder
+    object tabAgenda: TDaisyFmxTabSheet
+      Position.X = 0
+      Position.Y = 0
+      Size.Width = 1358
+      Size.Height = 752
+      Size.PlatformDefault = False
+      TabOrder = 0
+      Text = 'Conference agenda'
+      object pnlEvent: TDaisyFmxPanel
+        Position.X = 16
+        Position.Y = 16
+        Size.Width = 1326
+        Size.Height = 94
+        Size.PlatformDefault = False
+        TabOrder = 0
+        Style = dsSoft
+        Variant = dvPrimary
+        CornerRadius = 12
+        ShadowSize = 0
+        object lblEventTitle: TDaisyFmxLabel
+          Position.X = 24
+          Position.Y = 12
+          Size.Width = 900
+          Size.Height = 34
+          Size.PlatformDefault = False
+          TabOrder = 0
+          Text = 'Daisy Developer Days'
+          AutoFit = False
+          SizeKind = dzXL
+          Muted = False
+          Bold = True
+        end
+        object lblEventNote: TDaisyFmxLabel
+          Position.X = 24
+          Position.Y = 54
+          Size.Width = 1000
+          Size.Height = 28
+          Size.PlatformDefault = False
+          TabOrder = 1
+          Text = '1-3 December 2026  /  A sample hybrid conference for desktop developers'
+          AutoFit = False
+          SizeKind = dzMD
+          Muted = True
+        end
+        object bdgEvent: TDaisyFmxBadge
+          Position.X = 1100
+          Position.Y = 32
+          Size.Width = 198
+          Size.Height = 28
+          Size.PlatformDefault = False
+          TabOrder = 2
+          Text = 'HYBRID EVENT'
+          Variant = dvPrimary
+          Style = dsSoft
+          AutoWidth = False
+        end
+      end
+      object calAgenda: TDaisyFmxCalendar
+        Position.X = 16
+        Position.Y = 132
+        Size.Width = 300
+        Size.Height = 326
+        Size.PlatformDefault = False
+        TabOrder = 1
+        SelectedDate = 46357
+        OnChange = CalendarChange
+      end
+      object btnDay1: TDaisyFmxButton
+        Position.X = 16
+        Position.Y = 480
+        Size.Width = 92
+        Size.Height = 40
+        Size.PlatformDefault = False
+        TabOrder = 2
+        Text = 'Day 1'
+        OnClick = DayClick
+        Variant = dvPrimary
+        Style = dsOutline
+        Tag = 1
+        TabStop = True
+      end
+      object btnDay2: TDaisyFmxButton
+        Position.X = 120
+        Position.Y = 480
+        Size.Width = 92
+        Size.Height = 40
+        Size.PlatformDefault = False
+        TabOrder = 3
+        Text = 'Day 2'
+        OnClick = DayClick
+        Variant = dvPrimary
+        Style = dsOutline
+        Tag = 2
+        TabStop = True
+      end
+      object btnDay3: TDaisyFmxButton
+        Position.X = 224
+        Position.Y = 480
+        Size.Width = 92
+        Size.Height = 40
+        Size.PlatformDefault = False
+        TabOrder = 4
+        Text = 'Day 3'
+        OnClick = DayClick
+        Variant = dvPrimary
+        Style = dsOutline
+        Tag = 3
+        TabStop = True
+      end
+      object alertAgenda: TDaisyFmxAlert
+        Position.X = 16
+        Position.Y = 550
+        Size.Width = 300
+        Size.Height = 142
+        Size.PlatformDefault = False
+        TabOrder = 5
+        Text = 'Select 1, 2 or 3 December. Add sessions to your personal schedule.'
+        Variant = dvInfo
+        Style = dsSoft
+      end
+      object lblAgendaDay: TDaisyFmxLabel
+        Position.X = 340
+        Position.Y = 128
+        Size.Width = 990
+        Size.Height = 34
+        Size.PlatformDefault = False
+        TabOrder = 6
+        Text = 'Tuesday, 1 December'
+        AutoFit = False
+        SizeKind = dzXL
+        Muted = False
+        Bold = True
+      end
+      object pnlSession0: TDaisyFmxPanel
+        Position.X = 336
+        Position.Y = 180
+        Size.Width = 1006
+        Size.Height = 156
+        Size.PlatformDefault = False
+        TabOrder = 7
+        Style = dsOutline
+        Variant = dvDefault
+        CornerRadius = 12
+        ShadowSize = 0
+        object bdgSessionTime0: TDaisyFmxBadge
+          Position.X = 20
+          Position.Y = 20
+          Size.Width = 166
+          Size.Height = 28
+          Size.PlatformDefault = False
+          TabOrder = 0
+          Text = '09:00 - 09:45'
+          Variant = dvPrimary
+          Style = dsSoft
+          AutoWidth = False
+        end
+        object lblSessionTitle0: TDaisyFmxLabel
+          Position.X = 208
+          Position.Y = 12
+          Size.Width = 600
+          Size.Height = 36
+          Size.PlatformDefault = False
+          TabOrder = 1
+          Text = 'Designing native experiences'
+          AutoFit = False
+          SizeKind = dzLG
+          Muted = False
+          Bold = True
+        end
+        object lblSessionSpeaker0: TDaisyFmxLabel
+          Position.X = 208
+          Position.Y = 52
+          Size.Width = 760
+          Size.Height = 28
+          Size.PlatformDefault = False
+          TabOrder = 2
+          Text = 'Alex Rivera / Main stage'
+          AutoFit = False
+          SizeKind = dzMD
+          Muted = True
+        end
+        object lblSessionDesc0: TDaisyFmxLabel
+          Position.X = 208
+          Position.Y = 92
+          Size.Width = 760
+          Size.Height = 52
+          Size.PlatformDefault = False
+          TabOrder = 3
+          Text = 'Practical patterns for accessible, theme-aware desktop applications.'
+          AutoFit = False
+          SizeKind = dzMD
+          Muted = True
+          WordWrap = True
+        end
+        object btnSave0: TDaisyFmxButton
+          Position.X = 810
+          Position.Y = 16
+          Size.Width = 176
+          Size.Height = 40
+          Size.PlatformDefault = False
+          TabOrder = 4
+          Text = 'Add to schedule'
+          OnClick = SaveSessionClick
+          Variant = dvPrimary
+          Style = dsSolid
+          Tag = 0
+          TabStop = True
+        end
+      end
+      object pnlSession1: TDaisyFmxPanel
+        Position.X = 336
+        Position.Y = 356
+        Size.Width = 1006
+        Size.Height = 156
+        Size.PlatformDefault = False
+        TabOrder = 8
+        Style = dsOutline
+        Variant = dvDefault
+        CornerRadius = 12
+        ShadowSize = 0
+        object bdgSessionTime1: TDaisyFmxBadge
+          Position.X = 20
+          Position.Y = 20
+          Size.Width = 166
+          Size.Height = 28
+          Size.PlatformDefault = False
+          TabOrder = 0
+          Text = '10:15 - 11:00'
+          Variant = dvPrimary
+          Style = dsSoft
+          AutoWidth = False
+        end
+        object lblSessionTitle1: TDaisyFmxLabel
+          Position.X = 208
+          Position.Y = 12
+          Size.Width = 600
+          Size.Height = 36
+          Size.PlatformDefault = False
+          TabOrder = 1
+          Text = 'Data stories that make sense'
+          AutoFit = False
+          SizeKind = dzLG
+          Muted = False
+          Bold = True
+        end
+        object lblSessionSpeaker1: TDaisyFmxLabel
+          Position.X = 208
+          Position.Y = 52
+          Size.Width = 760
+          Size.Height = 28
+          Size.PlatformDefault = False
+          TabOrder = 2
+          Text = 'Jordan Lee / Studio A'
+          AutoFit = False
+          SizeKind = dzMD
+          Muted = True
+        end
+        object lblSessionDesc1: TDaisyFmxLabel
+          Position.X = 208
+          Position.Y = 92
+          Size.Width = 760
+          Size.Height = 52
+          Size.PlatformDefault = False
+          TabOrder = 3
+          Text = 'Turn charts, lists and tables into a clear product narrative.'
+          AutoFit = False
+          SizeKind = dzMD
+          Muted = True
+          WordWrap = True
+        end
+        object btnSave1: TDaisyFmxButton
+          Position.X = 810
+          Position.Y = 16
+          Size.Width = 176
+          Size.Height = 40
+          Size.PlatformDefault = False
+          TabOrder = 4
+          Text = 'Add to schedule'
+          OnClick = SaveSessionClick
+          Variant = dvPrimary
+          Style = dsSolid
+          Tag = 1
+          TabStop = True
+        end
+      end
+      object pnlSession2: TDaisyFmxPanel
+        Position.X = 336
+        Position.Y = 532
+        Size.Width = 1006
+        Size.Height = 156
+        Size.PlatformDefault = False
+        TabOrder = 9
+        Style = dsOutline
+        Variant = dvDefault
+        CornerRadius = 12
+        ShadowSize = 0
+        object bdgSessionTime2: TDaisyFmxBadge
+          Position.X = 20
+          Position.Y = 20
+          Size.Width = 166
+          Size.Height = 28
+          Size.PlatformDefault = False
+          TabOrder = 0
+          Text = '11:30 - 12:15'
+          Variant = dvPrimary
+          Style = dsSoft
+          AutoWidth = False
+        end
+        object lblSessionTitle2: TDaisyFmxLabel
+          Position.X = 208
+          Position.Y = 12
+          Size.Width = 600
+          Size.Height = 36
+          Size.PlatformDefault = False
+          TabOrder = 1
+          Text = 'From prototype to production'
+          AutoFit = False
+          SizeKind = dzLG
+          Muted = False
+          Bold = True
+        end
+        object lblSessionSpeaker2: TDaisyFmxLabel
+          Position.X = 208
+          Position.Y = 52
+          Size.Width = 760
+          Size.Height = 28
+          Size.PlatformDefault = False
+          TabOrder = 2
+          Text = 'Sam Patel / Main stage'
+          AutoFit = False
+          SizeKind = dzMD
+          Muted = True
+        end
+        object lblSessionDesc2: TDaisyFmxLabel
+          Position.X = 208
+          Position.Y = 92
+          Size.Width = 760
+          Size.Height = 52
+          Size.PlatformDefault = False
+          TabOrder = 3
+          Text = 'Keep your forms editable while building a polished workflow.'
+          AutoFit = False
+          SizeKind = dzMD
+          Muted = True
+          WordWrap = True
+        end
+        object btnSave2: TDaisyFmxButton
+          Position.X = 810
+          Position.Y = 16
+          Size.Width = 176
+          Size.Height = 40
+          Size.PlatformDefault = False
+          TabOrder = 4
+          Text = 'Add to schedule'
+          OnClick = SaveSessionClick
+          Variant = dvPrimary
+          Style = dsSolid
+          Tag = 2
+          TabStop = True
+        end
+      end
+    end
+    object tabSaved: TDaisyFmxTabSheet
+      Position.X = 0
+      Position.Y = 0
+      Size.Width = 1358
+      Size.Height = 752
+      Size.PlatformDefault = False
+      TabOrder = 1
+      Text = 'My schedule'
+      object lblSavedTitle: TDaisyFmxLabel
+        Position.X = 20
+        Position.Y = 16
+        Size.Width = 1150
+        Size.Height = 36
+        Size.PlatformDefault = False
+        TabOrder = 0
+        Text = 'Your conference, your way.'
+        AutoFit = False
+        SizeKind = dzXL
+        Muted = False
+        Bold = True
+      end
+      object lblSavedNote: TDaisyFmxLabel
+        Position.X = 20
+        Position.Y = 62
+        Size.Width = 1300
+        Size.Height = 30
+        Size.PlatformDefault = False
+        TabOrder = 1
+        Text = 'Two sessions are saved initially. Add or remove more from the agenda; changes stay in memory.'
+        AutoFit = False
+        SizeKind = dzMD
+        Muted = True
+      end
+      object scrollSaved: TVertScrollBox
+        Position.X = 16
+        Position.Y = 124
+        Size.Width = 936
+        Size.Height = 456
+        Size.PlatformDefault = False
+        TabOrder = 2
+        object listSaved: TDaisyFmxList
+          Position.X = 0
+          Position.Y = 0
+          Size.Width = 916
+          Size.Height = 456
+          Size.PlatformDefault = False
+          Align = Top
+          TabOrder = 0
+          Header = 'MY SAVED SESSIONS'
+          AutoHeight = True
+          UppercaseSubtitle = False
+          Items = <
+            item
+              Title = 'Designing native experiences'
+              Subtitle = '1 Dec / 09:00 - 09:45'
+              Description = 'Alex Rivera / Main stage'
+              Icon.SVG.Strings = (
+                '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7">'
+                '<rect x="3" y="3" width="18" height="18" rx="5"/>'
+                '<path d="M7 12l3 3 7-7"/></svg>'
+              )
+            end
+            item
+              Title = 'A better onboarding journey'
+              Subtitle = '2 Dec / 09:00 - 09:45'
+              Description = 'Jordan Lee / Main stage'
+              Icon.SVG.Strings = (
+                '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7">'
+                '<rect x="3" y="3" width="18" height="18" rx="5"/>'
+                '<path d="M7 12l3 3 7-7"/></svg>'
+              )
+            end>
+        end
+      end
+      object pnlScheduleSummary: TDaisyFmxPanel
+        Position.X = 976
+        Position.Y = 124
+        Size.Width = 366
+        Size.Height = 456
+        Size.PlatformDefault = False
+        TabOrder = 3
+        Style = dsSoft
+        Variant = dvDefault
+        CornerRadius = 12
+        ShadowSize = 0
+        object lblScheduleSummary: TDaisyFmxLabel
+          Position.X = 24
+          Position.Y = 20
+          Size.Width = 320
+          Size.Height = 34
+          Size.PlatformDefault = False
+          TabOrder = 0
+          Text = 'Your event pass'
+          AutoFit = False
+          SizeKind = dzLG
+          Muted = False
+          Bold = True
+        end
+        object radSaved: TDaisyFmxRadialProgress
+          Position.X = 92
+          Position.Y = 86
+          Size.Width = 180
+          Size.Height = 180
+          Size.PlatformDefault = False
+          TabOrder = 1
+          Min = 0
+          Max = 9
+          Value = 2
+          DisplayText = '2 / 9'
+          Variant = dvPrimary
+        end
+        object lblSavedCount: TDaisyFmxLabel
+          Position.X = 24
+          Position.Y = 292
+          Size.Width = 320
+          Size.Height = 34
+          Size.PlatformDefault = False
+          TabOrder = 2
+          Text = '2 sessions saved'
+          AutoFit = False
+          SizeKind = dzLG
+          Muted = False
+          Bold = True
+        end
+        object btnBrowseAgenda: TDaisyFmxButton
+          Position.X = 24
+          Position.Y = 364
+          Size.Width = 318
+          Size.Height = 40
+          Size.PlatformDefault = False
+          TabOrder = 3
+          Text = 'Browse agenda'
+          OnClick = BrowseAgendaClick
+          Variant = dvPrimary
+          Style = dsSolid
+          Tag = 0
+          TabStop = True
+        end
+      end
+      object lblNoSaved: TDaisyFmxLabel
+        Position.X = 40
+        Position.Y = 236
+        Size.Width = 850
+        Size.Height = 90
+        Size.PlatformDefault = False
+        TabOrder = 4
+        Text = 'Your schedule is empty. Choose sessions on the Conference agenda tab.'
+        AutoFit = False
+        SizeKind = dzLG
+        Muted = True
+        Visible = False
+        WordWrap = True
+      end
+      object alertSaved: TDaisyFmxAlert
+        Position.X = 16
+        Position.Y = 612
+        Size.Width = 1326
+        Size.Height = 80
+        Size.PlatformDefault = False
+        TabOrder = 5
+        Text = 'This planner is a local demo. It does not book tickets or send calendar invitations.'
+        Variant = dvInfo
+        Style = dsSoft
+      end
+    end
+    object tabSpeakers: TDaisyFmxTabSheet
+      Position.X = 0
+      Position.Y = 0
+      Size.Width = 1358
+      Size.Height = 752
+      Size.PlatformDefault = False
+      TabOrder = 2
+      Text = 'Speakers'
+      object lblSpeakers: TDaisyFmxLabel
+        Position.X = 20
+        Position.Y = 16
+        Size.Width = 1250
+        Size.Height = 36
+        Size.PlatformDefault = False
+        TabOrder = 0
+        Text = 'Meet the speakers'
+        AutoFit = False
+        SizeKind = dzXL
+        Muted = False
+        Bold = True
+      end
+      object pnlSpeaker0: TDaisyFmxPanel
+        Position.X = 16
+        Position.Y = 96
+        Size.Width = 430
+        Size.Height = 514
+        Size.PlatformDefault = False
+        TabOrder = 1
+        Style = dsOutline
+        Variant = dvDefault
+        CornerRadius = 12
+        ShadowSize = 0
+        object pnlAvatar0: TDaisyFmxPanel
+          Position.X = 144
+          Position.Y = 28
+          Size.Width = 142
+          Size.Height = 128
+          Size.PlatformDefault = False
+          TabOrder = 0
+          Style = dsSoft
+          Variant = dvPrimary
+          CornerRadius = 12
+          ShadowSize = 0
+          object lblInitials0: TDaisyFmxLabel
+            Position.X = 10
+            Position.Y = 40
+            Size.Width = 122
+            Size.Height = 48
+            Size.PlatformDefault = False
+            TabOrder = 0
+            Text = 'AR'
+            AutoFit = False
+            SizeKind = dzXL
+            Muted = False
+            Bold = True
+            Alignment = taCenter
+          end
+        end
+        object lblSpeakerName0: TDaisyFmxLabel
+          Position.X = 24
+          Position.Y = 186
+          Size.Width = 382
+          Size.Height = 34
+          Size.PlatformDefault = False
+          TabOrder = 1
+          Text = 'Alex Rivera'
+          AutoFit = False
+          SizeKind = dzXL
+          Muted = False
+          Bold = True
+        end
+        object bdgSpeakerRole0: TDaisyFmxBadge
+          Position.X = 24
+          Position.Y = 236
+          Size.Width = 300
+          Size.Height = 28
+          Size.PlatformDefault = False
+          TabOrder = 2
+          Text = 'Product design'
+          Variant = dvPrimary
+          Style = dsSoft
+          AutoWidth = False
+        end
+        object lblSpeakerBio0: TDaisyFmxLabel
+          Position.X = 24
+          Position.Y = 292
+          Size.Width = 382
+          Size.Height = 110
+          Size.PlatformDefault = False
+          TabOrder = 3
+          Text = 'Designing thoughtful tools for people, with accessibility and clarity at their heart.'
+          AutoFit = False
+          SizeKind = dzLG
+          Muted = True
+          WordWrap = True
+        end
+        object btnSpeaker0: TDaisyFmxButton
+          Position.X = 24
+          Position.Y = 436
+          Size.Width = 382
+          Size.Height = 40
+          Size.PlatformDefault = False
+          TabOrder = 4
+          Text = 'View a session'
+          OnClick = SpeakerClick
+          Variant = dvPrimary
+          Style = dsSolid
+          Tag = 0
+          TabStop = True
+        end
+      end
+      object pnlSpeaker1: TDaisyFmxPanel
+        Position.X = 464
+        Position.Y = 96
+        Size.Width = 430
+        Size.Height = 514
+        Size.PlatformDefault = False
+        TabOrder = 2
+        Style = dsOutline
+        Variant = dvDefault
+        CornerRadius = 12
+        ShadowSize = 0
+        object pnlAvatar1: TDaisyFmxPanel
+          Position.X = 144
+          Position.Y = 28
+          Size.Width = 142
+          Size.Height = 128
+          Size.PlatformDefault = False
+          TabOrder = 0
+          Style = dsSoft
+          Variant = dvSecondary
+          CornerRadius = 12
+          ShadowSize = 0
+          object lblInitials1: TDaisyFmxLabel
+            Position.X = 10
+            Position.Y = 40
+            Size.Width = 122
+            Size.Height = 48
+            Size.PlatformDefault = False
+            TabOrder = 0
+            Text = 'JL'
+            AutoFit = False
+            SizeKind = dzXL
+            Muted = False
+            Bold = True
+            Alignment = taCenter
+          end
+        end
+        object lblSpeakerName1: TDaisyFmxLabel
+          Position.X = 24
+          Position.Y = 186
+          Size.Width = 382
+          Size.Height = 34
+          Size.PlatformDefault = False
+          TabOrder = 1
+          Text = 'Jordan Lee'
+          AutoFit = False
+          SizeKind = dzXL
+          Muted = False
+          Bold = True
+        end
+        object bdgSpeakerRole1: TDaisyFmxBadge
+          Position.X = 24
+          Position.Y = 236
+          Size.Width = 300
+          Size.Height = 28
+          Size.PlatformDefault = False
+          TabOrder = 2
+          Text = 'Data & storytelling'
+          Variant = dvSecondary
+          Style = dsSoft
+          AutoWidth = False
+        end
+        object lblSpeakerBio1: TDaisyFmxLabel
+          Position.X = 24
+          Position.Y = 292
+          Size.Width = 382
+          Size.Height = 110
+          Size.PlatformDefault = False
+          TabOrder = 3
+          Text = 'Turning complex information into visual stories that help teams make better decisions.'
+          AutoFit = False
+          SizeKind = dzLG
+          Muted = True
+          WordWrap = True
+        end
+        object btnSpeaker1: TDaisyFmxButton
+          Position.X = 24
+          Position.Y = 436
+          Size.Width = 382
+          Size.Height = 40
+          Size.PlatformDefault = False
+          TabOrder = 4
+          Text = 'View a session'
+          OnClick = SpeakerClick
+          Variant = dvPrimary
+          Style = dsSolid
+          Tag = 1
+          TabStop = True
+        end
+      end
+      object pnlSpeaker2: TDaisyFmxPanel
+        Position.X = 912
+        Position.Y = 96
+        Size.Width = 430
+        Size.Height = 514
+        Size.PlatformDefault = False
+        TabOrder = 3
+        Style = dsOutline
+        Variant = dvDefault
+        CornerRadius = 12
+        ShadowSize = 0
+        object pnlAvatar2: TDaisyFmxPanel
+          Position.X = 144
+          Position.Y = 28
+          Size.Width = 142
+          Size.Height = 128
+          Size.PlatformDefault = False
+          TabOrder = 0
+          Style = dsSoft
+          Variant = dvAccent
+          CornerRadius = 12
+          ShadowSize = 0
+          object lblInitials2: TDaisyFmxLabel
+            Position.X = 10
+            Position.Y = 40
+            Size.Width = 122
+            Size.Height = 48
+            Size.PlatformDefault = False
+            TabOrder = 0
+            Text = 'SP'
+            AutoFit = False
+            SizeKind = dzXL
+            Muted = False
+            Bold = True
+            Alignment = taCenter
+          end
+        end
+        object lblSpeakerName2: TDaisyFmxLabel
+          Position.X = 24
+          Position.Y = 186
+          Size.Width = 382
+          Size.Height = 34
+          Size.PlatformDefault = False
+          TabOrder = 1
+          Text = 'Sam Patel'
+          AutoFit = False
+          SizeKind = dzXL
+          Muted = False
+          Bold = True
+        end
+        object bdgSpeakerRole2: TDaisyFmxBadge
+          Position.X = 24
+          Position.Y = 236
+          Size.Width = 300
+          Size.Height = 28
+          Size.PlatformDefault = False
+          TabOrder = 2
+          Text = 'Desktop engineering'
+          Variant = dvAccent
+          Style = dsSoft
+          AutoWidth = False
+        end
+        object lblSpeakerBio2: TDaisyFmxLabel
+          Position.X = 24
+          Position.Y = 292
+          Size.Width = 382
+          Size.Height = 110
+          Size.PlatformDefault = False
+          TabOrder = 3
+          Text = 'Building reliable native applications and practical, reusable component libraries.'
+          AutoFit = False
+          SizeKind = dzLG
+          Muted = True
+          WordWrap = True
+        end
+        object btnSpeaker2: TDaisyFmxButton
+          Position.X = 24
+          Position.Y = 436
+          Size.Width = 382
+          Size.Height = 40
+          Size.PlatformDefault = False
+          TabOrder = 4
+          Text = 'View a session'
+          OnClick = SpeakerClick
+          Variant = dvPrimary
+          Style = dsSolid
+          Tag = 2
+          TabStop = True
+        end
+      end
+      object alertSpeakers: TDaisyFmxAlert
+        Position.X = 16
+        Position.Y = 646
+        Size.Width = 1326
+        Size.Height = 76
+        Size.PlatformDefault = False
+        TabOrder = 4
+        Text = 'Sample people and sessions. Use the calendar, day buttons and session bookmarks to explore.'
+        Variant = dvInfo
+        Style = dsSoft
+      end
+    end
+  end
+  object Styler: TDaisyFmxFormStyler
+  end
+end

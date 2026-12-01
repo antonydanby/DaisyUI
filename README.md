@@ -104,11 +104,11 @@ Listed alphabetically. See [Manual.md](Manual.md) for full detail.
 | `Source\VCL` | VCL components and `Daisy.VCL.Reg.pas` registration |
 | `Source\FMX` | FMX components and `Daisy.FMX.Reg.pas` registration |
 | `Icons` | Component palette icons (shared by VCL and FMX) and the script that generates them |
-| `Demos` | Six palette-category folders, each with VCL and FMX applications |
-| `Demos\DaisyPaletteDemos.groupproj` | Demo-only group containing all twelve applications |
+| `Demos` | Six palette-category and four practical-use-case folders, each with VCL and FMX applications |
+| `Demos\DaisyPaletteDemos.groupproj` | Demo-only group containing all twenty applications |
 | `Tests` | IME tests (`Tests\RunTests.ps1`) and drawer repaint/animation regressions (`Tests\RunTests.ps1 -Test DrawerTest`) |
 | `DaisyCommonpkg`, `DaisyVCLpkg`, `DaisyFMXpkg` | Runtime/design-time packages |
-| `DaisyUIGroup.groupproj` | Main group containing the three packages and twelve palette demo applications |
+| `DaisyUIGroup.groupproj` | Main group containing the three packages and twenty demo applications |
 
 ## Getting started
 
@@ -116,7 +116,7 @@ Listed alphabetically. See [Manual.md](Manual.md) for full detail.
 2. Build `DaisyCommonpkg`, then install `DaisyVCLpkg` and/or `DaisyFMXpkg`.
 3. Add `Source\Common`, `Source\VCL` and/or `Source\FMX` to your library path.
 4. Drop components from the **DaisyUI - ...** (VCL) or **DaisyUI FMX - ...** (FMX) palette pages (Actions, Display, Feedback, Input, Navigation, Layout) onto a form.
-5. To run a demo, activate its `Demo-<Category>-VCL` or `Demo-<Category>-FMX` application in the Project Manager and press F9. A package project cannot run without a host application.
+5. To run a demo, activate its `Demo-<Category>-VCL/FMX` (palette) or `FeatureDemo-<Name>-VCL/FMX` (feature) application in the Project Manager and press F9. A package project cannot run without a host application.
 
 ## Upgrading: breaking unit renames
 
@@ -137,10 +137,11 @@ The new drawers are registered under **Navigation**, not Layout. Existing forms 
 
 Each demo exists as a VCL and an FMX application with identical content.
 
-The main **`DaisyUIGroup.groupproj`** includes all twelve palette demo projects.
-Use **`Demos\DaisyPaletteDemos.groupproj`** to open just the demos organized like the
-Component Palette. Each folder contains `Demo-<Category>-VCL.dproj` and
-`Demo-<Category>-FMX.dproj`; activate an application project before pressing F9.
+The main **`DaisyUIGroup.groupproj`** includes all twenty demo projects.
+Use **`Demos\DaisyPaletteDemos.groupproj`** to open just the six palette-category
+and four practical-use-case demo pairs. Palette projects use `Demo-<Category>-VCL.dproj`
+and `Demo-<Category>-FMX.dproj`; feature projects use `FeatureDemo-<Name>-VCL.dproj`
+and `FeatureDemo-<Name>-FMX.dproj` in matching folders. Activate an application project before pressing F9.
 
 | Folder under `Demos` | Component tabs |
 | --- | --- |
@@ -151,11 +152,28 @@ Component Palette. Each folder contains `Demo-<Category>-VCL.dproj` and
 | [`Demo-Navigation`](Demos/Demo-Navigation) | Breadcrumbs, dock, drawer, link, main menu, menu, page control, pagination, popup menu, steps, tab sheet |
 | [`Demo-Layout`](Demos/Demo-Layout) | Form styler, indicator, panel, stack, title bar panel |
 
-All twelve applications use designer-persisted controls and tab sheets, reusing
-the previous demos' examples. Larger example sets have nested tabs; the **Loading** tabs
-combine indicators, loading buttons and animation buttons. Every header has a
+The palette demos reuse the previous demos' examples. Larger example sets have
+nested tabs; the **Loading** tabs combine indicators, loading buttons and animation buttons.
+
+The additional demos compose controls into original native application layouts,
+inspired by common daisyUI / Flowbite dashboard, login, shell and schedule patterns:
+
+| Folder under `Demos` | Pages and interactions |
+| --- | --- |
+| [`FeatureDemo-Dashboard`](Demos/FeatureDemo-Dashboard) | Overview with reporting periods, statistics, area/donut charts and lists; Orders with approval; Service desk with ticket resolution |
+| [`FeatureDemo-Login`](Demos/FeatureDemo-Login) | Sign in, Create account and Reset password; field validation, password visibility and navigation |
+| [`FeatureDemo-Application`](Demos/FeatureDemo-Application) | Workspace, Projects and Team inbox; collapsible sidebar/icon rail, project creation, channels and local replies |
+| [`FeatureDemo-Schedule`](Demos/FeatureDemo-Schedule) | Conference agenda, My schedule and Speakers; calendar/day selection, session bookmarks and saved-session progress |
+
+These are local, in-memory examples: Login does not authenticate, store credentials
+or send email; the other demos do not contact services or persist changes.
+Schedule uses a fixed sample event on 1-3 December 2026.
+
+All twenty applications use designer-persisted controls and tab sheets; event
+handlers update properties and data collections, never create visual controls.
+Every new demo header has a
 `TDaisySelect` / `TDaisyFmxSelect` labelled **Theme** (`LabelMode = slmBefore`),
-plus themed-title-bar, Light / Dark and Right to Left switches. The new projects
+plus themed-title-bar, Light / Dark and Right to Left switches. The projects
 source-link the library and support Win32/Win64 Debug/Release.
 
 The old `Basic-01` through `Basic-05`, `Edits-01` and `Charts-01` projects have
@@ -166,7 +184,7 @@ examples moved. Existing application component APIs are unaffected by this demo 
 
 ## Screenshots
 
-See [Screenshots.md](Screenshots.md) for fresh captures of the six current VCL demos, organized by category and component tab. The identical-looking FMX demos are represented by this single screenshot set. The gallery includes nested example tabs, open drawers, toast messages, tooltip bubbles, and Dark/RTL views. Every capture shows the current demo layout and header; no legacy demo screenshots are used.
+See [Screenshots.md](Screenshots.md) for runtime captures of the ten current VCL demos, organized by component category and practical use case. The identical-looking FMX demos are represented by this single screenshot set. The gallery includes every new application page, nested component examples, open drawers, toast messages, tooltip bubbles, and Dark/RTL views. No legacy demo screenshots are used.
 
 ## Right-to-left (RTL) support
 

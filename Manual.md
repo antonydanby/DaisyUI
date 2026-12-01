@@ -15,11 +15,20 @@ The designs are inspired by [daisyUI](https://daisyui.com). They are not exact c
 ## Palette-organized demos
 
 Open `DaisyUIGroup.groupproj` (all projects) or
-`Demos\DaisyPaletteDemos.groupproj` (palette demos only), then activate a **VCL** or **FMX**
+`Demos\DaisyPaletteDemos.groupproj` (demos only), then activate a **VCL** or **FMX**
 application in one of the six categories: **Actions**, **Display**, **Feedback**,
 **Input**, **Navigation** or **Layout**. Both framework projects share a
 `Demos\Demo-<Category>` folder, with component-named tabs matching the palette.
 The [README demo table](README.md#demos) lists the contents.
+
+Both groups also include four practical-use-case pairs: **Dashboard**, **Login**,
+**Application** and **Schedule**, each in its own `Demos\FeatureDemo-<Name>` folder
+with `FeatureDemo-<Name>-VCL.dproj` and `FeatureDemo-<Name>-FMX.dproj` projects,
+distinct from the palette demos' `Demo-` prefix.
+Their pages combine designer-persisted charts, lists, forms, navigation and
+calendar controls into complete sample layouts. Interactions stay in memory;
+Login demonstrates validation rather than authentication, and Schedule uses
+1-3 December 2026 as its fixed sample event.
 
 The **Theme** select uses `LabelMode = slmBefore` and `LabelText = 'Theme'`.
 Its selection stays synchronized with the **Light / Dark** theme controllers.
@@ -28,8 +37,9 @@ strip horizontally when not all tabs fit. Buttons, badges, charts, menus and
 tables have nested example tabs; Loading groups indicators and button variants.
 
 All visual examples are stored in `MainVCL.dfm` / `MainFMX.fmx` for editing in
-the designer, not created in event handlers. Most content and interactions are
-copied from the original demos, which have now been replaced and removed.
+the designer, not created in event handlers. Most content and interactions
+in the palette categories come from the original demos, which have now been
+replaced and removed. The four practical-use-case pairs have new layouts.
 The Page control tab shows all four tab styles; Tab sheet demonstrates custom
 tab colour, disabled content and a designer-editable hidden sheet. Layout's
 Title bar panel is an in-tab preview, while the header switch controls the
@@ -707,7 +717,7 @@ The six palette-category folders replace the removed `Basic-01` through
 
 Update build scripts, IDE shortcuts and automation that reference the removed
 project paths. The main `DaisyUIGroup.groupproj` contains three packages and
-twelve applications; `Demos\DaisyPaletteDemos.groupproj` contains only the twelve
+twenty applications; `Demos\DaisyPaletteDemos.groupproj` contains only the twenty
 applications. Both use flat per-project targets, not nested project groups.
 No component API or streamed form-property changes are required by this demo move.
 

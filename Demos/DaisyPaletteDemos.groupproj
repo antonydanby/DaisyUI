@@ -39,6 +39,30 @@
         <Projects Include="Demo-Layout\Demo-Layout-FMX.dproj">
             <Dependencies/>
         </Projects>
+        <Projects Include="FeatureDemo-Dashboard\FeatureDemo-Dashboard-VCL.dproj">
+            <Dependencies/>
+        </Projects>
+        <Projects Include="FeatureDemo-Dashboard\FeatureDemo-Dashboard-FMX.dproj">
+            <Dependencies/>
+        </Projects>
+        <Projects Include="FeatureDemo-Login\FeatureDemo-Login-VCL.dproj">
+            <Dependencies/>
+        </Projects>
+        <Projects Include="FeatureDemo-Login\FeatureDemo-Login-FMX.dproj">
+            <Dependencies/>
+        </Projects>
+        <Projects Include="FeatureDemo-Application\FeatureDemo-Application-VCL.dproj">
+            <Dependencies/>
+        </Projects>
+        <Projects Include="FeatureDemo-Application\FeatureDemo-Application-FMX.dproj">
+            <Dependencies/>
+        </Projects>
+        <Projects Include="FeatureDemo-Schedule\FeatureDemo-Schedule-VCL.dproj">
+            <Dependencies/>
+        </Projects>
+        <Projects Include="FeatureDemo-Schedule\FeatureDemo-Schedule-FMX.dproj">
+            <Dependencies/>
+        </Projects>
     </ItemGroup>
     <ProjectExtensions>
         <Borland.Personality>Default.Personality.12</Borland.Personality>
@@ -155,14 +179,86 @@
     <Target Name="Demo-Layout-FMX:Make">
         <MSBuild Projects="Demo-Layout\Demo-Layout-FMX.dproj" Targets="Make"/>
     </Target>
+    <Target Name="FeatureDemo-Dashboard-VCL">
+        <MSBuild Projects="FeatureDemo-Dashboard\FeatureDemo-Dashboard-VCL.dproj"/>
+    </Target>
+    <Target Name="FeatureDemo-Dashboard-VCL:Clean">
+        <MSBuild Projects="FeatureDemo-Dashboard\FeatureDemo-Dashboard-VCL.dproj" Targets="Clean"/>
+    </Target>
+    <Target Name="FeatureDemo-Dashboard-VCL:Make">
+        <MSBuild Projects="FeatureDemo-Dashboard\FeatureDemo-Dashboard-VCL.dproj" Targets="Make"/>
+    </Target>
+    <Target Name="FeatureDemo-Dashboard-FMX">
+        <MSBuild Projects="FeatureDemo-Dashboard\FeatureDemo-Dashboard-FMX.dproj"/>
+    </Target>
+    <Target Name="FeatureDemo-Dashboard-FMX:Clean">
+        <MSBuild Projects="FeatureDemo-Dashboard\FeatureDemo-Dashboard-FMX.dproj" Targets="Clean"/>
+    </Target>
+    <Target Name="FeatureDemo-Dashboard-FMX:Make">
+        <MSBuild Projects="FeatureDemo-Dashboard\FeatureDemo-Dashboard-FMX.dproj" Targets="Make"/>
+    </Target>
+    <Target Name="FeatureDemo-Login-VCL">
+        <MSBuild Projects="FeatureDemo-Login\FeatureDemo-Login-VCL.dproj"/>
+    </Target>
+    <Target Name="FeatureDemo-Login-VCL:Clean">
+        <MSBuild Projects="FeatureDemo-Login\FeatureDemo-Login-VCL.dproj" Targets="Clean"/>
+    </Target>
+    <Target Name="FeatureDemo-Login-VCL:Make">
+        <MSBuild Projects="FeatureDemo-Login\FeatureDemo-Login-VCL.dproj" Targets="Make"/>
+    </Target>
+    <Target Name="FeatureDemo-Login-FMX">
+        <MSBuild Projects="FeatureDemo-Login\FeatureDemo-Login-FMX.dproj"/>
+    </Target>
+    <Target Name="FeatureDemo-Login-FMX:Clean">
+        <MSBuild Projects="FeatureDemo-Login\FeatureDemo-Login-FMX.dproj" Targets="Clean"/>
+    </Target>
+    <Target Name="FeatureDemo-Login-FMX:Make">
+        <MSBuild Projects="FeatureDemo-Login\FeatureDemo-Login-FMX.dproj" Targets="Make"/>
+    </Target>
+    <Target Name="FeatureDemo-Application-VCL">
+        <MSBuild Projects="FeatureDemo-Application\FeatureDemo-Application-VCL.dproj"/>
+    </Target>
+    <Target Name="FeatureDemo-Application-VCL:Clean">
+        <MSBuild Projects="FeatureDemo-Application\FeatureDemo-Application-VCL.dproj" Targets="Clean"/>
+    </Target>
+    <Target Name="FeatureDemo-Application-VCL:Make">
+        <MSBuild Projects="FeatureDemo-Application\FeatureDemo-Application-VCL.dproj" Targets="Make"/>
+    </Target>
+    <Target Name="FeatureDemo-Application-FMX">
+        <MSBuild Projects="FeatureDemo-Application\FeatureDemo-Application-FMX.dproj"/>
+    </Target>
+    <Target Name="FeatureDemo-Application-FMX:Clean">
+        <MSBuild Projects="FeatureDemo-Application\FeatureDemo-Application-FMX.dproj" Targets="Clean"/>
+    </Target>
+    <Target Name="FeatureDemo-Application-FMX:Make">
+        <MSBuild Projects="FeatureDemo-Application\FeatureDemo-Application-FMX.dproj" Targets="Make"/>
+    </Target>
+    <Target Name="FeatureDemo-Schedule-VCL">
+        <MSBuild Projects="FeatureDemo-Schedule\FeatureDemo-Schedule-VCL.dproj"/>
+    </Target>
+    <Target Name="FeatureDemo-Schedule-VCL:Clean">
+        <MSBuild Projects="FeatureDemo-Schedule\FeatureDemo-Schedule-VCL.dproj" Targets="Clean"/>
+    </Target>
+    <Target Name="FeatureDemo-Schedule-VCL:Make">
+        <MSBuild Projects="FeatureDemo-Schedule\FeatureDemo-Schedule-VCL.dproj" Targets="Make"/>
+    </Target>
+    <Target Name="FeatureDemo-Schedule-FMX">
+        <MSBuild Projects="FeatureDemo-Schedule\FeatureDemo-Schedule-FMX.dproj"/>
+    </Target>
+    <Target Name="FeatureDemo-Schedule-FMX:Clean">
+        <MSBuild Projects="FeatureDemo-Schedule\FeatureDemo-Schedule-FMX.dproj" Targets="Clean"/>
+    </Target>
+    <Target Name="FeatureDemo-Schedule-FMX:Make">
+        <MSBuild Projects="FeatureDemo-Schedule\FeatureDemo-Schedule-FMX.dproj" Targets="Make"/>
+    </Target>
     <Target Name="Build">
-        <CallTarget Targets="Demo-Actions-VCL;Demo-Actions-FMX;Demo-Display-VCL;Demo-Display-FMX;Demo-Feedback-VCL;Demo-Feedback-FMX;Demo-Input-VCL;Demo-Input-FMX;Demo-Navigation-VCL;Demo-Navigation-FMX;Demo-Layout-VCL;Demo-Layout-FMX"/>
+        <CallTarget Targets="Demo-Actions-VCL;Demo-Actions-FMX;Demo-Display-VCL;Demo-Display-FMX;Demo-Feedback-VCL;Demo-Feedback-FMX;Demo-Input-VCL;Demo-Input-FMX;Demo-Navigation-VCL;Demo-Navigation-FMX;Demo-Layout-VCL;Demo-Layout-FMX;FeatureDemo-Dashboard-VCL;FeatureDemo-Dashboard-FMX;FeatureDemo-Login-VCL;FeatureDemo-Login-FMX;FeatureDemo-Application-VCL;FeatureDemo-Application-FMX;FeatureDemo-Schedule-VCL;FeatureDemo-Schedule-FMX"/>
     </Target>
     <Target Name="Clean">
-        <CallTarget Targets="Demo-Actions-VCL:Clean;Demo-Actions-FMX:Clean;Demo-Display-VCL:Clean;Demo-Display-FMX:Clean;Demo-Feedback-VCL:Clean;Demo-Feedback-FMX:Clean;Demo-Input-VCL:Clean;Demo-Input-FMX:Clean;Demo-Navigation-VCL:Clean;Demo-Navigation-FMX:Clean;Demo-Layout-VCL:Clean;Demo-Layout-FMX:Clean"/>
+        <CallTarget Targets="Demo-Actions-VCL:Clean;Demo-Actions-FMX:Clean;Demo-Display-VCL:Clean;Demo-Display-FMX:Clean;Demo-Feedback-VCL:Clean;Demo-Feedback-FMX:Clean;Demo-Input-VCL:Clean;Demo-Input-FMX:Clean;Demo-Navigation-VCL:Clean;Demo-Navigation-FMX:Clean;Demo-Layout-VCL:Clean;Demo-Layout-FMX:Clean;FeatureDemo-Dashboard-VCL:Clean;FeatureDemo-Dashboard-FMX:Clean;FeatureDemo-Login-VCL:Clean;FeatureDemo-Login-FMX:Clean;FeatureDemo-Application-VCL:Clean;FeatureDemo-Application-FMX:Clean;FeatureDemo-Schedule-VCL:Clean;FeatureDemo-Schedule-FMX:Clean"/>
     </Target>
     <Target Name="Make">
-        <CallTarget Targets="Demo-Actions-VCL:Make;Demo-Actions-FMX:Make;Demo-Display-VCL:Make;Demo-Display-FMX:Make;Demo-Feedback-VCL:Make;Demo-Feedback-FMX:Make;Demo-Input-VCL:Make;Demo-Input-FMX:Make;Demo-Navigation-VCL:Make;Demo-Navigation-FMX:Make;Demo-Layout-VCL:Make;Demo-Layout-FMX:Make"/>
+        <CallTarget Targets="Demo-Actions-VCL:Make;Demo-Actions-FMX:Make;Demo-Display-VCL:Make;Demo-Display-FMX:Make;Demo-Feedback-VCL:Make;Demo-Feedback-FMX:Make;Demo-Input-VCL:Make;Demo-Input-FMX:Make;Demo-Navigation-VCL:Make;Demo-Navigation-FMX:Make;Demo-Layout-VCL:Make;Demo-Layout-FMX:Make;FeatureDemo-Dashboard-VCL:Make;FeatureDemo-Dashboard-FMX:Make;FeatureDemo-Login-VCL:Make;FeatureDemo-Login-FMX:Make;FeatureDemo-Application-VCL:Make;FeatureDemo-Application-FMX:Make;FeatureDemo-Schedule-VCL:Make;FeatureDemo-Schedule-FMX:Make"/>
     </Target>
     <Import Project="$(BDS)\Bin\CodeGear.Group.Targets" Condition="Exists('$(BDS)\Bin\CodeGear.Group.Targets')"/>
 </Project>

@@ -64,6 +64,7 @@ type
     function MenuBarHorizontal: Boolean; override;
     function DefaultStyleColors(AState: TDaisyState): TDaisyColors; override;
     procedure SizeChanged; override;
+    procedure Resize; override;
     procedure DescribeHint(var ATarget: TRect; var APlacement: TDaisyHintPlacement;
       var ACursorRect: TRect); override;
     procedure Loaded; override;
@@ -151,6 +152,13 @@ end;
 procedure TDaisyMenu.SizeChanged;
 begin
   Relayout;
+end;
+
+procedure TDaisyMenu.Resize;
+begin
+  inherited;
+  if (FRows <> nil) and not (csDestroying in ComponentState) then
+    Relayout;
 end;
 
 procedure TDaisyMenu.CMFontChanged(var Message: TMessage);

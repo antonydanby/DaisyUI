@@ -63,6 +63,7 @@ type
     function MenuBarHorizontal: Boolean; override;
     function DefaultStyleColors(AState: TDaisyState): TDaisyColors; override;
     procedure SizeChanged; override;
+    procedure Resize; override;
     procedure Loaded; override;
     procedure DoMouseLeave; override;
     procedure MouseUp(Button: TMouseButton; Shift: TShiftState; X, Y: Single); override;
@@ -151,6 +152,13 @@ end;
 procedure TDaisyFmxMenu.SizeChanged;
 begin
   Relayout;
+end;
+
+procedure TDaisyFmxMenu.Resize;
+begin
+  inherited;
+  if (FRows <> nil) and not (csDestroying in ComponentState) then
+    Relayout;
 end;
 
 function TDaisyFmxMenu.IconPx: Integer;

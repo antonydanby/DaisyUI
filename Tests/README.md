@@ -1,5 +1,20 @@
 # Tests
 
+## UseCaseDemoTest
+
+Loads the persisted Dashboard, Login, Application and Schedule forms from
+`Demos\FeatureDemo-*` in VCL and FMX. Exercises theme selection, title-bar switching, RTL roundtrips, order and
+ticket actions, login validation, sidebar navigation, project creation, local
+replies, event dates, session bookmarks and scrolling a fully saved schedule.
+Checks the collapsed sidebar's icon-row bounds after the drawer animation.
+No external service is contacted.
+
+```powershell
+.\Tests\RunUseCaseDemoTests.ps1
+```
+
+Both Win32 and Win64 run by default. Use `-Platforms Win32` for a shorter run.
+
 ## ImeTest
 
 Console test for the VCL text editors (`TDaisyTextInput`, `TDaisyTextArea`). It feeds the controls the data a real IME would send (composing, replacing, committing and cancelling Korean, Japanese and Arabic text) in LTR and RTL, and checks plain typing still works.

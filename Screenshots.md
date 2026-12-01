@@ -1,6 +1,6 @@
 # Screenshots
 
-Fresh Windows captures of the six current palette-organized **VCL** demo
+Fresh Windows captures of the ten current **VCL** demo
 applications, taken on **1 December 2026**. These are captures of running
 executables, not designer previews. Every image uses the current persisted
 demo form, including its Theme selector, title-bar switch,
@@ -11,7 +11,7 @@ Only VCL screenshots are shown: the FMX demos have the same appearance, so a
 duplicate FMX set is unnecessary.
 
 Open `DaisyUIGroup.groupproj` for packages and demos, or
-`Demos\DaisyPaletteDemos.groupproj` for the twelve demos alone. Activate a demo
+`Demos\DaisyPaletteDemos.groupproj` for the twenty VCL/FMX demos alone. Activate a demo
 application before pressing F9. See the [demo guide](Manual.md#palette-organized-demos).
 
 | Category | Examples |
@@ -22,6 +22,10 @@ application before pressing F9. See the [demo guide](Manual.md#palette-organized
 | [Input](#input) | Calendar, check box, date picker, field set, radio, range, rating, select, text area/input and toggle |
 | [Navigation](#navigation) | Breadcrumbs, dock, drawer, links, menus, page control, pagination, steps and tab sheets |
 | [Layout](#layout) | Form styler, indicator, panel, stack and title-bar panel |
+| [Dashboard](#dashboard) | Business overview, orders and customer service |
+| [Login](#login) | Sign in, create account and password recovery |
+| [Application](#application) | Workspace shell, projects and team inbox |
+| [Schedule](#schedule) | Conference agenda, saved sessions and speakers |
 | [Dark theme](#dark-theme) | A Dark-theme view from every category |
 | [Right-to-left](#right-to-left) | A Light-theme RTL view from every category |
 
@@ -420,6 +424,74 @@ Title bar panel shows the in-tab preview; the header switch controls the actual 
 
 ![Layout: Title bar panel, Overview, VCL, Light](Screenshots/Demo-Layout-VCL-Light-005.png)
 
+## Dashboard
+
+`Demos\FeatureDemo-Dashboard` contains the VCL and FMX projects. Reporting periods,
+order approval and ticket resolution update local sample data.
+
+### Overview
+
+![Dashboard: Overview, VCL, Light](Screenshots/FeatureDemo-Dashboard-VCL-Light-001.png)
+
+### Orders
+
+![Dashboard: Orders, VCL, Light](Screenshots/FeatureDemo-Dashboard-VCL-Light-002.png)
+
+### Service desk
+
+![Dashboard: Service desk, VCL, Light](Screenshots/FeatureDemo-Dashboard-VCL-Light-003.png)
+
+## Login
+
+`Demos\FeatureDemo-Login` contains the VCL and FMX projects. These are form-validation
+examples, not an authentication service; no credentials are stored or email sent.
+
+### Sign in
+
+![Login: Sign in, VCL, Light](Screenshots/FeatureDemo-Login-VCL-Light-001.png)
+
+### Create account
+
+![Login: Create account, VCL, Light](Screenshots/FeatureDemo-Login-VCL-Light-002.png)
+
+### Reset password
+
+![Login: Reset password, VCL, Light](Screenshots/FeatureDemo-Login-VCL-Light-003.png)
+
+## Application
+
+`Demos\FeatureDemo-Application` contains the VCL and FMX projects. The sidebar collapses
+to an icon rail; projects, channels and replies are local examples.
+
+### Workspace
+
+![Application: Workspace, VCL, Light](Screenshots/FeatureDemo-Application-VCL-Light-001.png)
+
+### Projects
+
+![Application: Projects, VCL, Light](Screenshots/FeatureDemo-Application-VCL-Light-002.png)
+
+### Team inbox
+
+![Application: Team inbox, VCL, Light](Screenshots/FeatureDemo-Application-VCL-Light-003.png)
+
+## Schedule
+
+`Demos\FeatureDemo-Schedule` contains the VCL and FMX projects. The sample conference
+runs on 1-3 December 2026; bookmarks update My schedule without booking anything.
+
+### Conference agenda
+
+![Schedule: Conference agenda, VCL, Light](Screenshots/FeatureDemo-Schedule-VCL-Light-001.png)
+
+### My schedule
+
+![Schedule: My schedule, VCL, Light](Screenshots/FeatureDemo-Schedule-VCL-Light-002.png)
+
+### Speakers
+
+![Schedule: Speakers, VCL, Light](Screenshots/FeatureDemo-Schedule-VCL-Light-003.png)
+
 ## Dark theme
 
 The header controller is switched to **Dark**, with the Theme selector synchronized.
@@ -448,6 +520,22 @@ The header controller is switched to **Dark**, with the Theme selector synchroni
 
 ![Layout: Form styler, Overview, VCL, Dark](Screenshots/Demo-Layout-VCL-Dark-006.png)
 
+### Dashboard
+
+![Dashboard: Overview, VCL, Dark](Screenshots/FeatureDemo-Dashboard-VCL-Dark-004.png)
+
+### Login
+
+![Login: Sign in, VCL, Dark](Screenshots/FeatureDemo-Login-VCL-Dark-004.png)
+
+### Application
+
+![Application: Workspace, VCL, Dark](Screenshots/FeatureDemo-Application-VCL-Dark-004.png)
+
+### Schedule
+
+![Schedule: Conference agenda, VCL, Dark](Screenshots/FeatureDemo-Schedule-VCL-Dark-004.png)
+
 ## Right-to-left
 
 The **Right to Left** switch is enabled using **Light**. Layout and text direction mirror together.
@@ -475,3 +563,19 @@ The **Right to Left** switch is enabled using **Light**. Layout and text directi
 ### Layout
 
 ![Layout: Form styler, Overview, VCL, RTL](Screenshots/Demo-Layout-VCL-RTL-007.png)
+
+### Dashboard
+
+![Dashboard: Overview, VCL, RTL](Screenshots/FeatureDemo-Dashboard-VCL-RTL-005.png)
+
+### Login
+
+![Login: Sign in, VCL, RTL](Screenshots/FeatureDemo-Login-VCL-RTL-005.png)
+
+### Application
+
+![Application: Workspace, VCL, RTL](Screenshots/FeatureDemo-Application-VCL-RTL-005.png)
+
+### Schedule
+
+![Schedule: Conference agenda, VCL, RTL](Screenshots/FeatureDemo-Schedule-VCL-RTL-005.png)

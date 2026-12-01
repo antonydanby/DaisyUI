@@ -1,0 +1,782 @@
+﻿object UseCaseForm: TUseCaseForm
+  Caption = 'FeatureDemo-Dashboard-FMX'
+  ClientHeight = 900
+  ClientWidth = 1360
+  Position = ScreenCenter
+  OnCreate = FormCreate
+  OnDestroy = FormDestroy
+  OnShow = FormShow
+  object header: TDaisyFmxPanel
+    Position.X = 0
+    Position.Y = 0
+    Size.Width = 1360
+    Size.Height = 108
+    Size.PlatformDefault = False
+    TabOrder = 0
+    Align = Top
+    CornerRadius = 0
+    ShadowSize = 0
+    Style = dsGhost
+    object selTheme: TDaisyFmxSelect
+      Position.X = 24
+      Position.Y = 18
+      Size.Width = 300
+      Size.Height = 40
+      Size.PlatformDefault = False
+      TabOrder = 0
+      LabelMode = slmBefore
+      LabelText = 'Theme'
+      Items.Strings = (
+        'Light'
+        'Dark'
+        'Cupcake'
+        'Dracula'
+        'Corporate'
+        'Pastel'
+        'Wireframe'
+        'CMYK'
+        'Winter'
+        'Dim'
+        'Nord'
+        'Silk'
+        'Bumblebee'
+        'Emerald'
+        'Halloween'
+        'Garden'
+        'Forest'
+        'Lofi'
+        'Fantasy'
+        'Autumn'
+      )
+      ItemIndex = 0
+      OnChange = ThemeSelectChange
+      AutoFit = False
+      TabStop = True
+    end
+    object chkTitleBar: TDaisyFmxCheckBox
+      Position.X = 360
+      Position.Y = 20
+      Size.Width = 220
+      Size.Height = 40
+      Size.PlatformDefault = False
+      TabOrder = 1
+      Text = 'Themed title bar'
+      Checked = True
+      OnChange = TitleBarChange
+      TabStop = True
+    end
+    object themeCtl: TDaisyFmxThemeController
+      Position.X = 620
+      Position.Y = 20
+      Size.Width = 210
+      Size.Height = 40
+      Size.PlatformDefault = False
+      TabOrder = 2
+      Text = 'Light / Dark'
+      UncheckedTheme = dtLight
+      CheckedTheme = dtDark
+      OnChange = ThemeControllerChange
+      TabStop = True
+    end
+    object chkRTL: TDaisyFmxCheckBox
+      Position.X = 900
+      Position.Y = 20
+      Size.Width = 190
+      Size.Height = 40
+      Size.PlatformDefault = False
+      TabOrder = 3
+      Text = 'Right to Left'
+      OnChange = RTLChange
+      TabStop = True
+    end
+    object lblStatusLine: TDaisyFmxLabel
+      Position.X = 24
+      Position.Y = 68
+      Size.Width = 1280
+      Size.Height = 32
+      Size.PlatformDefault = False
+      TabOrder = 4
+      Text = 'Dashboard / Interactive local sample. Change theme or select another tab.'
+      AutoFit = False
+      SizeKind = dzMD
+      Muted = True
+    end
+  end
+  object pcMain: TDaisyFmxPageControl
+    Position.X = 0
+    Position.Y = 108
+    Size.Width = 1360
+    Size.Height = 792
+    Size.PlatformDefault = False
+    TabOrder = 1
+    Align = Client
+    ActivePageIndex = 0
+    TabStyle = dtsBorder
+    object tabOverview: TDaisyFmxTabSheet
+      Position.X = 0
+      Position.Y = 0
+      Size.Width = 1358
+      Size.Height = 752
+      Size.PlatformDefault = False
+      TabOrder = 0
+      Text = 'Overview'
+      object pnlWelcome: TDaisyFmxPanel
+        Position.X = 16
+        Position.Y = 16
+        Size.Width = 1326
+        Size.Height = 88
+        Size.PlatformDefault = False
+        TabOrder = 0
+        Style = dsSoft
+        Variant = dvPrimary
+        CornerRadius = 12
+        ShadowSize = 0
+        object lblWelcome: TDaisyFmxLabel
+          Position.X = 24
+          Position.Y = 12
+          Size.Width = 750
+          Size.Height = 32
+          Size.PlatformDefault = False
+          TabOrder = 0
+          Text = 'Good morning, Morgan'
+          AutoFit = False
+          SizeKind = dzXL
+          Muted = False
+          Bold = True
+        end
+        object lblWelcomeNote: TDaisyFmxLabel
+          Position.X = 24
+          Position.Y = 50
+          Size.Width = 900
+          Size.Height = 26
+          Size.PlatformDefault = False
+          TabOrder = 1
+          Text = 'Your business at a glance. Explore the sample data, then change the reporting period.'
+          AutoFit = False
+          SizeKind = dzMD
+          Muted = True
+        end
+        object selPeriod: TDaisyFmxSelect
+          Position.X = 1010
+          Position.Y = 24
+          Size.Width = 292
+          Size.Height = 40
+          Size.PlatformDefault = False
+          TabOrder = 2
+          LabelMode = slmBefore
+          LabelText = 'Period'
+          Items.Strings = (
+            'This week'
+            'Last week'
+          )
+          ItemIndex = 0
+          OnChange = PeriodChange
+          AutoFit = False
+          TabStop = True
+        end
+      end
+      object statOverview: TDaisyFmxStat
+        Position.X = 16
+        Position.Y = 120
+        Size.Width = 1326
+        Size.Height = 112
+        Size.PlatformDefault = False
+        TabOrder = 1
+        AutoFit = False
+        Items = <
+          item
+            Title = 'Revenue'
+            Value = '$48,920'
+            Description = '+12.4% on the previous week'
+            FigureVariant = dvPrimary
+          end
+          item
+            Title = 'Orders'
+            Value = '1,284'
+            Description = '84 orders awaiting review'
+            FigureVariant = dvSecondary
+          end
+          item
+            Title = 'Conversion'
+            Value = '3.8%'
+            Description = '+0.6 percentage points'
+            FigureVariant = dvSuccess
+          end
+          item
+            Title = 'Customer score'
+            Value = '4.9 / 5'
+            Description = 'From 246 sample responses'
+            FigureVariant = dvAccent
+          end>
+      end
+      object pnlRevenue: TDaisyFmxPanel
+        Position.X = 16
+        Position.Y = 248
+        Size.Width = 842
+        Size.Height = 252
+        Size.PlatformDefault = False
+        TabOrder = 2
+        Style = dsOutline
+        Variant = dvDefault
+        CornerRadius = 12
+        ShadowSize = 0
+        object lblRevenue: TDaisyFmxLabel
+          Position.X = 20
+          Position.Y = 12
+          Size.Width = 650
+          Size.Height = 28
+          Size.PlatformDefault = False
+          TabOrder = 0
+          Text = 'Revenue performance'
+          AutoFit = False
+          SizeKind = dzLG
+          Muted = False
+          Bold = True
+        end
+        object chartRevenue: TDaisyFmxChart
+          Position.X = 12
+          Position.Y = 48
+          Size.Width = 818
+          Size.Height = 194
+          Size.PlatformDefault = False
+          TabOrder = 1
+          ChartType = dctArea
+          Labels.Strings = (
+            'Mon'
+            'Tue'
+            'Wed'
+            'Thu'
+            'Fri'
+            'Sat'
+            'Sun'
+          )
+          Series = <
+            item
+              Name = 'Revenue'
+              Data = '4.8,6.2,5.4,8.1,7.3,9.2,7.9'
+              Variant = dvPrimary
+            end
+            item
+              Name = 'Previous'
+              Data = '4.1,4.9,4.8,6.1,6.8,8.0,8.3'
+              Variant = dvSecondary
+            end>
+          LegendPosition = dlpBottom
+          ShowGrid = True
+          ValuePrefix = '$'
+          ValueSuffix = 'k'
+        end
+      end
+      object pnlChannels: TDaisyFmxPanel
+        Position.X = 874
+        Position.Y = 248
+        Size.Width = 468
+        Size.Height = 252
+        Size.PlatformDefault = False
+        TabOrder = 3
+        Style = dsOutline
+        Variant = dvDefault
+        CornerRadius = 12
+        ShadowSize = 0
+        object lblChannels: TDaisyFmxLabel
+          Position.X = 20
+          Position.Y = 12
+          Size.Width = 420
+          Size.Height = 28
+          Size.PlatformDefault = False
+          TabOrder = 0
+          Text = 'Acquisition channels'
+          AutoFit = False
+          SizeKind = dzLG
+          Muted = False
+          Bold = True
+        end
+        object chartChannels: TDaisyFmxChart
+          Position.X = 12
+          Position.Y = 48
+          Size.Width = 444
+          Size.Height = 194
+          Size.PlatformDefault = False
+          TabOrder = 1
+          ChartType = dctDonut
+          Labels.Strings = (
+            'Organic'
+            'Direct'
+            'Referral'
+          )
+          Series = <
+            item
+              Name = 'Visitors'
+              Data = '52,31,17'
+              Variant = dvPrimary
+            end>
+          LegendPosition = dlpBottom
+          ShowGrid = False
+        end
+      end
+      object listActivity: TDaisyFmxList
+        Position.X = 16
+        Position.Y = 516
+        Size.Width = 650
+        Size.Height = 214
+        Size.PlatformDefault = False
+        TabOrder = 4
+        Header = 'RECENT ACTIVITY'
+        AutoHeight = False
+        UppercaseSubtitle = False
+        Items = <
+          item
+            Title = 'New enterprise order'
+            Subtitle = '09:42  /  Sales'
+            Description = 'Northwind Studio selected the Team plan.'
+            Icon.SVG.Strings = (
+              '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7">'
+              '<rect x="3" y="3" width="18" height="18" rx="5"/>'
+              '<path d="M7 12l3 3 7-7"/></svg>'
+            )
+          end
+          item
+            Title = 'Release 2.4 shipped'
+            Subtitle = '09:10  /  Product'
+            Description = 'All deployment checks passed.'
+            Icon.SVG.Strings = (
+              '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7">'
+              '<rect x="3" y="3" width="18" height="18" rx="5"/>'
+              '<path d="M7 12l3 3 7-7"/></svg>'
+            )
+          end>
+        OnItemClick = ActivityClick
+      end
+      object listTeam: TDaisyFmxList
+        Position.X = 682
+        Position.Y = 516
+        Size.Width = 660
+        Size.Height = 214
+        Size.PlatformDefault = False
+        TabOrder = 5
+        Header = 'TEAM WORKLOAD'
+        AutoHeight = False
+        UppercaseSubtitle = False
+        Items = <
+          item
+            Title = 'Alex Rivera'
+            Subtitle = 'Customer success'
+            Description = '18 of 24 conversations resolved'
+            Icon.SVG.Strings = (
+              '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7">'
+              '<rect x="3" y="3" width="18" height="18" rx="5"/>'
+              '<path d="M7 12l3 3 7-7"/></svg>'
+            )
+          end
+          item
+            Title = 'Jordan Lee'
+            Subtitle = 'Sales operations'
+            Description = '12 orders reviewed this morning'
+            Icon.SVG.Strings = (
+              '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7">'
+              '<rect x="3" y="3" width="18" height="18" rx="5"/>'
+              '<path d="M7 12l3 3 7-7"/></svg>'
+            )
+          end>
+        OnItemClick = ActivityClick
+      end
+    end
+    object tabOrders: TDaisyFmxTabSheet
+      Position.X = 0
+      Position.Y = 0
+      Size.Width = 1358
+      Size.Height = 752
+      Size.PlatformDefault = False
+      TabOrder = 1
+      Text = 'Orders'
+      object lblOrders: TDaisyFmxLabel
+        Position.X = 20
+        Position.Y = 16
+        Size.Width = 900
+        Size.Height = 34
+        Size.PlatformDefault = False
+        TabOrder = 0
+        Text = 'Orders & fulfilment'
+        AutoFit = False
+        SizeKind = dzXL
+        Muted = False
+        Bold = True
+      end
+      object lblOrdersNote: TDaisyFmxLabel
+        Position.X = 20
+        Position.Y = 56
+        Size.Width = 1250
+        Size.Height = 28
+        Size.PlatformDefault = False
+        TabOrder = 1
+        Text = 'Select an order to inspect it. Approval updates only this in-memory demo.'
+        AutoFit = False
+        SizeKind = dzMD
+        Muted = True
+      end
+      object tblOrders: TDaisyFmxTable
+        Position.X = 16
+        Position.Y = 104
+        Size.Width = 930
+        Size.Height = 410
+        Size.PlatformDefault = False
+        TabOrder = 2
+        AutoHeight = False
+        Zebra = True
+        HoverRows = True
+        Bordered = True
+        Columns = <
+          item
+            Caption = 'Order'
+            Width = 120
+            Kind = ckText
+          end
+          item
+            Caption = 'Customer'
+            Width = 260
+            Kind = ckText
+          end
+          item
+            Caption = 'Plan'
+            Width = 150
+            Kind = ckText
+          end
+          item
+            Caption = 'Total'
+            Width = 150
+            Kind = ckText
+          end
+          item
+            Caption = 'Status'
+            Width = 170
+            Kind = ckBadge
+          end>
+        Rows = <
+          item
+            Cells.Strings = (
+              'DS-1048'
+              'Northwind Studio'
+              'Team'
+              '$1,240'
+              'Review'
+            )
+          end
+          item
+            Cells.Strings = (
+              'DS-1047'
+              'Cedar & Pine'
+              'Business'
+              '$890'
+              'Paid'
+            )
+          end
+          item
+            Cells.Strings = (
+              'DS-1046'
+              'Orbit Works'
+              'Team'
+              '$1,680'
+              'Review'
+            )
+          end
+          item
+            Cells.Strings = (
+              'DS-1045'
+              'Alpine Labs'
+              'Starter'
+              '$240'
+              'Paid'
+            )
+          end
+          item
+            Cells.Strings = (
+              'DS-1044'
+              'Summit Digital'
+              'Business'
+              '$920'
+              'Review'
+            )
+          end
+          item
+            Cells.Strings = (
+              'DS-1043'
+              'Riverbank Design'
+              'Starter'
+              '$180'
+              'Paid'
+            )
+          end>
+        OnRowClick = OrderClick
+      end
+      object pnlOrderDetail: TDaisyFmxPanel
+        Position.X = 966
+        Position.Y = 104
+        Size.Width = 376
+        Size.Height = 410
+        Size.PlatformDefault = False
+        TabOrder = 3
+        Style = dsSoft
+        Variant = dvDefault
+        CornerRadius = 12
+        ShadowSize = 0
+        object lblDetailTitle: TDaisyFmxLabel
+          Position.X = 24
+          Position.Y = 20
+          Size.Width = 320
+          Size.Height = 32
+          Size.PlatformDefault = False
+          TabOrder = 0
+          Text = 'Order detail'
+          AutoFit = False
+          SizeKind = dzLG
+          Muted = False
+          Bold = True
+        end
+        object lblOrderDetail: TDaisyFmxLabel
+          Position.X = 24
+          Position.Y = 74
+          Size.Width = 320
+          Size.Height = 72
+          Size.PlatformDefault = False
+          TabOrder = 1
+          Text = 'DS-1048 / Northwind Studio'
+          AutoFit = False
+          SizeKind = dzLG
+          Muted = False
+          Bold = True
+          WordWrap = True
+        end
+        object lblOrderTotal: TDaisyFmxLabel
+          Position.X = 24
+          Position.Y = 160
+          Size.Width = 320
+          Size.Height = 30
+          Size.PlatformDefault = False
+          TabOrder = 2
+          Text = 'Team plan - $1,240'
+          AutoFit = False
+          SizeKind = dzMD
+          Muted = False
+        end
+        object bdgOrderStatus: TDaisyFmxBadge
+          Position.X = 24
+          Position.Y = 210
+          Size.Width = 180
+          Size.Height = 28
+          Size.PlatformDefault = False
+          TabOrder = 3
+          Text = 'Review'
+          Variant = dvWarning
+          Style = dsSoft
+          AutoWidth = False
+        end
+        object btnApprove: TDaisyFmxButton
+          Position.X = 24
+          Position.Y = 280
+          Size.Width = 320
+          Size.Height = 40
+          Size.PlatformDefault = False
+          TabOrder = 4
+          Text = 'Approve order'
+          OnClick = ApproveClick
+          Variant = dvPrimary
+          Style = dsSolid
+          Tag = 0
+          TabStop = True
+        end
+      end
+      object alertOrders: TDaisyFmxAlert
+        Position.X = 16
+        Position.Y = 542
+        Size.Width = 1326
+        Size.Height = 52
+        Size.PlatformDefault = False
+        TabOrder = 4
+        Text = 'Sample orders only. Nothing is charged or saved.'
+        Variant = dvInfo
+        Style = dsSoft
+      end
+    end
+    object tabService: TDaisyFmxTabSheet
+      Position.X = 0
+      Position.Y = 0
+      Size.Width = 1358
+      Size.Height = 752
+      Size.PlatformDefault = False
+      TabOrder = 2
+      Text = 'Service desk'
+      object lblService: TDaisyFmxLabel
+        Position.X = 20
+        Position.Y = 16
+        Size.Width = 900
+        Size.Height = 34
+        Size.PlatformDefault = False
+        TabOrder = 0
+        Text = 'Customer service'
+        AutoFit = False
+        SizeKind = dzXL
+        Muted = False
+        Bold = True
+      end
+      object statService: TDaisyFmxStat
+        Position.X = 16
+        Position.Y = 72
+        Size.Width = 1326
+        Size.Height = 112
+        Size.PlatformDefault = False
+        TabOrder = 1
+        AutoFit = False
+        Items = <
+          item
+            Title = 'Open tickets'
+            Value = '24'
+            Description = '6 need a first response'
+            FigureVariant = dvPrimary
+          end
+          item
+            Title = 'Resolved today'
+            Value = '86'
+            Description = '+18 from yesterday'
+            FigureVariant = dvSuccess
+          end
+          item
+            Title = 'First reply'
+            Value = '8 min'
+            Description = 'Target: under 15 minutes'
+            FigureVariant = dvAccent
+          end>
+      end
+      object pnlTicketsChart: TDaisyFmxPanel
+        Position.X = 16
+        Position.Y = 204
+        Size.Width = 640
+        Size.Height = 300
+        Size.PlatformDefault = False
+        TabOrder = 2
+        Style = dsOutline
+        Variant = dvDefault
+        CornerRadius = 12
+        ShadowSize = 0
+        object lblTicketsChart: TDaisyFmxLabel
+          Position.X = 20
+          Position.Y = 14
+          Size.Width = 550
+          Size.Height = 28
+          Size.PlatformDefault = False
+          TabOrder = 0
+          Text = 'Tickets by topic'
+          AutoFit = False
+          SizeKind = dzLG
+          Muted = False
+          Bold = True
+        end
+        object chartTickets: TDaisyFmxChart
+          Position.X = 12
+          Position.Y = 52
+          Size.Width = 616
+          Size.Height = 234
+          Size.PlatformDefault = False
+          TabOrder = 1
+          ChartType = dctBar
+          Labels.Strings = (
+            'Account'
+            'Billing'
+            'Product'
+            'Other'
+          )
+          Series = <
+            item
+              Name = 'Tickets'
+              Data = '38,24,52,16'
+              Variant = dvPrimary
+            end>
+          LegendPosition = dlpBottom
+          ShowGrid = True
+        end
+      end
+      object listTickets: TDaisyFmxList
+        Position.X = 680
+        Position.Y = 204
+        Size.Width = 662
+        Size.Height = 300
+        Size.PlatformDefault = False
+        TabOrder = 3
+        Header = 'INBOX / CLICK TO SELECT'
+        AutoHeight = False
+        UppercaseSubtitle = False
+        Items = <
+          item
+            Title = 'Reset workspace access'
+            Subtitle = 'Open  /  Normal'
+            Description = 'Taylor Kim needs an invitation link.'
+            Icon.SVG.Strings = (
+              '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7">'
+              '<rect x="3" y="3" width="18" height="18" rx="5"/>'
+              '<path d="M7 12l3 3 7-7"/></svg>'
+            )
+          end
+          item
+            Title = 'Update billing details'
+            Subtitle = 'Open  /  High'
+            Description = 'Cedar & Pine changed their billing address.'
+            Icon.SVG.Strings = (
+              '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7">'
+              '<rect x="3" y="3" width="18" height="18" rx="5"/>'
+              '<path d="M7 12l3 3 7-7"/></svg>'
+            )
+          end
+          item
+            Title = 'Question about exports'
+            Subtitle = 'Open  /  Normal'
+            Description = 'Alpine Labs is preparing a monthly report.'
+            Icon.SVG.Strings = (
+              '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7">'
+              '<rect x="3" y="3" width="18" height="18" rx="5"/>'
+              '<path d="M7 12l3 3 7-7"/></svg>'
+            )
+          end>
+        OnItemClick = TicketClick
+      end
+      object lblTicket: TDaisyFmxLabel
+        Position.X = 24
+        Position.Y = 532
+        Size.Width = 900
+        Size.Height = 42
+        Size.PlatformDefault = False
+        TabOrder = 4
+        Text = 'Selected: Reset workspace access'
+        AutoFit = False
+        SizeKind = dzLG
+        Muted = False
+        Bold = True
+      end
+      object btnResolve: TDaisyFmxButton
+        Position.X = 1082
+        Position.Y = 532
+        Size.Width = 260
+        Size.Height = 40
+        Size.PlatformDefault = False
+        TabOrder = 5
+        Text = 'Mark resolved'
+        OnClick = ResolveClick
+        Variant = dvSuccess
+        Style = dsSolid
+        Tag = 0
+        TabStop = True
+      end
+      object alertService: TDaisyFmxAlert
+        Position.X = 16
+        Position.Y = 604
+        Size.Width = 1326
+        Size.Height = 52
+        Size.PlatformDefault = False
+        TabOrder = 6
+        Text = 'Choose a ticket above, then mark it resolved.'
+        Variant = dvInfo
+        Style = dsSoft
+      end
+    end
+  end
+  object Styler: TDaisyFmxFormStyler
+  end
+end
