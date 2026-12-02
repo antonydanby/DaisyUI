@@ -21,6 +21,8 @@ type
   strict private
     FItems: TDaisyMenuItems;
     FIconSize: TDaisyMenuIconSize;
+    FBackground: TDaisyMainMenuBackground;
+    FBorder: Boolean;
     FPopup: TDaisyFmxMenuPopup;
     FHotIndex: Integer;
     FOpenIndex: Integer;
@@ -28,6 +30,8 @@ type
     FOnItemClick: TDaisyMenuItemEvent;
     procedure SetItems(const Value: TDaisyMenuItems);
     procedure SetIconSize(const Value: TDaisyMenuIconSize);
+    procedure SetBackground(const Value: TDaisyMainMenuBackground);
+    procedure SetBorder(const Value: Boolean);
     procedure ItemsChanged(Sender: TObject);
     function BarHeight: Single;
     function ItemRect(AIndex: Integer): TRectF;
@@ -54,6 +58,9 @@ type
     destructor Destroy; override;
     procedure CloseUp;
   published
+    property Background: TDaisyMainMenuBackground read FBackground write SetBackground
+      default mbStandard;
+    property Border: Boolean read FBorder write SetBorder default True;
     property Items: TDaisyMenuItems read FItems write SetItems;
     // Icons are drawn at 16, 24 or 32 pixels
     property IconSize: TDaisyMenuIconSize read FIconSize write SetIconSize default mis16;
@@ -72,6 +79,7 @@ begin
   FItems.OnChange := ItemsChanged;
   FHotIndex := -1;
   FOpenIndex := -1;
+  FBorder := True;
   SetBounds(Position.X, Position.Y, 320, DaisyMenuRowHeight(dzMD) + 8);
   Align := TAlignLayout.Top;
 end;
@@ -100,9 +108,32 @@ end;
 function TDaisyFmxMainMenu.DefaultStyleColors(AState: TDaisyState): TDaisyColors;
 begin
   Result := Default(TDaisyColors);
-  Result.Background := Theme.Base200;
-  Result.Border := DaisyWithAlpha(Theme.BaseContent, 0.08);
+  case FBackground of
+    mbStandard: Result.Background := Theme.Base200;
+    mbTheme: Result.Background := Theme.Base100;
+    mbParent: Result.Background := 0; // Composite the actual parent, including custom fills.
+  end;
+  if FBorder then
+    Result.Border := DaisyWithAlpha(Theme.BaseContent, 0.08);
   Result.Text := Theme.BaseContent;
+end;
+
+procedure TDaisyFmxMainMenu.SetBackground(const Value: TDaisyMainMenuBackground);
+begin
+  if FBackground <> Value then
+  begin
+    FBackground := Value;
+    Repaint;
+  end;
+end;
+
+procedure TDaisyFmxMainMenu.SetBorder(const Value: Boolean);
+begin
+  if FBorder <> Value then
+  begin
+    FBorder := Value;
+    Repaint;
+  end;
 end;
 
 procedure TDaisyFmxMainMenu.Loaded;

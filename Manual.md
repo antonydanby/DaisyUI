@@ -474,6 +474,26 @@ A themed horizontal menu bar for the top of a form, with drop-down sub menus.
 - `IconSize`: icon size.
 - `OnItemClick`: raised when an entry is clicked.
 
+`Background` uses `TDaisyMainMenuBackground` from `Daisy.Menus`:
+
+| Value | Background |
+| --- | --- |
+| `mbStandard` (default) | The existing base-200 menu-bar fill. |
+| `mbTheme` | Base-100 from the menu's resolved theme. |
+| `mbParent` | Composites the actual parent background, including a custom panel colour or FMX fill; it does not substitute the theme's base-100. |
+
+`Border` defaults to True. False removes only the level-0 menu-bar outline.
+Drop-down and cascading submenu borders, highlights and separators are unchanged.
+Both properties can be changed at design time or run time and are streamed with
+the form. Parent backgrounds continue to follow repainting of the parent.
+
+Try **Demo-Navigation > Main menu** in either framework: the selector and
+checkbox change the existing top menu, while the green custom-parent example
+uses `Background = mbParent` and `Border = False`. Its explicit Light theme keeps
+text readable on that fixed light-green fill. All controls and menu items are
+designer-persisted. Rebuild/reload the installed design-time packages before
+opening the updated forms in the designer.
+
 ### TDaisyMenu, TDaisyFmxMenu
 
 A menu that can be vertical or horizontal, with icons, separators, titles and nested items.

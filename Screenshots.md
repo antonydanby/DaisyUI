@@ -7,6 +7,9 @@ demo form, including its Theme selector, title-bar switch,
 Light / Dark switch and Right to Left switch. No legacy Basic, Edits or Charts
 demo captures are used.
 
+The Main menu image was refreshed on **2 December 2026** for its background
+and border options. Other images retain their original capture date.
+
 Only VCL screenshots are shown: the FMX demos have the same appearance, so a
 duplicate FMX set is unnecessary.
 
@@ -314,6 +317,9 @@ Page control includes all four tab styles and their sample pages. The hidden Tab
 ![Navigation: Link, Overview, VCL, Light](Screenshots/Demo-Navigation-VCL-Light-004.png)
 
 ### Main menu
+
+Background and top-level border controls, plus a borderless menu over a
+custom green parent. Popup and cascading submenu borders remain enabled.
 
 ![Navigation: Main menu, Overview, VCL, Light](Screenshots/Demo-Navigation-VCL-Light-005.png)
 

@@ -53,6 +53,8 @@ type
 
   TDaisyMenuOrientation = (moVertical, moHorizontal);
 
+  TDaisyMainMenuBackground = (mbStandard, mbTheme, mbParent);
+
   // The mark a checked radio item shows
   TDaisyMenuRadioMark = (mrmDot, mrmTick);
 

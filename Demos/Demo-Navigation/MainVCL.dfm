@@ -1279,6 +1279,71 @@
           Caption = 'Open File, Edit, View or Help above. Actions and nested items report to the status line.'
           AutoFit = False
         end
+        object selMenuBackground: TDaisySelect
+          Left = 24
+          Top = 136
+          Width = 300
+          Height = 40
+          Items.Strings = (
+            'Standard (base-200)'
+            'Theme (base-100)'
+            'Parent (actual parent fill)')
+          ItemIndex = 0
+          OnChange = MenuAppearanceChange
+        end
+        object chkMenuBorder: TDaisyCheckBox
+          Left = 356
+          Top = 140
+          Width = 260
+          Height = 32
+          Caption = 'Top-level border'
+          Checked = True
+          OnChange = MenuAppearanceChange
+        end
+        object pnlMenuParent: TPanel
+          Left = 24
+          Top = 216
+          Width = 900
+          Height = 140
+          BevelOuter = bvNone
+          ParentBackground = False
+          Color = 13624537
+          object menuParentExample: TDaisyMainMenu
+            Left = 0
+            Top = 0
+            Width = 900
+            Height = 44
+            Background = mbParent
+            Border = False
+            ThemeKind = dtLight
+            Items = <
+              item
+                Caption = 'Parent background'
+                Items = <
+                  item
+                    Caption = 'Popup borders remain'
+                  end
+                  item
+                    Caption = 'Nested menu'
+                    Items = <
+                      item
+                        Caption = 'Nested borders remain too'
+                      end>
+                  end>
+              end>
+            OnItemClick = ed_MenuItemClick
+          end
+          object lblMenuParentHelp: TDaisyLabel
+            Left = 16
+            Top = 70
+            Width = 860
+            Height = 48
+            Caption = 'Parent uses this custom green panel, not the theme background. Open the menu to see the popup border.'
+            AutoFit = False
+            WordWrap = True
+            ThemeKind = dtLight
+          end
+        end
       end
       object tabMenu: TDaisyTabSheet
         TabOrder = 5

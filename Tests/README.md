@@ -1,5 +1,16 @@
 # Tests
 
+## Main-menu appearance
+
+```powershell
+.\Tests\RunAppearanceTests.ps1
+```
+
+Runs Win32/Win64 VCL/FMX Navigation regressions against the existing persisted
+forms. Checks painted Standard/Theme/Parent menu backgrounds, custom-parent
+changes and top-level border toggling across the bundled themes. Also checks
+streaming, demo controls, opening popups and preservation of cascading borders.
+
 ## CaptionLayoutTest
 
 Renders actual VCL/FMX controls and compares caption pixel bounds for wrapping,

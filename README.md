@@ -67,7 +67,7 @@ Listed alphabetically. See [Manual.md](Manual.md) for full detail.
 - **TDaisyList, TDaisyFmxList:** a list of rows with title, subtitle and actions.
 - **TDaisyLoadingButton, TDaisyFmxLoadingButton:** a button that can show a spinner while work is in progress.
 - **TDaisyLoading, TDaisyFmxLoading:** a standalone loading animation: spinner, ring, dots, bars, ball or infinity.
-- **TDaisyMainMenu, TDaisyFmxMainMenu:** a themed horizontal main menu bar.
+- **TDaisyMainMenu, TDaisyFmxMainMenu:** a themed horizontal main menu bar. `Background` selects Standard (`mbStandard`, base-200), Theme (`mbTheme`, base-100), or Parent (`mbParent`, the actual parent fill). `Border` controls only the top-level outline; popup/submenu borders remain.
 - **TDaisyMenu, TDaisyFmxMenu:** a vertical or horizontal menu with icons and nested items.
 - **TDaisyPageControl, TDaisyFmxPageControl:** a tabbed container.
 - **TDaisyPagination, TDaisyFmxPagination:** page buttons with previous/next, collapsed ranges and a highlighted current page, joined or separate.
@@ -154,6 +154,10 @@ and `FeatureDemo-<Name>-FMX.dproj` in matching folders. Activate an application 
 
 The palette demos reuse the previous demos' examples. Larger example sets have
 nested tabs; the **Loading** tabs combine indicators, loading buttons and animation buttons.
+
+**Demo-Navigation > Main menu** has a background selector, a top-level border
+switch and a borderless menu on a custom-coloured parent. These examples are
+stored in the existing VCL/FMX forms, including the nested popup items.
 
 In **Demo-Actions**, open **Button > Wrapping and alignment** for side-by-side
 left/centre/right captions, multiline buttons with SVG icons, badges, dropdowns

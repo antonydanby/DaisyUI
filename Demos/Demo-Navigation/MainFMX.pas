@@ -92,6 +92,11 @@ type
     tabMainmenu: TDaisyFmxTabSheet;
     ed_mmMain: TDaisyFmxMainMenu;
     lblMainMenuHelp: TDaisyFmxLabel;
+    selMenuBackground: TDaisyFmxSelect;
+    chkMenuBorder: TDaisyFmxCheckBox;
+    pnlMenuParent: TRectangle;
+    menuParentExample: TDaisyFmxMainMenu;
+    lblMenuParentHelp: TDaisyFmxLabel;
     tabMenu: TDaisyFmxTabSheet;
     tabMenuPages: TDaisyFmxPageControl;
     tabMenuExample1: TDaisyFmxTabSheet;
@@ -183,6 +188,7 @@ type
     procedure ThemeControllerChange(Sender: TObject);
     procedure TitleBarChange(Sender: TObject);
     procedure RTLChange(Sender: TObject);
+    procedure MenuAppearanceChange(Sender: TObject);
   private
     FUpdatingTheme: Boolean;
     procedure ThemeChanged(Sender: TObject);
@@ -244,6 +250,14 @@ const
   Modes: array[Boolean] of TBiDiMode = (bdLeftToRight, bdRightToLeft);
 begin
   TDaisyControl.ApplyBiDiMode(Self, Modes[chkRTL.Checked]);
+end;
+
+procedure TPaletteDemoForm.MenuAppearanceChange(Sender: TObject);
+begin
+  if selMenuBackground.ItemIndex < 0 then
+    Exit;
+  ed_mmMain.Background := TDaisyMainMenuBackground(selMenuBackground.ItemIndex);
+  ed_mmMain.Border := chkMenuBorder.Checked;
 end;
 
 procedure TPaletteDemoForm.b1_CrumbClick(Sender: TObject; AIndex: Integer);

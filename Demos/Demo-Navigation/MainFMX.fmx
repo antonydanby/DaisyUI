@@ -1326,6 +1326,74 @@
           Text = 'Open File, Edit, View or Help above. Actions and nested items report to the status line.'
           AutoFit = False
         end
+        object selMenuBackground: TDaisyFmxSelect
+          Position.X = 24
+          Position.Y = 136
+          Size.Width = 300
+          Size.Height = 40
+          Size.PlatformDefault = False
+          Items.Strings = (
+            'Standard (base-200)'
+            'Theme (base-100)'
+            'Parent (actual parent fill)')
+          ItemIndex = 0
+          OnChange = MenuAppearanceChange
+        end
+        object chkMenuBorder: TDaisyFmxCheckBox
+          Position.X = 356
+          Position.Y = 140
+          Size.Width = 260
+          Size.Height = 32
+          Size.PlatformDefault = False
+          Text = 'Top-level border'
+          Checked = True
+          OnChange = MenuAppearanceChange
+        end
+        object pnlMenuParent: TRectangle
+          Position.X = 24
+          Position.Y = 216
+          Size.Width = 900
+          Size.Height = 140
+          Size.PlatformDefault = False
+          Fill.Color = xFFD9E4CF
+          Stroke.Kind = None
+          object menuParentExample: TDaisyFmxMainMenu
+            Align = Top
+            Size.Width = 900
+            Size.Height = 44
+            Size.PlatformDefault = False
+            Background = mbParent
+            Border = False
+            ThemeKind = dtLight
+            Items = <
+              item
+                Caption = 'Parent background'
+                Items = <
+                  item
+                    Caption = 'Popup borders remain'
+                  end
+                  item
+                    Caption = 'Nested menu'
+                    Items = <
+                      item
+                        Caption = 'Nested borders remain too'
+                      end>
+                  end>
+              end>
+            OnItemClick = ed_MenuItemClick
+          end
+          object lblMenuParentHelp: TDaisyFmxLabel
+            Position.X = 16
+            Position.Y = 70
+            Size.Width = 860
+            Size.Height = 48
+            Size.PlatformDefault = False
+            Text = 'Parent uses this custom green panel, not the theme background. Open the menu to see the popup border.'
+            AutoFit = False
+            WordWrap = True
+            ThemeKind = dtLight
+          end
+        end
       end
       object tabMenu: TDaisyFmxTabSheet
         TabOrder = 5
