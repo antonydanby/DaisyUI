@@ -16,7 +16,7 @@ uses
   System.SysUtils, System.Classes, System.Types, System.UITypes, System.Math, System.Math.Vectors,
   System.TypInfo,
   FMX.Types, FMX.Controls, FMX.Forms, FMX.Graphics, FMX.TextLayout, Daisy.Theme, Daisy.SVG, Daisy.Animation, Daisy.Widgets,
-  Daisy.Tooltips, Daisy.FMX.Hint;
+  Daisy.Tooltips, Daisy.FMX.Hint, Daisy.Containers;
 
 type
   TDaisyControl = class(TControl)
@@ -30,6 +30,9 @@ type
     FCaptionAlignment: TDaisyCaptionAlignment;
     FCornerRadius: Integer;
     FShadowSize: Integer;
+    FJoinCorners: TDaisyCorners;
+    FJoinSelected: Boolean;
+    FJoinClick: TNotifyEvent;
     FHot: Boolean;
     FPressed: Boolean;
     FShowFocus: Boolean;
@@ -120,9 +123,11 @@ type
     function IsInteractive: Boolean; virtual;
     // False when a descendant draws its own focus indication
     function DrawsFocusRing: Boolean; virtual;
-    procedure FillRound(const ARect: TRectF; ARadius: Single; AColor: TAlphaColor);
+    function RenderCorners(ACorners: TDaisyCorners): TCorners;
+    procedure FillRound(const ARect: TRectF; ARadius: Single; AColor: TAlphaColor;
+      ACorners: TDaisyCorners = DaisyAllCorners);
     procedure StrokeRound(const ARect: TRectF; ARadius: Single; AColor: TAlphaColor;
-      AWidth: Single; ADashed: Boolean);
+      AWidth: Single; ADashed: Boolean; ACorners: TDaisyCorners = DaisyAllCorners);
     function DefaultCornerRadius: Integer; virtual;
     function DefaultShadowSize: Integer; virtual;
     function DefaultContentPadding: Integer; virtual;
@@ -202,6 +207,10 @@ type
   public
     constructor Create(AOwner: TComponent); override;
     destructor Destroy; override;
+    procedure Click; override;
+    procedure SetJoinAppearance(ACorners: TDaisyCorners; ASelected: Boolean;
+      const AClick: TNotifyEvent);
+    property JoinCorners: TDaisyCorners read FJoinCorners;
     function AbsoluteToLocal(const APoint: TPointF): TPointF; override;
     function LocalToAbsolute(const APoint: TPointF): TPointF; override;
     // Re-colours the caption of every visible form from the current theme (Windows only)
@@ -364,6 +373,7 @@ begin
   FCaptionAlignment := caCentreAligned;
   FCornerRadius := -1;
   FShadowSize := -1;
+  FJoinCorners := DaisyAllCorners;
   FTrackedItem := -1;
   FHintSVG := TStringList.Create;
   TStringList(FHintSVG).OnChange := HintLookChanged;
@@ -732,17 +742,46 @@ begin
   Result := True;
 end;
 
-procedure TDaisyControl.FillRound(const ARect: TRectF; ARadius: Single; AColor: TAlphaColor);
+function TDaisyControl.RenderCorners(ACorners: TDaisyCorners): TCorners;
+begin
+  Result := [];
+  if dcTopLeft in ACorners then Include(Result, TCorner.TopLeft);
+  if dcTopRight in ACorners then Include(Result, TCorner.TopRight);
+  if dcBottomLeft in ACorners then Include(Result, TCorner.BottomLeft);
+  if dcBottomRight in ACorners then Include(Result, TCorner.BottomRight);
+end;
+
+procedure TDaisyControl.SetJoinAppearance(ACorners: TDaisyCorners; ASelected: Boolean;
+  const AClick: TNotifyEvent);
+begin
+  FJoinClick := AClick;
+  if (FJoinCorners <> ACorners) or (FJoinSelected <> ASelected) then
+  begin
+    FJoinCorners := ACorners;
+    FJoinSelected := ASelected;
+    Repaint;
+  end;
+end;
+
+procedure TDaisyControl.Click;
+begin
+  if Assigned(FJoinClick) then
+    FJoinClick(Self);
+  inherited;
+end;
+
+procedure TDaisyControl.FillRound(const ARect: TRectF; ARadius: Single; AColor: TAlphaColor;
+  ACorners: TDaisyCorners);
 begin
   if TAlphaColorRec(AColor).A = 0 then
     Exit;
   Canvas.Fill.Kind := TBrushKind.Solid;
   Canvas.Fill.Color := AColor;
-  Canvas.FillRect(ARect, ARadius, ARadius, AllCorners, AbsoluteOpacity);
+  Canvas.FillRect(ARect, ARadius, ARadius, RenderCorners(ACorners), AbsoluteOpacity);
 end;
 
 procedure TDaisyControl.StrokeRound(const ARect: TRectF; ARadius: Single; AColor: TAlphaColor;
-  AWidth: Single; ADashed: Boolean);
+  AWidth: Single; ADashed: Boolean; ACorners: TDaisyCorners);
 var
   LRect: TRectF;
 begin
@@ -758,7 +797,7 @@ begin
   else
     Canvas.Stroke.Dash := TStrokeDash.Solid;
   Canvas.DrawRect(LRect, Max(0, ARadius - AWidth / 2), Max(0, ARadius - AWidth / 2),
-    AllCorners, AbsoluteOpacity);
+    RenderCorners(ACorners), AbsoluteOpacity);
   Canvas.Stroke.Dash := TStrokeDash.Solid;
 end;
 
@@ -796,6 +835,8 @@ function TDaisyControl.GetState: TDaisyState;
 begin
   if not Enabled then
     Exit(dstDisabled);
+  if FJoinSelected then
+    Exit(dstPressed);
   if not IsInteractive then
     Exit(dstNormal);
   if FPressed and FHot then
@@ -1087,7 +1128,7 @@ begin
   if TAlphaColorRec(LColors.Background).A > 0 then
   begin
     Canvas.Fill.Color := LColors.Background;
-    Canvas.FillRect(LBody, LRadius, LRadius, AllCorners, AbsoluteOpacity);
+    Canvas.FillRect(LBody, LRadius, LRadius, RenderCorners(FJoinCorners), AbsoluteOpacity);
   end;
 
   if (TAlphaColorRec(LColors.Border).A > 0) and (LBorder > 0) then
@@ -1102,7 +1143,7 @@ begin
     else
       Canvas.Stroke.Dash := TStrokeDash.Solid;
     Canvas.DrawRect(LLayer, Max(0, LRadius - LBorder / 2), Max(0, LRadius - LBorder / 2),
-      AllCorners, AbsoluteOpacity);
+      RenderCorners(FJoinCorners), AbsoluteOpacity);
     Canvas.Stroke.Dash := TStrokeDash.Solid;
   end;
 

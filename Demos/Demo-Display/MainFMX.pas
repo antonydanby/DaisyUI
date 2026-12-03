@@ -15,10 +15,37 @@ uses
   Daisy.FMX.Loading, FMX.Edit, Daisy.Widgets, Daisy.FMX.Chat, Daisy.FMX.Countdown, Daisy.FMX.List,
   Daisy.FMX.Stat, Daisy.FMX.Labels, Daisy.FMX.Progress, Daisy.FMX.RadialProgress, Daisy.Menus, Daisy.FMX.Menu,
   Daisy.FMX.Drawer, Daisy.Tables, Daisy.FMX.SVGImage, Daisy.FMX.Status, Daisy.FMX.Table,
-  Daisy.FMX.AnimatedSVG, Daisy.Charts, Daisy.FMX.Chart;
+  Daisy.FMX.AnimatedSVG, Daisy.Charts, Daisy.FMX.Chart, Daisy.FMX.ScrollBox;
 
 type
   TPaletteDemoForm = class(TForm)
+    tabScrollBox: TDaisyFmxTabSheet;
+    lblScrollHelp: TDaisyFmxLabel;
+    btnScrollTop: TDaisyFmxButton;
+    btnScrollEnd: TDaisyFmxButton;
+    btnScrollReveal: TDaisyFmxButton;
+    lblScrollVertical: TDaisyFmxLabel;
+    lblScrollBoth: TDaisyFmxLabel;
+    scrollVertical: TDaisyFmxScrollBox;
+    lblScrollWelcome: TDaisyFmxLabel;
+    edtScrollName: TDaisyFmxTextInput;
+    chkScrollUpdates: TDaisyFmxCheckBox;
+    pnlScrollMiddle: TDaisyFmxPanel;
+    lblScrollMiddle: TDaisyFmxLabel;
+    btnScrollInside: TDaisyFmxButton;
+    lblScrollBottom: TDaisyFmxLabel;
+    edtScrollLast: TDaisyFmxTextInput;
+    scrollBoth: TDaisyFmxScrollBox;
+    pnlScrollCanvas: TDaisyFmxPanel;
+    lblScrollCanvas: TDaisyFmxLabel;
+    edtScrollCanvas: TDaisyFmxTextInput;
+    btnScrollCanvas: TDaisyFmxButton;
+    scrollNested: TDaisyFmxScrollBox;
+    lblScrollNested: TDaisyFmxLabel;
+    chkScrollNested: TDaisyFmxCheckBox;
+    btnScrollNested: TDaisyFmxButton;
+    lblScrollCanvasEnd: TDaisyFmxLabel;
+    lblScrollPosition: TDaisyFmxLabel;
     header: TLayout;
     selTheme: TDaisyFmxSelect;
     chkTitleBar: TDaisyFmxCheckBox;
@@ -247,6 +274,11 @@ type
     Styler: TDaisyFmxFormStyler;
     procedure b2_AccordionToggle(Sender: TObject; AIndex: Integer);
     procedure b5_SVGActiveChange(Sender: TObject);
+    procedure ScrollTopClick(Sender: TObject);
+    procedure ScrollEndClick(Sender: TObject);
+    procedure ScrollRevealClick(Sender: TObject);
+    procedure ScrollPositionChange(Sender: TObject);
+    procedure ScrollContentClick(Sender: TObject);
     procedure b5_SVGRestartClick(Sender: TObject);
     procedure b5_TableButtonClick(Sender: TObject; ARow, ACol: Integer);
     procedure b1_CardActionClick(Sender: TObject);
@@ -404,6 +436,39 @@ var
 begin
   LStat := Sender as TDaisyFmxStat;
   lblStatusLine.Text := Format('%s: "%s" clicked', [LStat.Name, LStat.Items[AIndex].ActionCaption]);
+end;
+
+
+procedure TPaletteDemoForm.ScrollTopClick(Sender: TObject);
+begin
+  scrollVertical.ScrollTo(0, 0);
+  scrollBoth.ScrollTo(0, 0);
+  scrollNested.ScrollTo(0, 0);
+  ScrollPositionChange(Self);
+end;
+
+procedure TPaletteDemoForm.ScrollEndClick(Sender: TObject);
+begin
+  scrollVertical.ScrollTo(MaxInt, MaxInt);
+  scrollBoth.ScrollTo(MaxInt, MaxInt);
+end;
+
+procedure TPaletteDemoForm.ScrollRevealClick(Sender: TObject);
+begin
+  scrollVertical.ScrollInView(edtScrollLast);
+  edtScrollLast.SetFocus;
+end;
+
+procedure TPaletteDemoForm.ScrollPositionChange(Sender: TObject);
+begin
+  if (scrollVertical = nil) or (scrollBoth = nil) or (lblScrollPosition = nil) then Exit;
+  lblScrollPosition.Text := Format('Vertical: %d | Canvas: %d, %d',
+    [scrollVertical.VertPosition, scrollBoth.HorzPosition, scrollBoth.VertPosition]);
+end;
+
+procedure TPaletteDemoForm.ScrollContentClick(Sender: TObject);
+begin
+  lblScrollPosition.Text := 'Clicked: ' + TDaisyFmxButton(Sender).Text;
 end;
 
 end.

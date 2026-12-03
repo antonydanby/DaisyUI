@@ -964,10 +964,10 @@ begin
   try
     if TAlphaColorRec(LFill).A > 0 then
       FillRoundRect(LGraphics, RectF(LField.Left, LField.Top, LField.Right, LField.Bottom),
-        LRadius, LFill);
+        LRadius, LFill, JoinCorners);
     if LBordered or LActive then
       StrokeRoundRect(LGraphics, RectF(LField.Left, LField.Top, LField.Right, LField.Bottom),
-        LRadius, LBorder, LBorderW, (Style = dsDash) and not LActive);
+        LRadius, LBorder, LBorderW, (Style = dsDash) and not LActive, JoinCorners);
 
     if LDivX >= 0 then
       FillRoundRect(LGraphics, RectF(LDivX, LField.Top + LField.Height / 4, LDivX + 1,

@@ -2111,8 +2111,209 @@
           OnItemClick = b4_ListItemClick
         end
       end
-      object tabStat: TDaisyTabSheet
+      object tabScrollBox: TDaisyTabSheet
         TabOrder = 9
+        Caption = 'ScrollBox'
+        object lblScrollHelp: TDaisyLabel
+          Left = 24
+          Top = 12
+          Width = 1250
+          Height = 32
+          Caption = 'Themed scrolling: wheel, Shift-wheel, draggable thumbs, arrows, Page Up/Down, Home/End.'
+          AutoFit = False
+        end
+        object btnScrollTop: TDaisyButton
+          Left = 24
+          Top = 52
+          Width = 140
+          Height = 40
+          Caption = 'Reset both'
+          OnClick = ScrollTopClick
+        end
+        object btnScrollEnd: TDaisyButton
+          Left = 180
+          Top = 52
+          Width = 150
+          Height = 40
+          Caption = 'Scroll to end'
+          OnClick = ScrollEndClick
+        end
+        object btnScrollReveal: TDaisyButton
+          Left = 346
+          Top = 52
+          Width = 190
+          Height = 40
+          Caption = 'Reveal last field'
+          OnClick = ScrollRevealClick
+        end
+        object lblScrollVertical: TDaisyLabel
+          Left = 24
+          Top = 106
+          Width = 560
+          Height = 32
+          Caption = 'Vertical content with editable fields'
+          AutoFit = False
+        end
+        object lblScrollBoth: TDaisyLabel
+          Left = 660
+          Top = 106
+          Width = 620
+          Height = 32
+          Caption = 'Both axes, nested scrolling and interactive controls'
+          AutoFit = False
+        end
+        object scrollVertical: TDaisyScrollBox
+          Left = 24
+          Top = 148
+          Width = 580
+          Height = 420
+          OnScroll = ScrollPositionChange
+          object lblScrollWelcome: TDaisyLabel
+            Left = 20
+            Top = 16
+            Width = 500
+            Height = 32
+            Caption = 'These controls are stored in the form designer.'
+            AutoFit = False
+          end
+          object edtScrollName: TDaisyTextInput
+            Left = 20
+            Top = 64
+            Width = 480
+            Height = 40
+            Placeholder = 'Your name'
+          end
+          object chkScrollUpdates: TDaisyCheckBox
+            Left = 20
+            Top = 128
+            Width = 480
+            Height = 36
+            Caption = 'Receive product updates'
+          end
+          object pnlScrollMiddle: TDaisyPanel
+            Left = 20
+            Top = 220
+            Width = 500
+            Height = 180
+            object lblScrollMiddle: TDaisyLabel
+              Left = 20
+              Top = 20
+              Width = 450
+              Height = 32
+              Caption = 'The scrollbox inherits the current Daisy theme.'
+              AutoFit = False
+            end
+            object btnScrollInside: TDaisyButton
+              Left = 20
+              Top = 76
+              Width = 160
+              Height = 40
+              Caption = 'Click me'
+              OnClick = ScrollContentClick
+            end
+          end
+          object lblScrollBottom: TDaisyLabel
+            Left = 20
+            Top = 520
+            Width = 500
+            Height = 32
+            Caption = 'The final field can be revealed with ScrollInView.'
+            AutoFit = False
+          end
+          object edtScrollLast: TDaisyTextInput
+            Left = 20
+            Top = 580
+            Width = 480
+            Height = 40
+            Placeholder = 'Last field - scroll or use Reveal'
+          end
+        end
+        object scrollBoth: TDaisyScrollBox
+          Left = 660
+          Top = 148
+          Width = 650
+          Height = 420
+          OnScroll = ScrollPositionChange
+          object pnlScrollCanvas: TDaisyPanel
+            Left = 20
+            Top = 20
+            Width = 940
+            Height = 640
+            object lblScrollCanvas: TDaisyLabel
+              Left = 20
+              Top = 20
+              Width = 700
+              Height = 32
+              Caption = 'A large canvas: scroll horizontally to find the nested scrollbox.'
+              AutoFit = False
+            end
+            object edtScrollCanvas: TDaisyTextInput
+              Left = 20
+              Top = 76
+              Width = 360
+              Height = 40
+              Placeholder = 'An editable control on the canvas'
+            end
+            object btnScrollCanvas: TDaisyButton
+              Left = 650
+              Top = 76
+              Width = 220
+              Height = 40
+              Caption = 'Canvas action'
+              Variant = dvSecondary
+              OnClick = ScrollContentClick
+            end
+            object scrollNested: TDaisyScrollBox
+              Left = 520
+              Top = 220
+              Width = 350
+              Height = 240
+              ContentHeight = 500
+              object lblScrollNested: TDaisyLabel
+                Left = 16
+                Top = 16
+                Width = 300
+                Height = 32
+                Caption = 'Nested scroll area'
+                AutoFit = False
+              end
+              object chkScrollNested: TDaisyCheckBox
+                Left = 16
+                Top = 80
+                Width = 300
+                Height = 36
+                Caption = 'Nested checkbox'
+              end
+              object btnScrollNested: TDaisyButton
+                Left = 16
+                Top = 400
+                Width = 220
+                Height = 40
+                Caption = 'Nested action'
+                OnClick = ScrollContentClick
+              end
+            end
+            object lblScrollCanvasEnd: TDaisyLabel
+              Left = 20
+              Top = 560
+              Width = 850
+              Height = 32
+              Caption = 'End of canvas - child positions stay stable while the viewport moves.'
+              AutoFit = False
+            end
+          end
+        end
+        object lblScrollPosition: TDaisyLabel
+          Left = 24
+          Top = 596
+          Width = 1250
+          Height = 32
+          Caption = 'Vertical: 0 | Canvas: 0, 0'
+          AutoFit = False
+        end
+      end
+      object tabStat: TDaisyTabSheet
+        TabOrder = 10
         Caption = 'Stat'
         object b4_statBasic: TDaisyStat
           Left = 24
@@ -2247,7 +2448,7 @@
         end
       end
       object tabStatus: TDaisyTabSheet
-        TabOrder = 10
+        TabOrder = 11
         Caption = 'Status'
         object b5_lblStatusSizes: TLabel
           Left = 24
@@ -2416,7 +2617,7 @@
         end
       end
       object tabSVGimage: TDaisyTabSheet
-        TabOrder = 11
+        TabOrder = 12
         Caption = 'SVG image'
         object b5_svgHeart: TDaisySVGImage
           Left = 24
@@ -2551,7 +2752,7 @@
         end
       end
       object tabTable: TDaisyTabSheet
-        TabOrder = 12
+        TabOrder = 13
         Caption = 'Table'
         object tabTablePages: TDaisyPageControl
           Left = 0

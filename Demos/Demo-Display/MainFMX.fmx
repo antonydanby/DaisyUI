@@ -2133,8 +2133,235 @@
           OnItemClick = b4_ListItemClick
         end
       end
-      object tabStat: TDaisyFmxTabSheet
+      object tabScrollBox: TDaisyFmxTabSheet
         TabOrder = 9
+        Text = 'ScrollBox'
+        object lblScrollHelp: TDaisyFmxLabel
+          Position.X = 24
+          Position.Y = 12
+          Size.Width = 1250
+          Size.Height = 32
+          Size.PlatformDefault = False
+          Text = 'Themed scrolling: wheel, Shift-wheel, draggable thumbs, arrows, Page Up/Down, Home/End.'
+          AutoFit = False
+        end
+        object btnScrollTop: TDaisyFmxButton
+          Position.X = 24
+          Position.Y = 52
+          Size.Width = 140
+          Size.Height = 40
+          Size.PlatformDefault = False
+          Text = 'Reset both'
+          OnClick = ScrollTopClick
+        end
+        object btnScrollEnd: TDaisyFmxButton
+          Position.X = 180
+          Position.Y = 52
+          Size.Width = 150
+          Size.Height = 40
+          Size.PlatformDefault = False
+          Text = 'Scroll to end'
+          OnClick = ScrollEndClick
+        end
+        object btnScrollReveal: TDaisyFmxButton
+          Position.X = 346
+          Position.Y = 52
+          Size.Width = 190
+          Size.Height = 40
+          Size.PlatformDefault = False
+          Text = 'Reveal last field'
+          OnClick = ScrollRevealClick
+        end
+        object lblScrollVertical: TDaisyFmxLabel
+          Position.X = 24
+          Position.Y = 106
+          Size.Width = 560
+          Size.Height = 32
+          Size.PlatformDefault = False
+          Text = 'Vertical content with editable fields'
+          AutoFit = False
+        end
+        object lblScrollBoth: TDaisyFmxLabel
+          Position.X = 660
+          Position.Y = 106
+          Size.Width = 620
+          Size.Height = 32
+          Size.PlatformDefault = False
+          Text = 'Both axes, nested scrolling and interactive controls'
+          AutoFit = False
+        end
+        object scrollVertical: TDaisyFmxScrollBox
+          Position.X = 24
+          Position.Y = 148
+          Size.Width = 580
+          Size.Height = 420
+          Size.PlatformDefault = False
+          OnScroll = ScrollPositionChange
+          object lblScrollWelcome: TDaisyFmxLabel
+            Position.X = 20
+            Position.Y = 16
+            Size.Width = 500
+            Size.Height = 32
+            Size.PlatformDefault = False
+            Text = 'These controls are stored in the form designer.'
+            AutoFit = False
+          end
+          object edtScrollName: TDaisyFmxTextInput
+            Position.X = 20
+            Position.Y = 64
+            Size.Width = 480
+            Size.Height = 40
+            Size.PlatformDefault = False
+            Placeholder = 'Your name'
+          end
+          object chkScrollUpdates: TDaisyFmxCheckBox
+            Position.X = 20
+            Position.Y = 128
+            Size.Width = 480
+            Size.Height = 36
+            Size.PlatformDefault = False
+            Text = 'Receive product updates'
+          end
+          object pnlScrollMiddle: TDaisyFmxPanel
+            Position.X = 20
+            Position.Y = 220
+            Size.Width = 500
+            Size.Height = 180
+            Size.PlatformDefault = False
+            object lblScrollMiddle: TDaisyFmxLabel
+              Position.X = 20
+              Position.Y = 20
+              Size.Width = 450
+              Size.Height = 32
+              Size.PlatformDefault = False
+              Text = 'The scrollbox inherits the current Daisy theme.'
+              AutoFit = False
+            end
+            object btnScrollInside: TDaisyFmxButton
+              Position.X = 20
+              Position.Y = 76
+              Size.Width = 160
+              Size.Height = 40
+              Size.PlatformDefault = False
+              Text = 'Click me'
+              OnClick = ScrollContentClick
+            end
+          end
+          object lblScrollBottom: TDaisyFmxLabel
+            Position.X = 20
+            Position.Y = 520
+            Size.Width = 500
+            Size.Height = 32
+            Size.PlatformDefault = False
+            Text = 'The final field can be revealed with ScrollInView.'
+            AutoFit = False
+          end
+          object edtScrollLast: TDaisyFmxTextInput
+            Position.X = 20
+            Position.Y = 580
+            Size.Width = 480
+            Size.Height = 40
+            Size.PlatformDefault = False
+            Placeholder = 'Last field - scroll or use Reveal'
+          end
+        end
+        object scrollBoth: TDaisyFmxScrollBox
+          Position.X = 660
+          Position.Y = 148
+          Size.Width = 650
+          Size.Height = 420
+          Size.PlatformDefault = False
+          OnScroll = ScrollPositionChange
+          object pnlScrollCanvas: TDaisyFmxPanel
+            Position.X = 20
+            Position.Y = 20
+            Size.Width = 940
+            Size.Height = 640
+            Size.PlatformDefault = False
+            object lblScrollCanvas: TDaisyFmxLabel
+              Position.X = 20
+              Position.Y = 20
+              Size.Width = 700
+              Size.Height = 32
+              Size.PlatformDefault = False
+              Text = 'A large canvas: scroll horizontally to find the nested scrollbox.'
+              AutoFit = False
+            end
+            object edtScrollCanvas: TDaisyFmxTextInput
+              Position.X = 20
+              Position.Y = 76
+              Size.Width = 360
+              Size.Height = 40
+              Size.PlatformDefault = False
+              Placeholder = 'An editable control on the canvas'
+            end
+            object btnScrollCanvas: TDaisyFmxButton
+              Position.X = 650
+              Position.Y = 76
+              Size.Width = 220
+              Size.Height = 40
+              Size.PlatformDefault = False
+              Text = 'Canvas action'
+              Variant = dvSecondary
+              OnClick = ScrollContentClick
+            end
+            object scrollNested: TDaisyFmxScrollBox
+              Position.X = 520
+              Position.Y = 220
+              Size.Width = 350
+              Size.Height = 240
+              Size.PlatformDefault = False
+              ContentHeight = 500
+              object lblScrollNested: TDaisyFmxLabel
+                Position.X = 16
+                Position.Y = 16
+                Size.Width = 300
+                Size.Height = 32
+                Size.PlatformDefault = False
+                Text = 'Nested scroll area'
+                AutoFit = False
+              end
+              object chkScrollNested: TDaisyFmxCheckBox
+                Position.X = 16
+                Position.Y = 80
+                Size.Width = 300
+                Size.Height = 36
+                Size.PlatformDefault = False
+                Text = 'Nested checkbox'
+              end
+              object btnScrollNested: TDaisyFmxButton
+                Position.X = 16
+                Position.Y = 400
+                Size.Width = 220
+                Size.Height = 40
+                Size.PlatformDefault = False
+                Text = 'Nested action'
+                OnClick = ScrollContentClick
+              end
+            end
+            object lblScrollCanvasEnd: TDaisyFmxLabel
+              Position.X = 20
+              Position.Y = 560
+              Size.Width = 850
+              Size.Height = 32
+              Size.PlatformDefault = False
+              Text = 'End of canvas - child positions stay stable while the viewport moves.'
+              AutoFit = False
+            end
+          end
+        end
+        object lblScrollPosition: TDaisyFmxLabel
+          Position.X = 24
+          Position.Y = 596
+          Size.Width = 1250
+          Size.Height = 32
+          Size.PlatformDefault = False
+          Text = 'Vertical: 0 | Canvas: 0, 0'
+          AutoFit = False
+        end
+      end
+      object tabStat: TDaisyFmxTabSheet
+        TabOrder = 10
         Text = 'Stat'
         object b4_statBasic: TDaisyFmxStat
           Position.X = 24.000000000000000000
@@ -2274,7 +2501,7 @@
         end
       end
       object tabStatus: TDaisyFmxTabSheet
-        TabOrder = 10
+        TabOrder = 11
         Text = 'Status'
         object b5_lblStatusSizes: TLabel
           StyledSettings = [Family]
@@ -2486,7 +2713,7 @@
         end
       end
       object tabSVGimage: TDaisyFmxTabSheet
-        TabOrder = 11
+        TabOrder = 12
         Text = 'SVG image'
         object b5_svgHeart: TDaisyFmxSVGImage
           Variant = dvError
@@ -2631,7 +2858,7 @@
         end
       end
       object tabTable: TDaisyFmxTabSheet
-        TabOrder = 12
+        TabOrder = 13
         Text = 'Table'
         object tabTablePages: TDaisyFmxPageControl
           Position.X = 0

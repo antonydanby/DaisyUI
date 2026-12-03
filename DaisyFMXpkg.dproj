@@ -214,6 +214,8 @@
         <DCCReference Include="Source\FMX\Daisy.FMX.Steps.pas"/>
         <DCCReference Include="Source\FMX\Daisy.FMX.TitleBarPanel.pas"/>
         <DCCReference Include="Source\FMX\Daisy.FMX.ThemeController.pas"/>
+        <DCCReference Include="Source\FMX\Daisy.FMX.Join.pas"/>
+        <DCCReference Include="Source\FMX\Daisy.FMX.ScrollBox.pas"/>
         <BuildConfiguration Include="Base">
             <Key>Base</Key>
         </BuildConfiguration>

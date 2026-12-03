@@ -11,10 +11,44 @@ uses
   Daisy.Navigation, Daisy.VCL.Breadcrumbs, Daisy.VCL.Dock, Daisy.VCL.Link, Daisy.VCL.Pagination,
   Daisy.VCL.Steps, Daisy.VCL.Badge, Daisy.VCL.Toggle, Daisy.VCL.TitleBarPanel, Vcl.TitleBarCtrls,
   Daisy.Widgets, Daisy.VCL.Labels, Daisy.VCL.SVGImage, Daisy.VCL.Status, Daisy.VCL.Table,
-  Daisy.VCL.AnimatedSVG, System.Types, Vcl.ExtCtrls;
+  Daisy.VCL.AnimatedSVG, System.Types, Vcl.ExtCtrls, Daisy.VCL.Join;
 
 type
   TPaletteDemoForm = class(TForm)
+    tabJoin: TDaisyTabSheet;
+    lblJoinHorizontal: TDaisyLabel;
+    joinHorizontal: TDaisyJoin;
+    btnJoinH1: TDaisyButton;
+    btnJoinH2: TDaisyButton;
+    btnJoinH3: TDaisyButton;
+    lblJoinVertical: TDaisyLabel;
+    joinVertical: TDaisyJoin;
+    btnJoinV1: TDaisyButton;
+    btnJoinV2: TDaisyButton;
+    btnJoinV3: TDaisyButton;
+    lblJoinResponsive: TDaisyLabel;
+    joinResponsive: TDaisyJoin;
+    btnJoinR1: TDaisyButton;
+    btnJoinR2: TDaisyButton;
+    btnJoinR3: TDaisyButton;
+    btnJoinResize: TDaisyButton;
+    lblJoinMixed: TDaisyLabel;
+    joinMixed: TDaisyJoin;
+    edtJoinSearch: TDaisyTextInput;
+    selJoinCategory: TDaisySelect;
+    indJoinSearch: TDaisyIndicator;
+    btnJoinSearch: TDaisyButton;
+    lblJoinRadius: TDaisyLabel;
+    joinRadius: TDaisyJoin;
+    btnJoinPill1: TDaisyButton;
+    btnJoinPill2: TDaisyButton;
+    btnJoinPill3: TDaisyButton;
+    lblJoinRadio: TDaisyLabel;
+    joinRadio: TDaisyJoin;
+    btnJoinChoice1: TDaisyButton;
+    btnJoinChoice2: TDaisyButton;
+    btnJoinChoice3: TDaisyButton;
+    lblJoinResult: TDaisyLabel;
     header: TPanel;
     selTheme: TDaisySelect;
     chkTitleBar: TDaisyCheckBox;
@@ -105,6 +139,10 @@ type
     b1_togTitle: TDaisyToggle;
     lblTitleBarHelp: TDaisyLabel;
     Styler: TDaisyFormStyler;
+    procedure JoinActionClick(Sender: TObject);
+    procedure JoinResizeClick(Sender: TObject);
+    procedure JoinSearchClick(Sender: TObject);
+    procedure JoinSelectionChange(Sender: TObject);
     procedure b1_IndicatorItemClick(Sender: TObject);
     procedure FormCreate(Sender: TObject);
     procedure FormDestroy(Sender: TObject);
@@ -181,6 +219,32 @@ end;
 procedure TPaletteDemoForm.b1_IndicatorItemClick(Sender: TObject);
 begin
   b1_lblIndicatorResult.Caption := 'Inbox clicked at ' + FormatDateTime('hh:nn:ss', Now);
+end;
+
+
+procedure TPaletteDemoForm.JoinActionClick(Sender: TObject);
+begin
+  lblJoinResult.Caption := 'Action: ' + TDaisyButton(Sender).Caption;
+end;
+
+procedure TPaletteDemoForm.JoinResizeClick(Sender: TObject);
+begin
+  if joinResponsive.Width > 360 then joinResponsive.Width := 280
+  else joinResponsive.Width := 500;
+end;
+
+procedure TPaletteDemoForm.JoinSearchClick(Sender: TObject);
+begin
+  lblJoinResult.Caption := 'Search: ' + edtJoinSearch.Text + ' in ' +
+    selJoinCategory.Items[selJoinCategory.ItemIndex];
+end;
+
+procedure TPaletteDemoForm.JoinSelectionChange(Sender: TObject);
+const
+  Sizes: array[0..2] of string = ('Small', 'Medium', 'Large');
+begin
+  if (joinRadio.SelectedIndex >= Low(Sizes)) and (joinRadio.SelectedIndex <= High(Sizes)) then
+    lblJoinResult.Caption := 'Selected size: ' + Sizes[joinRadio.SelectedIndex];
 end;
 
 end.

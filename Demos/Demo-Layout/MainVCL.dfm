@@ -115,7 +115,44 @@ object PaletteDemoForm: TPaletteDemoForm
     Align = alClient
     TabOrder = 1
     TabStop = True
-    ActivePageIndex = 0
+    ActivePageIndex = 2
+    object tabFormstyler: TDaisyTabSheet
+      Left = 1
+      Top = 41
+      Width = 1358
+      Height = 690
+      TabOrder = 0
+      Caption = 'Form styler'
+      object lblStylerHelp: TDaisyLabel
+        Left = 24
+        Top = 16
+        Width = 1100
+        Height = 36
+        TabOrder = 0
+        Caption =
+          'The form-owned Styler applies every selected theme and the theme' +
+          'd title bar to this whole demo.'
+        AutoFit = False
+      end
+      object stylerPreviewPanel: TDaisyPanel
+        Left = 24
+        Top = 80
+        Width = 600
+        Height = 160
+        TabOrder = 1
+      end
+      object lblStylerThemeHelp: TDaisyLabel
+        Left = 24
+        Top = 264
+        Width = 1100
+        Height = 36
+        TabOrder = 2
+        Caption =
+          'Use the Theme selector, Light / Dark switch and Themed title bar' +
+          ' checkbox above.'
+        AutoFit = False
+      end
+    end
     object tabIndicator: TDaisyTabSheet
       Left = 1
       Top = 41
@@ -377,12 +414,362 @@ object PaletteDemoForm: TPaletteDemoForm
         end
       end
     end
-    object tabPanel: TDaisyTabSheet
+    object tabJoin: TDaisyTabSheet
       Left = 1
       Top = 41
       Width = 1358
       Height = 690
       TabOrder = 2
+      Caption = 'Join'
+      object lblJoinHorizontal: TDaisyLabel
+        Left = 24
+        Top = 12
+        Width = 580
+        Height = 32
+        TabOrder = 0
+        Caption = 'Horizontal buttons - click any action'
+        AutoFit = False
+      end
+      object joinHorizontal: TDaisyJoin
+        Left = 24
+        Top = 52
+        Width = 450
+        Height = 44
+        TabOrder = 1
+        object btnJoinH1: TDaisyButton
+          Left = 0
+          Top = 0
+          Width = 110
+          Height = 40
+          Cursor = crHandPoint
+          TabOrder = 0
+          TabStop = True
+          OnClick = JoinActionClick
+          Caption = 'Previous'
+        end
+        object btnJoinH2: TDaisyButton
+          Left = 109
+          Top = 0
+          Width = 110
+          Height = 40
+          Cursor = crHandPoint
+          TabOrder = 1
+          TabStop = True
+          OnClick = JoinActionClick
+          Caption = 'Page 1'
+        end
+        object btnJoinH3: TDaisyButton
+          Left = 218
+          Top = 0
+          Width = 110
+          Height = 40
+          Cursor = crHandPoint
+          TabOrder = 2
+          TabStop = True
+          OnClick = JoinActionClick
+          Caption = 'Next'
+        end
+      end
+      object lblJoinVertical: TDaisyLabel
+        Left = 690
+        Top = 12
+        Width = 580
+        Height = 32
+        TabOrder = 2
+        Caption = 'Vertical buttons'
+        AutoFit = False
+      end
+      object joinVertical: TDaisyJoin
+        Left = 690
+        Top = 52
+        Width = 130
+        Height = 128
+        TabOrder = 3
+        Direction = jdVertical
+        object btnJoinV1: TDaisyButton
+          Left = 0
+          Top = 0
+          Width = 130
+          Height = 40
+          Cursor = crHandPoint
+          TabOrder = 0
+          TabStop = True
+          OnClick = JoinActionClick
+          Caption = 'Cut'
+        end
+        object btnJoinV2: TDaisyButton
+          Left = 0
+          Top = 39
+          Width = 130
+          Height = 40
+          Cursor = crHandPoint
+          TabOrder = 1
+          TabStop = True
+          OnClick = JoinActionClick
+          Caption = 'Copy'
+        end
+        object btnJoinV3: TDaisyButton
+          Left = 0
+          Top = 78
+          Width = 130
+          Height = 40
+          Cursor = crHandPoint
+          TabOrder = 2
+          TabStop = True
+          OnClick = JoinActionClick
+          Caption = 'Paste'
+        end
+      end
+      object lblJoinResponsive: TDaisyLabel
+        Left = 24
+        Top = 196
+        Width = 580
+        Height = 32
+        TabOrder = 4
+        Caption = 'Responsive: vertical below 360 logical pixels'
+        AutoFit = False
+      end
+      object joinResponsive: TDaisyJoin
+        Left = 24
+        Top = 240
+        Width = 500
+        Height = 130
+        TabOrder = 5
+        Responsive = True
+        Breakpoint = 360
+        object btnJoinR1: TDaisyButton
+          Left = 0
+          Top = 0
+          Width = 110
+          Height = 40
+          Cursor = crHandPoint
+          TabOrder = 0
+          TabStop = True
+          OnClick = JoinActionClick
+          Caption = 'One'
+        end
+        object btnJoinR2: TDaisyButton
+          Left = 109
+          Top = 0
+          Width = 110
+          Height = 40
+          Cursor = crHandPoint
+          TabOrder = 1
+          TabStop = True
+          OnClick = JoinActionClick
+          Caption = 'Two'
+        end
+        object btnJoinR3: TDaisyButton
+          Left = 218
+          Top = 0
+          Width = 110
+          Height = 40
+          Cursor = crHandPoint
+          TabOrder = 2
+          TabStop = True
+          OnClick = JoinActionClick
+          Caption = 'Three'
+        end
+      end
+      object btnJoinResize: TDaisyButton
+        Left = 370
+        Top = 196
+        Width = 154
+        Height = 40
+        Cursor = crHandPoint
+        TabOrder = 6
+        TabStop = True
+        OnClick = JoinResizeClick
+        Caption = 'Toggle width'
+      end
+      object lblJoinMixed: TDaisyLabel
+        Left = 690
+        Top = 196
+        Width = 600
+        Height = 32
+        TabOrder = 7
+        Caption = 'Mixed controls, nested indicator and working search'
+        AutoFit = False
+      end
+      object joinMixed: TDaisyJoin
+        Left = 690
+        Top = 252
+        Width = 600
+        Height = 56
+        TabOrder = 8
+        object edtJoinSearch: TDaisyTextInput
+          Left = 0
+          Top = 0
+          Width = 200
+          Height = 40
+          Cursor = crIBeam
+          TabOrder = 0
+          TabStop = True
+          Text = ''
+          Placeholder = 'Search products'
+        end
+        object selJoinCategory: TDaisySelect
+          Left = 199
+          Top = 0
+          Width = 140
+          Height = 40
+          Hint = ''
+          TabOrder = 1
+          TabStop = True
+          Items.Strings = (
+            'All products'
+            'Books'
+            'Music')
+          ItemIndex = 0
+          Placeholder = 'Pick one'
+        end
+        object indJoinSearch: TDaisyIndicator
+          Left = 338
+          Top = 0
+          Width = 142
+          Height = 56
+          TabOrder = 2
+          ItemText = 'New'
+          ItemSize = dzXS
+          object btnJoinSearch: TDaisyButton
+            Left = 0
+            Top = 0
+            Width = 120
+            Height = 40
+            Cursor = crHandPoint
+            Variant = dvPrimary
+            TabOrder = 1
+            TabStop = True
+            OnClick = JoinSearchClick
+            Caption = 'Search'
+          end
+        end
+      end
+      object lblJoinRadius: TDaisyLabel
+        Left = 24
+        Top = 408
+        Width = 580
+        Height = 32
+        TabOrder = 9
+        Caption = 'Custom outer radius - inner corners remain square'
+        AutoFit = False
+      end
+      object joinRadius: TDaisyJoin
+        Left = 24
+        Top = 452
+        Width = 450
+        Height = 48
+        TabOrder = 10
+        object btnJoinPill1: TDaisyButton
+          Left = 0
+          Top = 0
+          Width = 120
+          Height = 40
+          Cursor = crHandPoint
+          Variant = dvSecondary
+          CornerRadius = 24
+          TabOrder = 0
+          TabStop = True
+          OnClick = JoinActionClick
+          Caption = 'Start'
+        end
+        object btnJoinPill2: TDaisyButton
+          Left = 119
+          Top = 0
+          Width = 120
+          Height = 40
+          Cursor = crHandPoint
+          Variant = dvSecondary
+          CornerRadius = 24
+          TabOrder = 1
+          TabStop = True
+          OnClick = JoinActionClick
+          Caption = 'Middle'
+        end
+        object btnJoinPill3: TDaisyButton
+          Left = 238
+          Top = 0
+          Width = 120
+          Height = 40
+          Cursor = crHandPoint
+          Variant = dvSecondary
+          CornerRadius = 24
+          TabOrder = 2
+          TabStop = True
+          OnClick = JoinActionClick
+          Caption = 'End'
+        end
+      end
+      object lblJoinRadio: TDaisyLabel
+        Left = 690
+        Top = 408
+        Width = 600
+        Height = 32
+        TabOrder = 11
+        Caption = 'Radio-style buttons - one selection, keyboard activatable'
+        AutoFit = False
+      end
+      object joinRadio: TDaisyJoin
+        Left = 690
+        Top = 452
+        Width = 420
+        Height = 48
+        TabOrder = 12
+        SingleSelect = True
+        SelectedIndex = 0
+        OnChange = JoinSelectionChange
+        object btnJoinChoice1: TDaisyButton
+          Left = 0
+          Top = 0
+          Width = 120
+          Height = 40
+          Cursor = crHandPoint
+          Variant = dvPrimary
+          TabOrder = 0
+          TabStop = True
+          Caption = 'Small'
+        end
+        object btnJoinChoice2: TDaisyButton
+          Left = 119
+          Top = 0
+          Width = 120
+          Height = 40
+          Cursor = crHandPoint
+          Variant = dvPrimary
+          TabOrder = 1
+          TabStop = True
+          Caption = 'Medium'
+        end
+        object btnJoinChoice3: TDaisyButton
+          Left = 238
+          Top = 0
+          Width = 120
+          Height = 40
+          Cursor = crHandPoint
+          Variant = dvPrimary
+          TabOrder = 2
+          TabStop = True
+          Caption = 'Large'
+        end
+      end
+      object lblJoinResult: TDaisyLabel
+        Left = 24
+        Top = 584
+        Width = 1250
+        Height = 32
+        TabOrder = 13
+        Caption =
+          'Ready. Try the buttons, search, responsive width and single sele' +
+          'ction.'
+        AutoFit = False
+      end
+    end
+    object tabPanel: TDaisyTabSheet
+      Left = 1
+      Top = 41
+      Width = 1358
+      Height = 690
+      TabOrder = 3
       Caption = 'Panel'
       object b5_pnlPlain: TDaisyPanel
         Left = 24
@@ -442,7 +829,7 @@ object PaletteDemoForm: TPaletteDemoForm
       Top = 41
       Width = 1358
       Height = 690
-      TabOrder = 3
+      TabOrder = 4
       Caption = 'Stack'
       object b1_lblStack: TLabel
         Left = 16
@@ -778,12 +1165,12 @@ object PaletteDemoForm: TPaletteDemoForm
       Top = 41
       Width = 1358
       Height = 690
-      TabOrder = 4
+      TabOrder = 5
       Caption = 'Title bar panel'
       object b1_tbpMain: TDaisyTitleBarPanel
         Left = 0
-        Top = 64
-        Width = 1000
+        Top = 0
+        Width = 1358
         Height = 30
         AutoAttach = False
         CustomButtons = <>
@@ -829,43 +1216,6 @@ object PaletteDemoForm: TPaletteDemoForm
         Caption = 
           'Design-time title bar content preview (automatic native-title at' +
           'tachment is disabled here).'
-        AutoFit = False
-      end
-    end
-    object tabFormstyler: TDaisyTabSheet
-      Left = 1
-      Top = 41
-      Width = 1358
-      Height = 690
-      TabOrder = 0
-      Caption = 'Form styler'
-      object lblStylerHelp: TDaisyLabel
-        Left = 24
-        Top = 16
-        Width = 1100
-        Height = 36
-        TabOrder = 0
-        Caption = 
-          'The form-owned Styler applies every selected theme and the theme' +
-          'd title bar to this whole demo.'
-        AutoFit = False
-      end
-      object stylerPreviewPanel: TDaisyPanel
-        Left = 24
-        Top = 80
-        Width = 600
-        Height = 160
-        TabOrder = 1
-      end
-      object lblStylerThemeHelp: TDaisyLabel
-        Left = 24
-        Top = 264
-        Width = 1100
-        Height = 36
-        TabOrder = 2
-        Caption = 
-          'Use the Theme selector, Light / Dark switch and Themed title bar' +
-          ' checkbox above.'
         AutoFit = False
       end
     end

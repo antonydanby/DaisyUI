@@ -15,7 +15,7 @@ uses
   Winapi.Windows, Winapi.Messages, Winapi.GDIPAPI, Winapi.GDIPOBJ,
   System.SysUtils, System.Classes, System.Types, System.UITypes, System.Math, System.TypInfo,
   Vcl.Controls, Vcl.Graphics, Vcl.Direct2D, Vcl.ExtCtrls, Daisy.Theme, Daisy.SVG, Daisy.Animation, Daisy.Widgets,
-  Daisy.Tooltips, Daisy.VCL.Hint;
+  Daisy.Tooltips, Daisy.VCL.Hint, Daisy.Containers;
 
 type
   TDaisyControl = class(TCustomControl)
@@ -29,6 +29,9 @@ type
     FCaptionAlignment: TDaisyCaptionAlignment;
     FCornerRadius: Integer;
     FShadowSize: Integer;
+    FJoinCorners: TDaisyCorners;
+    FJoinSelected: Boolean;
+    FJoinClick: TNotifyEvent;
     FHot: Boolean;
     FPressed: Boolean;
     FShowFocus: Boolean;
@@ -197,6 +200,10 @@ type
   public
     constructor Create(AOwner: TComponent); override;
     destructor Destroy; override;
+    procedure Click; override;
+    procedure SetJoinAppearance(ACorners: TDaisyCorners; ASelected: Boolean;
+      const AClick: TNotifyEvent);
+    property JoinCorners: TDaisyCorners read FJoinCorners;
     procedure Invalidate; override;
     // Re-colours the caption of every open form from the current theme
     class procedure ApplyTitleBars;
@@ -261,9 +268,10 @@ type
 
 function DaisyToColor(AColor: TAlphaColor): TColor;
 procedure FillRoundRect(AGraphics: TGPGraphics; const ARect: TRectF; ARadius: Single;
-  AColor: TAlphaColor);
+  AColor: TAlphaColor; ACorners: TDaisyCorners = DaisyAllCorners);
 procedure StrokeRoundRect(AGraphics: TGPGraphics; const ARect: TRectF; ARadius: Single;
-  AColor: TAlphaColor; AWidth: Single; ADashed: Boolean);
+  AColor: TAlphaColor; AWidth: Single; ADashed: Boolean;
+  ACorners: TDaisyCorners = DaisyAllCorners);
 
 implementation
 
@@ -366,6 +374,7 @@ begin
   FCaptionAlignment := caCentreAligned;
   FCornerRadius := -1;
   FShadowSize := -1;
+  FJoinCorners := DaisyAllCorners;
   FTrackedItem := -1;
   FHintSVG := TStringList.Create;
   TStringList(FHintSVG).OnChange := HintLookChanged;
@@ -770,6 +779,8 @@ function TDaisyControl.GetState: TDaisyState;
 begin
   if not Enabled then
     Exit(dstDisabled);
+  if FJoinSelected then
+    Exit(dstPressed);
   if not IsInteractive then
     Exit(dstNormal);
   if FPressed and FHot then
@@ -923,7 +934,8 @@ begin
   end;
 end;
 
-function CreateRoundRectPath(const ARect: TRectF; ARadius: Single): TGPGraphicsPath;
+function CreateRoundRectPath(const ARect: TRectF; ARadius: Single;
+  ACorners: TDaisyCorners = DaisyAllCorners): TGPGraphicsPath;
 var
   LRadius, LDiameter: Single;
 begin
@@ -935,20 +947,32 @@ begin
     Exit;
   end;
   LDiameter := LRadius * 2;
-  Result.AddArc(ARect.Left, ARect.Top, LDiameter, LDiameter, 180, 90);
-  Result.AddArc(ARect.Right - LDiameter, ARect.Top, LDiameter, LDiameter, 270, 90);
-  Result.AddArc(ARect.Right - LDiameter, ARect.Bottom - LDiameter, LDiameter, LDiameter, 0, 90);
-  Result.AddArc(ARect.Left, ARect.Bottom - LDiameter, LDiameter, LDiameter, 90, 90);
+  if dcTopLeft in ACorners then
+    Result.AddArc(ARect.Left, ARect.Top, LDiameter, LDiameter, 180, 90)
+  else
+    Result.AddLine(ARect.Left, ARect.Top, ARect.Left, ARect.Top);
+  if dcTopRight in ACorners then
+    Result.AddArc(ARect.Right - LDiameter, ARect.Top, LDiameter, LDiameter, 270, 90)
+  else
+    Result.AddLine(ARect.Right, ARect.Top, ARect.Right, ARect.Top);
+  if dcBottomRight in ACorners then
+    Result.AddArc(ARect.Right - LDiameter, ARect.Bottom - LDiameter, LDiameter, LDiameter, 0, 90)
+  else
+    Result.AddLine(ARect.Right, ARect.Bottom, ARect.Right, ARect.Bottom);
+  if dcBottomLeft in ACorners then
+    Result.AddArc(ARect.Left, ARect.Bottom - LDiameter, LDiameter, LDiameter, 90, 90)
+  else
+    Result.AddLine(ARect.Left, ARect.Bottom, ARect.Left, ARect.Bottom);
   Result.CloseFigure;
 end;
 
 procedure FillRoundRect(AGraphics: TGPGraphics; const ARect: TRectF; ARadius: Single;
-  AColor: TAlphaColor);
+  AColor: TAlphaColor; ACorners: TDaisyCorners);
 var
   LPath: TGPGraphicsPath;
   LBrush: TGPSolidBrush;
 begin
-  LPath := CreateRoundRectPath(ARect, ARadius);
+  LPath := CreateRoundRectPath(ARect, ARadius, ACorners);
   LBrush := TGPSolidBrush.Create(AColor);
   try
     AGraphics.FillPath(LBrush, LPath);
@@ -959,7 +983,7 @@ begin
 end;
 
 procedure StrokeRoundRect(AGraphics: TGPGraphics; const ARect: TRectF; ARadius: Single;
-  AColor: TAlphaColor; AWidth: Single; ADashed: Boolean);
+  AColor: TAlphaColor; AWidth: Single; ADashed: Boolean; ACorners: TDaisyCorners);
 var
   LPath: TGPGraphicsPath;
   LPen: TGPPen;
@@ -967,7 +991,7 @@ var
 begin
   LRect := ARect;
   LRect.Inflate(-AWidth / 2, -AWidth / 2); // strokes are centred on the path
-  LPath := CreateRoundRectPath(LRect, Max(0, ARadius - AWidth / 2));
+  LPath := CreateRoundRectPath(LRect, Max(0, ARadius - AWidth / 2), ACorners);
   LPen := TGPPen.Create(AColor, AWidth);
   try
     if ADashed then
@@ -1009,9 +1033,9 @@ begin
       end;
 
     if TAlphaColorRec(LColors.Background).A > 0 then
-      FillRoundRect(LGraphics, LBody, LRadius, LColors.Background);
+      FillRoundRect(LGraphics, LBody, LRadius, LColors.Background, FJoinCorners);
     if (TAlphaColorRec(LColors.Border).A > 0) and (LBorder > 0) then
-      StrokeRoundRect(LGraphics, LBody, LRadius, LColors.Border, LBorder, LColors.Dashed);
+      StrokeRoundRect(LGraphics, LBody, LRadius, LColors.Border, LBorder, LColors.Dashed, FJoinCorners);
 
     if FShowFocus and Focused and DrawsFocusRing then
     begin
@@ -1025,6 +1049,25 @@ begin
   end;
 
   DrawContent(LColors, ContentRect);
+end;
+
+procedure TDaisyControl.SetJoinAppearance(ACorners: TDaisyCorners; ASelected: Boolean;
+  const AClick: TNotifyEvent);
+begin
+  FJoinClick := AClick;
+  if (FJoinCorners <> ACorners) or (FJoinSelected <> ASelected) then
+  begin
+    FJoinCorners := ACorners;
+    FJoinSelected := ASelected;
+    Invalidate;
+  end;
+end;
+
+procedure TDaisyControl.Click;
+begin
+  if Assigned(FJoinClick) then
+    FJoinClick(Self);
+  inherited;
 end;
 
 procedure TDaisyControl.SetWordWrap(const Value: Boolean);

@@ -45,6 +45,12 @@ tab colour, disabled content and a designer-editable hidden sheet. Layout's
 Title bar panel is an in-tab preview, while the header switch controls the
 actual form title bar.
 
+Layout's **Join** tab covers horizontal and vertical buttons, a resizable
+responsive group, mixed input/select/indicator content, pill-shaped outer
+corners and radio-style single selection. Display's **ScrollBox** tab has
+vertical, two-axis and nested scrolling with editable content, reset/end/reveal
+actions and position feedback. Both frameworks use saved designer components.
+
 These are source-linked Windows applications with Win32/Win64 Debug/Release
 configurations, so rebuilding them uses the current library source rather than
 an older installed runtime package.
@@ -421,6 +427,28 @@ A wrapper that attaches a small item (badge, status dot or button) to a corner o
 - `ShowItem`: shows or hides the item.
 - `OnItemClick`: raised when the item is clicked.
 
+### TDaisyJoin, TDaisyFmxJoin
+
+A transparent Layout container inspired by [daisyUI Join](https://daisyui.com/components/join/).
+Both versions inherit their framework's `TDaisyControl`.
+
+- Place existing Daisy buttons, text inputs or selects inside the Join in their
+  desired child order. Visible children are packed with one shared border;
+  internal corners become square and the outer corners retain each child's
+  `CornerRadius`. Child dimensions and existing `OnClick` handlers are preserved.
+- `Direction`: `jdHorizontal` (default) or `jdVertical`.
+- `Responsive`: when True, uses vertical layout below `Breakpoint` logical
+  pixels of the Join's own width, horizontal layout at or above it. Default
+  breakpoint: 768. Resize the Join, not its children, to change orientation.
+- Nested wrappers are supported, including an Indicator containing a button;
+  the first visible, form-owned Daisy descendant supplies the joined surface.
+- `SingleSelect`: gives one member a persistent pressed appearance.
+  `SelectedIndex` is the zero-based visible-child slot, or -1 for no selection.
+  Clicking or keyboard-activating a member selects it; `OnChange` reports a
+  changed selection without replacing the member's own click event.
+- Horizontal placement follows RTL. Removing a member or destroying the Join
+  restores its normal corners without overwriting its saved radius.
+
 ### TDaisyLabel, TDaisyFmxLabel
 
 A themed text label.
@@ -535,6 +563,7 @@ A tabbed container. Add pages with **New Page** at design time; each page is a `
 - `TabPosition`: tabs at the top or bottom.
 - `VisibleBorder`: draws the single line around the page area (default True).
 - `StretchBox`: with `dtsBox`, the box behind the tabs spans the whole control (default True); False wraps only the tabs. The box uses the page background colour.
+- Tab order is preserved when saving the form, independently of the active page or child-window Z-order.
 
 ### TDaisyPagination, TDaisyFmxPagination
 
@@ -614,6 +643,32 @@ A star or heart rating.
 - `MultiColor`: gives the shapes different colours.
 - `Spacing`: gap between shapes.
 - `AutoFit`, `OnChange`.
+
+### TDaisyScrollBox, TDaisyFmxScrollBox
+
+A themed scrolling container on the Display palette pages, implemented as a
+`TDaisyControl` descendant rather than a standard scrollbox with an OS scrollbar.
+The VCL version uses GDI+; FMX uses its canvas and a clipped viewport.
+
+- Place visual children inside it in the form designer. Children are saved
+  directly under the ScrollBox in DFM/FMX; internal viewport machinery is not
+  serialized. At runtime, `Content` is their actual parent.
+- Content bounds grow from visible children. `ContentWidth` / `ContentHeight`
+  supply minimum extents (0 means automatic). Client-aligned children stretch
+  with the viewport rather than preserving stale overflow after resizing.
+- `HorzPosition` / `VertPosition` are nonnegative logical offsets, clamped to
+  the content bounds. Scrolling moves the content surface, not child coordinates.
+  `ViewWidth`, `ViewHeight`, `ExtentWidth` and `ExtentHeight` expose the ranges.
+- `ScrollTo`, `ScrollBy` and `ScrollInView` move the viewport. Call
+  `UpdateScrollBars` after a batch of programmatic content changes if needed.
+- Wheel scrolls vertically, Shift-wheel horizontally; horizontal-only overflow
+  also accepts the ordinary wheel. Scrollbars support thumb dragging and track
+  clicking. Focus the ScrollBox for arrows, Page Up/Down, Home and End.
+- `OnScroll` fires when a position actually changes, including clamping after
+  content shrinks. It does not fire repeatedly for the same clamped position.
+- Tracks, thumbs, borders and background follow the existing Daisy theme.
+  Nested scrollboxes and RTL are supported. This does not change any theme's
+  palette or the background rules of existing controls.
 
 ### TDaisySelect, TDaisyFmxSelect
 

@@ -215,6 +215,8 @@
         <DCCReference Include="Source\VCL\Daisy.VCL.Steps.pas"/>
         <DCCReference Include="Source\VCL\Daisy.VCL.TitleBarPanel.pas"/>
         <DCCReference Include="Source\VCL\Daisy.VCL.ThemeController.pas"/>
+        <DCCReference Include="Source\VCL\Daisy.VCL.Join.pas"/>
+        <DCCReference Include="Source\VCL\Daisy.VCL.ScrollBox.pas"/>
         <BuildConfiguration Include="Base">
             <Key>Base</Key>
         </BuildConfiguration>

@@ -1,5 +1,21 @@
 # Tests
 
+## Join and ScrollBox
+
+```powershell
+.\Tests\RunContainerTests.ps1
+```
+
+Runs Win32/Win64 VCL/FMX checks for joined corners and borders, responsive
+orientation roundtrips, selection and preserved click handlers, RTL and member
+removal. ScrollBox checks cover child parenting/streaming, automatic bounds,
+clamping and notifications, wheel/Shift-wheel, keyboard navigation, thumb
+dragging, VCL focus scrolling, hidden/removed content and aligned-child resizing.
+Also loads both existing Layout/Display demo forms, exercises their saved
+controls and actions, checks alphabetical tab order and streaming after
+page-index/Z-order changes, and captures Light and Dark/RTL examples under
+`Tests\Output\Containers`. Use `-Platforms Win32` for a shorter run.
+
 ## Main-menu appearance
 
 ```powershell

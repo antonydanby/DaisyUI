@@ -136,6 +136,7 @@ type
   public
     constructor Create(AOwner: TComponent); override;
     destructor Destroy; override;
+    procedure GetChildren(Proc: TGetChildProc; Root: TComponent); override;
     function FindNextPage(ACurPage: TDaisyFmxTabSheet; AGoForward,
       ACheckTabVisible: Boolean): TDaisyFmxTabSheet;
     procedure SelectNextPage(AGoForward: Boolean);
@@ -760,6 +761,17 @@ begin
   inherited Resize;
   UpdateSheetBounds;
   FLayoutDirty := True;
+end;
+
+procedure TDaisyFmxPageControl.GetChildren(Proc: TGetChildProc; Root: TComponent);
+var
+  I: Integer;
+begin
+  for I := 0 to FPages.Count - 1 do
+    if FPages[I].Owner = Root then Proc(FPages[I]);
+  for I := 0 to ChildrenCount - 1 do
+    if not (Children[I] is TDaisyFmxTabSheet) and (Children[I].Owner = Root) then
+      Proc(Children[I]);
 end;
 
 procedure TDaisyFmxPageControl.Loaded;

@@ -89,6 +89,8 @@ contains
   Daisy.FMX.Pagination in 'Source\FMX\Daisy.FMX.Pagination.pas',
   Daisy.FMX.Steps in 'Source\FMX\Daisy.FMX.Steps.pas',
   Daisy.FMX.TitleBarPanel in 'Source\FMX\Daisy.FMX.TitleBarPanel.pas',
-  Daisy.FMX.ThemeController in 'Source\FMX\Daisy.FMX.ThemeController.pas';
+  Daisy.FMX.ThemeController in 'Source\FMX\Daisy.FMX.ThemeController.pas',
+  Daisy.FMX.Join in 'Source\FMX\Daisy.FMX.Join.pas',
+  Daisy.FMX.ScrollBox in 'Source\FMX\Daisy.FMX.ScrollBox.pas';
 
 end.

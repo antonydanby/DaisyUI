@@ -839,9 +839,9 @@ begin
     end;
   end;
 
-  FillRound(LField, LRadius, LFill);
+  FillRound(LField, LRadius, LFill, JoinCorners);
   if LBordered or LActive then
-    StrokeRound(LField, LRadius, LBorder, LBorderW, (Style = dsDash) and not LActive);
+    StrokeRound(LField, LRadius, LBorder, LBorderW, (Style = dsDash) and not LActive, JoinCorners);
 
   if LDivX >= 0 then
     FillRound(RectF(LDivX, LField.Top + LField.Height / 4, LDivX + 1, LField.Bottom - LField.Height / 4),

@@ -398,8 +398,312 @@
           end
         end
       end
-      object tabPanel: TDaisyFmxTabSheet
+      object tabJoin: TDaisyFmxTabSheet
         TabOrder = 2
+        Text = 'Join'
+        object lblJoinHorizontal: TDaisyFmxLabel
+          Position.X = 24
+          Position.Y = 12
+          Size.Width = 580
+          Size.Height = 32
+          Size.PlatformDefault = False
+          Text = 'Horizontal buttons - click any action'
+          AutoFit = False
+        end
+        object joinHorizontal: TDaisyFmxJoin
+          Position.X = 24
+          Position.Y = 52
+          Size.Width = 450
+          Size.Height = 44
+          Size.PlatformDefault = False
+          object btnJoinH1: TDaisyFmxButton
+            Position.X = 0
+            Position.Y = 0
+            Size.Width = 110
+            Size.Height = 40
+            Size.PlatformDefault = False
+            Text = 'Previous'
+            OnClick = JoinActionClick
+          end
+          object btnJoinH2: TDaisyFmxButton
+            Position.X = 109
+            Position.Y = 0
+            Size.Width = 110
+            Size.Height = 40
+            Size.PlatformDefault = False
+            Text = 'Page 1'
+            OnClick = JoinActionClick
+          end
+          object btnJoinH3: TDaisyFmxButton
+            Position.X = 218
+            Position.Y = 0
+            Size.Width = 110
+            Size.Height = 40
+            Size.PlatformDefault = False
+            Text = 'Next'
+            OnClick = JoinActionClick
+          end
+        end
+        object lblJoinVertical: TDaisyFmxLabel
+          Position.X = 690
+          Position.Y = 12
+          Size.Width = 580
+          Size.Height = 32
+          Size.PlatformDefault = False
+          Text = 'Vertical buttons'
+          AutoFit = False
+        end
+        object joinVertical: TDaisyFmxJoin
+          Position.X = 690
+          Position.Y = 52
+          Size.Width = 130
+          Size.Height = 128
+          Size.PlatformDefault = False
+          Direction = jdVertical
+          object btnJoinV1: TDaisyFmxButton
+            Position.X = 0
+            Position.Y = 0
+            Size.Width = 130
+            Size.Height = 40
+            Size.PlatformDefault = False
+            Text = 'Cut'
+            OnClick = JoinActionClick
+          end
+          object btnJoinV2: TDaisyFmxButton
+            Position.X = 0
+            Position.Y = 39
+            Size.Width = 130
+            Size.Height = 40
+            Size.PlatformDefault = False
+            Text = 'Copy'
+            OnClick = JoinActionClick
+          end
+          object btnJoinV3: TDaisyFmxButton
+            Position.X = 0
+            Position.Y = 78
+            Size.Width = 130
+            Size.Height = 40
+            Size.PlatformDefault = False
+            Text = 'Paste'
+            OnClick = JoinActionClick
+          end
+        end
+        object lblJoinResponsive: TDaisyFmxLabel
+          Position.X = 24
+          Position.Y = 196
+          Size.Width = 580
+          Size.Height = 32
+          Size.PlatformDefault = False
+          Text = 'Responsive: vertical below 360 logical pixels'
+          AutoFit = False
+        end
+        object joinResponsive: TDaisyFmxJoin
+          Position.X = 24
+          Position.Y = 240
+          Size.Width = 500
+          Size.Height = 130
+          Size.PlatformDefault = False
+          Responsive = True
+          Breakpoint = 360
+          object btnJoinR1: TDaisyFmxButton
+            Position.X = 0
+            Position.Y = 0
+            Size.Width = 110
+            Size.Height = 40
+            Size.PlatformDefault = False
+            Text = 'One'
+            OnClick = JoinActionClick
+          end
+          object btnJoinR2: TDaisyFmxButton
+            Position.X = 109
+            Position.Y = 0
+            Size.Width = 110
+            Size.Height = 40
+            Size.PlatformDefault = False
+            Text = 'Two'
+            OnClick = JoinActionClick
+          end
+          object btnJoinR3: TDaisyFmxButton
+            Position.X = 218
+            Position.Y = 0
+            Size.Width = 110
+            Size.Height = 40
+            Size.PlatformDefault = False
+            Text = 'Three'
+            OnClick = JoinActionClick
+          end
+        end
+        object btnJoinResize: TDaisyFmxButton
+          Position.X = 370
+          Position.Y = 196
+          Size.Width = 154
+          Size.Height = 40
+          Size.PlatformDefault = False
+          Text = 'Toggle width'
+          OnClick = JoinResizeClick
+        end
+        object lblJoinMixed: TDaisyFmxLabel
+          Position.X = 690
+          Position.Y = 196
+          Size.Width = 600
+          Size.Height = 32
+          Size.PlatformDefault = False
+          Text = 'Mixed controls, nested indicator and working search'
+          AutoFit = False
+        end
+        object joinMixed: TDaisyFmxJoin
+          Position.X = 690
+          Position.Y = 252
+          Size.Width = 600
+          Size.Height = 56
+          Size.PlatformDefault = False
+          object edtJoinSearch: TDaisyFmxTextInput
+            Position.X = 0
+            Position.Y = 0
+            Size.Width = 200
+            Size.Height = 40
+            Size.PlatformDefault = False
+            Placeholder = 'Search products'
+          end
+          object selJoinCategory: TDaisyFmxSelect
+            Position.X = 199
+            Position.Y = 0
+            Size.Width = 140
+            Size.Height = 40
+            Size.PlatformDefault = False
+            Items.Strings = (
+            'All products'
+            'Books'
+            'Music')
+            ItemIndex = 0
+          end
+          object indJoinSearch: TDaisyFmxIndicator
+            Position.X = 338
+            Position.Y = 0
+            Size.Width = 142
+            Size.Height = 56
+            Size.PlatformDefault = False
+            ItemText = 'New'
+            ItemSize = dzXS
+            object btnJoinSearch: TDaisyFmxButton
+              Position.X = 0
+              Position.Y = 0
+              Size.Width = 120
+              Size.Height = 40
+              Size.PlatformDefault = False
+              Text = 'Search'
+              Variant = dvPrimary
+              OnClick = JoinSearchClick
+            end
+          end
+        end
+        object lblJoinRadius: TDaisyFmxLabel
+          Position.X = 24
+          Position.Y = 408
+          Size.Width = 580
+          Size.Height = 32
+          Size.PlatformDefault = False
+          Text = 'Custom outer radius - inner corners remain square'
+          AutoFit = False
+        end
+        object joinRadius: TDaisyFmxJoin
+          Position.X = 24
+          Position.Y = 452
+          Size.Width = 450
+          Size.Height = 48
+          Size.PlatformDefault = False
+          object btnJoinPill1: TDaisyFmxButton
+            Position.X = 0
+            Position.Y = 0
+            Size.Width = 120
+            Size.Height = 40
+            Size.PlatformDefault = False
+            Text = 'Start'
+            CornerRadius = 24
+            Variant = dvSecondary
+            OnClick = JoinActionClick
+          end
+          object btnJoinPill2: TDaisyFmxButton
+            Position.X = 119
+            Position.Y = 0
+            Size.Width = 120
+            Size.Height = 40
+            Size.PlatformDefault = False
+            Text = 'Middle'
+            CornerRadius = 24
+            Variant = dvSecondary
+            OnClick = JoinActionClick
+          end
+          object btnJoinPill3: TDaisyFmxButton
+            Position.X = 238
+            Position.Y = 0
+            Size.Width = 120
+            Size.Height = 40
+            Size.PlatformDefault = False
+            Text = 'End'
+            CornerRadius = 24
+            Variant = dvSecondary
+            OnClick = JoinActionClick
+          end
+        end
+        object lblJoinRadio: TDaisyFmxLabel
+          Position.X = 690
+          Position.Y = 408
+          Size.Width = 600
+          Size.Height = 32
+          Size.PlatformDefault = False
+          Text = 'Radio-style buttons - one selection, keyboard activatable'
+          AutoFit = False
+        end
+        object joinRadio: TDaisyFmxJoin
+          Position.X = 690
+          Position.Y = 452
+          Size.Width = 420
+          Size.Height = 48
+          Size.PlatformDefault = False
+          SingleSelect = True
+          SelectedIndex = 0
+          OnChange = JoinSelectionChange
+          object btnJoinChoice1: TDaisyFmxButton
+            Position.X = 0
+            Position.Y = 0
+            Size.Width = 120
+            Size.Height = 40
+            Size.PlatformDefault = False
+            Text = 'Small'
+            Variant = dvPrimary
+          end
+          object btnJoinChoice2: TDaisyFmxButton
+            Position.X = 119
+            Position.Y = 0
+            Size.Width = 120
+            Size.Height = 40
+            Size.PlatformDefault = False
+            Text = 'Medium'
+            Variant = dvPrimary
+          end
+          object btnJoinChoice3: TDaisyFmxButton
+            Position.X = 238
+            Position.Y = 0
+            Size.Width = 120
+            Size.Height = 40
+            Size.PlatformDefault = False
+            Text = 'Large'
+            Variant = dvPrimary
+          end
+        end
+        object lblJoinResult: TDaisyFmxLabel
+          Position.X = 24
+          Position.Y = 584
+          Size.Width = 1250
+          Size.Height = 32
+          Size.PlatformDefault = False
+          Text = 'Ready. Try the buttons, search, responsive width and single selection.'
+          AutoFit = False
+        end
+      end
+      object tabPanel: TDaisyFmxTabSheet
+        TabOrder = 3
         Text = 'Panel'
         object b5_pnlPlain: TDaisyFmxPanel
           Position.X = 24.000000000000000000
@@ -461,7 +765,7 @@
         end
       end
       object tabStack: TDaisyFmxTabSheet
-        TabOrder = 3
+        TabOrder = 4
         Text = 'Stack'
         object b1_lblStack: TLabel
           AutoSize = True
@@ -823,7 +1127,7 @@
         end
       end
       object tabTitlebarpanel: TDaisyFmxTabSheet
-        TabOrder = 4
+        TabOrder = 5
         Text = 'Title bar panel'
               object b1_tbpMain: TDaisyFmxTitleBarPanel
                 Position.Y = 64

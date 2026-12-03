@@ -62,6 +62,7 @@ Listed alphabetically. See [Manual.md](Manual.md) for full detail.
 - **TDaisyFloatingActionButton, TDaisyFmxFloatingActionButton:** a round button that expands into a set of action buttons.
 - **TDaisyFormStyler, TDaisyFmxFormStyler:** non-visual component that applies a theme to a whole form.
 - **TDaisyIndicator, TDaisyFmxIndicator:** attaches a badge, status dot or button to the corner of another control.
+- **TDaisyJoin, TDaisyFmxJoin:** a Layout container joining buttons, inputs and selects with shared inner borders and rounded outer corners. Supports horizontal, vertical, responsive and single-select groups.
 - **TDaisyLabel, TDaisyFmxLabel:** a themed text label.
 - **TDaisyLink, TDaisyFmxLink:** a text link coloured by variant, underlined always or only on hover, with an optional URL.
 - **TDaisyList, TDaisyFmxList:** a list of rows with title, subtitle and actions.
@@ -78,6 +79,7 @@ Listed alphabetically. See [Manual.md](Manual.md) for full detail.
 - **TDaisyRadio, TDaisyFmxRadio:** a radio button, exclusive within its parent and `GroupIndex`.
 - **TDaisyRange, TDaisyFmxRange:** a slider with optional ticks and labels.
 - **TDaisyRating, TDaisyFmxRating:** a star or heart rating control.
+- **TDaisyScrollBox, TDaisyFmxScrollBox:** a Display container with themed scrollbars, automatic content extents, both-axis scrolling and `ScrollInView`. Implements the themed scrollbox requested in #15.
 - **TDaisySelect, TDaisyFmxSelect:** a drop-down selection box.
 - **TDaisySquareButton, TDaisyFmxSquareButton:** a square icon-only button.
 - **TDaisyStack, TDaisyFmxStack:** layers child controls like a deck; click to bring the next one forward.
@@ -146,11 +148,11 @@ and `FeatureDemo-<Name>-FMX.dproj` in matching folders. Activate an application 
 | Folder under `Demos` | Component tabs |
 | --- | --- |
 | [`Demo-Actions`](Demos/Demo-Actions) | Button, square/circle/badge buttons, dropdown menu, floating action button, loading and animation buttons, swap, theme controller |
-| [`Demo-Display`](Demos/Demo-Display) | Accordion, animated SVG, badge, card, chart, chat bubble, countdown, label, list, stat, status, SVG image, table |
+| [`Demo-Display`](Demos/Demo-Display) | Accordion, animated SVG, badge, card, chart, chat bubble, countdown, label, list, scrollbox, stat, status, SVG image, table |
 | [`Demo-Feedback`](Demos/Demo-Feedback) | Alert, loading indicators and buttons, progress, radial progress, toast; also tooltip examples |
 | [`Demo-Input`](Demos/Demo-Input) | Calendar, check box, date picker, field set, radio, range, rating, select, text area, text input, toggle |
 | [`Demo-Navigation`](Demos/Demo-Navigation) | Breadcrumbs, dock, drawer, link, main menu, menu, page control, pagination, popup menu, steps, tab sheet |
-| [`Demo-Layout`](Demos/Demo-Layout) | Form styler, indicator, panel, stack, title bar panel |
+| [`Demo-Layout`](Demos/Demo-Layout) | Form styler, indicator, join, panel, stack, title bar panel |
 
 The palette demos reuse the previous demos' examples. Larger example sets have
 nested tabs; the **Loading** tabs combine indicators, loading buttons and animation buttons.

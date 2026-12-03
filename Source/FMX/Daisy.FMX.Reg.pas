@@ -24,7 +24,8 @@ uses
   Daisy.FMX.Swap, Daisy.FMX.Stack, Daisy.FMX.ThemeController,
   Daisy.FMX.Breadcrumbs, Daisy.FMX.Dock, Daisy.FMX.Link, Daisy.FMX.Pagination, Daisy.FMX.Steps,
   Daisy.FMX.TitleBarPanel, Daisy.FMX.Loading, Daisy.FMX.Radio,
-  Daisy.FMX.Chart, Daisy.FMX.Drawer, Daisy.Design.Menus, Daisy.Design.SVG;
+  Daisy.FMX.Chart, Daisy.FMX.Drawer, Daisy.FMX.Join, Daisy.FMX.ScrollBox,
+  Daisy.Design.Menus, Daisy.Design.SVG;
 
 const
   // Pages follow the component groups in the daisyUI documentation
@@ -53,7 +54,7 @@ begin
     TDaisyFmxThemeController]);
   RegisterComponents(CPageDisplay, [TDaisyFmxAccordion, TDaisyFmxAnimatedSVG, TDaisyFmxBadge, TDaisyFmxCard,
       TDaisyFmxChart, TDaisyFmxChatBubble, TDaisyFmxCountdown, TDaisyFmxLabel, TDaisyFmxList, TDaisyFmxStat,
-    TDaisyFmxStatus, TDaisyFmxSVGImage, TDaisyFmxTable]);
+    TDaisyFmxScrollBox, TDaisyFmxStatus, TDaisyFmxSVGImage, TDaisyFmxTable]);
   RegisterComponents(CPageFeedback, [TDaisyFmxAlert, TDaisyFmxLoading, TDaisyFmxProgress,
     TDaisyFmxRadialProgress, TDaisyFmxToast]);
   RegisterComponents(CPageInput, [TDaisyFmxCalendar, TDaisyFmxCheckBox, TDaisyFmxDatePicker,
@@ -62,7 +63,7 @@ begin
   RegisterComponents(CPageNavigation, [TDaisyFmxBreadcrumbs, TDaisyFmxDock, TDaisyFmxDrawer,
     TDaisyFmxLink, TDaisyFmxMainMenu, TDaisyFmxMenu, TDaisyFmxPageControl,
     TDaisyFmxPagination, TDaisyFmxPopupMenu, TDaisyFmxSteps, TDaisyFmxTabSheet]);
-  RegisterComponents(CPageLayout, [TDaisyFmxFormStyler, TDaisyFmxIndicator, TDaisyFmxPanel,
+  RegisterComponents(CPageLayout, [TDaisyFmxFormStyler, TDaisyFmxIndicator, TDaisyFmxJoin, TDaisyFmxPanel,
     TDaisyFmxStack, TDaisyFmxTitleBarPanel]);
 end;
 

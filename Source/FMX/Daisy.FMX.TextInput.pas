@@ -1208,9 +1208,9 @@ begin
     (LActive or (FModel.Text <> '') or (FPlaceholder <> ''));
 
   if TAlphaColorRec(LFill).A > 0 then
-    FillRound(FField, LRadius, LFill);
+    FillRound(FField, LRadius, LFill, JoinCorners);
   if LBordered or LActive then
-    StrokeRound(FField, LRadius, LBorder, LBorderW, (Style = dsDash) and not LActive);
+    StrokeRound(FField, LRadius, LBorder, LBorderW, (Style = dsDash) and not LActive, JoinCorners);
   if FDivX >= 0 then
     FillRound(RectF(FDivX, FField.Top + FField.Height / 4, FDivX + 1, FField.Bottom - FField.Height / 4),
       0, DaisyWithAlpha(Theme.BaseContent, 0.2));

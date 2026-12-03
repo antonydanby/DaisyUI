@@ -15,10 +15,37 @@ uses
   Daisy.VCL.Chat, Daisy.VCL.Countdown, Daisy.VCL.List, Daisy.VCL.Stat, Daisy.VCL.Labels, Daisy.VCL.Progress,
   Daisy.VCL.RadialProgress, Daisy.Menus, Daisy.VCL.Menu, Daisy.VCL.Drawer, Daisy.VCL.MenuPopup,
   Daisy.VCL.SVGImage, Daisy.VCL.Status, Daisy.VCL.Table, Daisy.VCL.AnimatedSVG, Vcl.ExtCtrls, Daisy.Charts,
-  Daisy.VCL.Chart, System.Types;
+  Daisy.VCL.Chart, System.Types, Daisy.VCL.ScrollBox;
 
 type
   TPaletteDemoForm = class(TForm)
+    tabScrollBox: TDaisyTabSheet;
+    lblScrollHelp: TDaisyLabel;
+    btnScrollTop: TDaisyButton;
+    btnScrollEnd: TDaisyButton;
+    btnScrollReveal: TDaisyButton;
+    lblScrollVertical: TDaisyLabel;
+    lblScrollBoth: TDaisyLabel;
+    scrollVertical: TDaisyScrollBox;
+    lblScrollWelcome: TDaisyLabel;
+    edtScrollName: TDaisyTextInput;
+    chkScrollUpdates: TDaisyCheckBox;
+    pnlScrollMiddle: TDaisyPanel;
+    lblScrollMiddle: TDaisyLabel;
+    btnScrollInside: TDaisyButton;
+    lblScrollBottom: TDaisyLabel;
+    edtScrollLast: TDaisyTextInput;
+    scrollBoth: TDaisyScrollBox;
+    pnlScrollCanvas: TDaisyPanel;
+    lblScrollCanvas: TDaisyLabel;
+    edtScrollCanvas: TDaisyTextInput;
+    btnScrollCanvas: TDaisyButton;
+    scrollNested: TDaisyScrollBox;
+    lblScrollNested: TDaisyLabel;
+    chkScrollNested: TDaisyCheckBox;
+    btnScrollNested: TDaisyButton;
+    lblScrollCanvasEnd: TDaisyLabel;
+    lblScrollPosition: TDaisyLabel;
     header: TPanel;
     selTheme: TDaisySelect;
     chkTitleBar: TDaisyCheckBox;
@@ -247,6 +274,11 @@ type
     Styler: TDaisyFormStyler;
     procedure b2_AccordionToggle(Sender: TObject; AIndex: Integer);
     procedure b5_SVGActiveChange(Sender: TObject);
+    procedure ScrollTopClick(Sender: TObject);
+    procedure ScrollEndClick(Sender: TObject);
+    procedure ScrollRevealClick(Sender: TObject);
+    procedure ScrollPositionChange(Sender: TObject);
+    procedure ScrollContentClick(Sender: TObject);
     procedure b5_SVGRestartClick(Sender: TObject);
     procedure b5_TableButtonClick(Sender: TObject; ARow, ACol: Integer);
     procedure b1_CardActionClick(Sender: TObject);
@@ -402,6 +434,39 @@ var
 begin
   LStat := Sender as TDaisyStat;
   lblStatusLine.Caption := Format('%s: "%s" clicked', [LStat.Name, LStat.Items[AIndex].ActionCaption]);
+end;
+
+
+procedure TPaletteDemoForm.ScrollTopClick(Sender: TObject);
+begin
+  scrollVertical.ScrollTo(0, 0);
+  scrollBoth.ScrollTo(0, 0);
+  scrollNested.ScrollTo(0, 0);
+  ScrollPositionChange(Self);
+end;
+
+procedure TPaletteDemoForm.ScrollEndClick(Sender: TObject);
+begin
+  scrollVertical.ScrollTo(MaxInt, MaxInt);
+  scrollBoth.ScrollTo(MaxInt, MaxInt);
+end;
+
+procedure TPaletteDemoForm.ScrollRevealClick(Sender: TObject);
+begin
+  scrollVertical.ScrollInView(edtScrollLast);
+  edtScrollLast.SetFocus;
+end;
+
+procedure TPaletteDemoForm.ScrollPositionChange(Sender: TObject);
+begin
+  if (scrollVertical = nil) or (scrollBoth = nil) or (lblScrollPosition = nil) then Exit;
+  lblScrollPosition.Caption := Format('Vertical: %d | Canvas: %d, %d',
+    [scrollVertical.VertPosition, scrollBoth.HorzPosition, scrollBoth.VertPosition]);
+end;
+
+procedure TPaletteDemoForm.ScrollContentClick(Sender: TObject);
+begin
+  lblScrollPosition.Caption := 'Clicked: ' + TDaisyButton(Sender).Caption;
 end;
 
 end.

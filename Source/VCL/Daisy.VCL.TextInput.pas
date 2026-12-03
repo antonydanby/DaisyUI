@@ -1663,10 +1663,10 @@ begin
   LGraphics := NewGraphics;
   try
     if TAlphaColorRec(LFill).A > 0 then
-      FillRoundRect(LGraphics, TRectF.Create(FField), LRadius, LFill);
+      FillRoundRect(LGraphics, TRectF.Create(FField), LRadius, LFill, JoinCorners);
     if LBordered or LActive then
       StrokeRoundRect(LGraphics, TRectF.Create(FField), LRadius, LBorder, LBorderW,
-        (Style = dsDash) and not LActive);
+        (Style = dsDash) and not LActive, JoinCorners);
     if FDivX >= 0 then
       FillRoundRect(LGraphics, RectF(FDivX, FField.Top + FField.Height / 4, FDivX + 1,
         FField.Bottom - FField.Height / 4), 0, DaisyWithAlpha(Theme.BaseContent, 0.2));
