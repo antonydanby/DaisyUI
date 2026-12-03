@@ -10,7 +10,7 @@ foreach ($platform in $Platforms) {
   $compiler = 'dcc32.exe'
   if ($platform -eq 'Win64') { $compiler = 'dcc64.exe' }
   foreach ($framework in @('VCL', 'FMX')) {
-    foreach ($test in @('Core', 'Layout', 'Display')) {
+    foreach ($test in @('Core', 'Actions', 'Display', 'Feedback', 'Input', 'Layout', 'Navigation')) {
       $out = Join-Path $PSScriptRoot "Output\Containers\$framework-$platform-$test"
       New-Item -ItemType Directory -Force "$out\dcu" | Out-Null
       $source = 'ContainerTest'
@@ -18,9 +18,10 @@ foreach ($platform in $Platforms) {
       $defines = @()
       if ($framework -eq 'FMX') { $defines += 'CONTAINERS_FMX' }
       if ($test -eq 'Display') { $defines += 'CONTAINERS_DISPLAY' }
+      if ($test -notin @('Core', 'Layout', 'Display')) { $defines += 'CONTAINERS_PAGES' }
       $arguments = @('-Q', '-B', "-E$out", "-NU$out\dcu",
         '-NSSystem;System.Win;Winapi;Data;Vcl;Vcl.Imaging;FMX',
-        "-U$root\Source\Common;$root\Source\$framework",
+        "-U$root\Source\Common;$root\Source\$framework;$root\Demos\Demo-$test",
         "$PSScriptRoot\$source.dpr")
       if ($defines.Count -gt 0) { $arguments += '-D' + ($defines -join ';') }
       Push-Location $PSScriptRoot

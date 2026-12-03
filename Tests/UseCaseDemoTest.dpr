@@ -218,6 +218,8 @@ begin
 {$ENDIF}
     for I := 0 to F.pcMain.PageCount - 1 do
     begin
+      Check((F.pcMain.Pages[I].TabOrder = I) and (F.pcMain.Pages[I].PageIndex = I),
+        'Persisted feature-demo tabs disagree with their visual order');
       F.pcMain.ActivePageIndex := I;
       Pump;
     end;

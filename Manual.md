@@ -563,7 +563,8 @@ A tabbed container. Add pages with **New Page** at design time; each page is a `
 - `TabPosition`: tabs at the top or bottom.
 - `VisibleBorder`: draws the single line around the page area (default True).
 - `StretchBox`: with `dtsBox`, the box behind the tabs spans the whole control (default True); False wraps only the tabs. The box uses the page background colour.
-- Tab order is preserved when saving the form, independently of the active page or child-window Z-order.
+- A sheet's `TabOrder` sets its position in the tab strip immediately, including in the form designer. Moving a tab renumbers its siblings; the runtime `PageIndex` API uses the same order. Reordering does not change the active page.
+- Tab order is preserved when saving the form, independently of the active page or child-window Z-order. Saved `TabOrder` values are also respected when loading older forms whose object blocks are in a different order.
 
 ### TDaisyPagination, TDaisyFmxPagination
 

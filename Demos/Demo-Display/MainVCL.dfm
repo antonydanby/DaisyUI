@@ -116,6 +116,100 @@ object PaletteDemoForm: TPaletteDemoForm
     TabOrder = 1
     TabStop = True
     ActivePageIndex = 0
+    object tabAccordion: TDaisyTabSheet
+      Left = 1
+      Top = 41
+      Width = 1358
+      Height = 690
+      TabOrder = 0
+      Caption = 'Accordion'
+      object b2_lblAccordion: TLabel
+        Left = 16
+        Top = 8
+        Width = 138
+        Height = 21
+        Caption = 'Accordion (arrow)'
+        Font.Charset = DEFAULT_CHARSET
+        Font.Color = clWindowText
+        Font.Height = -16
+        Font.Name = 'Segoe UI'
+        Font.Style = [fsBold]
+        ParentFont = False
+      end
+      object b2_lblJoined: TLabel
+        Left = 440
+        Top = 8
+        Width = 183
+        Height = 21
+        Caption = 'Accordion (+ / -, joined)'
+        Font.Charset = DEFAULT_CHARSET
+        Font.Color = clWindowText
+        Font.Height = -16
+        Font.Name = 'Segoe UI'
+        Font.Style = [fsBold]
+        ParentFont = False
+      end
+      object b2_lblAccResult: TLabel
+        Left = 16
+        Top = 300
+        Width = 117
+        Height = 15
+        Caption = 'Accordion: no change'
+      end
+      object b2_accSeparate: TDaisyAccordion
+        Left = 16
+        Top = 44
+        Width = 370
+        Height = 226
+        TabOrder = 0
+        TabStop = True
+        Items = <
+          item
+            Title = 'How do I create an account?'
+            Content = 
+              'Click the Sign Up button in the top right corner and follow the ' +
+              'on-screen steps.'
+            Expanded = True
+          end
+          item
+            Title = 'I forgot my password'
+            Content = 
+              'Use the Forgot password link on the sign in page to receive a re' +
+              'set email.'
+          end
+          item
+            Title = 'How do I update my profile?'
+            Content = 'Open Settings, choose Profile and edit your details, then save.'
+          end>
+        OnToggle = b2_AccordionToggle
+      end
+      object b2_accJoined: TDaisyAccordion
+        Left = 440
+        Top = 44
+        Width = 370
+        Height = 210
+        Variant = dvPrimary
+        TabOrder = 1
+        TabStop = True
+        Items = <
+          item
+            Title = 'Joined section one'
+            Content = 'Joined sections share one outline, with a divider between each.'
+            Expanded = True
+          end
+          item
+            Title = 'Joined section two'
+            Content = 'Only one section is open at a time unless AllowMultiple is set.'
+          end
+          item
+            Title = 'Joined section three'
+            Content = 'The + changes to a - while a section is open.'
+          end>
+        Icon = aiPlusMinus
+        Joined = True
+        OnToggle = b2_AccordionToggle
+      end
+    end
     object tabAnimatedSVG: TDaisyTabSheet
       Left = 1
       Top = 41
@@ -279,6 +373,227 @@ object PaletteDemoForm: TPaletteDemoForm
         TabOrder = 0
         TabStop = True
         ActivePageIndex = 0
+        object tabBadgeExample1: TDaisyTabSheet
+          Left = 1
+          Top = 41
+          Width = 1356
+          Height = 648
+          TabOrder = 0
+          Caption = 'Badges'
+          object b3_lblBadge: TLabel
+            Left = 24
+            Top = 8
+            Width = 48
+            Height = 21
+            Caption = 'Badge'
+            Font.Charset = DEFAULT_CHARSET
+            Font.Color = clWindowText
+            Font.Height = -16
+            Font.Name = 'Segoe UI'
+            Font.Style = [fsBold]
+            ParentFont = False
+          end
+          object b3_lblSizes: TLabel
+            Left = 24
+            Top = 84
+            Width = 88
+            Height = 21
+            Caption = 'Badge sizes'
+            Font.Charset = DEFAULT_CHARSET
+            Font.Color = clWindowText
+            Font.Height = -16
+            Font.Name = 'Segoe UI'
+            Font.Style = [fsBold]
+            ParentFont = False
+          end
+          object b3_lblColors: TLabel
+            Left = 24
+            Top = 168
+            Width = 136
+            Height = 21
+            Caption = 'Badge with colors'
+            Font.Charset = DEFAULT_CHARSET
+            Font.Color = clWindowText
+            Font.Height = -16
+            Font.Name = 'Segoe UI'
+            Font.Style = [fsBold]
+            ParentFont = False
+          end
+          object b3_bdgDefault: TDaisyBadge
+            Left = 24
+            Top = 40
+            Width = 62
+            Height = 24
+            TabOrder = 0
+            Caption = 'Badge'
+          end
+          object b3_bdgNeutral: TDaisyBadge
+            Left = 128
+            Top = 40
+            Width = 67
+            Height = 24
+            Variant = dvNeutral
+            TabOrder = 1
+            Caption = 'neutral'
+          end
+          object b3_bdgPrimary: TDaisyBadge
+            Left = 232
+            Top = 40
+            Width = 71
+            Height = 24
+            Variant = dvPrimary
+            TabOrder = 2
+            Caption = 'primary'
+          end
+          object b3_bdgSecondary: TDaisyBadge
+            Left = 336
+            Top = 40
+            Width = 86
+            Height = 24
+            Variant = dvSecondary
+            TabOrder = 3
+            Caption = 'secondary'
+          end
+          object b3_bdgAccent: TDaisyBadge
+            Left = 440
+            Top = 40
+            Width = 63
+            Height = 24
+            Variant = dvAccent
+            TabOrder = 4
+            Caption = 'accent'
+          end
+          object b3_bdgGhost: TDaisyBadge
+            Left = 544
+            Top = 40
+            Width = 59
+            Height = 24
+            TabOrder = 5
+            Style = dsGhost
+            Caption = 'ghost'
+          end
+          object b3_bdgXS: TDaisyBadge
+            Left = 24
+            Top = 124
+            Width = 44
+            Height = 16
+            Variant = dvPrimary
+            SizeKind = dzXS
+            TabOrder = 6
+            Caption = 'Xsmall'
+          end
+          object b3_bdgSM: TDaisyBadge
+            Left = 128
+            Top = 122
+            Width = 49
+            Height = 20
+            Variant = dvPrimary
+            SizeKind = dzSM
+            TabOrder = 7
+            Caption = 'Small'
+          end
+          object b3_bdgMD: TDaisyBadge
+            Left = 232
+            Top = 120
+            Width = 75
+            Height = 24
+            Variant = dvPrimary
+            TabOrder = 8
+            Caption = 'Medium'
+          end
+          object b3_bdgLG: TDaisyBadge
+            Left = 336
+            Top = 118
+            Width = 67
+            Height = 28
+            Variant = dvPrimary
+            SizeKind = dzLG
+            TabOrder = 9
+            Caption = 'Large'
+          end
+          object b3_bdgXL: TDaisyBadge
+            Left = 440
+            Top = 116
+            Width = 82
+            Height = 32
+            Variant = dvPrimary
+            SizeKind = dzXL
+            TabOrder = 10
+            Caption = 'Xlarge'
+          end
+          object b3_bdgColNeutral: TDaisyBadge
+            Left = 24
+            Top = 200
+            Width = 67
+            Height = 24
+            Variant = dvNeutral
+            TabOrder = 11
+            Caption = 'neutral'
+          end
+          object b3_bdgColPrimary: TDaisyBadge
+            Left = 128
+            Top = 200
+            Width = 71
+            Height = 24
+            Variant = dvPrimary
+            TabOrder = 12
+            Caption = 'primary'
+          end
+          object b3_bdgColSecondary: TDaisyBadge
+            Left = 232
+            Top = 200
+            Width = 86
+            Height = 24
+            Variant = dvSecondary
+            TabOrder = 13
+            Caption = 'secondary'
+          end
+          object b3_bdgColAccent: TDaisyBadge
+            Left = 336
+            Top = 200
+            Width = 63
+            Height = 24
+            Variant = dvAccent
+            TabOrder = 14
+            Caption = 'accent'
+          end
+          object b3_bdgColInfo: TDaisyBadge
+            Left = 440
+            Top = 200
+            Width = 47
+            Height = 24
+            Variant = dvInfo
+            TabOrder = 15
+            Caption = 'info'
+          end
+          object b3_bdgColSuccess: TDaisyBadge
+            Left = 544
+            Top = 200
+            Width = 69
+            Height = 24
+            Variant = dvSuccess
+            TabOrder = 16
+            Caption = 'success'
+          end
+          object b3_bdgColWarning: TDaisyBadge
+            Left = 648
+            Top = 200
+            Width = 73
+            Height = 24
+            Variant = dvWarning
+            TabOrder = 17
+            Caption = 'warning'
+          end
+          object b3_bdgColError: TDaisyBadge
+            Left = 752
+            Top = 200
+            Width = 54
+            Height = 24
+            Variant = dvError
+            TabOrder = 18
+            Caption = 'error'
+          end
+        end
         object tabBadgeExample2: TDaisyTabSheet
           Left = 1
           Top = 41
@@ -767,227 +1082,6 @@ object PaletteDemoForm: TPaletteDemoForm
             Icon = diAuto
           end
         end
-        object tabBadgeExample1: TDaisyTabSheet
-          Left = 1
-          Top = 41
-          Width = 1356
-          Height = 648
-          TabOrder = 0
-          Caption = 'Badges'
-          object b3_lblBadge: TLabel
-            Left = 24
-            Top = 8
-            Width = 48
-            Height = 21
-            Caption = 'Badge'
-            Font.Charset = DEFAULT_CHARSET
-            Font.Color = clWindowText
-            Font.Height = -16
-            Font.Name = 'Segoe UI'
-            Font.Style = [fsBold]
-            ParentFont = False
-          end
-          object b3_lblSizes: TLabel
-            Left = 24
-            Top = 84
-            Width = 88
-            Height = 21
-            Caption = 'Badge sizes'
-            Font.Charset = DEFAULT_CHARSET
-            Font.Color = clWindowText
-            Font.Height = -16
-            Font.Name = 'Segoe UI'
-            Font.Style = [fsBold]
-            ParentFont = False
-          end
-          object b3_lblColors: TLabel
-            Left = 24
-            Top = 168
-            Width = 136
-            Height = 21
-            Caption = 'Badge with colors'
-            Font.Charset = DEFAULT_CHARSET
-            Font.Color = clWindowText
-            Font.Height = -16
-            Font.Name = 'Segoe UI'
-            Font.Style = [fsBold]
-            ParentFont = False
-          end
-          object b3_bdgDefault: TDaisyBadge
-            Left = 24
-            Top = 40
-            Width = 62
-            Height = 24
-            TabOrder = 0
-            Caption = 'Badge'
-          end
-          object b3_bdgNeutral: TDaisyBadge
-            Left = 128
-            Top = 40
-            Width = 67
-            Height = 24
-            Variant = dvNeutral
-            TabOrder = 1
-            Caption = 'neutral'
-          end
-          object b3_bdgPrimary: TDaisyBadge
-            Left = 232
-            Top = 40
-            Width = 71
-            Height = 24
-            Variant = dvPrimary
-            TabOrder = 2
-            Caption = 'primary'
-          end
-          object b3_bdgSecondary: TDaisyBadge
-            Left = 336
-            Top = 40
-            Width = 86
-            Height = 24
-            Variant = dvSecondary
-            TabOrder = 3
-            Caption = 'secondary'
-          end
-          object b3_bdgAccent: TDaisyBadge
-            Left = 440
-            Top = 40
-            Width = 63
-            Height = 24
-            Variant = dvAccent
-            TabOrder = 4
-            Caption = 'accent'
-          end
-          object b3_bdgGhost: TDaisyBadge
-            Left = 544
-            Top = 40
-            Width = 59
-            Height = 24
-            TabOrder = 5
-            Style = dsGhost
-            Caption = 'ghost'
-          end
-          object b3_bdgXS: TDaisyBadge
-            Left = 24
-            Top = 124
-            Width = 44
-            Height = 16
-            Variant = dvPrimary
-            SizeKind = dzXS
-            TabOrder = 6
-            Caption = 'Xsmall'
-          end
-          object b3_bdgSM: TDaisyBadge
-            Left = 128
-            Top = 122
-            Width = 49
-            Height = 20
-            Variant = dvPrimary
-            SizeKind = dzSM
-            TabOrder = 7
-            Caption = 'Small'
-          end
-          object b3_bdgMD: TDaisyBadge
-            Left = 232
-            Top = 120
-            Width = 75
-            Height = 24
-            Variant = dvPrimary
-            TabOrder = 8
-            Caption = 'Medium'
-          end
-          object b3_bdgLG: TDaisyBadge
-            Left = 336
-            Top = 118
-            Width = 67
-            Height = 28
-            Variant = dvPrimary
-            SizeKind = dzLG
-            TabOrder = 9
-            Caption = 'Large'
-          end
-          object b3_bdgXL: TDaisyBadge
-            Left = 440
-            Top = 116
-            Width = 82
-            Height = 32
-            Variant = dvPrimary
-            SizeKind = dzXL
-            TabOrder = 10
-            Caption = 'Xlarge'
-          end
-          object b3_bdgColNeutral: TDaisyBadge
-            Left = 24
-            Top = 200
-            Width = 67
-            Height = 24
-            Variant = dvNeutral
-            TabOrder = 11
-            Caption = 'neutral'
-          end
-          object b3_bdgColPrimary: TDaisyBadge
-            Left = 128
-            Top = 200
-            Width = 71
-            Height = 24
-            Variant = dvPrimary
-            TabOrder = 12
-            Caption = 'primary'
-          end
-          object b3_bdgColSecondary: TDaisyBadge
-            Left = 232
-            Top = 200
-            Width = 86
-            Height = 24
-            Variant = dvSecondary
-            TabOrder = 13
-            Caption = 'secondary'
-          end
-          object b3_bdgColAccent: TDaisyBadge
-            Left = 336
-            Top = 200
-            Width = 63
-            Height = 24
-            Variant = dvAccent
-            TabOrder = 14
-            Caption = 'accent'
-          end
-          object b3_bdgColInfo: TDaisyBadge
-            Left = 440
-            Top = 200
-            Width = 47
-            Height = 24
-            Variant = dvInfo
-            TabOrder = 15
-            Caption = 'info'
-          end
-          object b3_bdgColSuccess: TDaisyBadge
-            Left = 544
-            Top = 200
-            Width = 69
-            Height = 24
-            Variant = dvSuccess
-            TabOrder = 16
-            Caption = 'success'
-          end
-          object b3_bdgColWarning: TDaisyBadge
-            Left = 648
-            Top = 200
-            Width = 73
-            Height = 24
-            Variant = dvWarning
-            TabOrder = 17
-            Caption = 'warning'
-          end
-          object b3_bdgColError: TDaisyBadge
-            Left = 752
-            Top = 200
-            Width = 54
-            Height = 24
-            Variant = dvError
-            TabOrder = 18
-            Caption = 'error'
-          end
-        end
       end
     end
     object tabCard: TDaisyTabSheet
@@ -1109,6 +1203,78 @@ object PaletteDemoForm: TPaletteDemoForm
         TabOrder = 0
         TabStop = True
         ActivePageIndex = 0
+        object tabChartExample1: TDaisyTabSheet
+          Left = 1
+          Top = 41
+          Width = 1356
+          Height = 648
+          TabOrder = 0
+          Caption = 'Line'
+          object ch_lblLine: TDaisyLabel
+            Left = 24
+            Top = 8
+            Width = 102
+            Height = 19
+            TabOrder = 0
+            Caption = 'Line - two series'
+          end
+          object ch_lblArea: TDaisyLabel
+            Left = 652
+            Top = 8
+            Width = 127
+            Height = 19
+            TabOrder = 1
+            Caption = 'Line - area, no y axis'
+          end
+          object ch_chLine: TDaisyChart
+            Left = 24
+            Top = 36
+            Width = 600
+            Height = 400
+            TabOrder = 2
+            Series = <
+              item
+                Name = 'Clicks'
+                Data = '6500, 6418, 6456, 6526, 6356, 6456'
+                Color = '#1A56DB'
+              end
+              item
+                Name = 'CPC'
+                Data = '6456, 6356, 6526, 6332, 6418, 6500'
+                Color = '#7E3AF2'
+              end>
+            Labels.Strings = (
+              '01 Feb'
+              '02 Feb'
+              '03 Feb'
+              '04 Feb'
+              '05 Feb'
+              '06 Feb')
+          end
+          object ch_chArea: TDaisyChart
+            Left = 652
+            Top = 36
+            Width = 600
+            Height = 400
+            TabOrder = 3
+            ChartType = dctArea
+            Series = <
+              item
+                Name = 'New users'
+                Data = '6500, 6418, 6456, 6526, 6356, 6456'
+                Color = '#1A56DB'
+              end>
+            Labels.Strings = (
+              '01 Feb'
+              '02 Feb'
+              '03 Feb'
+              '04 Feb'
+              '05 Feb'
+              '06 Feb')
+            LegendPosition = dlpNone
+            ShowYAxis = False
+          end
+        end
         object tabChartExample2: TDaisyTabSheet
           Left = 1
           Top = 41
@@ -1464,78 +1630,6 @@ object PaletteDemoForm: TPaletteDemoForm
             LegendPosition = dlpNone
             TotalLabel = 'Progress'
             ValueSuffix = '%'
-          end
-        end
-        object tabChartExample1: TDaisyTabSheet
-          Left = 1
-          Top = 41
-          Width = 1356
-          Height = 648
-          TabOrder = 0
-          Caption = 'Line'
-          object ch_lblLine: TDaisyLabel
-            Left = 24
-            Top = 8
-            Width = 102
-            Height = 19
-            TabOrder = 0
-            Caption = 'Line - two series'
-          end
-          object ch_lblArea: TDaisyLabel
-            Left = 652
-            Top = 8
-            Width = 127
-            Height = 19
-            TabOrder = 1
-            Caption = 'Line - area, no y axis'
-          end
-          object ch_chLine: TDaisyChart
-            Left = 24
-            Top = 36
-            Width = 600
-            Height = 400
-            TabOrder = 2
-            Series = <
-              item
-                Name = 'Clicks'
-                Data = '6500, 6418, 6456, 6526, 6356, 6456'
-                Color = '#1A56DB'
-              end
-              item
-                Name = 'CPC'
-                Data = '6456, 6356, 6526, 6332, 6418, 6500'
-                Color = '#7E3AF2'
-              end>
-            Labels.Strings = (
-              '01 Feb'
-              '02 Feb'
-              '03 Feb'
-              '04 Feb'
-              '05 Feb'
-              '06 Feb')
-          end
-          object ch_chArea: TDaisyChart
-            Left = 652
-            Top = 36
-            Width = 600
-            Height = 400
-            TabOrder = 3
-            ChartType = dctArea
-            Series = <
-              item
-                Name = 'New users'
-                Data = '6500, 6418, 6456, 6526, 6356, 6456'
-                Color = '#1A56DB'
-              end>
-            Labels.Strings = (
-              '01 Feb'
-              '02 Feb'
-              '03 Feb'
-              '04 Feb'
-              '05 Feb'
-              '06 Feb')
-            LegendPosition = dlpNone
-            ShowYAxis = False
           end
         end
       end
@@ -2847,6 +2941,242 @@ object PaletteDemoForm: TPaletteDemoForm
         TabOrder = 0
         TabStop = True
         ActivePageIndex = 0
+        object tabTableExample1: TDaisyTabSheet
+          Left = 1
+          Top = 41
+          Width = 1356
+          Height = 648
+          TabOrder = 0
+          Caption = 'Tables'
+          object b5_tbBasic: TDaisyTable
+            Left = 24
+            Top = 16
+            Width = 580
+            Height = 176
+            TabOrder = 0
+            Columns = <
+              item
+                Caption = 'Name'
+              end
+              item
+                Caption = 'Job'
+              end
+              item
+                Caption = 'Favorite Color'
+              end>
+            Rows = <
+              item
+                Cells.Strings = (
+                  'Cy Ganderton'
+                  'Quality Control Specialist'
+                  'Blue')
+              end
+              item
+                Cells.Strings = (
+                  'Hart Hagerty'
+                  'Desktop Support Technician'
+                  'Purple')
+              end
+              item
+                Cells.Strings = (
+                  'Brice Swyre'
+                  'Tax Accountant'
+                  'Red')
+              end>
+          end
+          object b5_tbActive: TDaisyTable
+            Left = 640
+            Top = 16
+            Width = 580
+            Height = 176
+            TabOrder = 1
+            Columns = <
+              item
+                Caption = 'Name'
+              end
+              item
+                Caption = 'Job'
+              end
+              item
+                Caption = 'Favorite Color'
+              end>
+            Rows = <
+              item
+                Cells.Strings = (
+                  'Cy Ganderton'
+                  'Quality Control Specialist'
+                  'Blue')
+              end
+              item
+                Cells.Strings = (
+                  'Hart Hagerty'
+                  'Desktop Support Technician'
+                  'Purple')
+                Active = True
+              end
+              item
+                Cells.Strings = (
+                  'Brice Swyre'
+                  'Tax Accountant'
+                  'Red')
+              end>
+          end
+          object b5_tbBordered: TDaisyTable
+            Left = 24
+            Top = 208
+            Width = 580
+            Height = 178
+            TabOrder = 2
+            Columns = <
+              item
+                Caption = 'Name'
+              end
+              item
+                Caption = 'Job'
+              end
+              item
+                Caption = 'Favorite Color'
+              end>
+            Rows = <
+              item
+                Cells.Strings = (
+                  'Cy Ganderton'
+                  'Quality Control Specialist'
+                  'Blue')
+              end
+              item
+                Cells.Strings = (
+                  'Hart Hagerty'
+                  'Desktop Support Technician'
+                  'Purple')
+              end
+              item
+                Cells.Strings = (
+                  'Brice Swyre'
+                  'Tax Accountant'
+                  'Red')
+              end>
+            Bordered = True
+          end
+          object b5_tbHover: TDaisyTable
+            Left = 640
+            Top = 208
+            Width = 580
+            Height = 176
+            TabOrder = 3
+            Columns = <
+              item
+                Caption = 'Name'
+              end
+              item
+                Caption = 'Job'
+              end
+              item
+                Caption = 'Favorite Color'
+              end>
+            Rows = <
+              item
+                Cells.Strings = (
+                  'Cy Ganderton'
+                  'Quality Control Specialist'
+                  'Blue')
+              end
+              item
+                Cells.Strings = (
+                  'Hart Hagerty'
+                  'Desktop Support Technician'
+                  'Purple')
+              end
+              item
+                Cells.Strings = (
+                  'Brice Swyre'
+                  'Tax Accountant'
+                  'Red')
+              end>
+            HoverRows = True
+          end
+          object b5_tbZebra: TDaisyTable
+            Left = 24
+            Top = 400
+            Width = 580
+            Height = 176
+            TabOrder = 4
+            Columns = <
+              item
+                Caption = 'Name'
+              end
+              item
+                Caption = 'Job'
+              end
+              item
+                Caption = 'Favorite Color'
+              end>
+            Rows = <
+              item
+                Cells.Strings = (
+                  'Cy Ganderton'
+                  'Quality Control Specialist'
+                  'Blue')
+              end
+              item
+                Cells.Strings = (
+                  'Hart Hagerty'
+                  'Desktop Support Technician'
+                  'Purple')
+              end
+              item
+                Cells.Strings = (
+                  'Brice Swyre'
+                  'Tax Accountant'
+                  'Red')
+              end>
+            Zebra = True
+          end
+          object b5_tbCheckbox: TDaisyTable
+            Left = 640
+            Top = 400
+            Width = 580
+            Height = 176
+            TabOrder = 5
+            Columns = <
+              item
+                Caption = 'Column 4'
+                Kind = ckCheckbox
+              end
+              item
+                Caption = 'Name'
+              end
+              item
+                Caption = 'Job'
+              end
+              item
+                Caption = 'Favorite Color'
+              end>
+            Rows = <
+              item
+                Cells.Strings = (
+                  ''
+                  'Cy Ganderton'
+                  'Quality Control Specialist'
+                  'Blue')
+              end
+              item
+                Cells.Strings = (
+                  ''
+                  'Hart Hagerty'
+                  'Desktop Support Technician'
+                  'Purple')
+                Checked = True
+              end
+              item
+                Cells.Strings = (
+                  ''
+                  'Brice Swyre'
+                  'Tax Accountant'
+                  'Red')
+              end>
+          end
+        end
         object tabTableExample2: TDaisyTabSheet
           Left = 1
           Top = 41
@@ -3290,336 +3620,6 @@ object PaletteDemoForm: TPaletteDemoForm
               end>
           end
         end
-        object tabTableExample1: TDaisyTabSheet
-          Left = 1
-          Top = 41
-          Width = 1356
-          Height = 648
-          TabOrder = 0
-          Caption = 'Tables'
-          object b5_tbBasic: TDaisyTable
-            Left = 24
-            Top = 16
-            Width = 580
-            Height = 176
-            TabOrder = 0
-            Columns = <
-              item
-                Caption = 'Name'
-              end
-              item
-                Caption = 'Job'
-              end
-              item
-                Caption = 'Favorite Color'
-              end>
-            Rows = <
-              item
-                Cells.Strings = (
-                  'Cy Ganderton'
-                  'Quality Control Specialist'
-                  'Blue')
-              end
-              item
-                Cells.Strings = (
-                  'Hart Hagerty'
-                  'Desktop Support Technician'
-                  'Purple')
-              end
-              item
-                Cells.Strings = (
-                  'Brice Swyre'
-                  'Tax Accountant'
-                  'Red')
-              end>
-          end
-          object b5_tbActive: TDaisyTable
-            Left = 640
-            Top = 16
-            Width = 580
-            Height = 176
-            TabOrder = 1
-            Columns = <
-              item
-                Caption = 'Name'
-              end
-              item
-                Caption = 'Job'
-              end
-              item
-                Caption = 'Favorite Color'
-              end>
-            Rows = <
-              item
-                Cells.Strings = (
-                  'Cy Ganderton'
-                  'Quality Control Specialist'
-                  'Blue')
-              end
-              item
-                Cells.Strings = (
-                  'Hart Hagerty'
-                  'Desktop Support Technician'
-                  'Purple')
-                Active = True
-              end
-              item
-                Cells.Strings = (
-                  'Brice Swyre'
-                  'Tax Accountant'
-                  'Red')
-              end>
-          end
-          object b5_tbBordered: TDaisyTable
-            Left = 24
-            Top = 208
-            Width = 580
-            Height = 178
-            TabOrder = 2
-            Columns = <
-              item
-                Caption = 'Name'
-              end
-              item
-                Caption = 'Job'
-              end
-              item
-                Caption = 'Favorite Color'
-              end>
-            Rows = <
-              item
-                Cells.Strings = (
-                  'Cy Ganderton'
-                  'Quality Control Specialist'
-                  'Blue')
-              end
-              item
-                Cells.Strings = (
-                  'Hart Hagerty'
-                  'Desktop Support Technician'
-                  'Purple')
-              end
-              item
-                Cells.Strings = (
-                  'Brice Swyre'
-                  'Tax Accountant'
-                  'Red')
-              end>
-            Bordered = True
-          end
-          object b5_tbHover: TDaisyTable
-            Left = 640
-            Top = 208
-            Width = 580
-            Height = 176
-            TabOrder = 3
-            Columns = <
-              item
-                Caption = 'Name'
-              end
-              item
-                Caption = 'Job'
-              end
-              item
-                Caption = 'Favorite Color'
-              end>
-            Rows = <
-              item
-                Cells.Strings = (
-                  'Cy Ganderton'
-                  'Quality Control Specialist'
-                  'Blue')
-              end
-              item
-                Cells.Strings = (
-                  'Hart Hagerty'
-                  'Desktop Support Technician'
-                  'Purple')
-              end
-              item
-                Cells.Strings = (
-                  'Brice Swyre'
-                  'Tax Accountant'
-                  'Red')
-              end>
-            HoverRows = True
-          end
-          object b5_tbZebra: TDaisyTable
-            Left = 24
-            Top = 400
-            Width = 580
-            Height = 176
-            TabOrder = 4
-            Columns = <
-              item
-                Caption = 'Name'
-              end
-              item
-                Caption = 'Job'
-              end
-              item
-                Caption = 'Favorite Color'
-              end>
-            Rows = <
-              item
-                Cells.Strings = (
-                  'Cy Ganderton'
-                  'Quality Control Specialist'
-                  'Blue')
-              end
-              item
-                Cells.Strings = (
-                  'Hart Hagerty'
-                  'Desktop Support Technician'
-                  'Purple')
-              end
-              item
-                Cells.Strings = (
-                  'Brice Swyre'
-                  'Tax Accountant'
-                  'Red')
-              end>
-            Zebra = True
-          end
-          object b5_tbCheckbox: TDaisyTable
-            Left = 640
-            Top = 400
-            Width = 580
-            Height = 176
-            TabOrder = 5
-            Columns = <
-              item
-                Caption = 'Column 4'
-                Kind = ckCheckbox
-              end
-              item
-                Caption = 'Name'
-              end
-              item
-                Caption = 'Job'
-              end
-              item
-                Caption = 'Favorite Color'
-              end>
-            Rows = <
-              item
-                Cells.Strings = (
-                  ''
-                  'Cy Ganderton'
-                  'Quality Control Specialist'
-                  'Blue')
-              end
-              item
-                Cells.Strings = (
-                  ''
-                  'Hart Hagerty'
-                  'Desktop Support Technician'
-                  'Purple')
-                Checked = True
-              end
-              item
-                Cells.Strings = (
-                  ''
-                  'Brice Swyre'
-                  'Tax Accountant'
-                  'Red')
-              end>
-          end
-        end
-      end
-    end
-    object tabAccordion: TDaisyTabSheet
-      Left = 1
-      Top = 41
-      Width = 1358
-      Height = 690
-      TabOrder = 0
-      Caption = 'Accordion'
-      object b2_lblAccordion: TLabel
-        Left = 16
-        Top = 8
-        Width = 138
-        Height = 21
-        Caption = 'Accordion (arrow)'
-        Font.Charset = DEFAULT_CHARSET
-        Font.Color = clWindowText
-        Font.Height = -16
-        Font.Name = 'Segoe UI'
-        Font.Style = [fsBold]
-        ParentFont = False
-      end
-      object b2_lblJoined: TLabel
-        Left = 440
-        Top = 8
-        Width = 183
-        Height = 21
-        Caption = 'Accordion (+ / -, joined)'
-        Font.Charset = DEFAULT_CHARSET
-        Font.Color = clWindowText
-        Font.Height = -16
-        Font.Name = 'Segoe UI'
-        Font.Style = [fsBold]
-        ParentFont = False
-      end
-      object b2_lblAccResult: TLabel
-        Left = 16
-        Top = 300
-        Width = 117
-        Height = 15
-        Caption = 'Accordion: no change'
-      end
-      object b2_accSeparate: TDaisyAccordion
-        Left = 16
-        Top = 44
-        Width = 370
-        Height = 226
-        TabOrder = 0
-        TabStop = True
-        Items = <
-          item
-            Title = 'How do I create an account?'
-            Content = 
-              'Click the Sign Up button in the top right corner and follow the ' +
-              'on-screen steps.'
-            Expanded = True
-          end
-          item
-            Title = 'I forgot my password'
-            Content = 
-              'Use the Forgot password link on the sign in page to receive a re' +
-              'set email.'
-          end
-          item
-            Title = 'How do I update my profile?'
-            Content = 'Open Settings, choose Profile and edit your details, then save.'
-          end>
-        OnToggle = b2_AccordionToggle
-      end
-      object b2_accJoined: TDaisyAccordion
-        Left = 440
-        Top = 44
-        Width = 370
-        Height = 210
-        Variant = dvPrimary
-        TabOrder = 1
-        TabStop = True
-        Items = <
-          item
-            Title = 'Joined section one'
-            Content = 'Joined sections share one outline, with a divider between each.'
-            Expanded = True
-          end
-          item
-            Title = 'Joined section two'
-            Content = 'Only one section is open at a time unless AllowMultiple is set.'
-          end
-          item
-            Title = 'Joined section three'
-            Content = 'The + changes to a - while a section is open.'
-          end>
-        Icon = aiPlusMinus
-        Joined = True
-        OnToggle = b2_AccordionToggle
       end
     end
   end

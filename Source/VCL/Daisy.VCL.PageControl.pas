@@ -31,6 +31,9 @@ type
   TDaisyTabChangingEvent = procedure(Sender: TObject; var AllowChange: Boolean) of object;
 
   TDaisyTabSheet = class(TDaisyControl)
+  private
+    FPageTabOrder: TTabOrder;
+    procedure SetTabOrder(const Value: TTabOrder);
   strict private
     FPageControl: TDaisyPageControl;
     FIcon: TDaisyIconSource;
@@ -77,6 +80,7 @@ type
     // False hides the sheet's tab (same as TabVisible); the page control shows only the active sheet,
     // so this is never streamed
     property Visible: Boolean read GetSheetVisible write SetSheetVisible stored False;
+    property TabOrder: TTabOrder read FPageTabOrder write SetTabOrder default -1;
   end;
 
   TDaisyPageControl = class(TDaisyControl)
@@ -125,6 +129,7 @@ type
     procedure InsertPage(ASheet: TDaisyTabSheet);
     procedure RemovePage(ASheet: TDaisyTabSheet);
     procedure MovePage(ASheet: TDaisyTabSheet; ANewIndex: Integer);
+    procedure UpdateTabOrders;
     procedure PageChanged;
   protected
     function IsInteractive: Boolean; override;
@@ -195,6 +200,7 @@ end;
 constructor TDaisyTabSheet.Create(AOwner: TComponent);
 begin
   inherited Create(AOwner);
+  FPageTabOrder := -1;
   ControlStyle := ControlStyle + [csAcceptsControls];
   FTabVisible := True;
   FTabColor := Vcl.Graphics.clNone;
@@ -348,6 +354,18 @@ end;
 procedure TDaisyTabSheet.SetPageIndex(const Value: Integer);
 begin
   if FPageControl <> nil then
+    FPageControl.MovePage(Self, Value);
+end;
+
+procedure TDaisyTabSheet.SetTabOrder(const Value: TTabOrder);
+begin
+  if (FPageControl = nil) or (csLoading in ComponentState) or
+    (csLoading in FPageControl.ComponentState) then
+  begin
+    FPageTabOrder := Value;
+    inherited TabOrder := Value;
+  end
+  else
     FPageControl.MovePage(Self, Value);
 end;
 
@@ -531,9 +549,12 @@ begin
   if FPages.IndexOf(ASheet) >= 0 then
     Exit;
   FPages.Add(ASheet);
+  if ASheet.FPageTabOrder < 0 then
+    ASheet.FPageTabOrder := FPages.Count - 1;
   FLayoutDirty := True;
   if csLoading in ComponentState then
     Exit;
+  MovePage(ASheet, ASheet.FPageTabOrder);
   UpdateSheetBounds;
   if (FActive = nil) or (csDesigning in ComponentState) then
     SetActivePage(ASheet)
@@ -557,6 +578,7 @@ begin
     ApplyActive;
   end;
   FPages.Remove(ASheet);
+  UpdateTabOrders;
   Invalidate;
 end;
 
@@ -565,11 +587,29 @@ var
   LOld: Integer;
 begin
   LOld := FPages.IndexOf(ASheet);
+  if LOld < 0 then
+    Exit;
   ANewIndex := EnsureRange(ANewIndex, 0, FPages.Count - 1);
-  if (LOld >= 0) and (LOld <> ANewIndex) then
+  if LOld <> ANewIndex then
   begin
     FPages.Move(LOld, ANewIndex);
+    FHotTab := -1;
+    FScrollToActive := True;
     Invalidate;
+  end;
+  UpdateTabOrders;
+end;
+
+procedure TDaisyPageControl.UpdateTabOrders;
+var
+  I: Integer;
+begin
+  if csLoading in ComponentState then
+    Exit;
+  for I := 0 to FPages.Count - 1 do
+  begin
+    FPages[I].FPageTabOrder := I;
+    TDaisyControl(FPages[I]).TabOrder := I;
   end;
 end;
 
@@ -788,8 +828,22 @@ begin
 end;
 
 procedure TDaisyPageControl.Loaded;
+var
+  I, J: Integer;
+  LSheet: TDaisyTabSheet;
 begin
   inherited Loaded;
+  // Saved TabOrder values must not be clamped while sibling pages are still loading.
+  for I := 1 to FPages.Count - 1 do
+  begin
+    LSheet := FPages[I];
+    J := I;
+    while (J > 0) and (FPages[J - 1].FPageTabOrder > LSheet.FPageTabOrder) do
+      Dec(J);
+    if J <> I then
+      FPages.Move(I, J);
+  end;
+  UpdateTabOrders;
   UpdateSheetBounds;
   if (FLoadedIndex >= 0) and (FLoadedIndex < FPages.Count) and FPages[FLoadedIndex].TabVisible then
     FActive := FPages[FLoadedIndex]

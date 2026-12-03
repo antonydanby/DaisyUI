@@ -3,21 +3,13 @@ program ContainerDemoTest;
 {$APPTYPE CONSOLE}
 
 uses
-  System.SysUtils, System.Classes, System.Types, System.UITypes,
+  System.SysUtils, System.Classes, System.Types, System.UITypes, System.TypInfo,
 {$IFDEF CONTAINERS_FMX}
-  FMX.Forms, FMX.Types, FMX.Graphics, Daisy.FMX.PageControl,
-{$IFDEF CONTAINERS_DISPLAY}
-  MainFMX in '..\Demos\Demo-Display\MainFMX.pas',
+  FMX.Forms, FMX.Types, FMX.Graphics, Daisy.FMX.Control, Daisy.FMX.PageControl,
+  MainFMX,
 {$ELSE}
-  MainFMX in '..\Demos\Demo-Layout\MainFMX.pas',
-{$ENDIF}
-{$ELSE}
-  Vcl.Forms, Vcl.Graphics, Vcl.Imaging.pngimage, Daisy.VCL.PageControl,
-{$IFDEF CONTAINERS_DISPLAY}
-  MainVCL in '..\Demos\Demo-Display\MainVCL.pas',
-{$ELSE}
-  MainVCL in '..\Demos\Demo-Layout\MainVCL.pas',
-{$ENDIF}
+  Vcl.Forms, Vcl.Graphics, Vcl.Imaging.pngimage, Daisy.VCL.Control, Daisy.VCL.PageControl,
+  MainVCL,
 {$ENDIF}
   Daisy.Theme, Daisy.Containers;
 
@@ -30,9 +22,151 @@ type
   TTestSheet = TDaisyTabSheet;
 {$ENDIF}
 
+  TDesignPages = class(TTestPages)
+  public
+    procedure BeginDesign;
+    procedure ClickFirstTab;
+  end;
+
+  procedure TDesignPages.ClickFirstTab;
+  begin
+    MouseDown(TMouseButton.mbLeft, [], 8, 12);
+  end;
+
+procedure TDesignPages.BeginDesign;
+begin
+  SetDesigning(True);
+end;
+
 procedure Check(ACondition: Boolean; const AMessage: string);
 begin
   if not ACondition then raise Exception.Create(AMessage);
+end;
+
+procedure CheckPageOrder(Pages: TTestPages; const Names: array of string);
+var
+  I: Integer;
+begin
+  Check(Pages.PageCount = Length(Names), 'Unexpected page count');
+  for I := 0 to High(Names) do
+  begin
+    Check(Pages.Pages[I].Name = Names[I], 'Wrong tab at position ' + IntToStr(I));
+    Check((Pages.Pages[I].PageIndex = I) and (Pages.Pages[I].TabOrder = I),
+      'PageIndex and TabOrder disagree');
+    Check(TDaisyControl(Pages.Pages[I]).TabOrder = I, 'Native keyboard tab order disagrees');
+  end;
+end;
+
+procedure TestTabOrder(F: TPaletteDemoForm; ADesigning: Boolean);
+var
+  Pages, Other: TDesignPages;
+  Sheet, Active: TTestSheet;
+  I: Integer;
+begin
+  Pages := TDesignPages.Create(F);
+  Other := TDesignPages.Create(F);
+  try
+    Pages.Parent := F;
+    Other.Parent := F;
+    if ADesigning then
+    begin
+      Pages.BeginDesign;
+      Other.BeginDesign;
+    end;
+    for I := 0 to 3 do
+    begin
+      Sheet := TTestSheet.Create(Pages);
+      Sheet.Name := 'Sheet' + IntToStr(I);
+      Sheet.Parent := Pages;
+    end;
+    Active := Pages.Pages[1];
+    Pages.ActivePage := Active;
+    Pages.Pages[2].TabVisible := False;
+    SetOrdProp(Pages.Pages[3], 'TabOrder', 0);
+    CheckPageOrder(Pages, ['Sheet3', 'Sheet0', 'Sheet1', 'Sheet2']);
+    Check(Pages.ActivePage = Active, 'Reordering changed the active page');
+    Pages.ClickFirstTab;
+    Check(Pages.ActivePage.Name = 'Sheet3', 'First visible header did not move with TabOrder');
+    Pages.ActivePage := Active;
+    SetOrdProp(Pages.Pages[0], 'TabOrder', 3);
+    CheckPageOrder(Pages, ['Sheet0', 'Sheet1', 'Sheet2', 'Sheet3']);
+    Pages.Pages[2].PageIndex := 0;
+    CheckPageOrder(Pages, ['Sheet2', 'Sheet0', 'Sheet1', 'Sheet3']);
+    SetOrdProp(Pages.Pages[0], 'TabOrder', 100);
+    CheckPageOrder(Pages, ['Sheet0', 'Sheet1', 'Sheet3', 'Sheet2']);
+    SetOrdProp(Pages.Pages[3], 'TabOrder', -1);
+    CheckPageOrder(Pages, ['Sheet2', 'Sheet0', 'Sheet1', 'Sheet3']);
+    Sheet := Pages.Pages[1];
+    Sheet.Parent := Other;
+    CheckPageOrder(Pages, ['Sheet2', 'Sheet1', 'Sheet3']);
+    CheckPageOrder(Other, ['Sheet0']);
+    Sheet.Parent := Pages;
+    CheckPageOrder(Pages, ['Sheet0', 'Sheet2', 'Sheet1', 'Sheet3']);
+    if not ADesigning then
+      Check(Pages.ActivePage = Active, 'Moving another page changed the active page');
+    Pages.Pages[1].Free;
+    CheckPageOrder(Pages, ['Sheet0', 'Sheet1', 'Sheet3']);
+  finally
+    Other.Free;
+    Pages.Free;
+  end;
+end;
+
+procedure TestSavedTabOrder(F: TPaletteDemoForm);
+const
+  Orders: array[0..3, 0..3] of Integer =
+    ((3, 2, 1, 0), (1, 3, 0, 2), (2, 0, 3, 1), (0, 0, 2, 2));
+  Expected: array[0..3, 0..3] of Integer =
+    ((3, 2, 1, 0), (2, 0, 3, 1), (1, 3, 0, 2), (0, 1, 2, 3));
+var
+  Pages, Copy: TTestPages;
+  Text: TStringStream;
+  Stream: TMemoryStream;
+  Source, Names: string;
+  I, J: Integer;
+begin
+  System.Classes.RegisterClasses([TTestPages, TTestSheet]);
+  for J := 0 to High(Orders) do
+  begin
+    Source := 'object SavedPages: ' + TTestPages.ClassName + sLineBreak +
+      '  ActivePageIndex = 1' + sLineBreak;
+    for I := 0 to 3 do
+      Source := Source + '  object Sheet' + IntToStr(I) + ': ' +
+        TTestSheet.ClassName + sLineBreak + '    TabOrder = ' +
+        IntToStr(Orders[J, I]) + sLineBreak + '  end' + sLineBreak;
+    Source := Source + 'end';
+    Text := TStringStream.Create(Source);
+    Stream := TMemoryStream.Create;
+    Pages := TTestPages.Create(F);
+    Copy := TTestPages.Create(F);
+    try
+      Pages.Parent := F;
+      Copy.Parent := F;
+      ObjectTextToBinary(Text, Stream);
+      Stream.Position := 0;
+      Stream.ReadComponent(Pages);
+      Pages.Name := '';
+      for I := 0 to 3 do
+        Check(Pages.Pages[I].Name = 'Sheet' + IntToStr(Expected[J, I]),
+          'Loading ignored saved TabOrder');
+      Check(Pages.ActivePageIndex = 1, 'Loading changed the saved active index');
+      Names := Pages.Pages[1].Name;
+      Pages.Pages[3].TabOrder := 0;
+      Pages.Pages[2].BringToFront;
+      Stream.Clear;
+      Stream.WriteComponent(Pages);
+      Stream.Position := 0;
+      Stream.ReadComponent(Copy);
+      for I := 0 to 3 do
+        Check(Copy.Pages[I].Name = Pages.Pages[I].Name, 'Round trip changed tab order');
+      Check(Copy.ActivePage.Name = Names, 'Round trip changed the active page');
+    finally
+      Copy.Free;
+      Pages.Free;
+      Stream.Free;
+      Text.Free;
+    end;
+  end;
 end;
 
 procedure Pump;
@@ -121,6 +255,12 @@ begin
     Application.Initialize;
     F := TPaletteDemoForm.Create(nil);
     try
+      for I := 0 to F.ComponentCount - 1 do
+        if F.Components[I] is TTestSheet then
+          with TTestSheet(F.Components[I]) do
+            Check((PageIndex = TabOrder) and (TDaisyControl(F.Components[I]).TabOrder = TabOrder),
+              'Saved demo tab order disagrees with visible or keyboard order: ' + Name);
+{$IFNDEF CONTAINERS_PAGES}
       for I := 1 to F.pcMain.PageCount - 1 do
 {$IFDEF CONTAINERS_FMX}
         Check(CompareText(F.pcMain.Pages[I - 1].Text, F.pcMain.Pages[I].Text) < 0,
@@ -137,9 +277,14 @@ begin
         (F.tabPanel.PageIndex = F.tabJoin.PageIndex + 1), 'Join tab placement');
       F.pcMain.ActivePage := F.tabJoin;
 {$ENDIF}
+{$ENDIF}
       F.Show;
       Pump;
       TestPageOrderStreaming(F);
+      TestTabOrder(F, False);
+      TestTabOrder(F, True);
+      TestSavedTabOrder(F);
+{$IFNDEF CONTAINERS_PAGES}
 {$IFDEF CONTAINERS_DISPLAY}
       Check(F.edtScrollLast.Parent = F.scrollVertical.Content, 'Persisted vertical content parent');
       Check(F.pnlScrollCanvas.Parent = F.scrollBoth.Content, 'Persisted canvas parent');
@@ -199,6 +344,7 @@ begin
       F.joinHorizontal.LayoutItems;
       F.JoinResizeClick(F.btnJoinResize);
       Capture(F, 'Join-Dark-RTL');
+{$ENDIF}
 {$ENDIF}
     finally
       F.Free;

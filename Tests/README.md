@@ -11,9 +11,12 @@ orientation roundtrips, selection and preserved click handlers, RTL and member
 removal. ScrollBox checks cover child parenting/streaming, automatic bounds,
 clamping and notifications, wheel/Shift-wheel, keyboard navigation, thumb
 dragging, VCL focus scrolling, hidden/removed content and aligned-child resizing.
-Also loads both existing Layout/Display demo forms, exercises their saved
-controls and actions, checks alphabetical tab order and streaming after
-page-index/Z-order changes, and captures Light and Dark/RTL examples under
+Also loads all six component demos and checks their saved tab orders, including
+nested page controls. Exercises immediate `TabOrder` property edits in runtime
+and design mode, header hit testing, sibling renumbering, reparenting, arbitrary
+saved object order, and streaming after page-index/Z-order changes.
+The Layout/Display cases exercise their saved controls and actions, check
+alphabetical tab order, and capture Light and Dark/RTL examples under
 `Tests\Output\Containers`. Use `-Platforms Win32` for a shorter run.
 
 ## Main-menu appearance
