@@ -3,7 +3,8 @@ unit Daisy.VCL.Select;
 {
   TDaisySelect - the DaisyUI "select": a field that opens a list of choices.
 
-  Items holds the choices (a choice may contain emoji, drawn in colour);
+  Items holds the choices (a choice may contain emoji, drawn in colour).
+  SVGItems adds coloured SVG choices, with optional captions from Items.
   ItemIndex is the chosen one (-1 shows Placeholder). Optional extras: a
   Legend above the field, a Hint below it, a LabelText inside the field
   (before / after the value) or floating on the border, and an Emoji / SVG icon
@@ -29,6 +30,7 @@ type
   TDaisySelectPopup = class(TDaisyControl)
   strict private
     FItems: TStrings;
+    FSVGItems: TDaisySelectSVGItems;
     FHotIndex: Integer;
     FSelected: Integer;
     FIndicator: TDaisySelectIndicator;
@@ -40,6 +42,7 @@ type
     FOnSelect: TDaisyIndexEvent;
     FOnClosed: TNotifyEvent;
     function VisibleRows: Integer;
+    function ItemCount: Integer;
     function Scrollable: Boolean;
     function ThumbRect: TRect;
     procedure SetFirst(AValue: Integer);
@@ -64,7 +67,8 @@ type
   public
     constructor Create(AOwner: TComponent); override;
     function MeasureHeight(ACount, AItemHeight: Integer): Integer;
-    procedure Popup(AItems: TStrings; ASelected, AItemHeight, ALeft, ATop, AWidth: Integer);
+    procedure Popup(AItems: TStrings; ASelected, AItemHeight, ALeft, ATop, AWidth: Integer;
+      ASVGItems: TDaisySelectSVGItems = nil);
     procedure Close;
     procedure MoveHot(ADelta: Integer);
     procedure CommitHot;
@@ -78,6 +82,7 @@ type
   TDaisySelect = class(TDaisyControl)
   strict private
     FItems: TStrings;
+    FSVGItems: TDaisySelectSVGItems;
     FItemIndex: Integer;
     FPlaceholder: string;
     FLabelText: string;
@@ -93,6 +98,8 @@ type
     FClosedTick: Cardinal;
     FOnChange: TNotifyEvent;
     procedure SetItems(const Value: TStrings);
+    procedure SetSVGItems(const Value: TDaisySelectSVGItems);
+    function GetItemCount: Integer;
     procedure SetItemIndex(const Value: Integer);
     procedure SetPlaceholder(const Value: string);
     procedure SetLabelText(const Value: string);
@@ -126,6 +133,7 @@ type
     function DefaultStyleColors(AState: TDaisyState): TDaisyColors; override;
     procedure SizeChanged; override;
     procedure Loaded; override;
+    procedure Notification(AComponent: TComponent; Operation: TOperation); override;
     procedure KeyDown(var Key: Word; Shift: TShiftState); override;
     function DoMouseWheel(Shift: TShiftState; WheelDelta: Integer; MousePos: TPoint): Boolean; override;
     procedure DrawContent(const AColors: TDaisyColors; const ARect: TRect); override;
@@ -137,11 +145,14 @@ type
     procedure DropDown;
     procedure CloseUp;
     property IsOpen: Boolean read GetIsOpen;
-    // The chosen item, or '' when nothing is chosen
+    // The selected caption, or '' for image-only choices / no selection
     property Text: string read GetText;
+    property ItemCount: Integer read GetItemCount;
   published
     property Style;
     property Items: TStrings read FItems write SetItems;
+    // One SVG document per choice; Items at the same indexes supply optional captions
+    property SVGItems: TDaisySelectSVGItems read FSVGItems write SetSVGItems;
     property ItemIndex: Integer read FItemIndex write SetItemIndex default -1;
     // Shown while ItemIndex is -1
     property Placeholder: string read FPlaceholder write SetPlaceholder;
@@ -240,14 +251,21 @@ end;
 
 function TDaisySelectPopup.VisibleRows: Integer;
 begin
-  if FItems = nil then
-    Exit(0);
-  Result := Min(FItems.Count, Max(1, FMaxRows));
+  Result := Min(ItemCount, Max(1, FMaxRows));
+end;
+
+function TDaisySelectPopup.ItemCount: Integer;
+begin
+  Result := 0;
+  if FItems <> nil then
+    Result := FItems.Count;
+  if FSVGItems <> nil then
+    Result := Max(Result, FSVGItems.Count);
 end;
 
 function TDaisySelectPopup.Scrollable: Boolean;
 begin
-  Result := (FItems <> nil) and (FItems.Count > Max(1, FMaxRows));
+  Result := ItemCount > Max(1, FMaxRows);
 end;
 
 function TDaisySelectPopup.ThumbRect: TRect;
@@ -255,14 +273,14 @@ var
   LTrack, LThumb, LTop: Integer;
 begin
   LTrack := VisibleRows * FItemHeight;
-  LThumb := Max(ScaleValue(16), LTrack * VisibleRows div Max(1, FItems.Count));
-  LTop := Padding + (LTrack - LThumb) * FFirst div Max(1, FItems.Count - VisibleRows);
+  LThumb := Max(ScaleValue(16), LTrack * VisibleRows div Max(1, ItemCount));
+  LTop := Padding + (LTrack - LThumb) * FFirst div Max(1, ItemCount - VisibleRows);
   Result := Rect(ClientWidth - ScaleValue(8), LTop, ClientWidth - ScaleValue(3), LTop + LThumb);
 end;
 
 procedure TDaisySelectPopup.SetFirst(AValue: Integer);
 begin
-  AValue := EnsureRange(AValue, 0, Max(0, FItems.Count - VisibleRows));
+  AValue := EnsureRange(AValue, 0, Max(0, ItemCount - VisibleRows));
   if AValue <> FFirst then
   begin
     FFirst := AValue;
@@ -283,7 +301,7 @@ begin
   LTrack := VisibleRows * FItemHeight;
   LThumb := ThumbRect.Height;
   SetFirst(Round((AY - Padding - LThumb / 2) / Max(1, LTrack - LThumb) *
-    (FItems.Count - VisibleRows)));
+    (ItemCount - VisibleRows)));
 end;
 
 function TDaisySelectPopup.ItemRect(AIndex: Integer): TRect;
@@ -302,9 +320,7 @@ var
   I: Integer;
 begin
   Result := -1;
-  if FItems = nil then
-    Exit;
-  for I := FFirst to Min(FItems.Count, FFirst + VisibleRows) - 1 do
+  for I := FFirst to Min(ItemCount, FFirst + VisibleRows) - 1 do
     if PtInRect(ItemRect(I), APoint) then
       Exit(I);
 end;
@@ -315,20 +331,21 @@ begin
 end;
 
 procedure TDaisySelectPopup.Popup(AItems: TStrings; ASelected, AItemHeight, ALeft, ATop,
-  AWidth: Integer);
+  AWidth: Integer; ASVGItems: TDaisySelectSVGItems);
 var
   LHeight, LDiameter: Integer;
   LRegion: HRGN;
 begin
   FItems := AItems;
+  FSVGItems := ASVGItems;
   FSelected := ASelected;
   FHotIndex := ASelected;
   FItemHeight := AItemHeight;
   FDragging := False;
   FFirst := 0;
-  LHeight := MeasureHeight(FItems.Count, FItemHeight);
+  LHeight := MeasureHeight(ItemCount, FItemHeight);
   if ASelected >= VisibleRows then
-    FFirst := EnsureRange(ASelected - VisibleRows div 2, 0, FItems.Count - VisibleRows);
+    FFirst := EnsureRange(ASelected - VisibleRows div 2, 0, ItemCount - VisibleRows);
   Color := DaisyToColor(Theme.Base100);
   HandleNeeded;
   SetBounds(ALeft, ATop, AWidth, LHeight);
@@ -366,12 +383,12 @@ end;
 
 procedure TDaisySelectPopup.MoveHot(ADelta: Integer);
 begin
-  if FItems.Count = 0 then
+  if ItemCount = 0 then
     Exit;
   if FHotIndex < 0 then
-    SetHotIndex(IfThen(ADelta > 0, 0, FItems.Count - 1))
+    SetHotIndex(IfThen(ADelta > 0, 0, ItemCount - 1))
   else
-    SetHotIndex((FHotIndex + ADelta + FItems.Count) mod FItems.Count);
+    SetHotIndex((FHotIndex + ADelta + ItemCount) mod ItemCount);
   if FHotIndex < FFirst then
     SetFirst(FHotIndex)
   else if FHotIndex >= FFirst + VisibleRows then
@@ -383,7 +400,7 @@ var
   LIndex: Integer;
 begin
   LIndex := FHotIndex;
-  if (LIndex < 0) or (LIndex >= FItems.Count) then
+  if (LIndex < 0) or (LIndex >= ItemCount) then
     Exit;
   Close;
   if Assigned(FOnSelect) then
@@ -429,11 +446,12 @@ end;
 
 procedure TDaisySelectPopup.DrawContent(const AColors: TDaisyColors; const ARect: TRect);
 var
-  I, LLast: Integer;
-  LRect, LText, LThumb: TRect;
+  I, LLast, LSide: Integer;
+  LRect, LText, LThumb, LImage: TRect;
   LGraphics: TGPGraphics;
+  LCaption: string;
 begin
-  LLast := Min(FItems.Count, FFirst + VisibleRows) - 1;
+  LLast := Min(ItemCount, FFirst + VisibleRows) - 1;
   LGraphics := NewGraphics;
   try
     for I := FFirst to LLast do
@@ -462,7 +480,22 @@ begin
     InflateRect(LText, -ScaleValue(10), 0);
     if FIndicator = siTick then
       Dec(LText.Right, ScaleValue(24));
-    DrawRichText(FItems[I], LText, AColors.Text, DaisyFontSize(SizeKind),
+    LCaption := '';
+    if (FItems <> nil) and (I < FItems.Count) then
+      LCaption := FItems[I];
+    if (FSVGItems <> nil) and (I < FSVGItems.Count) and
+      (Length(FSVGItems[I].Layers) > 0) then
+    begin
+      LSide := Max(0, Min(LText.Width, Min(LText.Height - ScaleValue(8),
+        ScaleValue(DaisyFontSize(SizeKind) + 8))));
+      LImage := Rect(LText.Left, LText.Top + (LText.Height - LSide) div 2,
+        LText.Left + LSide, LText.Top + (LText.Height + LSide) div 2);
+      if LCaption = '' then
+        OffsetRect(LImage, (LText.Width - LSide) div 2, 0);
+      DrawSVGLayers(FSVGItems[I].Layers, TRectF.Create(LImage), AColors.Text);
+      LText.Left := LImage.Right + ScaleValue(8);
+    end;
+    DrawRichText(LCaption, LText, AColors.Text, DaisyFontSize(SizeKind),
       (I = FSelected) and (FIndicator = siBold),
       DT_LEFT or DT_VCENTER or DT_SINGLELINE or DT_END_ELLIPSIS);
   end;
@@ -503,6 +536,8 @@ begin
   inherited Create(AOwner);
   FItems := TStringList.Create;
   TStringList(FItems).OnChange := ItemsChanged;
+  FSVGItems := TDaisySelectSVGItems.Create(Self);
+  FSVGItems.OnChange := ItemsChanged;
   FIcon := TDaisyIconSource.Create(IconChanged);
   FItemIndex := -1;
   FSelectedIndicator := siTick;
@@ -516,6 +551,13 @@ end;
 
 destructor TDaisySelect.Destroy;
 begin
+  CloseUp;
+  FreeAndNil(FPopup);
+  if FSVGItems <> nil then
+    FSVGItems.OnChange := nil;
+  if FItems <> nil then
+    TStringList(FItems).OnChange := nil;
+  FSVGItems.Free;
   FIcon.Free;
   FItems.Free;
   inherited Destroy;
@@ -552,15 +594,26 @@ begin
   FItems.Assign(Value);
 end;
 
+procedure TDaisySelect.SetSVGItems(const Value: TDaisySelectSVGItems);
+begin
+  FSVGItems.Assign(Value);
+end;
+
+function TDaisySelect.GetItemCount: Integer;
+begin
+  Result := Max(FItems.Count, FSVGItems.Count);
+end;
+
 procedure TDaisySelect.SetItemIndex(const Value: Integer);
 var
   LValue: Integer;
 begin
   LValue := Value;
   if not (csLoading in ComponentState) then
-    LValue := EnsureRange(Value, -1, FItems.Count - 1);
+    LValue := EnsureRange(Value, -1, ItemCount - 1);
   if FItemIndex <> LValue then
   begin
+    CloseUp;
     FItemIndex := LValue;
     Invalidate;
     if not (csLoading in ComponentState) and Assigned(FOnChange) then
@@ -661,8 +714,9 @@ end;
 
 procedure TDaisySelect.ItemsChanged(Sender: TObject);
 begin
-  if (not (csLoading in ComponentState)) and (FItemIndex >= FItems.Count) then
-    FItemIndex := FItems.Count - 1;
+  CloseUp;
+  if (not (csLoading in ComponentState)) and (FItemIndex >= ItemCount) then
+    FItemIndex := ItemCount - 1;
   Invalidate;
 end;
 
@@ -679,9 +733,16 @@ end;
 procedure TDaisySelect.Loaded;
 begin
   inherited;
-  if FItemIndex >= FItems.Count then
-    FItemIndex := FItems.Count - 1;
+  if FItemIndex >= ItemCount then
+    FItemIndex := ItemCount - 1;
   UpdateSize;
+end;
+
+procedure TDaisySelect.Notification(AComponent: TComponent; Operation: TOperation);
+begin
+  if (Operation = opRemove) and (AComponent = FPopup) then
+    FPopup := nil;
+  inherited;
 end;
 
 procedure TDaisySelect.CMFontChanged(var Message: TMessage);
@@ -748,7 +809,7 @@ var
   LOrigin: TPoint;
   LHeight, LY, LGap: Integer;
 begin
-  if IsOpen or (FItems.Count = 0) or (csDesigning in ComponentState) or not HandleAllocated then
+  if IsOpen or (ItemCount = 0) or (csDesigning in ComponentState) or not HandleAllocated then
     Exit;
   if FPopup = nil then
   begin
@@ -763,7 +824,7 @@ begin
   FPopup.Indicator := FSelectedIndicator;
   GetLayout(LLegend, LField, LHint);
   LGap := ScaleValue(4);
-  LHeight := FPopup.MeasureHeight(FItems.Count, RowHeight);
+  LHeight := FPopup.MeasureHeight(ItemCount, RowHeight);
   LOrigin := ClientToScreen(Point(MirrorRect(LField).Left, LField.Bottom));
   FPopup.BiDiMode := BiDiMode;
   LWork := Screen.MonitorFromWindow(Handle).WorkareaRect;
@@ -771,7 +832,7 @@ begin
   if LY + LHeight > LWork.Bottom then
     LY := ClientToScreen(Point(0, LField.Top)).Y - LHeight - LGap; // flip above
   LY := Max(LWork.Top, Min(LY, LWork.Bottom - LHeight));
-  FPopup.Popup(FItems, FItemIndex, RowHeight, LOrigin.X, LY, LField.Width);
+  FPopup.Popup(FItems, FItemIndex, RowHeight, LOrigin.X, LY, LField.Width, FSVGItems);
   if CanFocus and not Focused then
     SetFocus;
   Invalidate;
@@ -861,7 +922,7 @@ begin
       if ssAlt in Shift then
         DropDown
       else
-        SetItemIndex(Min(FItemIndex + 1, FItems.Count - 1));
+        SetItemIndex(Min(FItemIndex + 1, ItemCount - 1));
     VK_UP: SetItemIndex(Max(FItemIndex - 1, 0));
   else
     inherited KeyDown(Key, Shift);
@@ -872,12 +933,12 @@ end;
 
 procedure TDaisySelect.DrawContent(const AColors: TDaisyColors; const ARect: TRect);
 var
-  LLegend, LField, LHint, LInner, LChevronBox, LLabelBox, LTextBox, LChip: TRect;
+  LLegend, LField, LHint, LInner, LChevronBox, LLabelBox, LTextBox, LChip, LImage: TRect;
   LGraphics: TGPGraphics;
   LPath: TDaisyIconPaths;
   LTint, LBorder, LFill, LText, LDim: TAlphaColor;
-  LRadius, LFont, LSmall, LPad, LIcon, LLabelW, LDivX, LBorderW: Integer;
-  LBordered, LActive: Boolean;
+  LRadius, LFont, LSmall, LPad, LIcon, LLabelW, LDivX, LBorderW, LSide: Integer;
+  LBordered, LActive, LHasSVG: Boolean;
   LPalette: TDaisyPalette;
   LShown: string;
   LChev: TRectF;
@@ -1015,7 +1076,20 @@ begin
   end;
 
   LShown := GetText;
-  if LShown = '' then
+  LHasSVG := (FItemIndex >= 0) and (FItemIndex < FSVGItems.Count) and
+    (Length(FSVGItems[FItemIndex].Layers) > 0);
+  if LHasSVG then
+  begin
+    LSide := Max(0, Min(LTextBox.Width, Min(LTextBox.Height - ScaleValue(8),
+      ScaleValue(LFont + 8))));
+    LImage := Rect(LTextBox.Left, LTextBox.Top + (LTextBox.Height - LSide) div 2,
+      LTextBox.Left + LSide, LTextBox.Top + (LTextBox.Height + LSide) div 2);
+    if LShown = '' then
+      OffsetRect(LImage, (LTextBox.Width - LSide) div 2, 0);
+    DrawSVGLayers(FSVGItems[FItemIndex].Layers, TRectF.Create(LImage), LText);
+    LTextBox.Left := LImage.Right + ScaleValue(8);
+  end;
+  if (LShown = '') and not LHasSVG then
     DrawRichText(FPlaceholder, LTextBox, DaisyWithAlpha(LText, 0.5), LFont, False,
       DT_LEFT or DT_VCENTER or DT_SINGLELINE or DT_END_ELLIPSIS)
   else

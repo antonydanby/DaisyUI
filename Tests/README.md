@@ -1,5 +1,18 @@
 # Tests
 
+## Enhanced Select
+
+```powershell
+.\Tests\RunSelectTests.ps1
+```
+
+Loads the existing Input VCL/FMX demos on Win32/Win64 and checks their persisted
+emoji-only, SVG-only and SVG-with-caption examples. Checks actual coloured
+pixels in both selected fields and popups under Light/Dark and LTR/RTL,
+keyboard commit/cancel, mouse selection, scrolling, optional/mismatched
+captions, item edits/removal, collection copying and form streaming. Existing
+text selection is also checked. Captures are saved under `Tests\Output\Select`.
+
 ## Join and ScrollBox
 
 ```powershell

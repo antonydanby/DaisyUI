@@ -145,6 +145,10 @@ type
     b5_selSvg: TDaisyFmxSelect;
     b5_selSoft: TDaisyFmxSelect;
     b5_selDash: TDaisyFmxSelect;
+    selEmojiOnly: TDaisyFmxSelect;
+    selSVGOnly: TDaisyFmxSelect;
+    selSVGCaption: TDaisyFmxSelect;
+    lblImageSelectHelp: TDaisyFmxLabel;
     tabTextarea: TDaisyFmxTabSheet;
     ed_taBasic: TDaisyFmxTextArea;
     ed_taLong: TDaisyFmxTextArea;
@@ -203,6 +207,7 @@ type
     procedure ed_ToggleActionExecute(Sender: TObject);
     procedure b2_RangeChange(Sender: TObject);
     procedure b2_RatingChange(Sender: TObject);
+    procedure ImageSelectChange(Sender: TObject);
     procedure FormCreate(Sender: TObject);
     procedure FormDestroy(Sender: TObject);
     procedure FormShow(Sender: TObject);
@@ -221,6 +226,14 @@ var
 implementation
 
 {$R *.fmx}
+
+procedure TPaletteDemoForm.ImageSelectChange(Sender: TObject);
+var
+  LSelect: TDaisyFmxSelect;
+begin
+  LSelect := TDaisyFmxSelect(Sender);
+  lblStatusLine.Text := Format('%s: item %d selected', [LSelect.Legend, LSelect.ItemIndex + 1]);
+end;
 
 procedure TPaletteDemoForm.FormCreate(Sender: TObject);
 begin

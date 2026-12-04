@@ -145,6 +145,10 @@ type
     b5_selSvg: TDaisySelect;
     b5_selSoft: TDaisySelect;
     b5_selDash: TDaisySelect;
+    selEmojiOnly: TDaisySelect;
+    selSVGOnly: TDaisySelect;
+    selSVGCaption: TDaisySelect;
+    lblImageSelectHelp: TDaisyLabel;
     tabTextarea: TDaisyTabSheet;
     ed_taBasic: TDaisyTextArea;
     ed_taLong: TDaisyTextArea;
@@ -203,6 +207,7 @@ type
     procedure ed_ToggleActionExecute(Sender: TObject);
     procedure b2_RangeChange(Sender: TObject);
     procedure b2_RatingChange(Sender: TObject);
+    procedure ImageSelectChange(Sender: TObject);
     procedure FormCreate(Sender: TObject);
     procedure FormDestroy(Sender: TObject);
     procedure FormShow(Sender: TObject);
@@ -221,6 +226,14 @@ var
 implementation
 
 {$R *.dfm}
+
+procedure TPaletteDemoForm.ImageSelectChange(Sender: TObject);
+var
+  LSelect: TDaisySelect;
+begin
+  LSelect := TDaisySelect(Sender);
+  lblStatusLine.Caption := Format('%s: item %d selected', [LSelect.Legend, LSelect.ItemIndex + 1]);
+end;
 
 procedure TPaletteDemoForm.FormCreate(Sender: TObject);
 begin

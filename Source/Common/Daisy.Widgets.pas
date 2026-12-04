@@ -6,7 +6,7 @@ unit Daisy.Widgets;
 
   * TDaisyIconSource  - an emoji and/or SVG markup; the SVG is converted once
                         by TDaisySVG into the internal icon path.
-  * Collections       - countdown segments, list rows and stat cells.
+  * Collections       - select SVG choices, countdown segments, list rows and stat cells.
   * DaisyChatBubblePolygon - the speech bubble outline with its tail.
   * DaisyHasEmoji     - tells whether text needs a colour emoji capable renderer.
   Must not reference Vcl.* or FMX.* units.
@@ -59,6 +59,35 @@ type
 
   // How the chosen item is marked in the drop-down list
   TDaisySelectIndicator = (siNone, siBold, siTick);
+
+  TDaisySelectSVGItem = class(TCollectionItem)
+  strict private
+    FSVG: TStrings;
+    FLayers: TDaisySVGLayers;
+    procedure SetSVG(const Value: TStrings);
+    procedure SVGChanged(Sender: TObject);
+  public
+    constructor Create(Collection: TCollection); override;
+    destructor Destroy; override;
+    procedure Assign(Source: TPersistent); override;
+    property Layers: TDaisySVGLayers read FLayers;
+  published
+    property SVG: TStrings read FSVG write SetSVG;
+  end;
+
+  TDaisySelectSVGItems = class(TOwnedCollection)
+  strict private
+    FOnChange: TNotifyEvent;
+    function GetItem(Index: Integer): TDaisySelectSVGItem;
+    procedure SetItem(Index: Integer; const Value: TDaisySelectSVGItem);
+  protected
+    procedure Update(Item: TCollectionItem); override;
+  public
+    constructor Create(AOwner: TPersistent);
+    function Add: TDaisySelectSVGItem;
+    property Items[Index: Integer]: TDaisySelectSVGItem read GetItem write SetItem; default;
+    property OnChange: TNotifyEvent read FOnChange write FOnChange;
+  end;
 
   TDaisyTextAlign = (taStart, taCenter, taEnd);
 
@@ -289,6 +318,69 @@ begin
     FIconPath := LPath;
     Changed;
   end;
+end;
+
+{ TDaisySelectSVGItem }
+
+constructor TDaisySelectSVGItem.Create(Collection: TCollection);
+begin
+  FSVG := TStringList.Create;
+  TStringList(FSVG).OnChange := SVGChanged;
+  inherited Create(Collection);
+end;
+
+destructor TDaisySelectSVGItem.Destroy;
+begin
+  FSVG.Free;
+  inherited Destroy;
+end;
+
+procedure TDaisySelectSVGItem.Assign(Source: TPersistent);
+begin
+  if Source is TDaisySelectSVGItem then
+    FSVG.Assign(TDaisySelectSVGItem(Source).FSVG)
+  else
+    inherited Assign(Source);
+end;
+
+procedure TDaisySelectSVGItem.SetSVG(const Value: TStrings);
+begin
+  FSVG.Assign(Value);
+end;
+
+procedure TDaisySelectSVGItem.SVGChanged(Sender: TObject);
+begin
+  FLayers := TDaisySVG.Layers(FSVG.Text);
+  Changed(False);
+end;
+
+{ TDaisySelectSVGItems }
+
+constructor TDaisySelectSVGItems.Create(AOwner: TPersistent);
+begin
+  inherited Create(AOwner, TDaisySelectSVGItem);
+end;
+
+function TDaisySelectSVGItems.Add: TDaisySelectSVGItem;
+begin
+  Result := TDaisySelectSVGItem(inherited Add);
+end;
+
+function TDaisySelectSVGItems.GetItem(Index: Integer): TDaisySelectSVGItem;
+begin
+  Result := TDaisySelectSVGItem(inherited GetItem(Index));
+end;
+
+procedure TDaisySelectSVGItems.SetItem(Index: Integer; const Value: TDaisySelectSVGItem);
+begin
+  inherited SetItem(Index, Value);
+end;
+
+procedure TDaisySelectSVGItems.Update(Item: TCollectionItem);
+begin
+  inherited;
+  if Assigned(FOnChange) then
+    FOnChange(Self);
 end;
 
 { TDaisyCountdownSegment }

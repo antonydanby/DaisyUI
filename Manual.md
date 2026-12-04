@@ -675,15 +675,19 @@ The VCL version uses GDI+; FMX uses its canvas and a clipped viewport.
 
 A drop-down selection box.
 
-- `Items`: the choices.
+- `Items`: text choices, including colour emoji. For an emoji-only dropdown, put one emoji per entry; no captions are required. On Windows, VCL draws emoji with Direct2D and FMX uses its colour-font renderer.
+- `SVGItems`: a collection of SVG images. Open the collection editor, add an item and edit its `SVG` property (paste markup or load an `.svg` file). Original SVG colours are preserved; `currentColor` follows the theme. Leave `Items` empty for image-only choices, or supply captions at matching indexes for images with text. Each collection item holds one complete SVG document, including multiline markup; it supports the same SVG features as `TDaisySVGImage`.
+- `ItemCount` (read-only): the larger of `Items.Count` and `SVGItems.Count`; unmatched entries show just text or just the image.
 - `ItemIndex`: the selected index (`-1` for none).
 - `Placeholder`: text shown when nothing is selected.
 - `LabelText`, `LabelMode`: the label and where it is drawn.
 - `Legend`, `Hint`: fieldset-style legend and helper text.
 - `SelectedIndicator`: marks the selected item in the list.
-- `Emoji`, `SVG`: leading icon.
+- `Emoji`, `SVG`: a fixed leading icon, independent of the selected choice.
 - `DropDownRows`: how many rows the list shows.
 - `AutoFit`, `OnChange`.
+
+The Input VCL/FMX demos' **Select** tab contains designer-saved emoji-only, SVG-only and SVG-with-caption examples. Image choices use the same keyboard, mouse, scrolling and selection events as text choices. Changing the item lists closes an open popup and clamps a selection that is now out of range.
 
 ### TDaisySquareButton, TDaisyFmxSquareButton
 

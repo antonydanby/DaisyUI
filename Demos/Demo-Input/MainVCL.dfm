@@ -1535,6 +1535,102 @@
             'Azure')
           Placeholder = 'Dashed'
         end
+        object selEmojiOnly: TDaisySelect
+          Left = 24
+          Top = 332
+          Width = 190
+          Height = 94
+          SizeKind = dzLG
+          TabOrder = 23
+          TabStop = True
+          Items.Strings = (
+            #55357#56832
+            #55356#57177
+            #55357#56960
+            #55356#57225
+            #55356#57119
+            #55357#56369
+            #55356#57166
+            #55356#57256)
+          ItemIndex = 0
+          Legend = 'Colour emoji only'
+          Hint = 'Emoji in Items; no captions'
+          DropDownRows = 5
+          OnChange = ImageSelectChange
+        end
+        object selSVGOnly: TDaisySelect
+          Left = 230
+          Top = 332
+          Width = 190
+          Height = 94
+          SizeKind = dzLG
+          TabOrder = 24
+          TabStop = True
+          SVGItems = <
+            item
+              SVG.Strings = (
+                '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" fill="#f59e0b"/>'
+                '<circle cx="9" cy="10" r="1.2" fill="#422006"/>'
+                '<circle cx="15" cy="10" r="1.2" fill="#422006"/>'
+                '<path d="M7 14 Q12 20 17 14" fill="none" stroke="#422006" stroke-width="2"/></svg>')
+            end
+            item
+              SVG.Strings = (
+                '<svg viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="4" fill="#10b981"/>'
+                '<path d="M6 12 L10 16 L18 8" fill="none" stroke="#ffffff" stroke-width="3"/></svg>')
+            end
+            item
+              SVG.Strings = (
+                '<svg viewBox="0 0 24 24"><path d="M12 1 L23 21 H1 Z" fill="#8b5cf6"/>'
+                '<circle cx="12" cy="16" r="2" fill="#ffffff"/></svg>')
+            end>
+          ItemIndex = 0
+          Legend = 'SVG images only'
+          Hint = 'Edit the SVGItems collection'
+          OnChange = ImageSelectChange
+        end
+        object selSVGCaption: TDaisySelect
+          Left = 436
+          Top = 332
+          Width = 270
+          Height = 94
+          SizeKind = dzLG
+          TabOrder = 25
+          TabStop = True
+          Items.Strings = (
+            'Ready'
+            'In progress'
+            'Needs attention')
+          SVGItems = <
+            item
+              SVG.Strings = (
+                '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" fill="#10b981"/>'
+                '<path d="M6 12 L10 16 L18 8" fill="none" stroke="#ffffff" stroke-width="3"/></svg>')
+            end
+            item
+              SVG.Strings = (
+                '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" fill="#3b82f6"/>'
+                '<path d="M12 5 V12 L17 15" fill="none" stroke="#ffffff" stroke-width="2"/></svg>')
+            end
+            item
+              SVG.Strings = (
+                '<svg viewBox="0 0 24 24"><path d="M12 1 L23 21 H1 Z" fill="#f59e0b"/>'
+                '<path d="M12 7 V13 M12 16 V18" fill="none" stroke="#422006" stroke-width="2"/></svg>')
+            end>
+          ItemIndex = 0
+          Legend = 'SVG with optional captions'
+          Hint = 'Items and SVGItems share indexes'
+          OnChange = ImageSelectChange
+        end
+        object lblImageSelectHelp: TDaisyLabel
+          Left = 24
+          Top = 456
+          Width = 1220
+          Height = 44
+          TabOrder = 26
+          Caption = 'Image choices work with the mouse, arrow keys and Enter. Try Light / Dark and RTL using the controls above.'
+          AutoFit = False
+        end
       end
       object tabTextarea: TDaisyTabSheet
         TabOrder = 8

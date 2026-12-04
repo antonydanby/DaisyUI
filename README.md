@@ -80,7 +80,7 @@ Listed alphabetically. See [Manual.md](Manual.md) for full detail.
 - **TDaisyRange, TDaisyFmxRange:** a slider with optional ticks and labels.
 - **TDaisyRating, TDaisyFmxRating:** a star or heart rating control.
 - **TDaisyScrollBox, TDaisyFmxScrollBox:** a Display container with themed scrollbars, automatic content extents, both-axis scrolling and `ScrollInView`. Implements the themed scrollbox requested in #15.
-- **TDaisySelect, TDaisyFmxSelect:** a drop-down selection box.
+- **TDaisySelect, TDaisyFmxSelect:** a drop-down selection box with text, colour emoji and SVG image choices, including image-only lists.
 - **TDaisySquareButton, TDaisyFmxSquareButton:** a square icon-only button.
 - **TDaisyStack, TDaisyFmxStack:** layers child controls like a deck; click to bring the next one forward.
 - **TDaisyStat, TDaisyFmxStat:** a statistics panel showing titles, values and descriptions.
