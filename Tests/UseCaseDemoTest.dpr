@@ -4,8 +4,9 @@ program UseCaseDemoTest;
 
 uses
   System.SysUtils, System.Classes, System.Types, System.UITypes,
+  Winapi.Windows, Winapi.Dwmapi,
 {$IFDEF DEMO_FMX}
-  FMX.Forms, FMX.Types, MainFMX,
+  FMX.Forms, FMX.Types, FMX.Platform.Win, MainFMX,
 {$IFDEF DEMO_APPLICATION}
   Daisy.FMX.Menu, FMX.Graphics,
 {$ENDIF}
@@ -48,6 +49,103 @@ begin
     Application.ProcessMessages;
     CheckSynchronize;
     Sleep(10);
+  end;
+end;
+
+function PrintWindow(AWnd: HWND; DC: HDC; Flags: UINT): BOOL; stdcall;
+  external 'user32.dll' name 'PrintWindow';
+
+procedure CheckTitleBar(F: TUseCaseForm; AEnabled: Boolean; const AContext: string);
+var
+  Wnd: HWND;
+  Theme: TDaisyTheme;
+  CaptionColor, Dark: DWORD;
+  Bounds: TRect;
+  Origin: TPoint;
+  WindowDC, DC: HDC;
+  Bitmap: HBITMAP;
+  Previous: HGDIOBJ;
+  Info: TBitmapInfo;
+  Header: TBitmapFileHeader;
+  Bits: Pointer;
+  Stream: TFileStream;
+
+  function ColorRef(AColor: TAlphaColor): DWORD;
+  begin
+    Result := RGB(TAlphaColorRec(AColor).R, TAlphaColorRec(AColor).G,
+      TAlphaColorRec(AColor).B);
+  end;
+
+begin
+  if not TOSVersion.Check(10) or (TOSVersion.Build < 22000) then
+    Exit;
+{$IFDEF DEMO_FMX}
+  Wnd := FormToHWND(F);
+{$ELSE}
+  Wnd := F.Handle;
+{$ENDIF}
+  Check(DwmGetWindowAttribute(Wnd, DWMWA_USE_IMMERSIVE_DARK_MODE, @Dark, SizeOf(Dark)) >= 0,
+    AContext + ': cannot read title-bar dark mode');
+  Check(GetWindowRect(Wnd, Bounds), 'Cannot measure demo window');
+  Origin := Point(0, 0);
+  Check(ClientToScreen(Wnd, Origin), 'Cannot measure demo caption');
+  WindowDC := GetWindowDC(Wnd);
+  Check(WindowDC <> 0, 'Cannot access demo window');
+  try
+    Info := Default(TBitmapInfo);
+    Info.bmiHeader.biSize := SizeOf(TBitmapInfoHeader);
+    Info.bmiHeader.biWidth := Bounds.Width;
+    Info.bmiHeader.biHeight := -Bounds.Height;
+    Info.bmiHeader.biPlanes := 1;
+    Info.bmiHeader.biBitCount := 32;
+    Bitmap := CreateDIBSection(WindowDC, Info, DIB_RGB_COLORS, Bits, 0, 0);
+    Check(Bitmap <> 0, 'Cannot create caption screenshot');
+    try
+      DC := CreateCompatibleDC(WindowDC);
+      Check(DC <> 0, 'Cannot create caption drawing context');
+      try
+        Previous := SelectObject(DC, Bitmap);
+        try
+          Check(PrintWindow(Wnd, DC, 2), 'Cannot capture demo caption');
+          CaptionColor := GetPixel(DC, Bounds.Width div 2, (Origin.Y - Bounds.Top) div 2);
+          Info.bmiHeader.biHeight := -(Origin.Y - Bounds.Top);
+          Info.bmiHeader.biSizeImage := Bounds.Width * -Info.bmiHeader.biHeight * 4;
+          Header := Default(TBitmapFileHeader);
+          Header.bfType := $4D42;
+          Header.bfOffBits := SizeOf(Header) + SizeOf(Info.bmiHeader);
+          Header.bfSize := Header.bfOffBits + Info.bmiHeader.biSizeImage;
+          Stream := TFileStream.Create(ExtractFilePath(ParamStr(0)) + AContext + '-caption.bmp', fmCreate);
+          try
+            Stream.WriteBuffer(Header, SizeOf(Header));
+            Stream.WriteBuffer(Info.bmiHeader, SizeOf(Info.bmiHeader));
+            Stream.WriteBuffer(Bits^, Info.bmiHeader.biSizeImage);
+          finally
+            Stream.Free;
+          end;
+        finally
+          SelectObject(DC, Previous);
+        end;
+      finally
+        DeleteDC(DC);
+      end;
+    finally
+      DeleteObject(Bitmap);
+    end;
+  finally
+    ReleaseDC(Wnd, WindowDC);
+  end;
+  Theme := DaisyGetTheme(dtInherit);
+  if AEnabled then
+  begin
+    Check(CaptionColor = ColorRef(Theme.Base100),
+      AContext + ': title-bar colour ' + IntToHex(CaptionColor, 8) +
+      ' does not match theme ' + IntToHex(ColorRef(Theme.Base100), 8));
+    Check(Dark = DWORD(Ord(Theme.IsDark)), AContext + ': title-bar dark mode does not match theme');
+  end
+  else
+  begin
+    Check(Dark = 0,
+      AContext + ': title-bar switch left dark mode enabled');
   end;
 end;
 
@@ -208,10 +306,15 @@ var
   SaveButton: TObject;
 {$ENDIF}
 begin
+  if not TOSVersion.Check(10) or (TOSVersion.Build < 22000) then
+    Writeln('SKIP rendered title-bar colour checks: Windows 11 is required');
   F := TUseCaseForm.Create(nil);
   try
-    F.Show;
     Pump;
+    F.Show;
+    CheckTitleBar(F, True, 'First-show');
+    Pump;
+    CheckTitleBar(F, True, 'Startup');
 {$IFDEF DEMO_APPLICATION}
     TestNavigationRail(F);
     TestRailWithoutResize(F);
@@ -227,16 +330,27 @@ begin
     begin
       F.selTheme.ItemIndex := I;
       Check(Ord(DaisyThemes.Current) = I + 1, 'Theme selection did not apply');
+      Pump;
+      CheckTitleBar(F, True, F.selTheme.Items[I]);
     end;
     F.selTheme.ItemIndex := 0;
     F.themeCtl.Checked := True;
     Check(DaisyThemes.Current = dtDark, 'Dark switch did not apply');
     F.themeCtl.Checked := False;
     Check(DaisyThemes.Current = dtLight, 'Light switch did not apply');
-    F.chkTitleBar.Checked := False;
-    Check(not F.Styler.ThemedTitleBar, 'Title-bar switch did not turn off');
-    F.chkTitleBar.Checked := True;
-    Check(F.Styler.ThemedTitleBar, 'Title-bar switch did not turn on');
+    for I := 0 to 1 do
+    begin
+      if I = 0 then F.selTheme.ItemIndex := Ord(dtCupcake) - 1
+      else F.selTheme.ItemIndex := 0;
+      F.chkTitleBar.Checked := False;
+      Check(not F.Styler.ThemedTitleBar, 'Title-bar switch did not turn off');
+      Pump;
+      CheckTitleBar(F, False, DaisyThemeCaption(DaisyThemes.Current) + '-off');
+      F.chkTitleBar.Checked := True;
+      Check(F.Styler.ThemedTitleBar, 'Title-bar switch did not turn on');
+      Pump;
+      CheckTitleBar(F, True, DaisyThemeCaption(DaisyThemes.Current) + '-on');
+    end;
 {$IFDEF DEMO_FMX}
     OriginalX := F.selTheme.Position.X;
 {$ELSE}

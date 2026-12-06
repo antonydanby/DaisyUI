@@ -70,6 +70,12 @@ than stale row bounds. Blank-icon failures save `CollapsedMenu.bmp` beside the
 test executable.
 No external service is contacted.
 
+On Windows 11, also checks the actual rendered caption colour at first show
+after draining startup callbacks, across every theme, and after toggling the
+title bar under Light and Cupcake. Caption strips are saved as `*-caption.bmp`
+beside each executable under `Tests\Output\UseCaseDemos`; older Windows versions
+explicitly skip these colour checks.
+
 ```powershell
 .\Tests\RunUseCaseDemoTests.ps1
 ```

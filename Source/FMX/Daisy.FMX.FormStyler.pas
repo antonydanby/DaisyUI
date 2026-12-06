@@ -150,11 +150,12 @@ end;
 
 procedure TDaisyFmxFormStyler.SetThemedTitleBar(const Value: Boolean);
 begin
-  if FThemedTitleBar = Value then
-    Exit;
   FThemedTitleBar := Value;
   if IsRuntime then
-    TDaisyControl.ThemedTitleBar := Value;
+    if TDaisyControl.ThemedTitleBar <> Value then
+      TDaisyControl.ThemedTitleBar := Value
+    else
+      TDaisyControl.ApplyTitleBars; // FormShow may repeat the setting after the startup queue ran.
 end;
 
 procedure TDaisyFmxFormStyler.SetStyleForm(const Value: Boolean);

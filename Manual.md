@@ -411,7 +411,7 @@ A round button that expands to show a set of round action buttons (a speed dial)
 A non-visual component that applies a Daisy theme to its form.
 
 - `Theme`: the theme for the form and every inheriting control.
-- `ThemedTitleBar`: also themes the window title bar.
+- `ThemedTitleBar`: also themes the window title bar (caption colours require Windows 11). Assigning the current value again reapplies it to existing windows, so it can be used in `OnShow` even if startup updates ran before the form was visible.
 - `StyleForm`: paints the form background.
 - `StyleStdControls`: also styles standard controls (such as edit boxes and panels) placed on the form.
 
