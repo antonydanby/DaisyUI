@@ -1,31 +1,38 @@
-﻿object UseCaseForm: TUseCaseForm
+object UseCaseForm: TUseCaseForm
+  Left = 0
+  Top = 0
   Caption = 'FeatureDemo-Application-VCL'
   ClientHeight = 900
   ClientWidth = 1360
-  Font.Name = 'Segoe UI'
+  Color = 16316664
+  Font.Charset = DEFAULT_CHARSET
+  Font.Color = clWindowText
   Font.Height = -12
+  Font.Name = 'Segoe UI'
+  Font.Style = []
   Position = poScreenCenter
   OnCreate = FormCreate
   OnDestroy = FormDestroy
   OnShow = FormShow
+  TextHeight = 15
   object header: TDaisyPanel
     Left = 0
     Top = 0
     Width = 1360
     Height = 108
-    TabOrder = 0
-    Align = alTop
     CornerRadius = 0
     ShadowSize = 0
+    Align = alTop
+    TabOrder = 0
     Style = dsGhost
     object selTheme: TDaisySelect
       Left = 24
       Top = 18
       Width = 300
       Height = 40
+      Hint = ''
       TabOrder = 0
-      LabelMode = slmBefore
-      LabelText = 'Theme'
+      TabStop = True
       Items.Strings = (
         'Autumn'
         'Bumblebee'
@@ -46,45 +53,50 @@
         'Pastel'
         'Silk'
         'Winter'
-        'Wireframe'
-      )
+        'Wireframe')
+      SVGItems = <>
       ItemIndex = 13
-      OnChange = ThemeSelectChange
+      Placeholder = 'Pick one'
+      LabelText = 'Theme'
+      LabelMode = slmBefore
       AutoFit = False
-      TabStop = True
+      OnChange = ThemeSelectChange
     end
     object chkTitleBar: TDaisyCheckBox
       Left = 360
       Top = 20
-      Width = 220
-      Height = 40
+      Width = 140
+      Height = 30
+      Cursor = crHandPoint
       TabOrder = 1
-      Caption = 'Themed title bar'
-      Checked = True
-      OnChange = TitleBarChange
       TabStop = True
+      Checked = True
+      Caption = 'Themed title bar'
+      OnChange = TitleBarChange
     end
     object themeCtl: TDaisyThemeController
       Left = 620
       Top = 20
-      Width = 210
-      Height = 40
+      Width = 133
+      Height = 30
+      Cursor = crHandPoint
       TabOrder = 2
-      Caption = 'Light / Dark'
-      UncheckedTheme = dtLight
-      CheckedTheme = dtDark
-      OnChange = ThemeControllerChange
       TabStop = True
+      CheckedTheme = dtDark
+      UncheckedTheme = dtLight
+      Caption = 'Light / Dark'
+      OnChange = ThemeControllerChange
     end
     object chkRTL: TDaisyCheckBox
       Left = 900
       Top = 20
-      Width = 190
-      Height = 40
+      Width = 116
+      Height = 30
+      Cursor = crHandPoint
       TabOrder = 3
+      TabStop = True
       Caption = 'Right to Left'
       OnChange = RTLChange
-      TabStop = True
     end
     object lblStatusLine: TDaisyLabel
       Left = 24
@@ -92,9 +104,10 @@
       Width = 1280
       Height = 32
       TabOrder = 4
-      Caption = 'Application / Interactive local sample. Change theme or select another tab.'
+      Caption = 
+        'Application / Interactive local sample. Change theme or select a' +
+        'nother tab.'
       AutoFit = False
-      SizeKind = dzMD
       Muted = True
     end
     object btnNavigation: TDaisyButton
@@ -102,13 +115,13 @@
       Top = 20
       Width = 196
       Height = 40
-      TabOrder = 5
-      Caption = 'Toggle sidebar'
-      OnClick = ToggleNavigation
+      Cursor = crHandPoint
       Variant = dvPrimary
-      Style = dsOutline
-      Tag = 0
+      TabOrder = 5
       TabStop = True
+      OnClick = ToggleNavigation
+      Style = dsOutline
+      Caption = 'Toggle sidebar'
     end
   end
   object shellHost: TDaisyPanel
@@ -116,28 +129,31 @@
     Top = 108
     Width = 1360
     Height = 792
-    TabOrder = 1
-    Align = alClient
-    Style = dsGhost
     CornerRadius = 0
     ShadowSize = 0
+    Align = alClient
+    TabOrder = 1
+    Style = dsGhost
     object pcMain: TDaisyPageControl
-      Left = 220
+      Left = 0
       Top = 0
-      Width = 1140
+      Width = 1360
       Height = 792
-      TabOrder = 0
-      Font.Name = 'Segoe UI'
-      Font.Height = -14
       Align = alClient
+      Font.Charset = DEFAULT_CHARSET
+      Font.Color = clWindowText
+      Font.Height = -14
+      Font.Name = 'Segoe UI'
+      Font.Style = []
+      TabOrder = 0
+      TabStop = True
       ActivePageIndex = 0
-      TabStyle = dtsBorder
       OnChange = PageChanged
       object tabWorkspace: TDaisyTabSheet
-        Left = 0
-        Top = 0
-        Width = 1138
-        Height = 752
+        Left = 1
+        Top = 41
+        Width = 1358
+        Height = 750
         TabOrder = 0
         Caption = 'Workspace'
         object lblWorkspace: TDaisyLabel
@@ -145,34 +161,40 @@
           Top = 14
           Width = 1000
           Height = 32
+          SizeKind = dzXL
+          Font.Charset = DEFAULT_CHARSET
+          Font.Color = clWindowText
+          Font.Height = -14
+          Font.Name = 'Segoe UI'
+          Font.Style = [fsBold]
           TabOrder = 0
           Caption = 'Workspace / Overview'
           AutoFit = False
-          SizeKind = dzXL
-          Muted = False
-          Font.Style = [fsBold]
         end
         object pnlWorkspaceHero: TDaisyPanel
           Left = 16
           Top = 66
           Width = 1106
           Height = 100
-          TabOrder = 1
-          Style = dsSoft
           Variant = dvPrimary
           CornerRadius = 12
           ShadowSize = 0
+          TabOrder = 1
+          Style = dsSoft
           object lblWorkspaceHero: TDaisyLabel
             Left = 24
             Top = 16
             Width = 900
             Height = 32
+            SizeKind = dzXL
+            Font.Charset = DEFAULT_CHARSET
+            Font.Color = clWindowText
+            Font.Height = -14
+            Font.Name = 'Segoe UI'
+            Font.Style = [fsBold]
             TabOrder = 0
             Caption = 'Build better, together.'
             AutoFit = False
-            SizeKind = dzXL
-            Muted = False
-            Font.Style = [fsBold]
           end
           object lblWorkspaceNote: TDaisyLabel
             Left = 24
@@ -180,9 +202,10 @@
             Width = 1050
             Height = 28
             TabOrder = 1
-            Caption = 'A native application shell with collapsible navigation, projects and a team inbox.'
+            Caption = 
+              'A native application shell with collapsible navigation, projects' +
+              ' and a team inbox.'
             AutoFit = False
-            SizeKind = dzMD
             Muted = True
           end
         end
@@ -192,7 +215,6 @@
           Width = 1106
           Height = 112
           TabOrder = 2
-          AutoFit = False
           Items = <
             item
               Title = 'Active projects'
@@ -212,28 +234,31 @@
               Description = '3 online now'
               FigureVariant = dvSecondary
             end>
+          AutoFit = False
         end
         object pnlDelivery: TDaisyPanel
           Left = 16
           Top = 310
           Width = 646
           Height = 260
-          TabOrder = 3
-          Style = dsOutline
-          Variant = dvDefault
           CornerRadius = 12
           ShadowSize = 0
+          TabOrder = 3
+          Style = dsOutline
           object lblDelivery: TDaisyLabel
             Left = 20
             Top = 14
             Width = 600
             Height = 28
+            SizeKind = dzLG
+            Font.Charset = DEFAULT_CHARSET
+            Font.Color = clWindowText
+            Font.Height = -14
+            Font.Name = 'Segoe UI'
+            Font.Style = [fsBold]
             TabOrder = 0
             Caption = 'Delivery velocity'
             AutoFit = False
-            SizeKind = dzLG
-            Muted = False
-            Font.Style = [fsBold]
           end
           object chartDelivery: TDaisyChart
             Left = 10
@@ -242,12 +267,6 @@
             Height = 194
             TabOrder = 1
             ChartType = dctColumn
-            Labels.Strings = (
-              'Week 1'
-              'Week 2'
-              'Week 3'
-              'Week 4'
-            )
             Series = <
               item
                 Name = 'Completed'
@@ -259,8 +278,11 @@
                 Data = '22,26,30,30'
                 Variant = dvSecondary
               end>
-            LegendPosition = dlpBottom
-            ShowGrid = True
+            Labels.Strings = (
+              'Week 1'
+              'Week 2'
+              'Week 3'
+              'Week 4')
           end
         end
         object listWorkspace: TDaisyList
@@ -269,57 +291,62 @@
           Width = 444
           Height = 260
           TabOrder = 4
-          Header = 'UP NEXT'
-          AutoHeight = False
-          UppercaseSubtitle = False
           Items = <
             item
               Title = 'Design review'
               Subtitle = 'Today  /  14:00'
               Description = 'Review the onboarding prototype.'
               Icon.SVG.Strings = (
-                '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7">'
+                
+                  '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strok' +
+                  'e-width="1.7">'
                 '<rect x="3" y="3" width="18" height="18" rx="5"/>'
-                '<path d="M7 12l3 3 7-7"/></svg>'
-              )
+                '<path d="M7 12l3 3 7-7"/></svg>')
             end
             item
               Title = 'Release readiness'
               Subtitle = 'Tomorrow  /  09:30'
               Description = 'Walk through the launch checklist.'
               Icon.SVG.Strings = (
-                '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7">'
+                
+                  '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strok' +
+                  'e-width="1.7">'
                 '<rect x="3" y="3" width="18" height="18" rx="5"/>'
-                '<path d="M7 12l3 3 7-7"/></svg>'
-              )
+                '<path d="M7 12l3 3 7-7"/></svg>')
             end
             item
               Title = 'Team retrospective'
               Subtitle = 'Friday  /  15:00'
               Description = 'Celebrate wins and share ideas.'
               Icon.SVG.Strings = (
-                '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7">'
+                
+                  '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strok' +
+                  'e-width="1.7">'
                 '<rect x="3" y="3" width="18" height="18" rx="5"/>'
-                '<path d="M7 12l3 3 7-7"/></svg>'
-              )
+                '<path d="M7 12l3 3 7-7"/></svg>')
             end>
+          Header = 'UP NEXT'
+          UppercaseSubtitle = False
+          AutoHeight = False
         end
         object alertWorkspace: TDaisyAlert
           Left = 16
           Top = 602
           Width = 1106
           Height = 80
-          TabOrder = 5
-          Caption = 'Use the sidebar or tabs. Toggle sidebar to switch between full navigation and an icon rail.'
           Variant = dvInfo
+          TabOrder = 5
           Style = dsSoft
+          Caption = 
+            'Use the sidebar or tabs. Toggle sidebar to switch between full n' +
+            'avigation and an icon rail.'
         end
       end
       object tabProjects: TDaisyTabSheet
-        Left = 0
-        Top = 0
-        Width = 1138
-        Height = 752
+        Left = 1
+        Top = 41
+        Width = 1358
+        Height = 750
         TabOrder = 1
         Caption = 'Projects'
         object lblProjects: TDaisyLabel
@@ -327,12 +354,15 @@
           Top = 16
           Width = 1000
           Height = 36
+          SizeKind = dzXL
+          Font.Charset = DEFAULT_CHARSET
+          Font.Color = clWindowText
+          Font.Height = -14
+          Font.Name = 'Segoe UI'
+          Font.Style = [fsBold]
           TabOrder = 0
           Caption = 'Projects'
           AutoFit = False
-          SizeKind = dzXL
-          Muted = False
-          Font.Style = [fsBold]
         end
         object lblProjectsNote: TDaisyLabel
           Left = 20
@@ -340,9 +370,10 @@
           Width = 1060
           Height = 30
           TabOrder = 1
-          Caption = 'A collection-backed table beside a designer-editable create-project form.'
+          Caption = 
+            'A collection-backed table beside a designer-editable create-proj' +
+            'ect form.'
           AutoFit = False
-          SizeKind = dzMD
           Muted = True
         end
         object tblProjects: TDaisyTable
@@ -351,25 +382,18 @@
           Width = 706
           Height = 406
           TabOrder = 2
-          AutoHeight = False
-          Zebra = True
-          HoverRows = True
-          Bordered = True
           Columns = <
             item
               Caption = 'Project'
               Width = 250
-              Kind = ckText
             end
             item
               Caption = 'Owner'
               Width = 145
-              Kind = ckText
             end
             item
               Caption = 'Progress'
               Width = 110
-              Kind = ckText
             end
             item
               Caption = 'Status'
@@ -382,109 +406,115 @@
                 'Website refresh'
                 'Morgan'
                 '72%'
-                'In progress'
-              )
+                'In progress')
             end
             item
               Cells.Strings = (
                 'Mobile onboarding'
                 'Alex'
                 '44%'
-                'In progress'
-              )
+                'In progress')
             end
             item
               Cells.Strings = (
                 'Design system'
                 'Jordan'
                 '90%'
-                'Review'
-              )
+                'Review')
             end
             item
               Cells.Strings = (
                 'API documentation'
                 'Sam'
                 '100%'
-                'Complete'
-              )
+                'Complete')
             end>
+          Zebra = True
+          HoverRows = True
+          Bordered = True
+          AutoHeight = False
         end
         object pnlNewProject: TDaisyPanel
           Left = 742
           Top = 116
           Width = 380
           Height = 406
-          TabOrder = 3
-          Style = dsSoft
-          Variant = dvDefault
           CornerRadius = 12
           ShadowSize = 0
+          TabOrder = 3
+          Style = dsSoft
           object lblNewProject: TDaisyLabel
             Left = 24
             Top = 22
             Width = 332
             Height = 32
+            SizeKind = dzLG
+            Font.Charset = DEFAULT_CHARSET
+            Font.Color = clWindowText
+            Font.Height = -14
+            Font.Name = 'Segoe UI'
+            Font.Style = [fsBold]
             TabOrder = 0
             Caption = 'Create a project'
             AutoFit = False
-            SizeKind = dzLG
-            Muted = False
-            Font.Style = [fsBold]
           end
           object edtProjectNameLabel: TDaisyLabel
             Left = 24
             Top = 86
             Width = 332
             Height = 24
+            Font.Charset = DEFAULT_CHARSET
+            Font.Color = clWindowText
+            Font.Height = -14
+            Font.Name = 'Segoe UI'
+            Font.Style = [fsBold]
             TabOrder = 1
             Caption = 'Project name'
             AutoFit = False
-            SizeKind = dzMD
-            Muted = False
-            Font.Style = [fsBold]
           end
           object edtProjectName: TDaisyTextInput
             Left = 24
             Top = 116
             Width = 332
             Height = 46
+            Cursor = crIBeam
             TabOrder = 2
-            Placeholder = 'Project name'
-            Text = ''
-            AutoFit = False
             TabStop = True
+            Text = ''
+            Placeholder = 'Project name'
+            AutoFit = False
           end
           object selPriority: TDaisySelect
             Left = 24
             Top = 200
             Width = 332
             Height = 40
+            Hint = ''
             TabOrder = 3
-            LabelMode = slmBefore
-            LabelText = 'Priority'
+            TabStop = True
             Items.Strings = (
               'Normal'
               'High'
-              'Low'
-            )
+              'Low')
+            SVGItems = <>
             ItemIndex = 0
-            OnChange = PriorityChange
+            Placeholder = 'Pick one'
+            LabelText = 'Priority'
+            LabelMode = slmBefore
             AutoFit = False
-            TabStop = True
+            OnChange = PriorityChange
           end
           object btnAddProject: TDaisyButton
             Left = 24
             Top = 284
             Width = 332
             Height = 40
-            TabOrder = 4
-            Caption = 'Add project'
-            OnClick = AddProjectClick
+            Cursor = crHandPoint
             Variant = dvPrimary
-            Style = dsSolid
-            Tag = 0
+            TabOrder = 4
             TabStop = True
+            OnClick = AddProjectClick
+            Caption = 'Add project'
           end
         end
         object alertProjects: TDaisyAlert
@@ -492,17 +522,19 @@
           Top = 554
           Width = 1106
           Height = 76
-          TabOrder = 4
-          Caption = 'New projects are added locally and disappear when the demo closes.'
           Variant = dvInfo
+          TabOrder = 4
           Style = dsSoft
+          Caption = 
+            'New projects are added locally and disappear when the demo close' +
+            's.'
         end
       end
       object tabInbox: TDaisyTabSheet
-        Left = 0
-        Top = 0
-        Width = 1138
-        Height = 752
+        Left = 1
+        Top = 41
+        Width = 1358
+        Height = 750
         TabOrder = 2
         Caption = 'Team inbox'
         object lblInbox: TDaisyLabel
@@ -510,12 +542,15 @@
           Top = 16
           Width = 1000
           Height = 36
+          SizeKind = dzXL
+          Font.Charset = DEFAULT_CHARSET
+          Font.Color = clWindowText
+          Font.Height = -14
+          Font.Name = 'Segoe UI'
+          Font.Style = [fsBold]
           TabOrder = 0
           Caption = 'Team inbox'
           AutoFit = False
-          SizeKind = dzXL
-          Muted = False
-          Font.Style = [fsBold]
         end
         object listThreads: TDaisyList
           Left = 16
@@ -523,40 +558,43 @@
           Width = 300
           Height = 444
           TabOrder = 1
-          Header = 'CHANNELS'
-          AutoHeight = False
-          UppercaseSubtitle = False
           Items = <
             item
               Title = 'Design team'
               Subtitle = '3 members online'
               Description = 'Launch assets are ready for review.'
               Icon.SVG.Strings = (
-                '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7">'
+                
+                  '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strok' +
+                  'e-width="1.7">'
                 '<rect x="3" y="3" width="18" height="18" rx="5"/>'
-                '<path d="M7 12l3 3 7-7"/></svg>'
-              )
+                '<path d="M7 12l3 3 7-7"/></svg>')
             end
             item
               Title = 'Project updates'
               Subtitle = 'Workspace activity'
               Description = 'Share a short progress update.'
               Icon.SVG.Strings = (
-                '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7">'
+                
+                  '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strok' +
+                  'e-width="1.7">'
                 '<rect x="3" y="3" width="18" height="18" rx="5"/>'
-                '<path d="M7 12l3 3 7-7"/></svg>'
-              )
+                '<path d="M7 12l3 3 7-7"/></svg>')
             end
             item
               Title = 'Help & ideas'
               Subtitle = 'Support channel'
               Description = 'Ask a question or suggest an idea.'
               Icon.SVG.Strings = (
-                '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7">'
+                
+                  '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strok' +
+                  'e-width="1.7">'
                 '<rect x="3" y="3" width="18" height="18" rx="5"/>'
-                '<path d="M7 12l3 3 7-7"/></svg>'
-              )
+                '<path d="M7 12l3 3 7-7"/></svg>')
             end>
+          Header = 'CHANNELS'
+          UppercaseSubtitle = False
+          AutoHeight = False
           OnItemClick = ThreadClick
         end
         object pnlConversation: TDaisyPanel
@@ -564,22 +602,24 @@
           Top = 90
           Width = 786
           Height = 540
-          TabOrder = 2
-          Style = dsOutline
-          Variant = dvDefault
           CornerRadius = 12
           ShadowSize = 0
+          TabOrder = 2
+          Style = dsOutline
           object lblConversation: TDaisyLabel
             Left = 24
             Top = 16
             Width = 738
             Height = 34
+            SizeKind = dzLG
+            Font.Charset = DEFAULT_CHARSET
+            Font.Color = clWindowText
+            Font.Height = -14
+            Font.Name = 'Segoe UI'
+            Font.Style = [fsBold]
             TabOrder = 0
             Caption = 'Design team'
             AutoFit = False
-            SizeKind = dzLG
-            Muted = False
-            Font.Style = [fsBold]
           end
           object chatIncoming: TDaisyChatBubble
             Left = 20
@@ -598,13 +638,13 @@
             Top = 222
             Width = 746
             Height = 118
+            Variant = dvPrimary
             TabOrder = 2
             Caption = 'They look great. I will check the Dark theme next.'
+            Placement = cpEnd
             Header = 'Morgan'
             HeaderTime = '09:44'
             AvatarText = 'MO'
-            Placement = cpEnd
-            Variant = dvPrimary
             AutoHeight = False
           end
           object chatReply: TDaisyChatBubble
@@ -612,13 +652,12 @@
             Top = 352
             Width = 746
             Height = 118
+            Variant = dvSecondary
             TabOrder = 3
             Caption = 'Type a reply below to replace this local preview.'
-            Header = 'Your next reply'
-            HeaderTime = ''
-            AvatarText = 'MO'
             Placement = cpEnd
-            Variant = dvSecondary
+            Header = 'Your next reply'
+            AvatarText = 'MO'
             AutoHeight = False
           end
         end
@@ -627,23 +666,24 @@
           Top = 650
           Width = 610
           Height = 46
+          Cursor = crIBeam
           TabOrder = 3
+          TabStop = True
+          Text = ''
           Placeholder = 'Write a local reply...'
           AutoFit = False
-          TabStop = True
         end
         object btnSendReply: TDaisyButton
           Left = 962
           Top = 650
           Width = 160
           Height = 40
-          TabOrder = 4
-          Caption = 'Send reply'
-          OnClick = SendReplyClick
+          Cursor = crHandPoint
           Variant = dvPrimary
-          Style = dsSolid
-          Tag = 0
+          TabOrder = 4
           TabStop = True
+          OnClick = SendReplyClick
+          Caption = 'Send reply'
         end
         object lblReplyStatus: TDaisyLabel
           Left = 336
@@ -653,7 +693,6 @@
           TabOrder = 5
           Caption = 'Messages are a local preview; nothing is sent.'
           AutoFit = False
-          SizeKind = dzMD
           Muted = True
         end
       end
@@ -664,64 +703,76 @@
       Width = 220
       Height = 792
       TabOrder = 1
-      SideWidth = 220
-      RailWidth = 64
       Mode = ddmInline
       Open = True
+      SideWidth = 220
+      RailWidth = 64
       OnChange = NavigationChanged
+      DesignSize = (
+        220
+        792)
       object lblNavigationBrand: TDaisyLabel
         Left = 16
         Top = 20
         Width = 190
         Height = 38
+        SizeKind = dzLG
+        Font.Charset = DEFAULT_CHARSET
+        Font.Color = clWindowText
+        Font.Height = -12
+        Font.Name = 'Segoe UI'
+        Font.Style = [fsBold]
         TabOrder = 0
         Caption = 'DAISY / STUDIO'
         AutoFit = False
-        SizeKind = dzLG
-        Muted = False
-        Font.Style = [fsBold]
       end
       object menuNavigation: TDaisyMenu
         Left = 8
         Top = 92
         Width = 204
         Height = 250
-        TabOrder = 1
-        AutoFit = False
-        Bordered = False
         Anchors = [akLeft, akTop, akRight]
-        OnItemClick = NavigationClick
+        TabOrder = 1
         Items = <
           item
             Caption = 'Workspace'
-            Tag = 0
-            Active = True
             Icon.SVG.Strings = (
-              '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7">'
+              
+                '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strok' +
+                'e-width="1.7">'
               '<path d="M3 11l9-8 9 8v10h-7v-7h-4v7H3z"/>'
-              '</svg>'
-            )
+              '</svg>')
+            Active = True
+            Items = <>
           end
           item
             Caption = 'Projects'
-            Tag = 1
-            Active = False
             Icon.SVG.Strings = (
-              '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7">'
-              '<rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/>'
-              '</svg>'
-            )
+              
+                '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strok' +
+                'e-width="1.7">'
+              
+                '<rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3' +
+                '" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" heig' +
+                'ht="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/>'
+              '</svg>')
+            Tag = 1
+            Items = <>
           end
           item
             Caption = 'Team inbox'
-            Tag = 2
-            Active = False
             Icon.SVG.Strings = (
-              '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7">'
+              
+                '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strok' +
+                'e-width="1.7">'
               '<path d="M4 3h16v13H9l-5 5zM8 7h8M8 11h5"/>'
-              '</svg>'
-            )
+              '</svg>')
+            Tag = 2
+            Items = <>
           end>
+        Bordered = False
+        AutoFit = False
+        OnItemClick = NavigationClick
       end
       object lblNavigationFoot: TDaisyLabel
         Left = 16
@@ -730,10 +781,9 @@
         Height = 70
         TabOrder = 2
         Caption = 'Local workspace. Everything stays here.'
-        AutoFit = False
-        SizeKind = dzMD
-        Muted = True
         WordWrap = True
+        AutoFit = False
+        Muted = True
       end
     end
   end

@@ -1,31 +1,38 @@
-﻿object UseCaseForm: TUseCaseForm
+object UseCaseForm: TUseCaseForm
+  Left = 0
+  Top = 0
   Caption = 'FeatureDemo-Login-VCL'
   ClientHeight = 900
   ClientWidth = 1360
-  Font.Name = 'Segoe UI'
+  Color = 16316664
+  Font.Charset = DEFAULT_CHARSET
+  Font.Color = clWindowText
   Font.Height = -12
+  Font.Name = 'Segoe UI'
+  Font.Style = []
   Position = poScreenCenter
   OnCreate = FormCreate
   OnDestroy = FormDestroy
   OnShow = FormShow
+  TextHeight = 15
   object header: TDaisyPanel
     Left = 0
     Top = 0
     Width = 1360
     Height = 108
-    TabOrder = 0
-    Align = alTop
     CornerRadius = 0
     ShadowSize = 0
+    Align = alTop
+    TabOrder = 0
     Style = dsGhost
     object selTheme: TDaisySelect
       Left = 24
       Top = 18
       Width = 300
       Height = 40
+      Hint = ''
       TabOrder = 0
-      LabelMode = slmBefore
-      LabelText = 'Theme'
+      TabStop = True
       Items.Strings = (
         'Autumn'
         'Bumblebee'
@@ -46,45 +53,50 @@
         'Pastel'
         'Silk'
         'Winter'
-        'Wireframe'
-      )
+        'Wireframe')
+      SVGItems = <>
       ItemIndex = 13
-      OnChange = ThemeSelectChange
+      Placeholder = 'Pick one'
+      LabelText = 'Theme'
+      LabelMode = slmBefore
       AutoFit = False
-      TabStop = True
+      OnChange = ThemeSelectChange
     end
     object chkTitleBar: TDaisyCheckBox
       Left = 360
       Top = 20
-      Width = 220
-      Height = 40
+      Width = 140
+      Height = 30
+      Cursor = crHandPoint
       TabOrder = 1
-      Caption = 'Themed title bar'
-      Checked = True
-      OnChange = TitleBarChange
       TabStop = True
+      Checked = True
+      Caption = 'Themed title bar'
+      OnChange = TitleBarChange
     end
     object themeCtl: TDaisyThemeController
       Left = 620
       Top = 20
-      Width = 210
-      Height = 40
+      Width = 133
+      Height = 30
+      Cursor = crHandPoint
       TabOrder = 2
-      Caption = 'Light / Dark'
-      UncheckedTheme = dtLight
-      CheckedTheme = dtDark
-      OnChange = ThemeControllerChange
       TabStop = True
+      CheckedTheme = dtDark
+      UncheckedTheme = dtLight
+      Caption = 'Light / Dark'
+      OnChange = ThemeControllerChange
     end
     object chkRTL: TDaisyCheckBox
       Left = 900
       Top = 20
-      Width = 190
-      Height = 40
+      Width = 116
+      Height = 30
+      Cursor = crHandPoint
       TabOrder = 3
+      TabStop = True
       Caption = 'Right to Left'
       OnChange = RTLChange
-      TabStop = True
     end
     object lblStatusLine: TDaisyLabel
       Left = 24
@@ -92,9 +104,10 @@
       Width = 1280
       Height = 32
       TabOrder = 4
-      Caption = 'Login / Interactive local sample. Change theme or select another tab.'
+      Caption = 
+        'Login / Interactive local sample. Change theme or select another' +
+        ' tab.'
       AutoFit = False
-      SizeKind = dzMD
       Muted = True
     end
   end
@@ -103,17 +116,20 @@
     Top = 108
     Width = 1360
     Height = 792
-    TabOrder = 1
-    Font.Name = 'Segoe UI'
-    Font.Height = -14
     Align = alClient
+    Font.Charset = DEFAULT_CHARSET
+    Font.Color = clWindowText
+    Font.Height = -14
+    Font.Name = 'Segoe UI'
+    Font.Style = []
+    TabOrder = 1
+    TabStop = True
     ActivePageIndex = 0
-    TabStyle = dtsBorder
     object tabSignIn: TDaisyTabSheet
-      Left = 0
-      Top = 0
+      Left = 1
+      Top = 41
       Width = 1358
-      Height = 752
+      Height = 750
       TabOrder = 0
       Caption = 'Sign in'
       object pnlBrand: TDaisyPanel
@@ -121,20 +137,20 @@
         Top = 16
         Width = 650
         Height = 714
-        TabOrder = 0
-        Style = dsSoft
         Variant = dvPrimary
         CornerRadius = 12
         ShadowSize = 0
+        TabOrder = 0
+        Style = dsSoft
         object bdgBrand: TDaisyBadge
           Left = 28
           Top = 28
           Width = 230
-          Height = 28
-          TabOrder = 0
-          Caption = 'DAISY WORKSPACE'
+          Height = 24
           Variant = dvPrimary
+          TabOrder = 0
           Style = dsSoft
+          Caption = 'DAISY WORKSPACE'
           AutoWidth = False
         end
         object lblBrandTitle: TDaisyLabel
@@ -142,25 +158,30 @@
           Top = 86
           Width = 590
           Height = 86
+          SizeKind = dzXL
+          Font.Charset = DEFAULT_CHARSET
+          Font.Color = clWindowText
+          Font.Height = -14
+          Font.Name = 'Segoe UI'
+          Font.Style = [fsBold]
           TabOrder = 1
           Caption = 'A calmer place to do great work.'
-          AutoFit = False
-          SizeKind = dzXL
-          Muted = False
-          Font.Style = [fsBold]
           WordWrap = True
+          AutoFit = False
         end
         object lblBrandText: TDaisyLabel
           Left = 28
           Top = 174
           Width = 580
           Height = 76
-          TabOrder = 2
-          Caption = 'Bring your team, projects and conversations together in one thoughtfully designed workspace.'
-          AutoFit = False
           SizeKind = dzLG
-          Muted = True
+          TabOrder = 2
+          Caption = 
+            'Bring your team, projects and conversations together in one thou' +
+            'ghtfully designed workspace.'
           WordWrap = True
+          AutoFit = False
+          Muted = True
         end
         object imgWorkspace: TDaisySVGImage
           Left = 28
@@ -170,16 +191,31 @@
           TabOrder = 3
           SVG.Strings = (
             '<svg viewBox="0 0 520 280" xmlns="http://www.w3.org/2000/svg">'
-            '<rect x="20" y="20" width="480" height="240" rx="18" fill="#ffffff"/>'
-            '<rect x="20" y="20" width="112" height="240" rx="18" fill="#312e81"/>'
-            '<circle cx="54" cy="56" r="13" fill="#a5b4fc"/><path d="M80 52h30M80 62h20" stroke="#c7d2fe" stroke-width="5"/>'
-            '<path d="M44 108h64M44 138h48M44 168h54M44 198h40" stroke="#818cf8" stroke-width="8" stroke-linecap="round"/>'
-            '<rect x="154" y="46" width="142" height="60" rx="10" fill="#e0e7ff"/>'
-            '<rect x="314" y="46" width="160" height="60" rx="10" fill="#d1fae5"/>'
-            '<rect x="154" y="124" width="320" height="110" rx="10" fill="#eef2ff"/>'
-            '<path d="M176 210l50-30 48 10 54-45 54 18 68-28" fill="none" stroke="#6366f1" stroke-width="7"/>'
-            '<circle cx="450" cy="135" r="7" fill="#10b981"/></svg>'
-          )
+            
+              '<rect x="20" y="20" width="480" height="240" rx="18" fill="#ffff' +
+              'ff"/>'
+            
+              '<rect x="20" y="20" width="112" height="240" rx="18" fill="#312e' +
+              '81"/>'
+            
+              '<circle cx="54" cy="56" r="13" fill="#a5b4fc"/><path d="M80 52h3' +
+              '0M80 62h20" stroke="#c7d2fe" stroke-width="5"/>'
+            
+              '<path d="M44 108h64M44 138h48M44 168h54M44 198h40" stroke="#818c' +
+              'f8" stroke-width="8" stroke-linecap="round"/>'
+            
+              '<rect x="154" y="46" width="142" height="60" rx="10" fill="#e0e7' +
+              'ff"/>'
+            
+              '<rect x="314" y="46" width="160" height="60" rx="10" fill="#d1fa' +
+              'e5"/>'
+            
+              '<rect x="154" y="124" width="320" height="110" rx="10" fill="#ee' +
+              'f2ff"/>'
+            
+              '<path d="M176 210l50-30 48 10 54-45 54 18 68-28" fill="none" str' +
+              'oke="#6366f1" stroke-width="7"/>'
+            '<circle cx="450" cy="135" r="7" fill="#10b981"/></svg>')
           Colored = True
         end
         object lblBrandFoot: TDaisyLabel
@@ -190,7 +226,6 @@
           TabOrder = 4
           Caption = 'Original sample artwork. Native controls. One shared theme.'
           AutoFit = False
-          SizeKind = dzMD
           Muted = True
         end
       end
@@ -199,22 +234,24 @@
         Top = 40
         Width = 638
         Height = 666
-        TabOrder = 1
-        Style = dsOutline
-        Variant = dvDefault
         CornerRadius = 12
         ShadowSize = 0
+        TabOrder = 1
+        Style = dsOutline
         object lblSignTitle: TDaisyLabel
           Left = 40
           Top = 30
           Width = 550
           Height = 38
+          SizeKind = dzXL
+          Font.Charset = DEFAULT_CHARSET
+          Font.Color = clWindowText
+          Font.Height = -14
+          Font.Name = 'Segoe UI'
+          Font.Style = [fsBold]
           TabOrder = 0
           Caption = 'Welcome back'
           AutoFit = False
-          SizeKind = dzXL
-          Muted = False
-          Font.Style = [fsBold]
         end
         object lblSignNote: TDaisyLabel
           Left = 40
@@ -224,7 +261,6 @@
           TabOrder = 1
           Caption = 'Sign in to your demo workspace'
           AutoFit = False
-          SizeKind = dzMD
           Muted = True
         end
         object edtEmailLabel: TDaisyLabel
@@ -232,123 +268,130 @@
           Top = 128
           Width = 558
           Height = 24
+          Font.Charset = DEFAULT_CHARSET
+          Font.Color = clWindowText
+          Font.Height = -14
+          Font.Name = 'Segoe UI'
+          Font.Style = [fsBold]
           TabOrder = 2
           Caption = 'Email address'
           AutoFit = False
-          SizeKind = dzMD
-          Muted = False
-          Font.Style = [fsBold]
         end
         object edtEmail: TDaisyTextInput
           Left = 40
           Top = 158
           Width = 558
           Height = 46
+          Cursor = crIBeam
           TabOrder = 3
-          Placeholder = 'Email address'
-          Text = 'morgan@example.test'
-          AutoFit = False
           TabStop = True
+          Text = 'morgan@example.test'
+          Placeholder = 'Email address'
+          AutoFit = False
         end
         object edtPasswordLabel: TDaisyLabel
           Left = 40
           Top = 226
           Width = 558
           Height = 24
+          Font.Charset = DEFAULT_CHARSET
+          Font.Color = clWindowText
+          Font.Height = -14
+          Font.Name = 'Segoe UI'
+          Font.Style = [fsBold]
           TabOrder = 4
           Caption = 'Password'
           AutoFit = False
-          SizeKind = dzMD
-          Muted = False
-          Font.Style = [fsBold]
         end
         object edtPassword: TDaisyTextInput
           Left = 40
           Top = 256
           Width = 558
           Height = 46
+          Cursor = crIBeam
           TabOrder = 5
-          Placeholder = 'Password'
-          Text = ''
-          AutoFit = False
           TabStop = True
+          Text = ''
+          Placeholder = 'Password'
           PasswordChar = '*'
+          AutoFit = False
         end
         object chkRemember: TDaisyCheckBox
           Left = 40
           Top = 326
-          Width = 270
-          Height = 36
+          Width = 174
+          Height = 30
+          Cursor = crHandPoint
           TabOrder = 6
-          Caption = 'Remember this device'
           TabStop = True
+          Caption = 'Remember this device'
         end
         object chkShowPassword: TDaisyCheckBox
           Left = 334
           Top = 326
-          Width = 264
-          Height = 36
+          Width = 135
+          Height = 30
+          Cursor = crHandPoint
           TabOrder = 7
+          TabStop = True
           Caption = 'Show password'
           OnChange = ShowPasswordChange
-          TabStop = True
         end
         object btnSignIn: TDaisyButton
           Left = 40
           Top = 386
           Width = 558
           Height = 40
-          TabOrder = 8
-          Caption = 'Sign in'
-          OnClick = SignInClick
+          Cursor = crHandPoint
           Variant = dvPrimary
-          Style = dsSolid
-          Tag = 0
+          TabOrder = 8
           TabStop = True
+          OnClick = SignInClick
+          Caption = 'Sign in'
         end
         object btnCreateAccount: TDaisyButton
           Left = 40
           Top = 444
           Width = 270
           Height = 40
-          TabOrder = 9
-          Caption = 'Create an account'
-          OnClick = ShowCreateClick
+          Cursor = crHandPoint
           Variant = dvPrimary
-          Style = dsOutline
-          Tag = 0
+          TabOrder = 9
           TabStop = True
+          OnClick = ShowCreateClick
+          Style = dsOutline
+          Caption = 'Create an account'
         end
         object btnForgot: TDaisyButton
           Left = 328
           Top = 444
           Width = 270
           Height = 40
-          TabOrder = 10
-          Caption = 'Forgot password?'
-          OnClick = ShowResetClick
+          Cursor = crHandPoint
           Variant = dvPrimary
-          Style = dsGhost
-          Tag = 0
+          TabOrder = 10
           TabStop = True
+          OnClick = ShowResetClick
+          Style = dsGhost
+          Caption = 'Forgot password?'
         end
         object alertSignIn: TDaisyAlert
           Left = 40
           Top = 526
           Width = 558
           Height = 100
-          TabOrder = 11
-          Caption = 'Demo only. No account data is sent or saved.'
           Variant = dvInfo
+          TabOrder = 11
           Style = dsSoft
+          Caption = 'Demo only. No account data is sent or saved.'
         end
       end
     end
     object tabCreate: TDaisyTabSheet
-      Left = 0
-      Top = 0
+      Left = 1
+      Top = 41
       Width = 1358
-      Height = 752
+      Height = 750
       TabOrder = 1
       Caption = 'Create account'
       object pnlCreateInfo: TDaisyPanel
@@ -356,23 +399,25 @@
         Top = 16
         Width = 500
         Height = 714
-        TabOrder = 0
-        Style = dsSoft
-        Variant = dvDefault
         CornerRadius = 12
         ShadowSize = 0
+        TabOrder = 0
+        Style = dsSoft
         object lblCreateTitle: TDaisyLabel
           Left = 32
           Top = 32
           Width = 436
           Height = 80
+          SizeKind = dzXL
+          Font.Charset = DEFAULT_CHARSET
+          Font.Color = clWindowText
+          Font.Height = -14
+          Font.Name = 'Segoe UI'
+          Font.Style = [fsBold]
           TabOrder = 0
           Caption = 'Start something together.'
-          AutoFit = False
-          SizeKind = dzXL
-          Muted = False
-          Font.Style = [fsBold]
           WordWrap = True
+          AutoFit = False
         end
         object listBenefits: TDaisyList
           Left = 20
@@ -380,50 +425,55 @@
           Width = 460
           Height = 340
           TabOrder = 1
-          Header = 'YOUR WORKSPACE INCLUDES'
-          AutoHeight = False
-          UppercaseSubtitle = False
           Items = <
             item
               Title = 'A home for every project'
               Subtitle = 'Plan with confidence'
               Description = 'Keep tasks and decisions together.'
               Icon.SVG.Strings = (
-                '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7">'
+                
+                  '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strok' +
+                  'e-width="1.7">'
                 '<rect x="3" y="3" width="18" height="18" rx="5"/>'
-                '<path d="M7 12l3 3 7-7"/></svg>'
-              )
+                '<path d="M7 12l3 3 7-7"/></svg>')
             end
             item
               Title = 'Conversations in context'
               Subtitle = 'Stay connected'
               Description = 'Share updates with your team.'
               Icon.SVG.Strings = (
-                '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7">'
+                
+                  '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strok' +
+                  'e-width="1.7">'
                 '<rect x="3" y="3" width="18" height="18" rx="5"/>'
-                '<path d="M7 12l3 3 7-7"/></svg>'
-              )
+                '<path d="M7 12l3 3 7-7"/></svg>')
             end
             item
               Title = 'Your theme, everywhere'
               Subtitle = 'Make it your own'
               Description = 'Light, Dark and right-to-left layouts.'
               Icon.SVG.Strings = (
-                '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7">'
+                
+                  '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strok' +
+                  'e-width="1.7">'
                 '<rect x="3" y="3" width="18" height="18" rx="5"/>'
-                '<path d="M7 12l3 3 7-7"/></svg>'
-              )
+                '<path d="M7 12l3 3 7-7"/></svg>')
             end>
+          Header = 'YOUR WORKSPACE INCLUDES'
+          UppercaseSubtitle = False
+          AutoHeight = False
         end
         object alertCreateNote: TDaisyAlert
           Left = 24
           Top = 566
           Width = 452
           Height = 108
-          TabOrder = 2
-          Caption = 'This is a form-validation example, not an authentication service.'
           Variant = dvInfo
+          TabOrder = 2
           Style = dsSoft
+          Caption = 
+            'This is a form-validation example, not an authentication service' +
+            '.'
         end
       end
       object pnlCreate: TDaisyPanel
@@ -431,156 +481,170 @@
         Top = 16
         Width = 794
         Height = 714
-        TabOrder = 1
-        Style = dsOutline
-        Variant = dvDefault
         CornerRadius = 12
         ShadowSize = 0
+        TabOrder = 1
+        Style = dsOutline
         object lblCreateHeading: TDaisyLabel
           Left = 32
           Top = 18
           Width = 730
           Height = 36
+          SizeKind = dzXL
+          Font.Charset = DEFAULT_CHARSET
+          Font.Color = clWindowText
+          Font.Height = -14
+          Font.Name = 'Segoe UI'
+          Font.Style = [fsBold]
           TabOrder = 0
           Caption = 'Create your account'
           AutoFit = False
-          SizeKind = dzXL
-          Muted = False
-          Font.Style = [fsBold]
         end
         object edtNameLabel: TDaisyLabel
           Left = 32
           Top = 76
           Width = 730
           Height = 24
+          Font.Charset = DEFAULT_CHARSET
+          Font.Color = clWindowText
+          Font.Height = -14
+          Font.Name = 'Segoe UI'
+          Font.Style = [fsBold]
           TabOrder = 1
           Caption = 'Full name'
           AutoFit = False
-          SizeKind = dzMD
-          Muted = False
-          Font.Style = [fsBold]
         end
         object edtName: TDaisyTextInput
           Left = 32
           Top = 106
           Width = 730
           Height = 46
+          Cursor = crIBeam
           TabOrder = 2
-          Placeholder = 'Full name'
-          Text = ''
-          AutoFit = False
           TabStop = True
+          Text = ''
+          Placeholder = 'Full name'
+          AutoFit = False
         end
         object edtNewEmailLabel: TDaisyLabel
           Left = 32
           Top = 166
           Width = 730
           Height = 24
+          Font.Charset = DEFAULT_CHARSET
+          Font.Color = clWindowText
+          Font.Height = -14
+          Font.Name = 'Segoe UI'
+          Font.Style = [fsBold]
           TabOrder = 3
           Caption = 'Email address'
           AutoFit = False
-          SizeKind = dzMD
-          Muted = False
-          Font.Style = [fsBold]
         end
         object edtNewEmail: TDaisyTextInput
           Left = 32
           Top = 196
           Width = 730
           Height = 46
+          Cursor = crIBeam
           TabOrder = 4
-          Placeholder = 'Email address'
-          Text = ''
-          AutoFit = False
           TabStop = True
+          Text = ''
+          Placeholder = 'Email address'
+          AutoFit = False
         end
         object edtNewPasswordLabel: TDaisyLabel
           Left = 32
           Top = 256
           Width = 730
           Height = 24
+          Font.Charset = DEFAULT_CHARSET
+          Font.Color = clWindowText
+          Font.Height = -14
+          Font.Name = 'Segoe UI'
+          Font.Style = [fsBold]
           TabOrder = 5
           Caption = 'Password (at least 8 characters)'
           AutoFit = False
-          SizeKind = dzMD
-          Muted = False
-          Font.Style = [fsBold]
         end
         object edtNewPassword: TDaisyTextInput
           Left = 32
           Top = 286
           Width = 730
           Height = 46
+          Cursor = crIBeam
           TabOrder = 6
-          Placeholder = 'Password (at least 8 characters)'
-          Text = ''
-          AutoFit = False
           TabStop = True
+          Text = ''
+          Placeholder = 'Password (at least 8 characters)'
           PasswordChar = '*'
+          AutoFit = False
         end
         object edtConfirmLabel: TDaisyLabel
           Left = 32
           Top = 346
           Width = 730
           Height = 24
+          Font.Charset = DEFAULT_CHARSET
+          Font.Color = clWindowText
+          Font.Height = -14
+          Font.Name = 'Segoe UI'
+          Font.Style = [fsBold]
           TabOrder = 7
           Caption = 'Confirm password'
           AutoFit = False
-          SizeKind = dzMD
-          Muted = False
-          Font.Style = [fsBold]
         end
         object edtConfirm: TDaisyTextInput
           Left = 32
           Top = 376
           Width = 730
           Height = 46
+          Cursor = crIBeam
           TabOrder = 8
-          Placeholder = 'Confirm password'
-          Text = ''
-          AutoFit = False
           TabStop = True
+          Text = ''
+          Placeholder = 'Confirm password'
           PasswordChar = '*'
+          AutoFit = False
         end
         object chkTerms: TDaisyCheckBox
           Left = 32
           Top = 442
-          Width = 730
-          Height = 38
+          Width = 265
+          Height = 30
+          Cursor = crHandPoint
           TabOrder = 9
-          Caption = 'I accept the sample workspace terms'
           TabStop = True
+          Caption = 'I accept the sample workspace terms'
         end
         object btnRegister: TDaisyButton
           Left = 32
           Top = 502
           Width = 730
           Height = 40
-          TabOrder = 10
-          Caption = 'Create demo account'
-          OnClick = RegisterClick
+          Cursor = crHandPoint
           Variant = dvPrimary
-          Style = dsSolid
-          Tag = 0
+          TabOrder = 10
           TabStop = True
+          OnClick = RegisterClick
+          Caption = 'Create demo account'
         end
         object alertRegister: TDaisyAlert
           Left = 32
           Top = 576
           Width = 730
           Height = 104
-          TabOrder = 11
-          Caption = 'Complete the fields above. Nothing will be stored.'
           Variant = dvInfo
+          TabOrder = 11
           Style = dsSoft
+          Caption = 'Complete the fields above. Nothing will be stored.'
         end
       end
     end
     object tabReset: TDaisyTabSheet
-      Left = 0
-      Top = 0
+      Left = 1
+      Top = 41
       Width = 1358
-      Height = 752
+      Height = 750
       TabOrder = 2
       Caption = 'Reset password'
       object pnlReset: TDaisyPanel
@@ -588,20 +652,19 @@
         Top = 90
         Width = 750
         Height = 510
-        TabOrder = 0
-        Style = dsOutline
-        Variant = dvDefault
         CornerRadius = 12
         ShadowSize = 0
+        TabOrder = 0
+        Style = dsOutline
         object bdgReset: TDaisyBadge
           Left = 40
           Top = 32
           Width = 230
-          Height = 28
-          TabOrder = 0
-          Caption = 'ACCOUNT RECOVERY'
+          Height = 24
           Variant = dvPrimary
+          TabOrder = 0
           Style = dsSoft
+          Caption = 'ACCOUNT RECOVERY'
           AutoWidth = False
         end
         object lblResetTitle: TDaisyLabel
@@ -609,12 +672,15 @@
           Top = 92
           Width = 670
           Height = 36
+          SizeKind = dzXL
+          Font.Charset = DEFAULT_CHARSET
+          Font.Color = clWindowText
+          Font.Height = -14
+          Font.Name = 'Segoe UI'
+          Font.Style = [fsBold]
           TabOrder = 1
           Caption = 'Forgot your password?'
           AutoFit = False
-          SizeKind = dzXL
-          Muted = False
-          Font.Style = [fsBold]
         end
         object lblResetNote: TDaisyLabel
           Left = 40
@@ -622,57 +688,60 @@
           Width = 670
           Height = 60
           TabOrder = 2
-          Caption = 'A clear recovery flow is just as important as a good sign-in screen.'
-          AutoFit = False
-          SizeKind = dzMD
-          Muted = True
+          Caption = 
+            'A clear recovery flow is just as important as a good sign-in scr' +
+            'een.'
           WordWrap = True
+          AutoFit = False
+          Muted = True
         end
         object edtResetEmailLabel: TDaisyLabel
           Left = 40
           Top = 228
           Width = 670
           Height = 24
+          Font.Charset = DEFAULT_CHARSET
+          Font.Color = clWindowText
+          Font.Height = -14
+          Font.Name = 'Segoe UI'
+          Font.Style = [fsBold]
           TabOrder = 3
           Caption = 'Email address'
           AutoFit = False
-          SizeKind = dzMD
-          Muted = False
-          Font.Style = [fsBold]
         end
         object edtResetEmail: TDaisyTextInput
           Left = 40
           Top = 258
           Width = 670
           Height = 46
+          Cursor = crIBeam
           TabOrder = 4
-          Placeholder = 'Email address'
-          Text = ''
-          AutoFit = False
           TabStop = True
+          Text = ''
+          Placeholder = 'Email address'
+          AutoFit = False
         end
         object btnReset: TDaisyButton
           Left = 40
           Top = 330
           Width = 670
           Height = 40
-          TabOrder = 5
-          Caption = 'Request reset link'
-          OnClick = ResetClick
+          Cursor = crHandPoint
           Variant = dvPrimary
-          Style = dsSolid
-          Tag = 0
+          TabOrder = 5
           TabStop = True
+          OnClick = ResetClick
+          Caption = 'Request reset link'
         end
         object alertReset: TDaisyAlert
           Left = 40
           Top = 398
           Width = 670
           Height = 76
-          TabOrder = 6
-          Caption = 'Demo only. This form does not send email.'
           Variant = dvInfo
+          TabOrder = 6
           Style = dsSoft
+          Caption = 'Demo only. This form does not send email.'
         end
       end
     end

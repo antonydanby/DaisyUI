@@ -4,7 +4,7 @@ object PaletteDemoForm: TPaletteDemoForm
   Caption = 'Demo-Display-VCL'
   ClientHeight = 840
   ClientWidth = 1360
-  Color = clBtnFace
+  Color = 16316664
   Font.Charset = DEFAULT_CHARSET
   Font.Color = clWindowText
   Font.Height = -12
@@ -53,6 +53,7 @@ object PaletteDemoForm: TPaletteDemoForm
         'Silk'
         'Winter'
         'Wireframe')
+      SVGItems = <>
       ItemIndex = 13
       Placeholder = 'Pick one'
       LabelText = 'Theme'
@@ -130,7 +131,7 @@ object PaletteDemoForm: TPaletteDemoForm
         Height = 21
         Caption = 'Accordion (arrow)'
         Font.Charset = DEFAULT_CHARSET
-        Font.Color = clWindowText
+        Font.Color = 1775640
         Font.Height = -16
         Font.Name = 'Segoe UI'
         Font.Style = [fsBold]
@@ -143,7 +144,7 @@ object PaletteDemoForm: TPaletteDemoForm
         Height = 21
         Caption = 'Accordion (+ / -, joined)'
         Font.Charset = DEFAULT_CHARSET
-        Font.Color = clWindowText
+        Font.Color = 1775640
         Font.Height = -16
         Font.Name = 'Segoe UI'
         Font.Style = [fsBold]
@@ -155,6 +156,12 @@ object PaletteDemoForm: TPaletteDemoForm
         Width = 117
         Height = 15
         Caption = 'Accordion: no change'
+        Font.Charset = DEFAULT_CHARSET
+        Font.Color = 1775640
+        Font.Height = -12
+        Font.Name = 'Segoe UI'
+        Font.Style = []
+        ParentFont = False
       end
       object b2_accSeparate: TDaisyAccordion
         Left = 16
@@ -387,7 +394,7 @@ object PaletteDemoForm: TPaletteDemoForm
             Height = 21
             Caption = 'Badge'
             Font.Charset = DEFAULT_CHARSET
-            Font.Color = clWindowText
+            Font.Color = 1775640
             Font.Height = -16
             Font.Name = 'Segoe UI'
             Font.Style = [fsBold]
@@ -400,7 +407,7 @@ object PaletteDemoForm: TPaletteDemoForm
             Height = 21
             Caption = 'Badge sizes'
             Font.Charset = DEFAULT_CHARSET
-            Font.Color = clWindowText
+            Font.Color = 1775640
             Font.Height = -16
             Font.Name = 'Segoe UI'
             Font.Style = [fsBold]
@@ -413,7 +420,7 @@ object PaletteDemoForm: TPaletteDemoForm
             Height = 21
             Caption = 'Badge with colors'
             Font.Charset = DEFAULT_CHARSET
-            Font.Color = clWindowText
+            Font.Color = 1775640
             Font.Height = -16
             Font.Name = 'Segoe UI'
             Font.Style = [fsBold]
@@ -608,7 +615,7 @@ object PaletteDemoForm: TPaletteDemoForm
             Height = 21
             Caption = 'Badge with soft style'
             Font.Charset = DEFAULT_CHARSET
-            Font.Color = clWindowText
+            Font.Color = 1775640
             Font.Height = -16
             Font.Name = 'Segoe UI'
             Font.Style = [fsBold]
@@ -621,7 +628,7 @@ object PaletteDemoForm: TPaletteDemoForm
             Height = 21
             Caption = 'Badge with outline style'
             Font.Charset = DEFAULT_CHARSET
-            Font.Color = clWindowText
+            Font.Color = 1775640
             Font.Height = -16
             Font.Name = 'Segoe UI'
             Font.Style = [fsBold]
@@ -634,7 +641,7 @@ object PaletteDemoForm: TPaletteDemoForm
             Height = 21
             Caption = 'Badge with dash style'
             Font.Charset = DEFAULT_CHARSET
-            Font.Color = clWindowText
+            Font.Color = 1775640
             Font.Height = -16
             Font.Name = 'Segoe UI'
             Font.Style = [fsBold]
@@ -895,7 +902,7 @@ object PaletteDemoForm: TPaletteDemoForm
             Height = 21
             Caption = 'Neutral badge with outline or dash style'
             Font.Charset = DEFAULT_CHARSET
-            Font.Color = clWindowText
+            Font.Color = 1775640
             Font.Height = -16
             Font.Name = 'Segoe UI'
             Font.Style = [fsBold]
@@ -908,7 +915,7 @@ object PaletteDemoForm: TPaletteDemoForm
             Height = 21
             Caption = 'Badge ghost'
             Font.Charset = DEFAULT_CHARSET
-            Font.Color = clWindowText
+            Font.Color = 1775640
             Font.Height = -16
             Font.Name = 'Segoe UI'
             Font.Style = [fsBold]
@@ -921,7 +928,7 @@ object PaletteDemoForm: TPaletteDemoForm
             Height = 21
             Caption = 'Empty badge'
             Font.Charset = DEFAULT_CHARSET
-            Font.Color = clWindowText
+            Font.Color = 1775640
             Font.Height = -16
             Font.Name = 'Segoe UI'
             Font.Style = [fsBold]
@@ -934,7 +941,7 @@ object PaletteDemoForm: TPaletteDemoForm
             Height = 21
             Caption = 'Badge with icon'
             Font.Charset = DEFAULT_CHARSET
-            Font.Color = clWindowText
+            Font.Color = 1775640
             Font.Height = -16
             Font.Name = 'Segoe UI'
             Font.Style = [fsBold]
@@ -1089,7 +1096,6 @@ object PaletteDemoForm: TPaletteDemoForm
       Top = 41
       Width = 1358
       Height = 690
-      Base200Background = True
       TabOrder = 3
       Caption = 'Card'
       object b1_lblCards: TLabel
@@ -1099,7 +1105,7 @@ object PaletteDemoForm: TPaletteDemoForm
         Height = 21
         Caption = 'Cards'
         Font.Charset = DEFAULT_CHARSET
-        Font.Color = clWindowText
+        Font.Color = 1775640
         Font.Height = -16
         Font.Name = 'Segoe UI'
         Font.Style = [fsBold]
@@ -2627,6 +2633,12 @@ object PaletteDemoForm: TPaletteDemoForm
         Width = 25
         Height = 15
         Caption = 'Sizes'
+        Font.Charset = DEFAULT_CHARSET
+        Font.Color = 1775640
+        Font.Height = -12
+        Font.Name = 'Segoe UI'
+        Font.Style = []
+        ParentFont = False
       end
       object b5_lblStatusColors: TLabel
         Left = 300
@@ -2634,6 +2646,12 @@ object PaletteDemoForm: TPaletteDemoForm
         Width = 34
         Height = 15
         Caption = 'Colors'
+        Font.Charset = DEFAULT_CHARSET
+        Font.Color = 1775640
+        Font.Height = -12
+        Font.Name = 'Segoe UI'
+        Font.Style = []
+        ParentFont = False
       end
       object b5_lblStatusMore: TLabel
         Left = 660
@@ -2641,6 +2659,12 @@ object PaletteDemoForm: TPaletteDemoForm
         Width = 153
         Height = 15
         Caption = 'Ping, bounce, emoji and SVG'
+        Font.Charset = DEFAULT_CHARSET
+        Font.Color = 1775640
+        Font.Height = -12
+        Font.Name = 'Segoe UI'
+        Font.Style = []
+        ParentFont = False
       end
       object b5_stSizeXs: TDaisyStatus
         Left = 24

@@ -1,31 +1,38 @@
-﻿object UseCaseForm: TUseCaseForm
+object UseCaseForm: TUseCaseForm
+  Left = 0
+  Top = 0
   Caption = 'FeatureDemo-Schedule-VCL'
   ClientHeight = 900
   ClientWidth = 1360
-  Font.Name = 'Segoe UI'
+  Color = 16316664
+  Font.Charset = DEFAULT_CHARSET
+  Font.Color = clWindowText
   Font.Height = -12
+  Font.Name = 'Segoe UI'
+  Font.Style = []
   Position = poScreenCenter
   OnCreate = FormCreate
   OnDestroy = FormDestroy
   OnShow = FormShow
+  TextHeight = 15
   object header: TDaisyPanel
     Left = 0
     Top = 0
     Width = 1360
     Height = 108
-    TabOrder = 0
-    Align = alTop
     CornerRadius = 0
     ShadowSize = 0
+    Align = alTop
+    TabOrder = 0
     Style = dsGhost
     object selTheme: TDaisySelect
       Left = 24
       Top = 18
       Width = 300
       Height = 40
+      Hint = ''
       TabOrder = 0
-      LabelMode = slmBefore
-      LabelText = 'Theme'
+      TabStop = True
       Items.Strings = (
         'Autumn'
         'Bumblebee'
@@ -46,45 +53,50 @@
         'Pastel'
         'Silk'
         'Winter'
-        'Wireframe'
-      )
+        'Wireframe')
+      SVGItems = <>
       ItemIndex = 13
-      OnChange = ThemeSelectChange
+      Placeholder = 'Pick one'
+      LabelText = 'Theme'
+      LabelMode = slmBefore
       AutoFit = False
-      TabStop = True
+      OnChange = ThemeSelectChange
     end
     object chkTitleBar: TDaisyCheckBox
       Left = 360
       Top = 20
-      Width = 220
-      Height = 40
+      Width = 140
+      Height = 30
+      Cursor = crHandPoint
       TabOrder = 1
-      Caption = 'Themed title bar'
-      Checked = True
-      OnChange = TitleBarChange
       TabStop = True
+      Checked = True
+      Caption = 'Themed title bar'
+      OnChange = TitleBarChange
     end
     object themeCtl: TDaisyThemeController
       Left = 620
       Top = 20
-      Width = 210
-      Height = 40
+      Width = 133
+      Height = 30
+      Cursor = crHandPoint
       TabOrder = 2
-      Caption = 'Light / Dark'
-      UncheckedTheme = dtLight
-      CheckedTheme = dtDark
-      OnChange = ThemeControllerChange
       TabStop = True
+      CheckedTheme = dtDark
+      UncheckedTheme = dtLight
+      Caption = 'Light / Dark'
+      OnChange = ThemeControllerChange
     end
     object chkRTL: TDaisyCheckBox
       Left = 900
       Top = 20
-      Width = 190
-      Height = 40
+      Width = 116
+      Height = 30
+      Cursor = crHandPoint
       TabOrder = 3
+      TabStop = True
       Caption = 'Right to Left'
       OnChange = RTLChange
-      TabStop = True
     end
     object lblStatusLine: TDaisyLabel
       Left = 24
@@ -92,9 +104,10 @@
       Width = 1280
       Height = 32
       TabOrder = 4
-      Caption = 'Schedule / Interactive local sample. Change theme or select another tab.'
+      Caption = 
+        'Schedule / Interactive local sample. Change theme or select anot' +
+        'her tab.'
       AutoFit = False
-      SizeKind = dzMD
       Muted = True
     end
   end
@@ -103,17 +116,20 @@
     Top = 108
     Width = 1360
     Height = 792
-    TabOrder = 1
-    Font.Name = 'Segoe UI'
-    Font.Height = -14
     Align = alClient
+    Font.Charset = DEFAULT_CHARSET
+    Font.Color = clWindowText
+    Font.Height = -14
+    Font.Name = 'Segoe UI'
+    Font.Style = []
+    TabOrder = 1
+    TabStop = True
     ActivePageIndex = 0
-    TabStyle = dtsBorder
     object tabAgenda: TDaisyTabSheet
-      Left = 0
-      Top = 0
+      Left = 1
+      Top = 41
       Width = 1358
-      Height = 752
+      Height = 750
       TabOrder = 0
       Caption = 'Conference agenda'
       object pnlEvent: TDaisyPanel
@@ -121,22 +137,25 @@
         Top = 16
         Width = 1326
         Height = 94
-        TabOrder = 0
-        Style = dsSoft
         Variant = dvPrimary
         CornerRadius = 12
         ShadowSize = 0
+        TabOrder = 0
+        Style = dsSoft
         object lblEventTitle: TDaisyLabel
           Left = 24
           Top = 12
           Width = 900
           Height = 34
+          SizeKind = dzXL
+          Font.Charset = DEFAULT_CHARSET
+          Font.Color = clWindowText
+          Font.Height = -14
+          Font.Name = 'Segoe UI'
+          Font.Style = [fsBold]
           TabOrder = 0
           Caption = 'Daisy Developer Days'
           AutoFit = False
-          SizeKind = dzXL
-          Muted = False
-          Font.Style = [fsBold]
         end
         object lblEventNote: TDaisyLabel
           Left = 24
@@ -144,20 +163,21 @@
           Width = 1000
           Height = 28
           TabOrder = 1
-          Caption = '1-3 December 2026  /  A sample hybrid conference for desktop developers'
+          Caption = 
+            '1-3 December 2026  /  A sample hybrid conference for desktop dev' +
+            'elopers'
           AutoFit = False
-          SizeKind = dzMD
           Muted = True
         end
         object bdgEvent: TDaisyBadge
           Left = 1100
           Top = 32
           Width = 198
-          Height = 28
-          TabOrder = 2
-          Caption = 'HYBRID EVENT'
+          Height = 24
           Variant = dvPrimary
+          TabOrder = 2
           Style = dsSoft
+          Caption = 'HYBRID EVENT'
           AutoWidth = False
         end
       end
@@ -167,89 +187,97 @@
         Width = 300
         Height = 326
         TabOrder = 1
-        SelectedDate = 46357
+        TabStop = True
+        SelectedDate = 46357.000000000000000000
         OnChange = CalendarChange
       end
       object btnDay1: TDaisyButton
+        Tag = 1
         Left = 16
         Top = 480
         Width = 92
         Height = 40
-        TabOrder = 2
-        Caption = 'Day 1'
-        OnClick = DayClick
+        Cursor = crHandPoint
         Variant = dvPrimary
-        Style = dsOutline
-        Tag = 1
+        TabOrder = 2
         TabStop = True
+        OnClick = DayClick
+        Style = dsOutline
+        Caption = 'Day 1'
       end
       object btnDay2: TDaisyButton
+        Tag = 2
         Left = 120
         Top = 480
         Width = 92
         Height = 40
-        TabOrder = 3
-        Caption = 'Day 2'
-        OnClick = DayClick
+        Cursor = crHandPoint
         Variant = dvPrimary
-        Style = dsOutline
-        Tag = 2
+        TabOrder = 3
         TabStop = True
+        OnClick = DayClick
+        Style = dsOutline
+        Caption = 'Day 2'
       end
       object btnDay3: TDaisyButton
+        Tag = 3
         Left = 224
         Top = 480
         Width = 92
         Height = 40
-        TabOrder = 4
-        Caption = 'Day 3'
-        OnClick = DayClick
+        Cursor = crHandPoint
         Variant = dvPrimary
-        Style = dsOutline
-        Tag = 3
+        TabOrder = 4
         TabStop = True
+        OnClick = DayClick
+        Style = dsOutline
+        Caption = 'Day 3'
       end
       object alertAgenda: TDaisyAlert
         Left = 16
         Top = 550
         Width = 300
         Height = 142
-        TabOrder = 5
-        Caption = 'Select 1, 2 or 3 December. Add sessions to your personal schedule.'
         Variant = dvInfo
+        TabOrder = 5
         Style = dsSoft
+        Caption = 
+          'Select 1, 2 or 3 December. Add sessions to your personal schedul' +
+          'e.'
       end
       object lblAgendaDay: TDaisyLabel
         Left = 340
         Top = 128
         Width = 990
         Height = 34
+        SizeKind = dzXL
+        Font.Charset = DEFAULT_CHARSET
+        Font.Color = clWindowText
+        Font.Height = -14
+        Font.Name = 'Segoe UI'
+        Font.Style = [fsBold]
         TabOrder = 6
         Caption = 'Tuesday, 1 December'
         AutoFit = False
-        SizeKind = dzXL
-        Muted = False
-        Font.Style = [fsBold]
       end
       object pnlSession0: TDaisyPanel
         Left = 336
         Top = 180
         Width = 1006
         Height = 156
-        TabOrder = 7
-        Style = dsOutline
-        Variant = dvDefault
         CornerRadius = 12
         ShadowSize = 0
+        TabOrder = 7
+        Style = dsOutline
         object bdgSessionTime0: TDaisyBadge
           Left = 20
           Top = 20
           Width = 166
-          Height = 28
-          TabOrder = 0
-          Caption = '09:00 - 09:45'
+          Height = 24
           Variant = dvPrimary
+          TabOrder = 0
           Style = dsSoft
+          Caption = '09:00 - 09:45'
           AutoWidth = False
         end
         object lblSessionTitle0: TDaisyLabel
@@ -257,12 +285,15 @@
           Top = 12
           Width = 600
           Height = 36
+          SizeKind = dzLG
+          Font.Charset = DEFAULT_CHARSET
+          Font.Color = clWindowText
+          Font.Height = -14
+          Font.Name = 'Segoe UI'
+          Font.Style = [fsBold]
           TabOrder = 1
           Caption = 'Designing native experiences'
           AutoFit = False
-          SizeKind = dzLG
-          Muted = False
-          Font.Style = [fsBold]
         end
         object lblSessionSpeaker0: TDaisyLabel
           Left = 208
@@ -272,7 +303,6 @@
           TabOrder = 2
           Caption = 'Alex Rivera / Main stage'
           AutoFit = False
-          SizeKind = dzMD
           Muted = True
         end
         object lblSessionDesc0: TDaisyLabel
@@ -281,24 +311,24 @@
           Width = 760
           Height = 52
           TabOrder = 3
-          Caption = 'Practical patterns for accessible, theme-aware desktop applications.'
-          AutoFit = False
-          SizeKind = dzMD
-          Muted = True
+          Caption = 
+            'Practical patterns for accessible, theme-aware desktop applicati' +
+            'ons.'
           WordWrap = True
+          AutoFit = False
+          Muted = True
         end
         object btnSave0: TDaisyButton
           Left = 810
           Top = 16
           Width = 176
           Height = 40
-          TabOrder = 4
-          Caption = 'Add to schedule'
-          OnClick = SaveSessionClick
+          Cursor = crHandPoint
           Variant = dvPrimary
-          Style = dsSolid
-          Tag = 0
+          TabOrder = 4
           TabStop = True
+          OnClick = SaveSessionClick
+          Caption = 'Add to schedule'
         end
       end
       object pnlSession1: TDaisyPanel
@@ -306,20 +336,19 @@
         Top = 356
         Width = 1006
         Height = 156
-        TabOrder = 8
-        Style = dsOutline
-        Variant = dvDefault
         CornerRadius = 12
         ShadowSize = 0
+        TabOrder = 8
+        Style = dsOutline
         object bdgSessionTime1: TDaisyBadge
           Left = 20
           Top = 20
           Width = 166
-          Height = 28
-          TabOrder = 0
-          Caption = '10:15 - 11:00'
+          Height = 24
           Variant = dvPrimary
+          TabOrder = 0
           Style = dsSoft
+          Caption = '10:15 - 11:00'
           AutoWidth = False
         end
         object lblSessionTitle1: TDaisyLabel
@@ -327,12 +356,15 @@
           Top = 12
           Width = 600
           Height = 36
+          SizeKind = dzLG
+          Font.Charset = DEFAULT_CHARSET
+          Font.Color = clWindowText
+          Font.Height = -14
+          Font.Name = 'Segoe UI'
+          Font.Style = [fsBold]
           TabOrder = 1
           Caption = 'Data stories that make sense'
           AutoFit = False
-          SizeKind = dzLG
-          Muted = False
-          Font.Style = [fsBold]
         end
         object lblSessionSpeaker1: TDaisyLabel
           Left = 208
@@ -342,7 +374,6 @@
           TabOrder = 2
           Caption = 'Jordan Lee / Studio A'
           AutoFit = False
-          SizeKind = dzMD
           Muted = True
         end
         object lblSessionDesc1: TDaisyLabel
@@ -352,23 +383,22 @@
           Height = 52
           TabOrder = 3
           Caption = 'Turn charts, lists and tables into a clear product narrative.'
-          AutoFit = False
-          SizeKind = dzMD
-          Muted = True
           WordWrap = True
+          AutoFit = False
+          Muted = True
         end
         object btnSave1: TDaisyButton
+          Tag = 1
           Left = 810
           Top = 16
           Width = 176
           Height = 40
-          TabOrder = 4
-          Caption = 'Add to schedule'
-          OnClick = SaveSessionClick
+          Cursor = crHandPoint
           Variant = dvPrimary
-          Style = dsSolid
-          Tag = 1
+          TabOrder = 4
           TabStop = True
+          OnClick = SaveSessionClick
+          Caption = 'Add to schedule'
         end
       end
       object pnlSession2: TDaisyPanel
@@ -376,20 +406,19 @@
         Top = 532
         Width = 1006
         Height = 156
-        TabOrder = 9
-        Style = dsOutline
-        Variant = dvDefault
         CornerRadius = 12
         ShadowSize = 0
+        TabOrder = 9
+        Style = dsOutline
         object bdgSessionTime2: TDaisyBadge
           Left = 20
           Top = 20
           Width = 166
-          Height = 28
-          TabOrder = 0
-          Caption = '11:30 - 12:15'
+          Height = 24
           Variant = dvPrimary
+          TabOrder = 0
           Style = dsSoft
+          Caption = '11:30 - 12:15'
           AutoWidth = False
         end
         object lblSessionTitle2: TDaisyLabel
@@ -397,12 +426,15 @@
           Top = 12
           Width = 600
           Height = 36
+          SizeKind = dzLG
+          Font.Charset = DEFAULT_CHARSET
+          Font.Color = clWindowText
+          Font.Height = -14
+          Font.Name = 'Segoe UI'
+          Font.Style = [fsBold]
           TabOrder = 1
           Caption = 'From prototype to production'
           AutoFit = False
-          SizeKind = dzLG
-          Muted = False
-          Font.Style = [fsBold]
         end
         object lblSessionSpeaker2: TDaisyLabel
           Left = 208
@@ -412,7 +444,6 @@
           TabOrder = 2
           Caption = 'Sam Patel / Main stage'
           AutoFit = False
-          SizeKind = dzMD
           Muted = True
         end
         object lblSessionDesc2: TDaisyLabel
@@ -422,31 +453,30 @@
           Height = 52
           TabOrder = 3
           Caption = 'Keep your forms editable while building a polished workflow.'
-          AutoFit = False
-          SizeKind = dzMD
-          Muted = True
           WordWrap = True
+          AutoFit = False
+          Muted = True
         end
         object btnSave2: TDaisyButton
+          Tag = 2
           Left = 810
           Top = 16
           Width = 176
           Height = 40
-          TabOrder = 4
-          Caption = 'Add to schedule'
-          OnClick = SaveSessionClick
+          Cursor = crHandPoint
           Variant = dvPrimary
-          Style = dsSolid
-          Tag = 2
+          TabOrder = 4
           TabStop = True
+          OnClick = SaveSessionClick
+          Caption = 'Add to schedule'
         end
       end
     end
     object tabSaved: TDaisyTabSheet
-      Left = 0
-      Top = 0
+      Left = 1
+      Top = 41
       Width = 1358
-      Height = 752
+      Height = 750
       TabOrder = 1
       Caption = 'My schedule'
       object lblSavedTitle: TDaisyLabel
@@ -454,12 +484,15 @@
         Top = 16
         Width = 1150
         Height = 36
+        SizeKind = dzXL
+        Font.Charset = DEFAULT_CHARSET
+        Font.Color = clWindowText
+        Font.Height = -14
+        Font.Name = 'Segoe UI'
+        Font.Style = [fsBold]
         TabOrder = 0
         Caption = 'Your conference, your way.'
         AutoFit = False
-        SizeKind = dzXL
-        Muted = False
-        Font.Style = [fsBold]
       end
       object lblSavedNote: TDaisyLabel
         Left = 20
@@ -467,9 +500,10 @@
         Width = 1300
         Height = 30
         TabOrder = 1
-        Caption = 'Two sessions are saved initially. Add or remove more from the agenda; changes stay in memory.'
+        Caption = 
+          'Two sessions are saved initially. Add or remove more from the ag' +
+          'enda; changes stay in memory.'
         AutoFit = False
-        SizeKind = dzMD
         Muted = True
       end
       object scrollSaved: TScrollBox
@@ -477,40 +511,43 @@
         Top = 124
         Width = 936
         Height = 456
-        TabOrder = 2
-        BorderStyle = bsNone
         HorzScrollBar.Visible = False
+        BorderStyle = bsNone
+        Color = clWhite
+        ParentColor = False
+        TabOrder = 2
         object listSaved: TDaisyList
           Left = 0
           Top = 0
           Width = 936
-          Height = 456
+          Height = 184
           Align = alTop
           TabOrder = 0
-          Header = 'MY SAVED SESSIONS'
-          AutoHeight = True
-          UppercaseSubtitle = False
           Items = <
             item
               Title = 'Designing native experiences'
               Subtitle = '1 Dec / 09:00 - 09:45'
               Description = 'Alex Rivera / Main stage'
               Icon.SVG.Strings = (
-                '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7">'
+                
+                  '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strok' +
+                  'e-width="1.7">'
                 '<rect x="3" y="3" width="18" height="18" rx="5"/>'
-                '<path d="M7 12l3 3 7-7"/></svg>'
-              )
+                '<path d="M7 12l3 3 7-7"/></svg>')
             end
             item
               Title = 'A better onboarding journey'
               Subtitle = '2 Dec / 09:00 - 09:45'
               Description = 'Jordan Lee / Main stage'
               Icon.SVG.Strings = (
-                '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7">'
+                
+                  '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strok' +
+                  'e-width="1.7">'
                 '<rect x="3" y="3" width="18" height="18" rx="5"/>'
-                '<path d="M7 12l3 3 7-7"/></svg>'
-              )
+                '<path d="M7 12l3 3 7-7"/></svg>')
             end>
+          Header = 'MY SAVED SESSIONS'
+          UppercaseSubtitle = False
         end
       end
       object pnlScheduleSummary: TDaisyPanel
@@ -518,59 +555,62 @@
         Top = 124
         Width = 366
         Height = 456
-        TabOrder = 3
-        Style = dsSoft
-        Variant = dvDefault
         CornerRadius = 12
         ShadowSize = 0
+        TabOrder = 3
+        Style = dsSoft
         object lblScheduleSummary: TDaisyLabel
           Left = 24
           Top = 20
           Width = 320
           Height = 34
+          SizeKind = dzLG
+          Font.Charset = DEFAULT_CHARSET
+          Font.Color = clWindowText
+          Font.Height = -14
+          Font.Name = 'Segoe UI'
+          Font.Style = [fsBold]
           TabOrder = 0
           Caption = 'Your event pass'
           AutoFit = False
-          SizeKind = dzLG
-          Muted = False
-          Font.Style = [fsBold]
         end
         object radSaved: TDaisyRadialProgress
           Left = 92
           Top = 86
           Width = 180
           Height = 180
-          TabOrder = 1
-          Min = 0
-          Max = 9
-          Value = 2
-          DisplayText = '2 / 9'
           Variant = dvPrimary
+          TabOrder = 1
+          Max = 9.000000000000000000
+          Value = 2.000000000000000000
+          DisplayText = '2 / 9'
         end
         object lblSavedCount: TDaisyLabel
           Left = 24
           Top = 292
           Width = 320
           Height = 34
+          SizeKind = dzLG
+          Font.Charset = DEFAULT_CHARSET
+          Font.Color = clWindowText
+          Font.Height = -14
+          Font.Name = 'Segoe UI'
+          Font.Style = [fsBold]
           TabOrder = 2
           Caption = '2 sessions saved'
           AutoFit = False
-          SizeKind = dzLG
-          Muted = False
-          Font.Style = [fsBold]
         end
         object btnBrowseAgenda: TDaisyButton
           Left = 24
           Top = 364
           Width = 318
           Height = 40
-          TabOrder = 3
-          Caption = 'Browse agenda'
-          OnClick = BrowseAgendaClick
+          Cursor = crHandPoint
           Variant = dvPrimary
-          Style = dsSolid
-          Tag = 0
+          TabOrder = 3
           TabStop = True
+          OnClick = BrowseAgendaClick
+          Caption = 'Browse agenda'
         end
       end
       object lblNoSaved: TDaisyLabel
@@ -578,30 +618,34 @@
         Top = 236
         Width = 850
         Height = 90
-        TabOrder = 4
-        Caption = 'Your schedule is empty. Choose sessions on the Conference agenda tab.'
-        AutoFit = False
         SizeKind = dzLG
-        Muted = True
+        TabOrder = 4
         Visible = False
+        Caption = 
+          'Your schedule is empty. Choose sessions on the Conference agenda' +
+          ' tab.'
         WordWrap = True
+        AutoFit = False
+        Muted = True
       end
       object alertSaved: TDaisyAlert
         Left = 16
         Top = 612
         Width = 1326
         Height = 80
-        TabOrder = 5
-        Caption = 'This planner is a local demo. It does not book tickets or send calendar invitations.'
         Variant = dvInfo
+        TabOrder = 5
         Style = dsSoft
+        Caption = 
+          'This planner is a local demo. It does not book tickets or send c' +
+          'alendar invitations.'
       end
     end
     object tabSpeakers: TDaisyTabSheet
-      Left = 0
-      Top = 0
+      Left = 1
+      Top = 41
       Width = 1358
-      Height = 752
+      Height = 750
       TabOrder = 2
       Caption = 'Speakers'
       object lblSpeakers: TDaisyLabel
@@ -609,45 +653,50 @@
         Top = 16
         Width = 1250
         Height = 36
+        SizeKind = dzXL
+        Font.Charset = DEFAULT_CHARSET
+        Font.Color = clWindowText
+        Font.Height = -14
+        Font.Name = 'Segoe UI'
+        Font.Style = [fsBold]
         TabOrder = 0
         Caption = 'Meet the speakers'
         AutoFit = False
-        SizeKind = dzXL
-        Muted = False
-        Font.Style = [fsBold]
       end
       object pnlSpeaker0: TDaisyPanel
         Left = 16
         Top = 96
         Width = 430
         Height = 514
-        TabOrder = 1
-        Style = dsOutline
-        Variant = dvDefault
         CornerRadius = 12
         ShadowSize = 0
+        TabOrder = 1
+        Style = dsOutline
         object pnlAvatar0: TDaisyPanel
           Left = 144
           Top = 28
           Width = 142
           Height = 128
-          TabOrder = 0
-          Style = dsSoft
           Variant = dvPrimary
           CornerRadius = 12
           ShadowSize = 0
+          TabOrder = 0
+          Style = dsSoft
           object lblInitials0: TDaisyLabel
             Left = 10
             Top = 40
             Width = 122
             Height = 48
+            SizeKind = dzXL
+            Font.Charset = DEFAULT_CHARSET
+            Font.Color = clWindowText
+            Font.Height = -14
+            Font.Name = 'Segoe UI'
+            Font.Style = [fsBold]
             TabOrder = 0
             Caption = 'AR'
-            AutoFit = False
-            SizeKind = dzXL
-            Muted = False
-            Font.Style = [fsBold]
             Alignment = taCenter
+            AutoFit = False
           end
         end
         object lblSpeakerName0: TDaisyLabel
@@ -655,22 +704,25 @@
           Top = 186
           Width = 382
           Height = 34
+          SizeKind = dzXL
+          Font.Charset = DEFAULT_CHARSET
+          Font.Color = clWindowText
+          Font.Height = -14
+          Font.Name = 'Segoe UI'
+          Font.Style = [fsBold]
           TabOrder = 1
           Caption = 'Alex Rivera'
           AutoFit = False
-          SizeKind = dzXL
-          Muted = False
-          Font.Style = [fsBold]
         end
         object bdgSpeakerRole0: TDaisyBadge
           Left = 24
           Top = 236
           Width = 300
-          Height = 28
-          TabOrder = 2
-          Caption = 'Product design'
+          Height = 24
           Variant = dvPrimary
+          TabOrder = 2
           Style = dsSoft
+          Caption = 'Product design'
           AutoWidth = False
         end
         object lblSpeakerBio0: TDaisyLabel
@@ -678,25 +730,26 @@
           Top = 292
           Width = 382
           Height = 110
-          TabOrder = 3
-          Caption = 'Designing thoughtful tools for people, with accessibility and clarity at their heart.'
-          AutoFit = False
           SizeKind = dzLG
-          Muted = True
+          TabOrder = 3
+          Caption = 
+            'Designing thoughtful tools for people, with accessibility and cl' +
+            'arity at their heart.'
           WordWrap = True
+          AutoFit = False
+          Muted = True
         end
         object btnSpeaker0: TDaisyButton
           Left = 24
           Top = 436
           Width = 382
           Height = 40
-          TabOrder = 4
-          Caption = 'View a session'
-          OnClick = SpeakerClick
+          Cursor = crHandPoint
           Variant = dvPrimary
-          Style = dsSolid
-          Tag = 0
+          TabOrder = 4
           TabStop = True
+          OnClick = SpeakerClick
+          Caption = 'View a session'
         end
       end
       object pnlSpeaker1: TDaisyPanel
@@ -704,33 +757,35 @@
         Top = 96
         Width = 430
         Height = 514
-        TabOrder = 2
-        Style = dsOutline
-        Variant = dvDefault
         CornerRadius = 12
         ShadowSize = 0
+        TabOrder = 2
+        Style = dsOutline
         object pnlAvatar1: TDaisyPanel
           Left = 144
           Top = 28
           Width = 142
           Height = 128
-          TabOrder = 0
-          Style = dsSoft
           Variant = dvSecondary
           CornerRadius = 12
           ShadowSize = 0
+          TabOrder = 0
+          Style = dsSoft
           object lblInitials1: TDaisyLabel
             Left = 10
             Top = 40
             Width = 122
             Height = 48
+            SizeKind = dzXL
+            Font.Charset = DEFAULT_CHARSET
+            Font.Color = clWindowText
+            Font.Height = -14
+            Font.Name = 'Segoe UI'
+            Font.Style = [fsBold]
             TabOrder = 0
             Caption = 'JL'
-            AutoFit = False
-            SizeKind = dzXL
-            Muted = False
-            Font.Style = [fsBold]
             Alignment = taCenter
+            AutoFit = False
           end
         end
         object lblSpeakerName1: TDaisyLabel
@@ -738,22 +793,25 @@
           Top = 186
           Width = 382
           Height = 34
+          SizeKind = dzXL
+          Font.Charset = DEFAULT_CHARSET
+          Font.Color = clWindowText
+          Font.Height = -14
+          Font.Name = 'Segoe UI'
+          Font.Style = [fsBold]
           TabOrder = 1
           Caption = 'Jordan Lee'
           AutoFit = False
-          SizeKind = dzXL
-          Muted = False
-          Font.Style = [fsBold]
         end
         object bdgSpeakerRole1: TDaisyBadge
           Left = 24
           Top = 236
           Width = 300
-          Height = 28
-          TabOrder = 2
-          Caption = 'Data & storytelling'
+          Height = 24
           Variant = dvSecondary
+          TabOrder = 2
           Style = dsSoft
+          Caption = 'Data & storytelling'
           AutoWidth = False
         end
         object lblSpeakerBio1: TDaisyLabel
@@ -761,25 +819,27 @@
           Top = 292
           Width = 382
           Height = 110
-          TabOrder = 3
-          Caption = 'Turning complex information into visual stories that help teams make better decisions.'
-          AutoFit = False
           SizeKind = dzLG
-          Muted = True
+          TabOrder = 3
+          Caption = 
+            'Turning complex information into visual stories that help teams ' +
+            'make better decisions.'
           WordWrap = True
+          AutoFit = False
+          Muted = True
         end
         object btnSpeaker1: TDaisyButton
+          Tag = 1
           Left = 24
           Top = 436
           Width = 382
           Height = 40
-          TabOrder = 4
-          Caption = 'View a session'
-          OnClick = SpeakerClick
+          Cursor = crHandPoint
           Variant = dvPrimary
-          Style = dsSolid
-          Tag = 1
+          TabOrder = 4
           TabStop = True
+          OnClick = SpeakerClick
+          Caption = 'View a session'
         end
       end
       object pnlSpeaker2: TDaisyPanel
@@ -787,33 +847,35 @@
         Top = 96
         Width = 430
         Height = 514
-        TabOrder = 3
-        Style = dsOutline
-        Variant = dvDefault
         CornerRadius = 12
         ShadowSize = 0
+        TabOrder = 3
+        Style = dsOutline
         object pnlAvatar2: TDaisyPanel
           Left = 144
           Top = 28
           Width = 142
           Height = 128
-          TabOrder = 0
-          Style = dsSoft
           Variant = dvAccent
           CornerRadius = 12
           ShadowSize = 0
+          TabOrder = 0
+          Style = dsSoft
           object lblInitials2: TDaisyLabel
             Left = 10
             Top = 40
             Width = 122
             Height = 48
+            SizeKind = dzXL
+            Font.Charset = DEFAULT_CHARSET
+            Font.Color = clWindowText
+            Font.Height = -14
+            Font.Name = 'Segoe UI'
+            Font.Style = [fsBold]
             TabOrder = 0
             Caption = 'SP'
-            AutoFit = False
-            SizeKind = dzXL
-            Muted = False
-            Font.Style = [fsBold]
             Alignment = taCenter
+            AutoFit = False
           end
         end
         object lblSpeakerName2: TDaisyLabel
@@ -821,22 +883,25 @@
           Top = 186
           Width = 382
           Height = 34
+          SizeKind = dzXL
+          Font.Charset = DEFAULT_CHARSET
+          Font.Color = clWindowText
+          Font.Height = -14
+          Font.Name = 'Segoe UI'
+          Font.Style = [fsBold]
           TabOrder = 1
           Caption = 'Sam Patel'
           AutoFit = False
-          SizeKind = dzXL
-          Muted = False
-          Font.Style = [fsBold]
         end
         object bdgSpeakerRole2: TDaisyBadge
           Left = 24
           Top = 236
           Width = 300
-          Height = 28
-          TabOrder = 2
-          Caption = 'Desktop engineering'
+          Height = 24
           Variant = dvAccent
+          TabOrder = 2
           Style = dsSoft
+          Caption = 'Desktop engineering'
           AutoWidth = False
         end
         object lblSpeakerBio2: TDaisyLabel
@@ -844,25 +909,27 @@
           Top = 292
           Width = 382
           Height = 110
-          TabOrder = 3
-          Caption = 'Building reliable native applications and practical, reusable component libraries.'
-          AutoFit = False
           SizeKind = dzLG
-          Muted = True
+          TabOrder = 3
+          Caption = 
+            'Building reliable native applications and practical, reusable co' +
+            'mponent libraries.'
           WordWrap = True
+          AutoFit = False
+          Muted = True
         end
         object btnSpeaker2: TDaisyButton
+          Tag = 2
           Left = 24
           Top = 436
           Width = 382
           Height = 40
-          TabOrder = 4
-          Caption = 'View a session'
-          OnClick = SpeakerClick
+          Cursor = crHandPoint
           Variant = dvPrimary
-          Style = dsSolid
-          Tag = 2
+          TabOrder = 4
           TabStop = True
+          OnClick = SpeakerClick
+          Caption = 'View a session'
         end
       end
       object alertSpeakers: TDaisyAlert
@@ -870,10 +937,12 @@
         Top = 646
         Width = 1326
         Height = 76
-        TabOrder = 4
-        Caption = 'Sample people and sessions. Use the calendar, day buttons and session bookmarks to explore.'
         Variant = dvInfo
+        TabOrder = 4
         Style = dsSoft
+        Caption = 
+          'Sample people and sessions. Use the calendar, day buttons and se' +
+          'ssion bookmarks to explore.'
       end
     end
   end

@@ -1,31 +1,38 @@
-﻿object UseCaseForm: TUseCaseForm
+object UseCaseForm: TUseCaseForm
+  Left = 0
+  Top = 0
   Caption = 'FeatureDemo-Dashboard-VCL'
   ClientHeight = 900
   ClientWidth = 1360
-  Font.Name = 'Segoe UI'
+  Color = 16316664
+  Font.Charset = DEFAULT_CHARSET
+  Font.Color = clWindowText
   Font.Height = -12
+  Font.Name = 'Segoe UI'
+  Font.Style = []
   Position = poScreenCenter
   OnCreate = FormCreate
   OnDestroy = FormDestroy
   OnShow = FormShow
+  TextHeight = 15
   object header: TDaisyPanel
     Left = 0
     Top = 0
     Width = 1360
     Height = 108
-    TabOrder = 0
-    Align = alTop
     CornerRadius = 0
     ShadowSize = 0
+    Align = alTop
+    TabOrder = 0
     Style = dsGhost
     object selTheme: TDaisySelect
       Left = 24
       Top = 18
       Width = 300
       Height = 40
+      Hint = ''
       TabOrder = 0
-      LabelMode = slmBefore
-      LabelText = 'Theme'
+      TabStop = True
       Items.Strings = (
         'Autumn'
         'Bumblebee'
@@ -46,45 +53,50 @@
         'Pastel'
         'Silk'
         'Winter'
-        'Wireframe'
-      )
+        'Wireframe')
+      SVGItems = <>
       ItemIndex = 13
-      OnChange = ThemeSelectChange
+      Placeholder = 'Pick one'
+      LabelText = 'Theme'
+      LabelMode = slmBefore
       AutoFit = False
-      TabStop = True
+      OnChange = ThemeSelectChange
     end
     object chkTitleBar: TDaisyCheckBox
       Left = 360
       Top = 20
-      Width = 220
-      Height = 40
+      Width = 140
+      Height = 30
+      Cursor = crHandPoint
       TabOrder = 1
-      Caption = 'Themed title bar'
-      Checked = True
-      OnChange = TitleBarChange
       TabStop = True
+      Checked = True
+      Caption = 'Themed title bar'
+      OnChange = TitleBarChange
     end
     object themeCtl: TDaisyThemeController
       Left = 620
       Top = 20
-      Width = 210
-      Height = 40
+      Width = 133
+      Height = 30
+      Cursor = crHandPoint
       TabOrder = 2
-      Caption = 'Light / Dark'
-      UncheckedTheme = dtLight
-      CheckedTheme = dtDark
-      OnChange = ThemeControllerChange
       TabStop = True
+      CheckedTheme = dtDark
+      UncheckedTheme = dtLight
+      Caption = 'Light / Dark'
+      OnChange = ThemeControllerChange
     end
     object chkRTL: TDaisyCheckBox
       Left = 900
       Top = 20
-      Width = 190
-      Height = 40
+      Width = 116
+      Height = 30
+      Cursor = crHandPoint
       TabOrder = 3
+      TabStop = True
       Caption = 'Right to Left'
       OnChange = RTLChange
-      TabStop = True
     end
     object lblStatusLine: TDaisyLabel
       Left = 24
@@ -92,9 +104,10 @@
       Width = 1280
       Height = 32
       TabOrder = 4
-      Caption = 'Dashboard / Interactive local sample. Change theme or select another tab.'
+      Caption = 
+        'Dashboard / Interactive local sample. Change theme or select ano' +
+        'ther tab.'
       AutoFit = False
-      SizeKind = dzMD
       Muted = True
     end
   end
@@ -103,17 +116,20 @@
     Top = 108
     Width = 1360
     Height = 792
-    TabOrder = 1
-    Font.Name = 'Segoe UI'
-    Font.Height = -14
     Align = alClient
+    Font.Charset = DEFAULT_CHARSET
+    Font.Color = clWindowText
+    Font.Height = -14
+    Font.Name = 'Segoe UI'
+    Font.Style = []
+    TabOrder = 1
+    TabStop = True
     ActivePageIndex = 0
-    TabStyle = dtsBorder
     object tabOverview: TDaisyTabSheet
-      Left = 0
-      Top = 0
+      Left = 1
+      Top = 41
       Width = 1358
-      Height = 752
+      Height = 750
       TabOrder = 0
       Caption = 'Overview'
       object pnlWelcome: TDaisyPanel
@@ -121,22 +137,25 @@
         Top = 16
         Width = 1326
         Height = 88
-        TabOrder = 0
-        Style = dsSoft
         Variant = dvPrimary
         CornerRadius = 12
         ShadowSize = 0
+        TabOrder = 0
+        Style = dsSoft
         object lblWelcome: TDaisyLabel
           Left = 24
           Top = 12
           Width = 750
           Height = 32
+          SizeKind = dzXL
+          Font.Charset = DEFAULT_CHARSET
+          Font.Color = clWindowText
+          Font.Height = -14
+          Font.Name = 'Segoe UI'
+          Font.Style = [fsBold]
           TabOrder = 0
           Caption = 'Good morning, Morgan'
           AutoFit = False
-          SizeKind = dzXL
-          Muted = False
-          Font.Style = [fsBold]
         end
         object lblWelcomeNote: TDaisyLabel
           Left = 24
@@ -144,9 +163,10 @@
           Width = 900
           Height = 26
           TabOrder = 1
-          Caption = 'Your business at a glance. Explore the sample data, then change the reporting period.'
+          Caption = 
+            'Your business at a glance. Explore the sample data, then change ' +
+            'the reporting period.'
           AutoFit = False
-          SizeKind = dzMD
           Muted = True
         end
         object selPeriod: TDaisySelect
@@ -154,17 +174,19 @@
           Top = 24
           Width = 292
           Height = 40
+          Hint = ''
           TabOrder = 2
-          LabelMode = slmBefore
-          LabelText = 'Period'
+          TabStop = True
           Items.Strings = (
             'This week'
-            'Last week'
-          )
+            'Last week')
+          SVGItems = <>
           ItemIndex = 0
-          OnChange = PeriodChange
+          Placeholder = 'Pick one'
+          LabelText = 'Period'
+          LabelMode = slmBefore
           AutoFit = False
-          TabStop = True
+          OnChange = PeriodChange
         end
       end
       object statOverview: TDaisyStat
@@ -173,7 +195,6 @@
         Width = 1326
         Height = 112
         TabOrder = 1
-        AutoFit = False
         Items = <
           item
             Title = 'Revenue'
@@ -199,28 +220,31 @@
             Description = 'From 246 sample responses'
             FigureVariant = dvAccent
           end>
+        AutoFit = False
       end
       object pnlRevenue: TDaisyPanel
         Left = 16
         Top = 248
         Width = 842
         Height = 252
-        TabOrder = 2
-        Style = dsOutline
-        Variant = dvDefault
         CornerRadius = 12
         ShadowSize = 0
+        TabOrder = 2
+        Style = dsOutline
         object lblRevenue: TDaisyLabel
           Left = 20
           Top = 12
           Width = 650
           Height = 28
+          SizeKind = dzLG
+          Font.Charset = DEFAULT_CHARSET
+          Font.Color = clWindowText
+          Font.Height = -14
+          Font.Name = 'Segoe UI'
+          Font.Style = [fsBold]
           TabOrder = 0
           Caption = 'Revenue performance'
           AutoFit = False
-          SizeKind = dzLG
-          Muted = False
-          Font.Style = [fsBold]
         end
         object chartRevenue: TDaisyChart
           Left = 12
@@ -229,15 +253,6 @@
           Height = 194
           TabOrder = 1
           ChartType = dctArea
-          Labels.Strings = (
-            'Mon'
-            'Tue'
-            'Wed'
-            'Thu'
-            'Fri'
-            'Sat'
-            'Sun'
-          )
           Series = <
             item
               Name = 'Revenue'
@@ -249,8 +264,14 @@
               Data = '4.1,4.9,4.8,6.1,6.8,8.0,8.3'
               Variant = dvSecondary
             end>
-          LegendPosition = dlpBottom
-          ShowGrid = True
+          Labels.Strings = (
+            'Mon'
+            'Tue'
+            'Wed'
+            'Thu'
+            'Fri'
+            'Sat'
+            'Sun')
           ValuePrefix = '$'
           ValueSuffix = 'k'
         end
@@ -260,22 +281,24 @@
         Top = 248
         Width = 468
         Height = 252
-        TabOrder = 3
-        Style = dsOutline
-        Variant = dvDefault
         CornerRadius = 12
         ShadowSize = 0
+        TabOrder = 3
+        Style = dsOutline
         object lblChannels: TDaisyLabel
           Left = 20
           Top = 12
           Width = 420
           Height = 28
+          SizeKind = dzLG
+          Font.Charset = DEFAULT_CHARSET
+          Font.Color = clWindowText
+          Font.Height = -14
+          Font.Name = 'Segoe UI'
+          Font.Style = [fsBold]
           TabOrder = 0
           Caption = 'Acquisition channels'
           AutoFit = False
-          SizeKind = dzLG
-          Muted = False
-          Font.Style = [fsBold]
         end
         object chartChannels: TDaisyChart
           Left = 12
@@ -284,18 +307,16 @@
           Height = 194
           TabOrder = 1
           ChartType = dctDonut
-          Labels.Strings = (
-            'Organic'
-            'Direct'
-            'Referral'
-          )
           Series = <
             item
               Name = 'Visitors'
               Data = '52,31,17'
               Variant = dvPrimary
             end>
-          LegendPosition = dlpBottom
+          Labels.Strings = (
+            'Organic'
+            'Direct'
+            'Referral')
           ShowGrid = False
         end
       end
@@ -305,30 +326,32 @@
         Width = 650
         Height = 214
         TabOrder = 4
-        Header = 'RECENT ACTIVITY'
-        AutoHeight = False
-        UppercaseSubtitle = False
         Items = <
           item
             Title = 'New enterprise order'
             Subtitle = '09:42  /  Sales'
             Description = 'Northwind Studio selected the Team plan.'
             Icon.SVG.Strings = (
-              '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7">'
+              
+                '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strok' +
+                'e-width="1.7">'
               '<rect x="3" y="3" width="18" height="18" rx="5"/>'
-              '<path d="M7 12l3 3 7-7"/></svg>'
-            )
+              '<path d="M7 12l3 3 7-7"/></svg>')
           end
           item
             Title = 'Release 2.4 shipped'
             Subtitle = '09:10  /  Product'
             Description = 'All deployment checks passed.'
             Icon.SVG.Strings = (
-              '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7">'
+              
+                '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strok' +
+                'e-width="1.7">'
               '<rect x="3" y="3" width="18" height="18" rx="5"/>'
-              '<path d="M7 12l3 3 7-7"/></svg>'
-            )
+              '<path d="M7 12l3 3 7-7"/></svg>')
           end>
+        Header = 'RECENT ACTIVITY'
+        UppercaseSubtitle = False
+        AutoHeight = False
         OnItemClick = ActivityClick
       end
       object listTeam: TDaisyList
@@ -337,38 +360,40 @@
         Width = 660
         Height = 214
         TabOrder = 5
-        Header = 'TEAM WORKLOAD'
-        AutoHeight = False
-        UppercaseSubtitle = False
         Items = <
           item
             Title = 'Alex Rivera'
             Subtitle = 'Customer success'
             Description = '18 of 24 conversations resolved'
             Icon.SVG.Strings = (
-              '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7">'
+              
+                '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strok' +
+                'e-width="1.7">'
               '<rect x="3" y="3" width="18" height="18" rx="5"/>'
-              '<path d="M7 12l3 3 7-7"/></svg>'
-            )
+              '<path d="M7 12l3 3 7-7"/></svg>')
           end
           item
             Title = 'Jordan Lee'
             Subtitle = 'Sales operations'
             Description = '12 orders reviewed this morning'
             Icon.SVG.Strings = (
-              '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7">'
+              
+                '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strok' +
+                'e-width="1.7">'
               '<rect x="3" y="3" width="18" height="18" rx="5"/>'
-              '<path d="M7 12l3 3 7-7"/></svg>'
-            )
+              '<path d="M7 12l3 3 7-7"/></svg>')
           end>
+        Header = 'TEAM WORKLOAD'
+        UppercaseSubtitle = False
+        AutoHeight = False
         OnItemClick = ActivityClick
       end
     end
     object tabOrders: TDaisyTabSheet
-      Left = 0
-      Top = 0
+      Left = 1
+      Top = 41
       Width = 1358
-      Height = 752
+      Height = 750
       TabOrder = 1
       Caption = 'Orders'
       object lblOrders: TDaisyLabel
@@ -376,12 +401,15 @@
         Top = 16
         Width = 900
         Height = 34
+        SizeKind = dzXL
+        Font.Charset = DEFAULT_CHARSET
+        Font.Color = clWindowText
+        Font.Height = -14
+        Font.Name = 'Segoe UI'
+        Font.Style = [fsBold]
         TabOrder = 0
         Caption = 'Orders & fulfilment'
         AutoFit = False
-        SizeKind = dzXL
-        Muted = False
-        Font.Style = [fsBold]
       end
       object lblOrdersNote: TDaisyLabel
         Left = 20
@@ -389,9 +417,10 @@
         Width = 1250
         Height = 28
         TabOrder = 1
-        Caption = 'Select an order to inspect it. Approval updates only this in-memory demo.'
+        Caption = 
+          'Select an order to inspect it. Approval updates only this in-mem' +
+          'ory demo.'
         AutoFit = False
-        SizeKind = dzMD
         Muted = True
       end
       object tblOrders: TDaisyTable
@@ -400,30 +429,22 @@
         Width = 930
         Height = 410
         TabOrder = 2
-        AutoHeight = False
-        Zebra = True
-        HoverRows = True
-        Bordered = True
         Columns = <
           item
             Caption = 'Order'
             Width = 120
-            Kind = ckText
           end
           item
             Caption = 'Customer'
             Width = 260
-            Kind = ckText
           end
           item
             Caption = 'Plan'
             Width = 150
-            Kind = ckText
           end
           item
             Caption = 'Total'
             Width = 150
-            Kind = ckText
           end
           item
             Caption = 'Status'
@@ -437,8 +458,7 @@
               'Northwind Studio'
               'Team'
               '$1,240'
-              'Review'
-            )
+              'Review')
           end
           item
             Cells.Strings = (
@@ -446,8 +466,7 @@
               'Cedar & Pine'
               'Business'
               '$890'
-              'Paid'
-            )
+              'Paid')
           end
           item
             Cells.Strings = (
@@ -455,8 +474,7 @@
               'Orbit Works'
               'Team'
               '$1,680'
-              'Review'
-            )
+              'Review')
           end
           item
             Cells.Strings = (
@@ -464,8 +482,7 @@
               'Alpine Labs'
               'Starter'
               '$240'
-              'Paid'
-            )
+              'Paid')
           end
           item
             Cells.Strings = (
@@ -473,8 +490,7 @@
               'Summit Digital'
               'Business'
               '$920'
-              'Review'
-            )
+              'Review')
           end
           item
             Cells.Strings = (
@@ -482,9 +498,12 @@
               'Riverbank Design'
               'Starter'
               '$180'
-              'Paid'
-            )
+              'Paid')
           end>
+        Zebra = True
+        HoverRows = True
+        Bordered = True
+        AutoHeight = False
         OnRowClick = OrderClick
       end
       object pnlOrderDetail: TDaisyPanel
@@ -492,35 +511,40 @@
         Top = 104
         Width = 376
         Height = 410
-        TabOrder = 3
-        Style = dsSoft
-        Variant = dvDefault
         CornerRadius = 12
         ShadowSize = 0
+        TabOrder = 3
+        Style = dsSoft
         object lblDetailTitle: TDaisyLabel
           Left = 24
           Top = 20
           Width = 320
           Height = 32
+          SizeKind = dzLG
+          Font.Charset = DEFAULT_CHARSET
+          Font.Color = clWindowText
+          Font.Height = -14
+          Font.Name = 'Segoe UI'
+          Font.Style = [fsBold]
           TabOrder = 0
           Caption = 'Order detail'
           AutoFit = False
-          SizeKind = dzLG
-          Muted = False
-          Font.Style = [fsBold]
         end
         object lblOrderDetail: TDaisyLabel
           Left = 24
           Top = 74
           Width = 320
           Height = 72
+          SizeKind = dzLG
+          Font.Charset = DEFAULT_CHARSET
+          Font.Color = clWindowText
+          Font.Height = -14
+          Font.Name = 'Segoe UI'
+          Font.Style = [fsBold]
           TabOrder = 1
           Caption = 'DS-1048 / Northwind Studio'
-          AutoFit = False
-          SizeKind = dzLG
-          Muted = False
-          Font.Style = [fsBold]
           WordWrap = True
+          AutoFit = False
         end
         object lblOrderTotal: TDaisyLabel
           Left = 24
@@ -530,18 +554,16 @@
           TabOrder = 2
           Caption = 'Team plan - $1,240'
           AutoFit = False
-          SizeKind = dzMD
-          Muted = False
         end
         object bdgOrderStatus: TDaisyBadge
           Left = 24
           Top = 210
           Width = 180
-          Height = 28
-          TabOrder = 3
-          Caption = 'Review'
+          Height = 24
           Variant = dvWarning
+          TabOrder = 3
           Style = dsSoft
+          Caption = 'Review'
           AutoWidth = False
         end
         object btnApprove: TDaisyButton
@@ -549,13 +571,12 @@
           Top = 280
           Width = 320
           Height = 40
-          TabOrder = 4
-          Caption = 'Approve order'
-          OnClick = ApproveClick
+          Cursor = crHandPoint
           Variant = dvPrimary
-          Style = dsSolid
-          Tag = 0
+          TabOrder = 4
           TabStop = True
+          OnClick = ApproveClick
+          Caption = 'Approve order'
         end
       end
       object alertOrders: TDaisyAlert
@@ -563,17 +584,17 @@
         Top = 542
         Width = 1326
         Height = 52
-        TabOrder = 4
-        Caption = 'Sample orders only. Nothing is charged or saved.'
         Variant = dvInfo
+        TabOrder = 4
         Style = dsSoft
+        Caption = 'Sample orders only. Nothing is charged or saved.'
       end
     end
     object tabService: TDaisyTabSheet
-      Left = 0
-      Top = 0
+      Left = 1
+      Top = 41
       Width = 1358
-      Height = 752
+      Height = 750
       TabOrder = 2
       Caption = 'Service desk'
       object lblService: TDaisyLabel
@@ -581,12 +602,15 @@
         Top = 16
         Width = 900
         Height = 34
+        SizeKind = dzXL
+        Font.Charset = DEFAULT_CHARSET
+        Font.Color = clWindowText
+        Font.Height = -14
+        Font.Name = 'Segoe UI'
+        Font.Style = [fsBold]
         TabOrder = 0
         Caption = 'Customer service'
         AutoFit = False
-        SizeKind = dzXL
-        Muted = False
-        Font.Style = [fsBold]
       end
       object statService: TDaisyStat
         Left = 16
@@ -594,7 +618,6 @@
         Width = 1326
         Height = 112
         TabOrder = 1
-        AutoFit = False
         Items = <
           item
             Title = 'Open tickets'
@@ -614,28 +637,31 @@
             Description = 'Target: under 15 minutes'
             FigureVariant = dvAccent
           end>
+        AutoFit = False
       end
       object pnlTicketsChart: TDaisyPanel
         Left = 16
         Top = 204
         Width = 640
         Height = 300
-        TabOrder = 2
-        Style = dsOutline
-        Variant = dvDefault
         CornerRadius = 12
         ShadowSize = 0
+        TabOrder = 2
+        Style = dsOutline
         object lblTicketsChart: TDaisyLabel
           Left = 20
           Top = 14
           Width = 550
           Height = 28
+          SizeKind = dzLG
+          Font.Charset = DEFAULT_CHARSET
+          Font.Color = clWindowText
+          Font.Height = -14
+          Font.Name = 'Segoe UI'
+          Font.Style = [fsBold]
           TabOrder = 0
           Caption = 'Tickets by topic'
           AutoFit = False
-          SizeKind = dzLG
-          Muted = False
-          Font.Style = [fsBold]
         end
         object chartTickets: TDaisyChart
           Left = 12
@@ -644,20 +670,17 @@
           Height = 234
           TabOrder = 1
           ChartType = dctBar
-          Labels.Strings = (
-            'Account'
-            'Billing'
-            'Product'
-            'Other'
-          )
           Series = <
             item
               Name = 'Tickets'
               Data = '38,24,52,16'
               Variant = dvPrimary
             end>
-          LegendPosition = dlpBottom
-          ShowGrid = True
+          Labels.Strings = (
+            'Account'
+            'Billing'
+            'Product'
+            'Other')
         end
       end
       object listTickets: TDaisyList
@@ -666,40 +689,43 @@
         Width = 662
         Height = 300
         TabOrder = 3
-        Header = 'INBOX / CLICK TO SELECT'
-        AutoHeight = False
-        UppercaseSubtitle = False
         Items = <
           item
             Title = 'Reset workspace access'
             Subtitle = 'Open  /  Normal'
             Description = 'Taylor Kim needs an invitation link.'
             Icon.SVG.Strings = (
-              '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7">'
+              
+                '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strok' +
+                'e-width="1.7">'
               '<rect x="3" y="3" width="18" height="18" rx="5"/>'
-              '<path d="M7 12l3 3 7-7"/></svg>'
-            )
+              '<path d="M7 12l3 3 7-7"/></svg>')
           end
           item
             Title = 'Update billing details'
             Subtitle = 'Open  /  High'
             Description = 'Cedar & Pine changed their billing address.'
             Icon.SVG.Strings = (
-              '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7">'
+              
+                '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strok' +
+                'e-width="1.7">'
               '<rect x="3" y="3" width="18" height="18" rx="5"/>'
-              '<path d="M7 12l3 3 7-7"/></svg>'
-            )
+              '<path d="M7 12l3 3 7-7"/></svg>')
           end
           item
             Title = 'Question about exports'
             Subtitle = 'Open  /  Normal'
             Description = 'Alpine Labs is preparing a monthly report.'
             Icon.SVG.Strings = (
-              '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7">'
+              
+                '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strok' +
+                'e-width="1.7">'
               '<rect x="3" y="3" width="18" height="18" rx="5"/>'
-              '<path d="M7 12l3 3 7-7"/></svg>'
-            )
+              '<path d="M7 12l3 3 7-7"/></svg>')
           end>
+        Header = 'INBOX / CLICK TO SELECT'
+        UppercaseSubtitle = False
+        AutoHeight = False
         OnItemClick = TicketClick
       end
       object lblTicket: TDaisyLabel
@@ -707,35 +733,37 @@
         Top = 532
         Width = 900
         Height = 42
+        SizeKind = dzLG
+        Font.Charset = DEFAULT_CHARSET
+        Font.Color = clWindowText
+        Font.Height = -14
+        Font.Name = 'Segoe UI'
+        Font.Style = [fsBold]
         TabOrder = 4
         Caption = 'Selected: Reset workspace access'
         AutoFit = False
-        SizeKind = dzLG
-        Muted = False
-        Font.Style = [fsBold]
       end
       object btnResolve: TDaisyButton
         Left = 1082
         Top = 532
         Width = 260
         Height = 40
-        TabOrder = 5
-        Caption = 'Mark resolved'
-        OnClick = ResolveClick
+        Cursor = crHandPoint
         Variant = dvSuccess
-        Style = dsSolid
-        Tag = 0
+        TabOrder = 5
         TabStop = True
+        OnClick = ResolveClick
+        Caption = 'Mark resolved'
       end
       object alertService: TDaisyAlert
         Left = 16
         Top = 604
         Width = 1326
         Height = 52
-        TabOrder = 6
-        Caption = 'Choose a ticket above, then mark it resolved.'
         Variant = dvInfo
+        TabOrder = 6
         Style = dsSoft
+        Caption = 'Choose a ticket above, then mark it resolved.'
       end
     end
   end

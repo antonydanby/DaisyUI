@@ -4,7 +4,7 @@ object PaletteDemoForm: TPaletteDemoForm
   Caption = 'Demo-Layout-VCL'
   ClientHeight = 840
   ClientWidth = 1360
-  Color = clBtnFace
+  Color = 16316664
   Font.Charset = DEFAULT_CHARSET
   Font.Color = clWindowText
   Font.Height = -12
@@ -53,6 +53,7 @@ object PaletteDemoForm: TPaletteDemoForm
         'Silk'
         'Winter'
         'Wireframe')
+      SVGItems = <>
       ItemIndex = 13
       Placeholder = 'Pick one'
       LabelText = 'Theme'
@@ -123,7 +124,6 @@ object PaletteDemoForm: TPaletteDemoForm
       Height = 690
       TabOrder = 0
       Caption = 'Form styler'
-      Base200Background = True
       object lblStylerHelp: TDaisyLabel
         Left = 24
         Top = 16
@@ -161,7 +161,6 @@ object PaletteDemoForm: TPaletteDemoForm
       Height = 690
       TabOrder = 1
       Caption = 'Indicator'
-      Base200Background = True
       object b1_lblIndicator: TLabel
         Left = 16
         Top = 8
@@ -169,7 +168,7 @@ object PaletteDemoForm: TPaletteDemoForm
         Height = 21
         Caption = 'Indicator'
         Font.Charset = DEFAULT_CHARSET
-        Font.Color = clWindowText
+        Font.Color = 1775640
         Font.Height = -16
         Font.Name = 'Segoe UI'
         Font.Style = [fsBold]
@@ -181,6 +180,12 @@ object PaletteDemoForm: TPaletteDemoForm
         Width = 160
         Height = 15
         Caption = 'Placement: start / center / end'
+        Font.Charset = DEFAULT_CHARSET
+        Font.Color = 1775640
+        Font.Height = -12
+        Font.Name = 'Segoe UI'
+        Font.Style = []
+        ParentFont = False
       end
       object b1_lblIndicatorResult: TLabel
         Left = 16
@@ -188,6 +193,12 @@ object PaletteDemoForm: TPaletteDemoForm
         Width = 245
         Height = 15
         Caption = 'Click the Inbox button item to update this text.'
+        Font.Charset = DEFAULT_CHARSET
+        Font.Color = 1775640
+        Font.Height = -12
+        Font.Name = 'Segoe UI'
+        Font.Style = []
+        ParentFont = False
       end
       object b1_indBadge: TDaisyIndicator
         Left = 16
@@ -197,13 +208,13 @@ object PaletteDemoForm: TPaletteDemoForm
         TabOrder = 0
         ItemText = '99'
         object b1_pnlBadge: TDaisyPanel
-          Style = dsOutline
           Left = 0
           Top = 10
           Width = 106
           Height = 78
           ShadowSize = 0
           TabOrder = 0
+          Style = dsOutline
         end
       end
       object b1_indStatus: TDaisyIndicator
@@ -216,13 +227,13 @@ object PaletteDemoForm: TPaletteDemoForm
         ItemText = '99'
         ItemVariant = dvSuccess
         object b1_pnlStatus: TDaisyPanel
-          Style = dsOutline
           Left = 0
           Top = 4
           Width = 116
           Height = 84
           ShadowSize = 0
           TabOrder = 0
+          Style = dsOutline
         end
       end
       object b1_indButton: TDaisyIndicator
@@ -236,13 +247,13 @@ object PaletteDemoForm: TPaletteDemoForm
         ItemVariant = dvPrimary
         OnItemClick = b1_IndicatorItemClick
         object b1_pnlButton: TDaisyPanel
-          Style = dsOutline
           Left = 0
           Top = 20
           Width = 130
           Height = 68
           ShadowSize = 0
           TabOrder = 0
+          Style = dsOutline
         end
       end
       object b1_indLarge: TDaisyIndicator
@@ -255,13 +266,13 @@ object PaletteDemoForm: TPaletteDemoForm
         ItemVariant = dvError
         ItemSize = dzLG
         object b1_pnlLarge: TDaisyPanel
-          Style = dsOutline
           Left = 0
           Top = 14
           Width = 104
           Height = 74
           ShadowSize = 0
           TabOrder = 0
+          Style = dsOutline
         end
       end
       object b1_indNew: TDaisyIndicator
@@ -274,13 +285,13 @@ object PaletteDemoForm: TPaletteDemoForm
         ItemVariant = dvInfo
         ItemSize = dzSM
         object b1_pnlNew: TDaisyPanel
-          Style = dsOutline
           Left = 0
           Top = 10
           Width = 124
           Height = 78
           ShadowSize = 0
           TabOrder = 0
+          Style = dsOutline
         end
       end
       object b1_indP1: TDaisyIndicator
@@ -294,13 +305,13 @@ object PaletteDemoForm: TPaletteDemoForm
         ItemVariant = dvPrimary
         HorizontalPlacement = ihStart
         object b1_pnlP1: TDaisyPanel
-          Style = dsOutline
           Left = 4
           Top = 4
           Width = 96
           Height = 64
           ShadowSize = 0
           TabOrder = 0
+          Style = dsOutline
         end
       end
       object b1_indP2: TDaisyIndicator
@@ -313,13 +324,13 @@ object PaletteDemoForm: TPaletteDemoForm
         ItemText = '99'
         HorizontalPlacement = ihCenter
         object b1_pnlP2: TDaisyPanel
-          Style = dsOutline
           Left = 4
           Top = 4
           Width = 96
           Height = 64
           ShadowSize = 0
           TabOrder = 0
+          Style = dsOutline
         end
       end
       object b1_indP3: TDaisyIndicator
@@ -333,13 +344,13 @@ object PaletteDemoForm: TPaletteDemoForm
         ItemVariant = dvAccent
         VerticalPlacement = ivMiddle
         object b1_pnlP3: TDaisyPanel
-          Style = dsOutline
           Left = 4
           Top = 4
           Width = 96
           Height = 64
           ShadowSize = 0
           TabOrder = 0
+          Style = dsOutline
         end
       end
       object b1_indP4: TDaisyIndicator
@@ -354,13 +365,13 @@ object PaletteDemoForm: TPaletteDemoForm
         HorizontalPlacement = ihStart
         VerticalPlacement = ivBottom
         object b1_pnlP4: TDaisyPanel
-          Style = dsOutline
           Left = 4
           Top = 4
           Width = 96
           Height = 64
           ShadowSize = 0
           TabOrder = 0
+          Style = dsOutline
         end
       end
       object b1_indP5: TDaisyIndicator
@@ -375,13 +386,13 @@ object PaletteDemoForm: TPaletteDemoForm
         HorizontalPlacement = ihCenter
         VerticalPlacement = ivBottom
         object b1_pnlP5: TDaisyPanel
-          Style = dsOutline
           Left = 4
           Top = 4
           Width = 96
           Height = 64
           ShadowSize = 0
           TabOrder = 0
+          Style = dsOutline
         end
       end
       object b1_indP6: TDaisyIndicator
@@ -395,13 +406,13 @@ object PaletteDemoForm: TPaletteDemoForm
         ItemVariant = dvError
         VerticalPlacement = ivBottom
         object b1_pnlP6: TDaisyPanel
-          Style = dsOutline
           Left = 4
           Top = 4
           Width = 96
           Height = 64
           ShadowSize = 0
           TabOrder = 0
+          Style = dsOutline
         end
       end
     end
@@ -412,7 +423,6 @@ object PaletteDemoForm: TPaletteDemoForm
       Height = 690
       TabOrder = 2
       Caption = 'Join'
-      Base200Background = True
       object lblJoinHorizontal: TDaisyLabel
         Left = 24
         Top = 12
@@ -612,6 +622,7 @@ object PaletteDemoForm: TPaletteDemoForm
             'All products'
             'Books'
             'Music')
+          SVGItems = <>
           ItemIndex = 0
           Placeholder = 'Pick one'
         end
@@ -763,7 +774,6 @@ object PaletteDemoForm: TPaletteDemoForm
       Height = 690
       TabOrder = 3
       Caption = 'Panel'
-      Base200Background = True
       object b5_pnlPlain: TDaisyPanel
         Left = 24
         Top = 16
@@ -824,7 +834,6 @@ object PaletteDemoForm: TPaletteDemoForm
       Height = 690
       TabOrder = 4
       Caption = 'Stack'
-      Base200Background = True
       object b1_lblStack: TLabel
         Left = 16
         Top = 8
@@ -832,7 +841,7 @@ object PaletteDemoForm: TPaletteDemoForm
         Height = 21
         Caption = 'Stack'
         Font.Charset = DEFAULT_CHARSET
-        Font.Color = clWindowText
+        Font.Color = 1775640
         Font.Height = -16
         Font.Name = 'Segoe UI'
         Font.Style = [fsBold]
@@ -844,6 +853,12 @@ object PaletteDemoForm: TPaletteDemoForm
         Width = 225
         Height = 15
         Caption = 'Click a stack to bring the next card forward'
+        Font.Charset = DEFAULT_CHARSET
+        Font.Color = 1775640
+        Font.Height = -12
+        Font.Name = 'Segoe UI'
+        Font.Style = []
+        ParentFont = False
       end
       object b1_lblStackBottom: TLabel
         Left = 16
@@ -851,6 +866,12 @@ object PaletteDemoForm: TPaletteDemoForm
         Width = 40
         Height = 15
         Caption = 'Bottom'
+        Font.Charset = DEFAULT_CHARSET
+        Font.Color = 1775640
+        Font.Height = -12
+        Font.Name = 'Segoe UI'
+        Font.Style = []
+        ParentFont = False
       end
       object b1_lblStackTop: TLabel
         Left = 256
@@ -858,6 +879,12 @@ object PaletteDemoForm: TPaletteDemoForm
         Width = 20
         Height = 15
         Caption = 'Top'
+        Font.Charset = DEFAULT_CHARSET
+        Font.Color = 1775640
+        Font.Height = -12
+        Font.Name = 'Segoe UI'
+        Font.Style = []
+        ParentFont = False
       end
       object b1_lblStackStart: TLabel
         Left = 496
@@ -865,6 +892,12 @@ object PaletteDemoForm: TPaletteDemoForm
         Width = 24
         Height = 15
         Caption = 'Start'
+        Font.Charset = DEFAULT_CHARSET
+        Font.Color = 1775640
+        Font.Height = -12
+        Font.Name = 'Segoe UI'
+        Font.Style = []
+        ParentFont = False
       end
       object b1_lblStackEnd: TLabel
         Left = 736
@@ -872,6 +905,12 @@ object PaletteDemoForm: TPaletteDemoForm
         Width = 20
         Height = 15
         Caption = 'End'
+        Font.Charset = DEFAULT_CHARSET
+        Font.Color = 1775640
+        Font.Height = -12
+        Font.Name = 'Segoe UI'
+        Font.Style = []
+        ParentFont = False
       end
       object b1_stkBottom: TDaisyStack
         Left = 16
@@ -1161,7 +1200,6 @@ object PaletteDemoForm: TPaletteDemoForm
       Height = 690
       TabOrder = 5
       Caption = 'Title bar panel'
-      Base200Background = True
       object b1_tbpMain: TDaisyTitleBarPanel
         Left = 0
         Top = 0
@@ -1216,7 +1254,6 @@ object PaletteDemoForm: TPaletteDemoForm
     end
   end
   object Styler: TDaisyFormStyler
-    Base200Background = True
     Left = 1280
     Top = 16
   end
