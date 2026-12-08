@@ -161,7 +161,7 @@ type
     ed_tiSearch: TDaisyFmxTextInput;
     ed_tiEmoji: TDaisyFmxTextInput;
     ed_tiPassword: TDaisyFmxTextInput;
-    ed_tiEndEmoji: TDaisyFmxTextInput;
+    ed_tiEmail: TDaisyFmxTextInput;
     ed_tiXs: TDaisyFmxTextInput;
     ed_tiSm: TDaisyFmxTextInput;
     ed_tiMd: TDaisyFmxTextInput;
@@ -256,7 +256,7 @@ procedure TPaletteDemoForm.ThemeChanged(Sender: TObject);
 begin
   FUpdatingTheme := True;
   try
-    selTheme.ItemIndex := Ord(DaisyThemes.Current) - 1;
+    selTheme.ItemIndex := selTheme.Items.IndexOf(DaisyThemeCaption(DaisyThemes.Current));
   finally
     FUpdatingTheme := False;
   end;
@@ -266,7 +266,7 @@ procedure TPaletteDemoForm.ThemeSelectChange(Sender: TObject);
 begin
   if FUpdatingTheme or (selTheme.ItemIndex < 0) then
     Exit;
-  Styler.ApplyTheme(TDaisyThemeKind(selTheme.ItemIndex + 1));
+  Styler.ApplyTheme(DaisyThemeFromCaption(selTheme.Items[selTheme.ItemIndex]));
 end;
 
 procedure TPaletteDemoForm.ThemeControllerChange(Sender: TObject);

@@ -26,6 +26,7 @@ type
     procedure AttachToForm;
     procedure WMPaint(var Message: TWMPaint); message WM_PAINT;
     procedure WMPrintClient(var Message: TMessage); message WM_PRINTCLIENT;
+    procedure WMEraseBkgnd(var Message: TWMEraseBkgnd); message WM_ERASEBKGND;
   protected
     procedure Loaded; override;
   public
@@ -89,6 +90,33 @@ begin
     inherited;
 end;
 
+procedure TDaisyTitleBarPanel.WMEraseBkgnd(var Message: TWMEraseBkgnd);
+var
+  LForm: TCustomForm;
+  LBrush: HBRUSH;
+begin
+  if csDestroying in ComponentState then
+  begin
+    Message.Result := 1;
+    Exit;
+  end;
+  LForm := GetParentForm(Self);
+  if not (csDesigning in ComponentState) and TDaisyControl.ThemedTitleBar and
+    ((LForm = nil) or not LForm.CustomTitleBar.Enabled or
+     (LForm.CustomTitleBar.Control <> Self)) then
+  begin
+    LBrush := CreateSolidBrush(DaisyToColor(DaisyGetTheme(dtInherit).Base100));
+    try
+      FillRect(Message.DC, ClientRect, LBrush);
+    finally
+      DeleteObject(LBrush);
+    end;
+    Message.Result := 1;
+  end
+  else
+    inherited;
+end;
+
 procedure TDaisyTitleBarPanel.Loaded;
 begin
   inherited Loaded;
@@ -122,20 +150,33 @@ var
   LForm: TCustomForm;
   LTheme: TDaisyTheme;
   LBack, LFore: TAlphaColor;
+
+  procedure RefreshPanel;
+  begin
+    if HandleAllocated then
+      RedrawWindow(Handle, nil, 0, RDW_INVALIDATE or RDW_ALLCHILDREN)
+    else
+      Invalidate;
+  end;
+
 begin
   if (csDesigning in ComponentState) or (csDestroying in ComponentState) then
     Exit;
   LForm := GetParentForm(Self);
-  if (LForm = nil) or (csDestroying in LForm.ComponentState) or
-    (LForm.CustomTitleBar.Control <> Self) then
+  if (LForm = nil) or (csDestroying in LForm.ComponentState) then
     Exit;
+  if LForm.CustomTitleBar.Control <> Self then
+  begin
+    RefreshPanel;
+    Exit;
+  end;
   with LForm.CustomTitleBar do
     if not TDaisyControl.ThemedTitleBar then
       SystemColors := True
     else
     begin
       LTheme := DaisyGetTheme(dtInherit);
-      LBack := LTheme.Base100;
+      LBack := TDaisyControl.TitleBarBackground(LForm, LTheme);
       LFore := LTheme.BaseContent;
       // the colour properties only take a value while SystemColors is False
       SystemColors := False;
@@ -154,7 +195,7 @@ begin
       ButtonInactiveForegroundColor := DaisyToColor(DaisyMix(LFore, LBack, 0.5));
     end;
   LForm.CustomTitleBar.Invalidate;
-  Invalidate;
+  RefreshPanel;
 end;
 
 end.

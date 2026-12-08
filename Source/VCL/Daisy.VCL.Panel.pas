@@ -63,7 +63,12 @@ begin
         Result.Background := LTheme.Base100;
         Result.Text := LTheme.BaseContent;
         if Variant = dvDefault then
+        begin
           Result.Border := LTheme.BorderColor;
+          if (Style = dsOutline) and
+            (ResolvedThemeKind in [dtWireframe, dtWinter, dtNord, dtSilk, dtBumblebee, dtLofi]) then
+            Result.Border := DaisyMix(LTheme.Base100, LTheme.BaseContent, 0.2);
+        end;
       end;
     dsSoft:
       begin

@@ -298,20 +298,13 @@ var
   LGraphics: TGPGraphics;
   LBox, LDot: TRectF;
   LTint, LBorder: TAlphaColor;
-  LPalette: TDaisyPalette;
   LSize, LFade: Single;
   LText: TRect;
 begin
   LSize := BoxSize;
   LBox := RectF(Margin, (ClientHeight - LSize) / 2, Margin + LSize, (ClientHeight - LSize) / 2 + LSize);
 
-  if Variant = dvDefault then
-    LTint := Theme.BaseContent
-  else
-  begin
-    LPalette := DaisyVariantPalette(Theme, Variant);
-    LTint := LPalette.Fill;
-  end;
+  LTint := DaisyIndicatorTint(Theme, Variant);
   LFade := 1;
   if not Enabled then
     LFade := 0.3;
@@ -320,6 +313,11 @@ begin
     LBorder := LTint
   else
     LBorder := DaisyMix(Theme.Base100, Theme.BaseContent, 0.35);
+  if Focused and ShowFocusCue then
+    if FChecked then
+      LBorder := DaisyMix(LBorder, Theme.Base100, 0.6)
+    else
+      LBorder := DaisyMix(LBorder, Theme.BaseContent, 0.6);
 
   LGraphics := NewGraphics;
   try
@@ -331,13 +329,6 @@ begin
       LDot := LBox;
       LDot.Inflate(-LSize * 0.25, -LSize * 0.25);
       FillRoundRect(LGraphics, LDot, LDot.Width / 2, DaisyWithAlpha(LTint, LFade));
-    end;
-    if Focused then
-    begin
-      LDot := LBox;
-      LDot.Inflate(ScaleValue(2), ScaleValue(2));
-      StrokeRoundRect(LGraphics, LDot, LDot.Width / 2, DaisyWithAlpha(Theme.BaseContent, 0.45 * LFade),
-        ScaleValue(1), False);
     end;
   finally
     LGraphics.Free;

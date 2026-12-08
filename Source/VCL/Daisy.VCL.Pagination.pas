@@ -551,7 +551,7 @@ var
   LPath: TGPGraphicsPath;
   LBrush: TGPSolidBrush;
   LPen: TGPPen;
-  LRadius, LBorder, I, LFirst, LLast: Integer;
+  LRadius, LBorder, LCellBorder, I, LFirst, LLast: Integer;
   LRoundLeft, LRoundRight: Single;
 begin
   LCells := BuildCells;
@@ -612,12 +612,21 @@ begin
           LPath.Free;
         end;
       end;
+      LCellBorder := LBorder;
+      if LCells[I].Active and Focused and ShowFocusCue then
+      begin
+        LColors[I].Border := LColors[I].Text;
+        if TAlphaColorRec(LColors[I].Border).A = 0 then
+          LColors[I].Border := Theme.BaseContent;
+        LColors[I].Dashed := False;
+        LCellBorder := Max(LBorder, ScaleValue(2));
+      end;
       if TAlphaColorRec(LColors[I].Border).A > 0 then
       begin
-        LRect.Inflate(-LBorder / 2, -LBorder / 2);
-        LPath := TDaisySideRoundPath.Build(LRect, Max(0, LRoundLeft - LBorder / 2),
-          Max(0, LRoundRight - LBorder / 2));
-        LPen := TGPPen.Create(LColors[I].Border, LBorder);
+        LRect.Inflate(-LCellBorder / 2, -LCellBorder / 2);
+        LPath := TDaisySideRoundPath.Build(LRect, Max(0, LRoundLeft - LCellBorder / 2),
+          Max(0, LRoundRight - LCellBorder / 2));
+        LPen := TGPPen.Create(LColors[I].Border, LCellBorder);
         try
           if LColors[I].Dashed then
             LPen.SetDashStyle(DashStyleDash);
@@ -628,11 +637,6 @@ begin
         end;
       end;
     end;
-    if Focused then
-      for I := 0 to High(LCells) do
-        if LCells[I].Active then
-          DrawItemFocus(LGraphics, RectF(LCells[I].Rect.Left, LCells[I].Rect.Top,
-            LCells[I].Rect.Right, LCells[I].Rect.Bottom), LRadius);
   finally
     LGraphics.Free;
   end;

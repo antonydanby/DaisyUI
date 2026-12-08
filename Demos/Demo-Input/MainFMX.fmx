@@ -20,28 +20,28 @@
       LabelMode = slmBefore
       LabelText = 'Theme'
       Items.Strings = (
-          'Light'
-          'Dark'
-          'Cupcake'
-          'Dracula'
-          'Corporate'
-          'Pastel'
-          'Wireframe'
-          'CMYK'
-          'Winter'
-          'Dim'
-          'Nord'
-          'Silk'
-          'Bumblebee'
-          'Emerald'
-          'Halloween'
-          'Garden'
-          'Forest'
-          'Lofi'
-          'Fantasy'
           'Autumn'
+          'Bumblebee'
+          'CMYK'
+          'Corporate'
+          'Cupcake'
+          'Dark'
+          'Dim'
+          'Dracula'
+          'Emerald'
+          'Fantasy'
+          'Forest'
+          'Garden'
+          'Halloween'
+          'Light'
+          'Lofi'
+          'Nord'
+          'Pastel'
+          'Silk'
+          'Winter'
+          'Wireframe'
         )
-      ItemIndex = 0
+      ItemIndex = 13
       OnChange = ThemeSelectChange
     end
     object chkTitleBar: TDaisyFmxCheckBox
@@ -1809,7 +1809,7 @@
               'le cx="8" cy="15" r="4"/><path d="M10.85 12.15l8.15 -8.15"/><pat' +
               'h d="M15 8l3 3"/></svg>')
         end
-        object ed_tiEndEmoji: TDaisyFmxTextInput
+        object ed_tiEmail: TDaisyFmxTextInput
           Cursor = crIBeam
           Position.X = 924.000000000000000000
           Position.Y = 64.000000000000000000
@@ -1818,7 +1818,10 @@
           Size.PlatformDefault = False
           TabOrder = 7
           Placeholder = 'Email'
-          EndEmoji = #55357#56551
+          EndSVG.Strings = (
+            '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">'
+            '<rect x="3" y="5" width="18" height="14" rx="2"/>'
+            '<path d="M4 7l8 6 8 -6"/></svg>')
         end
         object ed_tiXs: TDaisyFmxTextInput
           SizeKind = dzXS
@@ -2104,7 +2107,7 @@
           Cursor = crHandPoint
           Position.X = 110.000000000000000000
           Position.Y = 112.000000000000000000
-          Size.Width = 50.000000000000000000
+          Size.Width = 150.000000000000000000
           Size.Height = 30.000000000000000000
           Size.PlatformDefault = False
           TabOrder = 11
@@ -2114,7 +2117,7 @@
         object ed_tgSecondary: TDaisyFmxToggle
           Variant = dvSecondary
           Cursor = crHandPoint
-          Position.X = 196.000000000000000000
+          Position.X = 286.000000000000000000
           Position.Y = 112.000000000000000000
           Size.Width = 50.000000000000000000
           Size.Height = 30.000000000000000000
@@ -2125,7 +2128,7 @@
         object ed_tgAccent: TDaisyFmxToggle
           Variant = dvAccent
           Cursor = crHandPoint
-          Position.X = 282.000000000000000000
+          Position.X = 372.000000000000000000
           Position.Y = 112.000000000000000000
           Size.Width = 50.000000000000000000
           Size.Height = 30.000000000000000000
@@ -2136,7 +2139,7 @@
         object ed_tgInfo: TDaisyFmxToggle
           Variant = dvInfo
           Cursor = crHandPoint
-          Position.X = 368.000000000000000000
+          Position.X = 458.000000000000000000
           Position.Y = 112.000000000000000000
           Size.Width = 50.000000000000000000
           Size.Height = 30.000000000000000000
@@ -2147,9 +2150,9 @@
         object ed_tgSuccess: TDaisyFmxToggle
           Variant = dvSuccess
           Cursor = crHandPoint
-          Position.X = 454.000000000000000000
+          Position.X = 544.000000000000000000
           Position.Y = 112.000000000000000000
-          Size.Width = 50.000000000000000000
+          Size.Width = 150.000000000000000000
           Size.Height = 30.000000000000000000
           Size.PlatformDefault = False
           TabOrder = 15
@@ -2159,7 +2162,7 @@
         object ed_tgWarning: TDaisyFmxToggle
           Variant = dvWarning
           Cursor = crHandPoint
-          Position.X = 540.000000000000000000
+          Position.X = 720.000000000000000000
           Position.Y = 112.000000000000000000
           Size.Width = 50.000000000000000000
           Size.Height = 30.000000000000000000
@@ -2170,7 +2173,7 @@
         object ed_tgError: TDaisyFmxToggle
           Variant = dvError
           Cursor = crHandPoint
-          Position.X = 626.000000000000000000
+          Position.X = 806.000000000000000000
           Position.Y = 112.000000000000000000
           Size.Width = 50.000000000000000000
           Size.Height = 30.000000000000000000

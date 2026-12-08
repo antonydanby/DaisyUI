@@ -20,28 +20,28 @@
       LabelMode = slmBefore
       LabelText = 'Theme'
       Items.Strings = (
-          'Light'
-          'Dark'
-          'Cupcake'
-          'Dracula'
-          'Corporate'
-          'Pastel'
-          'Wireframe'
-          'CMYK'
-          'Winter'
-          'Dim'
-          'Nord'
-          'Silk'
-          'Bumblebee'
-          'Emerald'
-          'Halloween'
-          'Garden'
-          'Forest'
-          'Lofi'
-          'Fantasy'
           'Autumn'
+          'Bumblebee'
+          'CMYK'
+          'Corporate'
+          'Cupcake'
+          'Dark'
+          'Dim'
+          'Dracula'
+          'Emerald'
+          'Fantasy'
+          'Forest'
+          'Garden'
+          'Halloween'
+          'Light'
+          'Lofi'
+          'Nord'
+          'Pastel'
+          'Silk'
+          'Winter'
+          'Wireframe'
         )
-      ItemIndex = 0
+      ItemIndex = 13
       OnChange = ThemeSelectChange
     end
     object chkTitleBar: TDaisyFmxCheckBox
@@ -95,6 +95,7 @@
       object tabFormstyler: TDaisyFmxTabSheet
         TabOrder = 0
         Text = 'Form styler'
+        Base200Background = True
         object lblStylerHelp: TDaisyFmxLabel
           Position.X = 24
           Position.Y = 16
@@ -124,6 +125,7 @@
       object tabIndicator: TDaisyFmxTabSheet
         TabOrder = 1
         Text = 'Indicator'
+        Base200Background = True
         object b1_lblIndicator: TLabel
           AutoSize = True
           StyledSettings = [Family, Other]
@@ -163,8 +165,7 @@
           TabOrder = 3
           ItemText = '99'
           object b1_pnlBadge: TDaisyFmxPanel
-            Variant = dvNeutral
-            Style = dsSoft
+            Style = dsOutline
             ShadowSize = 0
             Position.Y = 10.000000000000000000
             Size.Width = 106.000000000000000000
@@ -184,8 +185,7 @@
           ItemText = '99'
           ItemVariant = dvSuccess
           object b1_pnlStatus: TDaisyFmxPanel
-            Variant = dvNeutral
-            Style = dsSoft
+            Style = dsOutline
             ShadowSize = 0
             Position.Y = 4.000000000000000000
             Size.Width = 116.000000000000000000
@@ -206,8 +206,7 @@
           ItemVariant = dvPrimary
           OnItemClick = b1_IndicatorItemClick
           object b1_pnlButton: TDaisyFmxPanel
-            Variant = dvNeutral
-            Style = dsSoft
+            Style = dsOutline
             ShadowSize = 0
             Position.Y = 20.000000000000000000
             Size.Width = 130.000000000000000000
@@ -227,8 +226,7 @@
           ItemVariant = dvError
           ItemSize = dzLG
           object b1_pnlLarge: TDaisyFmxPanel
-            Variant = dvNeutral
-            Style = dsSoft
+            Style = dsOutline
             ShadowSize = 0
             Position.Y = 14.000000000000000000
             Size.Width = 104.000000000000000000
@@ -248,8 +246,7 @@
           ItemVariant = dvInfo
           ItemSize = dzSM
           object b1_pnlNew: TDaisyFmxPanel
-            Variant = dvNeutral
-            Style = dsSoft
+            Style = dsOutline
             ShadowSize = 0
             Position.Y = 10.000000000000000000
             Size.Width = 124.000000000000000000
@@ -270,8 +267,7 @@
           ItemVariant = dvPrimary
           HorizontalPlacement = ihStart
           object b1_pnlP1: TDaisyFmxPanel
-            Variant = dvNeutral
-            Style = dsSoft
+            Style = dsOutline
             ShadowSize = 0
             Position.X = 4.000000000000000000
             Position.Y = 4.000000000000000000
@@ -292,8 +288,7 @@
           ItemText = '99'
           HorizontalPlacement = ihCenter
           object b1_pnlP2: TDaisyFmxPanel
-            Variant = dvNeutral
-            Style = dsSoft
+            Style = dsOutline
             ShadowSize = 0
             Position.X = 4.000000000000000000
             Position.Y = 4.000000000000000000
@@ -315,8 +310,7 @@
           ItemVariant = dvAccent
           VerticalPlacement = ivMiddle
           object b1_pnlP3: TDaisyFmxPanel
-            Variant = dvNeutral
-            Style = dsSoft
+            Style = dsOutline
             ShadowSize = 0
             Position.X = 4.000000000000000000
             Position.Y = 4.000000000000000000
@@ -339,8 +333,7 @@
           HorizontalPlacement = ihStart
           VerticalPlacement = ivBottom
           object b1_pnlP4: TDaisyFmxPanel
-            Variant = dvNeutral
-            Style = dsSoft
+            Style = dsOutline
             ShadowSize = 0
             Position.X = 4.000000000000000000
             Position.Y = 4.000000000000000000
@@ -363,8 +356,7 @@
           HorizontalPlacement = ihCenter
           VerticalPlacement = ivBottom
           object b1_pnlP5: TDaisyFmxPanel
-            Variant = dvNeutral
-            Style = dsSoft
+            Style = dsOutline
             ShadowSize = 0
             Position.X = 4.000000000000000000
             Position.Y = 4.000000000000000000
@@ -386,8 +378,7 @@
           ItemVariant = dvError
           VerticalPlacement = ivBottom
           object b1_pnlP6: TDaisyFmxPanel
-            Variant = dvNeutral
-            Style = dsSoft
+            Style = dsOutline
             ShadowSize = 0
             Position.X = 4.000000000000000000
             Position.Y = 4.000000000000000000
@@ -401,6 +392,7 @@
       object tabJoin: TDaisyFmxTabSheet
         TabOrder = 2
         Text = 'Join'
+        Base200Background = True
         object lblJoinHorizontal: TDaisyFmxLabel
           Position.X = 24
           Position.Y = 12
@@ -705,6 +697,7 @@
       object tabPanel: TDaisyFmxTabSheet
         TabOrder = 3
         Text = 'Panel'
+        Base200Background = True
         object b5_pnlPlain: TDaisyFmxPanel
           Position.X = 24.000000000000000000
           Position.Y = 16.000000000000000000
@@ -767,6 +760,7 @@
       object tabStack: TDaisyFmxTabSheet
         TabOrder = 4
         Text = 'Stack'
+        Base200Background = True
         object b1_lblStack: TLabel
           AutoSize = True
           StyledSettings = [Family, Other]
@@ -1129,6 +1123,7 @@
       object tabTitlebarpanel: TDaisyFmxTabSheet
         TabOrder = 5
         Text = 'Title bar panel'
+        Base200Background = True
               object b1_tbpMain: TDaisyFmxTitleBarPanel
                 Position.Y = 64
                 Align = None
@@ -1181,5 +1176,6 @@
       end
   end
   object Styler: TDaisyFmxFormStyler
+    Base200Background = True
   end
 end

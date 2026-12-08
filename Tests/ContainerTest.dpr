@@ -5,11 +5,14 @@ program ContainerTest;
 uses
   System.SysUtils, System.Classes, System.Types, System.UITypes,
 {$IFDEF CONTAINERS_FMX}
-  FMX.Forms, FMX.Types, FMX.Controls,
+  FMX.Forms, FMX.Types, FMX.Controls, FMX.StdCtrls, FMX.Graphics,
   Daisy.FMX.Control, Daisy.FMX.Join, Daisy.FMX.ScrollBox, Daisy.FMX.Button,
+  Daisy.FMX.FormStyler, Daisy.FMX.PageControl, Daisy.FMX.Card, Daisy.FMX.Panel,
+  Daisy.FMX.TitleBarPanel,
 {$ELSE}
-  Winapi.Windows, Winapi.Messages, Vcl.Forms, Vcl.Controls,
+  Winapi.Windows, Winapi.Messages, Vcl.Forms, Vcl.Controls, Vcl.StdCtrls, Vcl.Graphics,
   Daisy.VCL.Control, Daisy.VCL.Join, Daisy.VCL.ScrollBox, Daisy.VCL.Button,
+  Daisy.VCL.FormStyler, Daisy.VCL.PageControl, Daisy.VCL.Card, Daisy.VCL.Panel,
 {$ENDIF}
   Daisy.Theme, Daisy.Containers;
 
@@ -18,12 +21,37 @@ type
   TJoin = TDaisyFmxJoin;
   TScrollBox = TDaisyFmxScrollBox;
   TButton = TDaisyFmxButton;
+  TFormStyler = TDaisyFmxFormStyler;
+  TSheet = TDaisyFmxTabSheet;
+  TCard = TDaisyFmxCard;
+  TPanel = TDaisyFmxPanel;
 {$ELSE}
   TJoin = TDaisyJoin;
   TScrollBox = TDaisyScrollBox;
   TButton = TDaisyButton;
+  TFormStyler = TDaisyFormStyler;
+  TSheet = TDaisyTabSheet;
+  TCard = TDaisyCard;
+  TPanel = TDaisyPanel;
 {$ENDIF}
   TScrollAccess = class(TScrollBox);
+  TDesignForm = class(TForm)
+    procedure BeginDesign;
+  end;
+  TDesignButton = class(TButton)
+    function NormalColors: TDaisyColors;
+  end;
+  TDesignCard = class(TCard)
+    function NormalColors: TDaisyColors;
+  end;
+  TDesignPanel = class(TPanel)
+    function NormalColors: TDaisyColors;
+  end;
+{$IFDEF CONTAINERS_FMX}
+  TDesignTitleBar = class(TDaisyFmxTitleBarPanel)
+    function NormalColors: TDaisyColors;
+  end;
+{$ENDIF}
   TEvents = class
     Changes, Clicks, Scrolls: Integer;
     procedure Change(Sender: TObject);
@@ -49,6 +77,239 @@ end;
 procedure Check(ACondition: Boolean; const AMessage: string);
 begin
   if not ACondition then raise Exception.Create(AMessage);
+end;
+
+procedure TestThemeNames;
+var
+  Kind: TDaisyThemeKind;
+  Rejected: Boolean;
+begin
+  for Kind := Succ(dtInherit) to High(TDaisyThemeKind) do
+    Check(DaisyThemeFromCaption(LowerCase(DaisyThemeCaption(Kind))) = Kind,
+      'Theme caption did not round-trip');
+  Rejected := False;
+  try
+    DaisyThemeFromCaption('not a theme');
+  except
+    on E: EArgumentException do Rejected := True;
+  end;
+  Check(Rejected, 'Unknown theme caption was not rejected');
+end;
+
+procedure TDesignForm.BeginDesign;
+begin
+  SetDesigning(True);
+end;
+
+function TDesignButton.NormalColors: TDaisyColors;
+begin
+  Result := DefaultStyleColors(dstNormal);
+end;
+
+function TDesignCard.NormalColors: TDaisyColors;
+begin
+  Result := DefaultStyleColors(dstNormal);
+end;
+
+function TDesignPanel.NormalColors: TDaisyColors;
+begin
+  Result := DefaultStyleColors(dstNormal);
+end;
+
+{$IFDEF CONTAINERS_FMX}
+function TDesignTitleBar.NormalColors: TDaisyColors;
+begin
+  Result := DefaultStyleColors(dstNormal);
+end;
+{$ENDIF}
+
+function DesignControlPixel(C: TDaisyControl; X, Y: Integer): TAlphaColor;
+var
+  Bitmap: TBitmap;
+{$IFDEF CONTAINERS_FMX}
+  Data: TBitmapData;
+{$ELSE}
+  Color: TColor;
+{$ENDIF}
+begin
+  Application.ProcessMessages;
+{$IFDEF CONTAINERS_FMX}
+  Bitmap := C.MakeScreenshot;
+{$ELSE}
+  Bitmap := TBitmap.Create;
+  Bitmap.SetSize(C.Width, C.Height);
+  C.PaintTo(Bitmap.Canvas, 0, 0);
+{$ENDIF}
+  try
+{$IFDEF CONTAINERS_FMX}
+    Check(Bitmap.Map(TMapAccess.Read, Data), 'Cannot map design control screenshot');
+    try
+      Result := Data.GetPixel(X, Y);
+    finally
+      Bitmap.Unmap(Data);
+    end;
+{$ELSE}
+    Color := ColorToRGB(Bitmap.Canvas.Pixels[X, Y]);
+    Result := $FF000000 or (Cardinal(GetRValue(Color)) shl 16) or
+      (Cardinal(GetGValue(Color)) shl 8) or Cardinal(GetBValue(Color));
+{$ENDIF}
+  finally
+    Bitmap.Free;
+  end;
+end;
+
+procedure TestDesignThemePreview;
+var
+  F1, F2: TDesignForm;
+  Styler1, Styler2: TFormStyler;
+  Button: TDesignButton;
+  Card: TDesignCard;
+  Panel: TDesignPanel;
+  Label1: TLabel;
+  Stream: TMemoryStream;
+  SavedTheme: TDaisyThemeKind;
+  LTheme: TDaisyTheme;
+{$IFDEF CONTAINERS_FMX}
+  TitleBar: TDesignTitleBar;
+{$ENDIF}
+begin
+  SavedTheme := DaisyThemes.Current;
+  DaisyThemes.Current := dtCorporate;
+  F1 := TDesignForm.CreateNew(nil);
+  F2 := TDesignForm.CreateNew(nil);
+  Stream := TMemoryStream.Create;
+  try
+    F1.BeginDesign;
+    F2.BeginDesign;
+    Styler1 := TFormStyler.Create(F1);
+    Styler2 := TFormStyler.Create(F2);
+    Button := TDesignButton.Create(F1);
+    Button.Parent := F1;
+    Card := TDesignCard.Create(F1);
+    Card.Parent := F1;
+    Panel := TDesignPanel.Create(F1);
+    Panel.Parent := F1;
+    Panel.Style := dsOutline;
+    Label1 := TLabel.Create(F1);
+    Label1.Parent := F1;
+{$IFDEF CONTAINERS_FMX}
+    TitleBar := TDesignTitleBar.Create(F1);
+    TitleBar.Parent := F1;
+{$ENDIF}
+    Check(csDesigning in Styler1.ComponentState, 'Styler is not in design mode');
+    Check(csDesigning in Button.ComponentState, 'Button is not in design mode');
+
+    Styler2.Theme := dtPastel;
+    Styler1.Theme := dtDark;
+    LTheme := DaisyGetTheme(dtDark);
+    Check(DaisyThemes.Current = dtCorporate, 'Designer changed the global theme');
+    Check(Button.Theme.Base200 = LTheme.Base200, 'Inherited button did not preview the form theme');
+    Check(Card.NormalColors.Background = DaisyMix(LTheme.Base100, LTheme.BaseContent, 0.1),
+      'Dark card did not use the design theme');
+    Check(DesignControlPixel(Card, 40, 40) = Card.NormalColors.Background,
+      'Dark card preview did not render the design theme');
+{$IFDEF CONTAINERS_FMX}
+    Check(F1.Fill.Color = LTheme.Base200, 'FMX form did not preview Base-200');
+    Check(Label1.TextSettings.FontColor = LTheme.BaseContent, 'FMX label did not preview text colour');
+    Check(F2.Fill.Color = DaisyGetTheme(dtPastel).Base200, 'Another FMX form changed theme');
+    Check(TitleBar.NormalColors.Background = LTheme.Base200, 'FMX title bar did not preview the form theme');
+    Styler1.ThemedTitleBar := False;
+    Check(TitleBar.NormalColors.Background = $FFF3F3F3, 'FMX title bar ignored the designer opt-out');
+    Styler1.ThemedTitleBar := True;
+{$ELSE}
+    Check(F1.Color = DaisyToColor(LTheme.Base200), 'VCL form did not preview Base-200');
+    Check(Label1.Font.Color = DaisyToColor(LTheme.BaseContent), 'VCL label did not preview text colour');
+    Check(F2.Color = DaisyToColor(DaisyGetTheme(dtPastel).Base200), 'Another VCL form changed theme');
+{$ENDIF}
+    Button.ThemeKind := dtLight;
+    Check(Button.Theme.Base200 = DaisyGetTheme(dtLight).Base200, 'Explicit button theme was overridden');
+    Button.ThemeKind := dtInherit;
+    Styler1.Base200Background := False;
+{$IFDEF CONTAINERS_FMX}
+    Check(F1.Fill.Color = LTheme.Base100, 'FMX Base-100 option did not update the preview');
+{$ELSE}
+    Check(F1.Color = DaisyToColor(LTheme.Base100), 'VCL Base-100 option did not update the preview');
+{$ENDIF}
+    Styler1.Base200Background := True;
+    Stream.WriteComponent(Styler1);
+    Stream.Position := 0;
+    Stream.ReadComponent(Styler2);
+    Check(Styler2.Theme = dtDark, 'Design theme did not stream');
+{$IFDEF CONTAINERS_FMX}
+    Check(F2.Fill.Color = LTheme.Base200, 'Loaded FMX styler did not restore the preview');
+{$ELSE}
+    Check(F2.Color = DaisyToColor(LTheme.Base200), 'Loaded VCL styler did not restore the preview');
+{$ENDIF}
+    Styler1.Theme := dtWireframe;
+    LTheme := DaisyGetTheme(dtWireframe);
+    Check(DesignControlPixel(Card, 40, 40) = LTheme.Base100,
+      'Card preview did not repaint with the new design theme');
+    Check(Button.NormalColors.Border = DaisyMix(LTheme.Base100, LTheme.BaseContent, 0.2),
+      'Design button did not use its theme-specific border');
+    Check(Panel.NormalColors.Border = DaisyMix(LTheme.Base100, LTheme.BaseContent, 0.2),
+      'Design panel did not use its theme-specific border');
+    Check(DaisyThemes.Current = dtCorporate, 'Designer preview changed the global theme');
+    Check(Styler2.Theme = dtDark, 'Another form''s theme property changed');
+    Styler2.Theme := dtInherit;
+    DaisyThemes.Current := dtPastel;
+{$IFDEF CONTAINERS_FMX}
+    Check(F2.Fill.Color = DaisyGetTheme(dtPastel).Base200, 'FMX inherited form did not follow global theme');
+    Check(F1.Fill.Color = LTheme.Base200, 'FMX explicit design theme followed global theme');
+{$ELSE}
+    Check(F2.Color = DaisyToColor(DaisyGetTheme(dtPastel).Base200), 'VCL inherited form did not follow global theme');
+    Check(F1.Color = DaisyToColor(LTheme.Base200), 'VCL explicit design theme followed global theme');
+{$ENDIF}
+    Styler1.StyleForm := False;
+    Styler1.StyleStdControls := False;
+    Styler1.Theme := dtDark;
+{$IFDEF CONTAINERS_FMX}
+    Check(F1.Fill.Color = LTheme.Base200, 'FMX StyleForm=False changed the form');
+    Check(Label1.TextSettings.FontColor = LTheme.BaseContent, 'FMX StyleStdControls=False changed the label');
+{$ELSE}
+    Check(F1.Color = DaisyToColor(LTheme.Base200), 'VCL StyleForm=False changed the form');
+    Check(Label1.Font.Color = DaisyToColor(LTheme.BaseContent), 'VCL StyleStdControls=False changed the label');
+{$ENDIF}
+    Check(Button.Theme.Base200 = DaisyGetTheme(dtDark).Base200, 'Daisy controls stopped previewing when form styling was disabled');
+  finally
+    Stream.Free;
+    F2.Free;
+    F1.Free;
+    DaisyThemes.Current := SavedTheme;
+  end;
+end;
+
+procedure TestBackgroundDefaults;
+var
+  Styler, StylerCopy: TFormStyler;
+  Sheet, SheetCopy: TSheet;
+  Stream: TMemoryStream;
+begin
+  Styler := TFormStyler.Create(nil);
+  StylerCopy := TFormStyler.Create(nil);
+  Sheet := TSheet.Create(nil);
+  SheetCopy := TSheet.Create(nil);
+  Stream := TMemoryStream.Create;
+  try
+    Check(Styler.Base200Background, 'New form styler must default to Base-200');
+    Check(Sheet.Base200Background, 'New tab must default to Base-200');
+    Styler.Base200Background := False;
+    Sheet.Base200Background := False;
+    Stream.WriteComponent(Styler);
+    Stream.Position := 0;
+    Stream.ReadComponent(StylerCopy);
+    Check(not StylerCopy.Base200Background, 'Form backdrop opt-out did not persist');
+    Stream.Clear;
+    Stream.WriteComponent(Sheet);
+    Stream.Position := 0;
+    Stream.ReadComponent(SheetCopy);
+    Check(not SheetCopy.Base200Background, 'Tab backdrop opt-out did not persist');
+  finally
+    Stream.Free;
+    SheetCopy.Free;
+    Sheet.Free;
+    StylerCopy.Free;
+    Styler.Free;
+  end;
 end;
 
 function LeftOf(C: TControl): Integer;
@@ -273,6 +534,9 @@ var
 begin
   try
     Application.Initialize;
+    TestBackgroundDefaults;
+    TestThemeNames;
+    TestDesignThemePreview;
     DaisyThemes.Current := dtLight;
     System.Classes.RegisterClass(TScrollBox);
     System.Classes.RegisterClass(TButton);

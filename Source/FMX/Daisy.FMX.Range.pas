@@ -445,10 +445,7 @@ var
   LFraction: Double;
   I: Integer;
 begin
-  if Variant = dvDefault then
-    LTint := Theme.BaseContent
-  else
-    LTint := DaisyVariantPalette(Theme, Variant).Fill;
+  LTint := DaisyIndicatorTint(Theme, Variant);
   LFade := 1;
   if not Enabled then
     LFade := 0.3;

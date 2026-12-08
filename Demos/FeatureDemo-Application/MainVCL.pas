@@ -6,7 +6,8 @@ uses
   System.SysUtils, System.Classes, System.Types, System.UITypes,
   Vcl.Forms, Vcl.Controls, Vcl.Graphics, Daisy.Theme, Daisy.Widgets, Daisy.Menus, Daisy.Tables,
   Daisy.Charts, Daisy.Navigation,
-  Daisy.VCL.Control, Daisy.VCL.Alert, Daisy.VCL.Button, Daisy.VCL.Chart, Daisy.VCL.Chat, Daisy.VCL.CheckBox, Daisy.VCL.Drawer, Daisy.VCL.FormStyler, Daisy.VCL.Labels, Daisy.VCL.List, Daisy.VCL.Menu, Daisy.VCL.PageControl, Daisy.VCL.Panel, Daisy.VCL.Select, Daisy.VCL.Stat, Daisy.VCL.Table, Daisy.VCL.TextInput, Daisy.VCL.ThemeController;
+  Daisy.VCL.Control, Daisy.VCL.Alert, Daisy.VCL.Button, Daisy.VCL.Chart, Daisy.VCL.Chat, Daisy.VCL.CheckBox, Daisy.VCL.Drawer, Daisy.VCL.FormStyler, Daisy.VCL.Labels, Daisy.VCL.List, Daisy.VCL.Menu, Daisy.VCL.PageControl, Daisy.VCL.Panel, Daisy.VCL.Select, Daisy.VCL.Stat, Daisy.VCL.Table, Daisy.VCL.TextInput, Daisy.VCL.ThemeController,
+  Daisy.VCL.MenuPopup;
 
 type
   TUseCaseForm = class(TForm)
@@ -106,7 +107,7 @@ procedure TUseCaseForm.ThemeChanged(Sender: TObject);
 begin
   FUpdatingTheme := True;
   try
-    selTheme.ItemIndex := Ord(DaisyThemes.Current) - 1;
+    selTheme.ItemIndex := selTheme.Items.IndexOf(DaisyThemeCaption(DaisyThemes.Current));
   finally
     FUpdatingTheme := False;
   end;
@@ -115,7 +116,7 @@ end;
 procedure TUseCaseForm.ThemeSelectChange(Sender: TObject);
 begin
   if not FUpdatingTheme and (selTheme.ItemIndex >= 0) then
-    Styler.ApplyTheme(TDaisyThemeKind(selTheme.ItemIndex + 1));
+    Styler.ApplyTheme(DaisyThemeFromCaption(selTheme.Items[selTheme.ItemIndex]));
 end;
 
 procedure TUseCaseForm.ThemeControllerChange(Sender: TObject);

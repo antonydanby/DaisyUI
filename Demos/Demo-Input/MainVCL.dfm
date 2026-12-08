@@ -25,28 +25,28 @@
       LabelMode = slmBefore
       LabelText = 'Theme'
       Items.Strings = (
-          'Light'
-          'Dark'
-          'Cupcake'
-          'Dracula'
-          'Corporate'
-          'Pastel'
-          'Wireframe'
-          'CMYK'
-          'Winter'
-          'Dim'
-          'Nord'
-          'Silk'
-          'Bumblebee'
-          'Emerald'
-          'Halloween'
-          'Garden'
-          'Forest'
-          'Lofi'
-          'Fantasy'
           'Autumn'
+          'Bumblebee'
+          'CMYK'
+          'Corporate'
+          'Cupcake'
+          'Dark'
+          'Dim'
+          'Dracula'
+          'Emerald'
+          'Fantasy'
+          'Forest'
+          'Garden'
+          'Halloween'
+          'Light'
+          'Lofi'
+          'Nord'
+          'Pastel'
+          'Silk'
+          'Winter'
+          'Wireframe'
         )
-      ItemIndex = 0
+      ItemIndex = 13
       OnChange = ThemeSelectChange
     end
     object chkTitleBar: TDaisyCheckBox
@@ -1767,7 +1767,7 @@
               'le cx="8" cy="15" r="4"/><path d="M10.85 12.15l8.15 -8.15"/><pat' +
               'h d="M15 8l3 3"/></svg>')
         end
-        object ed_tiEndEmoji: TDaisyTextInput
+        object ed_tiEmail: TDaisyTextInput
           Left = 924
           Top = 68
           Width = 280
@@ -1777,7 +1777,10 @@
           TabStop = True
           Text = ''
           Placeholder = 'Email'
-          EndEmoji = #55357#56551
+          EndSVG.Strings = (
+            '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">'
+            '<rect x="3" y="5" width="18" height="14" rx="2"/>'
+            '<path d="M4 7l8 6 8 -6"/></svg>')
         end
         object ed_tiXs: TDaisyTextInput
           Left = 24
@@ -2091,7 +2094,7 @@
           Caption = 'Primary toggle'
         end
         object ed_tgSecondary: TDaisyToggle
-          Left = 196
+          Left = 286
           Top = 104
           Width = 50
           Height = 30
@@ -2103,7 +2106,7 @@
           Caption = ''
         end
         object ed_tgAccent: TDaisyToggle
-          Left = 282
+          Left = 372
           Top = 104
           Width = 50
           Height = 30
@@ -2115,7 +2118,7 @@
           Caption = ''
         end
         object ed_tgInfo: TDaisyToggle
-          Left = 368
+          Left = 458
           Top = 104
           Width = 50
           Height = 30
@@ -2127,7 +2130,7 @@
           Caption = ''
         end
         object ed_tgSuccess: TDaisyToggle
-          Left = 454
+          Left = 544
           Top = 104
           Width = 149
           Height = 30
@@ -2140,7 +2143,7 @@
           Caption = 'Success toggle'
         end
         object ed_tgWarning: TDaisyToggle
-          Left = 540
+          Left = 720
           Top = 104
           Width = 50
           Height = 30
@@ -2152,7 +2155,7 @@
           Caption = ''
         end
         object ed_tgError: TDaisyToggle
-          Left = 626
+          Left = 806
           Top = 104
           Width = 50
           Height = 30

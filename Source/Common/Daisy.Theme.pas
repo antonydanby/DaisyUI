@@ -82,11 +82,17 @@ procedure DaisyRemoveThemeListener(const AListener: TNotifyEvent);
 function DaisyGetTheme(AKind: TDaisyThemeKind): TDaisyTheme;
 // Display name of a theme ('Light', 'Dark' ...); dtInherit gives the current theme's name
 function DaisyThemeCaption(AKind: TDaisyThemeKind): string;
+function DaisyThemeFromCaption(const ACaption: string): TDaisyThemeKind;
 
 function DaisyMix(AColor, AOther: TAlphaColor; AAmount: Single): TAlphaColor;
 function DaisyWithAlpha(AColor: TAlphaColor; AFactor: Single): TAlphaColor;
 
 function DaisyVariantPalette(const ATheme: TDaisyTheme; AVariant: TDaisyVariant): TDaisyPalette;
+function DaisyIndicatorTint(const ATheme: TDaisyTheme; AVariant: TDaisyVariant): TAlphaColor;
+function DaisyLoadingTint(const ATheme: TDaisyTheme; AVariant: TDaisyVariant): TAlphaColor;
+function DaisyAlertTextColor(const ATheme: TDaisyTheme; const AColors: TDaisyColors): TAlphaColor;
+function DaisyPastelButtonColors(const ATheme: TDaisyTheme; AVariant: TDaisyVariant;
+  AStyle: TDaisyStyle; AState: TDaisyState; const AColors: TDaisyColors): TDaisyColors;
 function DaisyResolveColors(const ATheme: TDaisyTheme; AVariant: TDaisyVariant;
   AStyle: TDaisyStyle; AState: TDaisyState): TDaisyColors;
 
@@ -114,7 +120,10 @@ function DaisyParseSvgPath(const AData: string): TDaisyIconPaths;
 // Colours the native window caption (title bar) of AWnd (an HWND) from ATheme, or restores
 // the system colours when AEnabled is False. Needs Windows 11 for colours (Windows 10
 // only honours the dark flag); silently does nothing elsewhere.
-procedure DaisySetTitleBarColors(AWnd: NativeUInt; AEnabled: Boolean; const ATheme: TDaisyTheme);
+procedure DaisySetTitleBarColors(AWnd: NativeUInt; AEnabled: Boolean; const ATheme: TDaisyTheme); overload;
+// Explicit caption surface; the original overload retains its Base-100 default.
+procedure DaisySetTitleBarColors(AWnd: NativeUInt; AEnabled: Boolean; const ATheme: TDaisyTheme;
+  ABackground: TAlphaColor); overload;
 
 implementation
 
@@ -125,6 +134,12 @@ uses
   System.Math;
 
 procedure DaisySetTitleBarColors(AWnd: NativeUInt; AEnabled: Boolean; const ATheme: TDaisyTheme);
+begin
+  DaisySetTitleBarColors(AWnd, AEnabled, ATheme, ATheme.Base100);
+end;
+
+procedure DaisySetTitleBarColors(AWnd: NativeUInt; AEnabled: Boolean; const ATheme: TDaisyTheme;
+  ABackground: TAlphaColor);
 {$IFDEF MSWINDOWS}
 const
   DWMWA_USE_IMMERSIVE_DARK_MODE = 20;
@@ -149,7 +164,7 @@ begin
   LDark := AEnabled and ATheme.IsDark;
   if AEnabled then
   begin
-    LCaption := ToColorRef(ATheme.Base100);
+    LCaption := ToColorRef(ABackground);
     LText := ToColorRef(ATheme.BaseContent);
   end
   else
@@ -266,7 +281,7 @@ begin
         Result.Name := 'cupcake';
         Result.Base100 := $FFFAF7F5;
         Result.Base200 := $FFEFEAE6;
-        Result.Base300 := $FFE7E2DF;
+        Result.Base300 := $FFE6E2DF;
         Result.BaseContent := $FF291334;
         Result.Primary := $FF65C3C8;
         Result.PrimaryContent := $FF291334;
@@ -294,8 +309,8 @@ begin
         Result.IsDark := True;
         Result.Base100 := $FF282A36;
         Result.Base200 := $FF232530;
-        Result.Base300 := $FF1E1F29;
-        Result.BaseContent := $FFF8F8F2;
+        Result.Base300 := $FF1F202A;
+        Result.BaseContent := $FFF8F8F3;
         Result.Primary := $FFFF79C6;
         Result.PrimaryContent := $FF161A21;
         Result.Secondary := $FFBD93F9;
@@ -591,7 +606,7 @@ begin
         Result.Name := 'halloween';
         Result.IsDark := True;
         Result.Base100 := $FF1B1816;
-        Result.Base200 := $FF0B0908;
+        Result.Base200 := $FF0A0908;
         Result.Base300 := $FF000000;
         Result.BaseContent := $FFCDCDCD;
         Result.Primary := $FFFF8F00;
@@ -618,7 +633,7 @@ begin
       begin
         Result.Name := 'garden';
         Result.Base100 := $FFE9E7E7;
-        Result.Base200 := $FFD4D2D2;
+        Result.Base200 := $FFD3D2D2;
         Result.Base300 := $FFBEBDBD;
         Result.BaseContent := $FF100F0F;
         Result.Primary := $FFFE0075;
@@ -645,7 +660,7 @@ begin
       begin
         Result.Name := 'forest';
         Result.IsDark := True;
-        Result.Base100 := $FF1B1717;
+        Result.Base100 := $FF1B1716;
         Result.Base200 := $FF161212;
         Result.Base300 := $FF110D0D;
         Result.BaseContent := $FFCAC9C9;
@@ -753,8 +768,8 @@ begin
   else
     Result.Name := 'light';
     Result.Base100 := $FFFFFFFF;
-    Result.Base200 := $FFF5F5F5;
-    Result.Base300 := $FFEDEDED;
+    Result.Base200 := $FFF8F8F8;
+    Result.Base300 := $FFEEEEEE;
     Result.BaseContent := $FF18181B;
     Result.Primary := $FF422AD5;
     Result.PrimaryContent := $FFE0E7FF;
@@ -797,6 +812,16 @@ begin
   if AKind = dtInherit then
     AKind := DaisyThemes.Current;
   Result := CNames[AKind];
+end;
+
+function DaisyThemeFromCaption(const ACaption: string): TDaisyThemeKind;
+var
+  LKind: TDaisyThemeKind;
+begin
+  for LKind := Succ(dtInherit) to High(TDaisyThemeKind) do
+    if SameText(DaisyThemeCaption(LKind), ACaption) then
+      Exit(LKind);
+  raise EArgumentException.CreateFmt('Unknown Daisy theme: %s', [ACaption]);
 end;
 
 { Colours }
@@ -844,6 +869,187 @@ begin
   else
     Result.Fill := ATheme.Base200;
     Result.Content := ATheme.BaseContent;
+  end;
+end;
+
+function DaisyColorLuminance(AColor: TAlphaColor): Double;
+  function Channel(AValue: Byte): Double;
+  begin
+    Result := AValue / 255;
+    if Result <= 0.04045 then
+      Result := Result / 12.92
+    else
+      Result := Power((Result + 0.055) / 1.055, 2.4);
+  end;
+var
+  LColor: TAlphaColorRec;
+begin
+  LColor := TAlphaColorRec(AColor);
+  Result := 0.2126 * Channel(LColor.R) + 0.7152 * Channel(LColor.G) +
+    0.0722 * Channel(LColor.B);
+end;
+
+function DaisyColorContrast(AColor, ABackground: TAlphaColor): Double;
+var
+  LColor, LBackground: Double;
+begin
+  LColor := DaisyColorLuminance(AColor);
+  LBackground := DaisyColorLuminance(ABackground);
+  Result := (Max(LColor, LBackground) + 0.05) / (Min(LColor, LBackground) + 0.05);
+end;
+
+function DaisyIndicatorTint(const ATheme: TDaisyTheme; AVariant: TDaisyVariant): TAlphaColor;
+begin
+  if AVariant = dvDefault then
+    Exit(ATheme.BaseContent);
+  Result := DaisyVariantPalette(ATheme, AVariant).Fill;
+  if (AVariant = dvNeutral) and (DaisyColorContrast(Result, ATheme.Base100) < 3) then
+    if (DaisyColorContrast(ATheme.NeutralContent, ATheme.Base100) >= 3) or
+      (DaisyColorContrast(ATheme.NeutralContent, ATheme.Base100) >=
+       DaisyColorContrast(ATheme.BaseContent, ATheme.Base100)) then
+      Result := ATheme.NeutralContent
+    else
+      Result := ATheme.BaseContent;
+end;
+
+function DaisyLoadingTint(const ATheme: TDaisyTheme; AVariant: TDaisyVariant): TAlphaColor;
+var
+  LPalette: TDaisyPalette;
+  LLow, LHigh, LMiddle: Single;
+  I: Integer;
+
+  function Contrast(AColor: TAlphaColor): Double;
+  begin
+    Result := Min(DaisyColorContrast(AColor, ATheme.Base100),
+      DaisyColorContrast(AColor, ATheme.Base200));
+  end;
+begin
+  if AVariant = dvDefault then
+    Exit(ATheme.BaseContent);
+  LPalette := DaisyVariantPalette(ATheme, AVariant);
+  Result := LPalette.Fill;
+  if (ATheme.Name <> 'pastel') or (Contrast(Result) >= 3) then
+    Exit;
+  LLow := 0;
+  LHigh := 1;
+  for I := 1 to 8 do
+  begin
+    LMiddle := (LLow + LHigh) / 2;
+    if Contrast(DaisyMix(LPalette.Fill, LPalette.Content, LMiddle)) >= 3 then
+      LHigh := LMiddle
+    else
+      LLow := LMiddle;
+  end;
+  Result := DaisyMix(LPalette.Fill, LPalette.Content, LHigh);
+end;
+
+function DaisyAlertTextColor(const ATheme: TDaisyTheme; const AColors: TDaisyColors): TAlphaColor;
+var
+  LBackground100, LBackground200, LTarget: TAlphaColor;
+  LLow, LHigh, LMiddle: Single;
+  I: Integer;
+
+  function Contrast(AColor: TAlphaColor): Double;
+  begin
+    Result := Min(DaisyColorContrast(AColor, LBackground100),
+      DaisyColorContrast(AColor, LBackground200));
+  end;
+
+begin
+  LBackground100 := DaisyMix(ATheme.Base100, AColors.Background or $FF000000,
+    TAlphaColorRec(AColors.Background).A / 255);
+  LBackground200 := DaisyMix(ATheme.Base200, AColors.Background or $FF000000,
+    TAlphaColorRec(AColors.Background).A / 255);
+  Result := AColors.Text;
+  if Contrast(Result) >= 4.5 then
+    Exit;
+  LTarget := ATheme.BaseContent;
+  if Contrast(LTarget) < 4.5 then
+    if Contrast($FF000000) > Contrast($FFFFFFFF) then
+      LTarget := $FF000000
+    else
+      LTarget := $FFFFFFFF;
+  LLow := 0;
+  LHigh := 1;
+  for I := 1 to 20 do
+  begin
+    LMiddle := (LLow + LHigh) / 2;
+    if Contrast(DaisyMix(AColors.Text, LTarget, LMiddle)) >= 4.5 then
+      LHigh := LMiddle
+    else
+      LLow := LMiddle;
+  end;
+  Result := DaisyMix(AColors.Text, LTarget, LHigh);
+end;
+
+function DaisyPastelButtonColors(const ATheme: TDaisyTheme; AVariant: TDaisyVariant;
+  AStyle: TDaisyStyle; AState: TDaisyState; const AColors: TDaisyColors): TDaisyColors;
+var
+  LPalette: TDaisyPalette;
+  LAmount: Single;
+  LBackground100, LBackground200: TAlphaColor;
+begin
+  Result := AColors;
+  if (ATheme.Name <> 'pastel') or (AState = dstDisabled) then
+    Exit;
+
+  if (AStyle = dsSoft) and (AVariant in [dvPrimary, dvAccent, dvError]) then
+  begin
+    LPalette := DaisyVariantPalette(ATheme, AVariant);
+    if AVariant = dvPrimary then
+      case AState of
+        dstHover: Result.Background := $FFF1E6FD;
+        dstPressed: Result.Background := DaisyMix($FFF1E6FD, LPalette.Fill, 0.5);
+      else
+        Result.Background := $FFF8F3FD;
+      end
+    else if AVariant = dvError then
+      case AState of
+        dstHover: Result.Background := $FFFDE0E0;
+        dstPressed: Result.Background := DaisyMix($FFFDE0E0, LPalette.Fill, 0.2);
+      else
+        Result.Background := $FFFEF2F2;
+      end
+    else
+    begin
+      case AState of
+        dstHover: LAmount := 0.47;
+        dstPressed: LAmount := 0.54;
+      else
+        LAmount := 0.4;
+      end;
+      Result.Background := DaisyMix(ATheme.Base100, LPalette.Fill, LAmount);
+    end;
+    Result.Border := DaisyMix(ATheme.Base200, LPalette.Content, 0.3);
+    Result.Text := LPalette.Content;
+    Result.Text := DaisyAlertTextColor(ATheme, Result);
+  end
+  else if (AStyle in [dsGhost, dsOutline, dsDash]) and
+    (AVariant <> dvDefault) then
+  begin
+    if (AStyle = dsGhost) and (AVariant = dvPrimary) then
+      case AState of
+        // The translucent hover blends to #F8F3FD on Pastel Base-200.
+        dstHover: Result.Background := $80F7ECFF;
+        dstPressed: Result.Background := DaisyWithAlpha(ATheme.Primary, 0.5);
+      end;
+    if DaisyAlertTextColor(ATheme, Result) <> Result.Text then
+    begin
+      LPalette := DaisyVariantPalette(ATheme, AVariant);
+      LBackground100 := DaisyMix(ATheme.Base100, Result.Background or $FF000000,
+        TAlphaColorRec(Result.Background).A / 255);
+      LBackground200 := DaisyMix(ATheme.Base200, Result.Background or $FF000000,
+        TAlphaColorRec(Result.Background).A / 255);
+      if Min(DaisyColorContrast(LPalette.Content, LBackground100),
+        DaisyColorContrast(LPalette.Content, LBackground200)) >
+        Min(DaisyColorContrast(Result.Text, LBackground100),
+        DaisyColorContrast(Result.Text, LBackground200)) then
+        Result.Text := LPalette.Content;
+      Result.Text := DaisyAlertTextColor(ATheme, Result);
+    end;
+    if (AStyle <> dsGhost) and (AState = dstNormal) and
+      (DaisyColorContrast(Result.Border, ATheme.Base200) < 1.4) then
+      Result.Border := DaisyMix(ATheme.Base200, Result.Text, 0.3);
   end;
 end;
 
@@ -1026,6 +1232,8 @@ begin
     begin
       Result.Background := ATheme.Base100;
       Result.Border := ATheme.Base200;
+      if ATheme.Name = 'dark' then
+        Result.Border := DaisyMix(ATheme.Base100, ATheme.BaseContent, 0.2);
       Result.Text := ATheme.BaseContent;
     end
     else

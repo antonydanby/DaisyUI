@@ -121,6 +121,7 @@ type
 
     { Hooks for descendants }
     function IsInteractive: Boolean; virtual;
+    property ShowFocusCue: Boolean read FShowFocus;
     // False when a descendant draws its own focus indication
     function DrawsFocusRing: Boolean; virtual;
     function RenderCorners(ACorners: TDaisyCorners): TCorners;
@@ -152,6 +153,7 @@ type
     procedure DrawContent(const AColors: TDaisyColors; const ARect: TRectF); virtual;
 
     { State and metrics }
+    function ResolvedThemeKind: TDaisyThemeKind;
     function GetState: TDaisyState; virtual;
     function ResolveColors: TDaisyColors;
     function ResolvedCornerRadius: Single;
@@ -215,6 +217,7 @@ type
     function LocalToAbsolute(const APoint: TPointF): TPointF; override;
     // Re-colours the caption of every visible form from the current theme (Windows only)
     class procedure ApplyTitleBars;
+    class function TitleBarBackground(AForm: TCommonCustomForm; const ATheme: TDaisyTheme): TAlphaColor; static;
     // Called at the end of ApplyTitleBars (the theme changed or ThemedTitleBar was switched), so
     // title bar controls can restyle themselves
     class procedure AddTitleBarListener(AListener: TNotifyEvent);
@@ -285,7 +288,7 @@ uses
 {$IFDEF MSWINDOWS}
   FMX.Platform.Win,
 {$ENDIF}
-  FMX.Utils;
+  FMX.Utils, Daisy.FMX.FormStyler;
 
 const
   // The mouse rests this long before a tooltip shows, much shorter right after another one
@@ -321,6 +324,24 @@ begin
       Delete(GTitleBarListeners, I, 1);
 end;
 
+class function TDaisyControl.TitleBarBackground(AForm: TCommonCustomForm;
+  const ATheme: TDaisyTheme): TAlphaColor;
+var
+  I: Integer;
+  LStyler: TDaisyFmxFormStyler;
+begin
+  Result := ATheme.Base100;
+  if AForm = nil then Exit;
+  for I := 0 to AForm.ComponentCount - 1 do
+    if AForm.Components[I] is TDaisyFmxFormStyler then
+    begin
+      LStyler := TDaisyFmxFormStyler(AForm.Components[I]);
+      if LStyler.StyleForm then
+        if LStyler.Base200Background then Result := ATheme.Base200
+        else Result := ATheme.Base100;
+    end;
+end;
+
 class procedure TDaisyControl.ApplyTitleBars;
 var
   I: Integer;
@@ -336,7 +357,8 @@ begin
   begin
     LForm := Screen.Forms[I];
     if LForm.Visible then
-      DaisySetTitleBarColors(NativeUInt(FormToHWND(LForm)), FThemedTitleBar, LTheme);
+      DaisySetTitleBarColors(NativeUInt(FormToHWND(LForm)), FThemedTitleBar, LTheme,
+        TitleBarBackground(LForm, LTheme));
   end;
 {$ENDIF}
   LListeners := Copy(GTitleBarListeners);
@@ -727,7 +749,41 @@ end;
 
 function TDaisyControl.GetTheme: TDaisyTheme;
 begin
-  Result := DaisyGetTheme(FThemeKind);
+  Result := DaisyGetTheme(ResolvedThemeKind);
+end;
+
+function TDaisyControl.ResolvedThemeKind: TDaisyThemeKind;
+var
+  LForm: TCustomForm;
+  LOwner: TComponent;
+  I: Integer;
+begin
+  Result := FThemeKind;
+  if Result <> dtInherit then
+    Exit;
+  if csDesigning in ComponentState then
+  begin
+    LForm := nil;
+    if (Root <> nil) and (Root.GetObject is TCustomForm) then
+      LForm := TCustomForm(Root.GetObject);
+    LOwner := Owner;
+    while (LForm = nil) and (LOwner <> nil) do
+    begin
+      if LOwner is TCustomForm then
+        LForm := TCustomForm(LOwner)
+      else
+        LOwner := LOwner.Owner;
+    end;
+    if LForm <> nil then
+      for I := 0 to LForm.ComponentCount - 1 do
+        if LForm.Components[I] is TDaisyFmxFormStyler then
+        begin
+          Result := TDaisyFmxFormStyler(LForm.Components[I]).Theme;
+          Break;
+        end;
+  end;
+  if Result = dtInherit then
+    Result := DaisyThemes.Current;
 end;
 
 { Hooks }
@@ -1103,6 +1159,8 @@ var
   LRadius: Single;
   LShadow, LOffset, I: Integer;
   LBorder: Single;
+  LPaintBorder: TAlphaColor;
+  LDashed: Boolean;
 begin
   LColors := ResolveColors;
   LRadius := ResolvedCornerRadius;
@@ -1110,6 +1168,16 @@ begin
   LOffset := LShadow div 2;
   LBody := BodyRect;
   LBorder := Theme.BorderWidth;
+  LPaintBorder := LColors.Border;
+  LDashed := LColors.Dashed;
+  if FShowFocus and IsFocused and DrawsFocusRing then
+  begin
+    LPaintBorder := LColors.Text;
+    if TAlphaColorRec(LPaintBorder).A = 0 then
+      LPaintBorder := Theme.BaseContent;
+    LBorder := Max(LBorder, 2);
+    LDashed := False;
+  end;
 
   ApplyRTLMatrix;
   Canvas.Fill.Kind := TBrushKind.Solid;
@@ -1131,30 +1199,20 @@ begin
     Canvas.FillRect(LBody, LRadius, LRadius, RenderCorners(FJoinCorners), AbsoluteOpacity);
   end;
 
-  if (TAlphaColorRec(LColors.Border).A > 0) and (LBorder > 0) then
+  if (TAlphaColorRec(LPaintBorder).A > 0) and (LBorder > 0) then
   begin
     LLayer := LBody;
     LLayer.Inflate(-LBorder / 2, -LBorder / 2); // strokes are centred on the path
     Canvas.Stroke.Kind := TBrushKind.Solid;
-    Canvas.Stroke.Color := LColors.Border;
+    Canvas.Stroke.Color := LPaintBorder;
     Canvas.Stroke.Thickness := LBorder;
-    if LColors.Dashed then
+    if LDashed then
       Canvas.Stroke.Dash := TStrokeDash.Dash
     else
       Canvas.Stroke.Dash := TStrokeDash.Solid;
     Canvas.DrawRect(LLayer, Max(0, LRadius - LBorder / 2), Max(0, LRadius - LBorder / 2),
       RenderCorners(FJoinCorners), AbsoluteOpacity);
     Canvas.Stroke.Dash := TStrokeDash.Solid;
-  end;
-
-  if FShowFocus and IsFocused and DrawsFocusRing then
-  begin
-    LLayer := LBody;
-    LLayer.Inflate(-2, -2);
-    Canvas.Stroke.Kind := TBrushKind.Solid;
-    Canvas.Stroke.Color := DaisyWithAlpha(Theme.BaseContent, 0.6);
-    Canvas.Stroke.Thickness := 2;
-    Canvas.DrawRect(LLayer, Max(0, LRadius - 2), Max(0, LRadius - 2), AllCorners, AbsoluteOpacity);
   end;
 
   DrawContent(LColors, ContentRect);

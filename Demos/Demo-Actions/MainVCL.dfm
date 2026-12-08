@@ -25,28 +25,28 @@
       LabelMode = slmBefore
       LabelText = 'Theme'
       Items.Strings = (
-          'Light'
-          'Dark'
-          'Cupcake'
-          'Dracula'
-          'Corporate'
-          'Pastel'
-          'Wireframe'
-          'CMYK'
-          'Winter'
-          'Dim'
-          'Nord'
-          'Silk'
-          'Bumblebee'
-          'Emerald'
-          'Halloween'
-          'Garden'
-          'Forest'
-          'Lofi'
-          'Fantasy'
           'Autumn'
+          'Bumblebee'
+          'CMYK'
+          'Corporate'
+          'Cupcake'
+          'Dark'
+          'Dim'
+          'Dracula'
+          'Emerald'
+          'Fantasy'
+          'Forest'
+          'Garden'
+          'Halloween'
+          'Light'
+          'Lofi'
+          'Nord'
+          'Pastel'
+          'Silk'
+          'Winter'
+          'Wireframe'
         )
-      ItemIndex = 0
+      ItemIndex = 13
       OnChange = ThemeSelectChange
     end
     object chkTitleBar: TDaisyCheckBox

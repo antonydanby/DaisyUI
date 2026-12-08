@@ -33,27 +33,27 @@ object PaletteDemoForm: TPaletteDemoForm
       TabOrder = 0
       TabStop = True
       Items.Strings = (
-        'Light'
-        'Dark'
-        'Cupcake'
-        'Dracula'
-        'Corporate'
-        'Pastel'
-        'Wireframe'
-        'CMYK'
-        'Winter'
-        'Dim'
-        'Nord'
-        'Silk'
+        'Autumn'
         'Bumblebee'
+        'CMYK'
+        'Corporate'
+        'Cupcake'
+        'Dark'
+        'Dim'
+        'Dracula'
         'Emerald'
-        'Halloween'
-        'Garden'
-        'Forest'
-        'Lofi'
         'Fantasy'
-        'Autumn')
-      ItemIndex = 0
+        'Forest'
+        'Garden'
+        'Halloween'
+        'Light'
+        'Lofi'
+        'Nord'
+        'Pastel'
+        'Silk'
+        'Winter'
+        'Wireframe')
+      ItemIndex = 13
       Placeholder = 'Pick one'
       LabelText = 'Theme'
       LabelMode = slmBefore
@@ -123,6 +123,7 @@ object PaletteDemoForm: TPaletteDemoForm
       Height = 690
       TabOrder = 0
       Caption = 'Form styler'
+      Base200Background = True
       object lblStylerHelp: TDaisyLabel
         Left = 24
         Top = 16
@@ -160,6 +161,7 @@ object PaletteDemoForm: TPaletteDemoForm
       Height = 690
       TabOrder = 1
       Caption = 'Indicator'
+      Base200Background = True
       object b1_lblIndicator: TLabel
         Left = 16
         Top = 8
@@ -195,14 +197,13 @@ object PaletteDemoForm: TPaletteDemoForm
         TabOrder = 0
         ItemText = '99'
         object b1_pnlBadge: TDaisyPanel
+          Style = dsOutline
           Left = 0
           Top = 10
           Width = 106
           Height = 78
-          Variant = dvNeutral
           ShadowSize = 0
           TabOrder = 0
-          Style = dsSoft
         end
       end
       object b1_indStatus: TDaisyIndicator
@@ -215,14 +216,13 @@ object PaletteDemoForm: TPaletteDemoForm
         ItemText = '99'
         ItemVariant = dvSuccess
         object b1_pnlStatus: TDaisyPanel
+          Style = dsOutline
           Left = 0
           Top = 4
           Width = 116
           Height = 84
-          Variant = dvNeutral
           ShadowSize = 0
           TabOrder = 0
-          Style = dsSoft
         end
       end
       object b1_indButton: TDaisyIndicator
@@ -236,14 +236,13 @@ object PaletteDemoForm: TPaletteDemoForm
         ItemVariant = dvPrimary
         OnItemClick = b1_IndicatorItemClick
         object b1_pnlButton: TDaisyPanel
+          Style = dsOutline
           Left = 0
           Top = 20
           Width = 130
           Height = 68
-          Variant = dvNeutral
           ShadowSize = 0
           TabOrder = 0
-          Style = dsSoft
         end
       end
       object b1_indLarge: TDaisyIndicator
@@ -256,14 +255,13 @@ object PaletteDemoForm: TPaletteDemoForm
         ItemVariant = dvError
         ItemSize = dzLG
         object b1_pnlLarge: TDaisyPanel
+          Style = dsOutline
           Left = 0
           Top = 14
           Width = 104
           Height = 74
-          Variant = dvNeutral
           ShadowSize = 0
           TabOrder = 0
-          Style = dsSoft
         end
       end
       object b1_indNew: TDaisyIndicator
@@ -276,14 +274,13 @@ object PaletteDemoForm: TPaletteDemoForm
         ItemVariant = dvInfo
         ItemSize = dzSM
         object b1_pnlNew: TDaisyPanel
+          Style = dsOutline
           Left = 0
           Top = 10
           Width = 124
           Height = 78
-          Variant = dvNeutral
           ShadowSize = 0
           TabOrder = 0
-          Style = dsSoft
         end
       end
       object b1_indP1: TDaisyIndicator
@@ -297,14 +294,13 @@ object PaletteDemoForm: TPaletteDemoForm
         ItemVariant = dvPrimary
         HorizontalPlacement = ihStart
         object b1_pnlP1: TDaisyPanel
+          Style = dsOutline
           Left = 4
           Top = 4
           Width = 96
           Height = 64
-          Variant = dvNeutral
           ShadowSize = 0
           TabOrder = 0
-          Style = dsSoft
         end
       end
       object b1_indP2: TDaisyIndicator
@@ -317,14 +313,13 @@ object PaletteDemoForm: TPaletteDemoForm
         ItemText = '99'
         HorizontalPlacement = ihCenter
         object b1_pnlP2: TDaisyPanel
+          Style = dsOutline
           Left = 4
           Top = 4
           Width = 96
           Height = 64
-          Variant = dvNeutral
           ShadowSize = 0
           TabOrder = 0
-          Style = dsSoft
         end
       end
       object b1_indP3: TDaisyIndicator
@@ -338,14 +333,13 @@ object PaletteDemoForm: TPaletteDemoForm
         ItemVariant = dvAccent
         VerticalPlacement = ivMiddle
         object b1_pnlP3: TDaisyPanel
+          Style = dsOutline
           Left = 4
           Top = 4
           Width = 96
           Height = 64
-          Variant = dvNeutral
           ShadowSize = 0
           TabOrder = 0
-          Style = dsSoft
         end
       end
       object b1_indP4: TDaisyIndicator
@@ -360,14 +354,13 @@ object PaletteDemoForm: TPaletteDemoForm
         HorizontalPlacement = ihStart
         VerticalPlacement = ivBottom
         object b1_pnlP4: TDaisyPanel
+          Style = dsOutline
           Left = 4
           Top = 4
           Width = 96
           Height = 64
-          Variant = dvNeutral
           ShadowSize = 0
           TabOrder = 0
-          Style = dsSoft
         end
       end
       object b1_indP5: TDaisyIndicator
@@ -382,14 +375,13 @@ object PaletteDemoForm: TPaletteDemoForm
         HorizontalPlacement = ihCenter
         VerticalPlacement = ivBottom
         object b1_pnlP5: TDaisyPanel
+          Style = dsOutline
           Left = 4
           Top = 4
           Width = 96
           Height = 64
-          Variant = dvNeutral
           ShadowSize = 0
           TabOrder = 0
-          Style = dsSoft
         end
       end
       object b1_indP6: TDaisyIndicator
@@ -403,14 +395,13 @@ object PaletteDemoForm: TPaletteDemoForm
         ItemVariant = dvError
         VerticalPlacement = ivBottom
         object b1_pnlP6: TDaisyPanel
+          Style = dsOutline
           Left = 4
           Top = 4
           Width = 96
           Height = 64
-          Variant = dvNeutral
           ShadowSize = 0
           TabOrder = 0
-          Style = dsSoft
         end
       end
     end
@@ -421,6 +412,7 @@ object PaletteDemoForm: TPaletteDemoForm
       Height = 690
       TabOrder = 2
       Caption = 'Join'
+      Base200Background = True
       object lblJoinHorizontal: TDaisyLabel
         Left = 24
         Top = 12
@@ -771,6 +763,7 @@ object PaletteDemoForm: TPaletteDemoForm
       Height = 690
       TabOrder = 3
       Caption = 'Panel'
+      Base200Background = True
       object b5_pnlPlain: TDaisyPanel
         Left = 24
         Top = 16
@@ -831,6 +824,7 @@ object PaletteDemoForm: TPaletteDemoForm
       Height = 690
       TabOrder = 4
       Caption = 'Stack'
+      Base200Background = True
       object b1_lblStack: TLabel
         Left = 16
         Top = 8
@@ -1167,6 +1161,7 @@ object PaletteDemoForm: TPaletteDemoForm
       Height = 690
       TabOrder = 5
       Caption = 'Title bar panel'
+      Base200Background = True
       object b1_tbpMain: TDaisyTitleBarPanel
         Left = 0
         Top = 0
@@ -1221,6 +1216,7 @@ object PaletteDemoForm: TPaletteDemoForm
     end
   end
   object Styler: TDaisyFormStyler
+    Base200Background = True
     Left = 1280
     Top = 16
   end

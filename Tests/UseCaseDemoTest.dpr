@@ -6,17 +6,24 @@ uses
   System.SysUtils, System.Classes, System.Types, System.UITypes,
   Winapi.Windows, Winapi.Dwmapi,
 {$IFDEF DEMO_FMX}
-  FMX.Forms, FMX.Types, FMX.Platform.Win, MainFMX,
+  FMX.Forms, FMX.Types, FMX.Platform.Win, Daisy.FMX.PageControl, MainFMX,
 {$IFDEF DEMO_APPLICATION}
   Daisy.FMX.Menu, FMX.Graphics,
 {$ENDIF}
 {$ELSE}
-  Vcl.Forms, MainVCL,
+  Vcl.Forms, Daisy.VCL.PageControl, MainVCL,
 {$IFDEF DEMO_APPLICATION}
   Daisy.VCL.Menu, Vcl.Graphics,
 {$ENDIF}
 {$ENDIF}
   Daisy.Theme, Daisy.Tooltips;
+
+type
+{$IFDEF DEMO_FMX}
+  TTestSheet = TDaisyFmxTabSheet;
+{$ELSE}
+  TTestSheet = TDaisyTabSheet;
+{$ENDIF}
 
 {$IFDEF DEMO_APPLICATION}
 type
@@ -40,6 +47,30 @@ begin
     raise Exception.Create(AMessage);
 end;
 
+procedure TestThemeSelector(F: TUseCaseForm);
+var
+  I: Integer;
+  Kind: TDaisyThemeKind;
+begin
+  Check(F.selTheme.Items.Count = Ord(High(TDaisyThemeKind)), 'Theme selector count');
+  for I := 0 to F.selTheme.Items.Count - 1 do
+  begin
+    if I > 0 then
+      Check(CompareText(F.selTheme.Items[I - 1], F.selTheme.Items[I]) < 0,
+        'Theme selector is not alphabetically ordered');
+    F.selTheme.ItemIndex := I;
+    Check(DaisyThemeCaption(DaisyThemes.Current) = F.selTheme.Items[I],
+      'Theme selector applied the wrong theme: ' + F.selTheme.Items[I]);
+  end;
+  for Kind := Succ(dtInherit) to High(TDaisyThemeKind) do
+  begin
+    DaisyThemes.Current := Kind;
+    Check(F.selTheme.ItemIndex = F.selTheme.Items.IndexOf(DaisyThemeCaption(Kind)),
+      'Theme selector did not follow the global theme: ' + DaisyThemeCaption(Kind));
+  end;
+  DaisyThemes.Current := dtLight;
+end;
+
 procedure Pump;
 var
   I: Integer;
@@ -59,7 +90,7 @@ procedure CheckTitleBar(F: TUseCaseForm; AEnabled: Boolean; const AContext: stri
 var
   Wnd: HWND;
   Theme: TDaisyTheme;
-  CaptionColor, Dark: DWORD;
+  CaptionColor, FormColor, Dark: DWORD;
   Bounds: TRect;
   Origin: TPoint;
   WindowDC, DC: HDC;
@@ -108,6 +139,7 @@ begin
         try
           Check(PrintWindow(Wnd, DC, 2), 'Cannot capture demo caption');
           CaptionColor := GetPixel(DC, Bounds.Width div 2, (Origin.Y - Bounds.Top) div 2);
+          FormColor := GetPixel(DC, Bounds.Width - 16, Origin.Y - Bounds.Top + 8);
           Info.bmiHeader.biHeight := -(Origin.Y - Bounds.Top);
           Info.bmiHeader.biSizeImage := Bounds.Width * -Info.bmiHeader.biHeight * 4;
           Header := Default(TBitmapFileHeader);
@@ -135,11 +167,13 @@ begin
     ReleaseDC(Wnd, WindowDC);
   end;
   Theme := DaisyGetTheme(dtInherit);
+  Check(FormColor = ColorRef(Theme.Base200),
+    AContext + ': form background does not match Base-200');
   if AEnabled then
   begin
-    Check(CaptionColor = ColorRef(Theme.Base100),
+    Check(CaptionColor = ColorRef(Theme.Base200),
       AContext + ': title-bar colour ' + IntToHex(CaptionColor, 8) +
-      ' does not match theme ' + IntToHex(ColorRef(Theme.Base100), 8));
+      ' does not match theme ' + IntToHex(ColorRef(Theme.Base200), 8));
     Check(Dark = DWORD(Ord(Theme.IsDark)), AContext + ': title-bar dark mode does not match theme');
   end
   else
@@ -310,6 +344,14 @@ begin
     Writeln('SKIP rendered title-bar colour checks: Windows 11 is required');
   F := TUseCaseForm.Create(nil);
   try
+    TestThemeSelector(F);
+    if ParamStr(1) = '--theme-selector-only' then
+      Exit;
+    Check(F.Styler.Base200Background, 'Feature-demo form does not use Base-200');
+    for I := 0 to F.ComponentCount - 1 do
+      if F.Components[I] is TTestSheet then
+        Check(TTestSheet(F.Components[I]).Base200Background,
+          'Feature-demo tab does not use Base-200: ' + F.Components[I].Name);
     Pump;
     F.Show;
     CheckTitleBar(F, True, 'First-show');
@@ -329,19 +371,19 @@ begin
     for I := 0 to F.selTheme.Items.Count - 1 do
     begin
       F.selTheme.ItemIndex := I;
-      Check(Ord(DaisyThemes.Current) = I + 1, 'Theme selection did not apply');
+      Check(DaisyThemeCaption(DaisyThemes.Current) = F.selTheme.Items[I], 'Theme selection did not apply');
       Pump;
       CheckTitleBar(F, True, F.selTheme.Items[I]);
     end;
-    F.selTheme.ItemIndex := 0;
+    F.selTheme.ItemIndex := F.selTheme.Items.IndexOf(DaisyThemeCaption(dtLight));
     F.themeCtl.Checked := True;
     Check(DaisyThemes.Current = dtDark, 'Dark switch did not apply');
     F.themeCtl.Checked := False;
     Check(DaisyThemes.Current = dtLight, 'Light switch did not apply');
     for I := 0 to 1 do
     begin
-      if I = 0 then F.selTheme.ItemIndex := Ord(dtCupcake) - 1
-      else F.selTheme.ItemIndex := 0;
+      if I = 0 then F.selTheme.ItemIndex := F.selTheme.Items.IndexOf(DaisyThemeCaption(dtCupcake))
+      else F.selTheme.ItemIndex := F.selTheme.Items.IndexOf(DaisyThemeCaption(dtLight));
       F.chkTitleBar.Checked := False;
       Check(not F.Styler.ThemedTitleBar, 'Title-bar switch did not turn off');
       Pump;

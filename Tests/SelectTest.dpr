@@ -199,6 +199,59 @@ begin
   F.RTLChange(F.chkRTL);
 end;
 
+{$IFDEF SELECT_FMX}
+procedure TestPastelPopupShape(F: TPaletteDemoForm);
+var
+  Popup: TPopup;
+  Items: TStringList;
+  Bitmap: TBitmap;
+  Data: TBitmapData;
+  Pixel: TAlphaColorRec;
+begin
+  F.Styler.ApplyTheme(dtPastel);
+  Popup := TPopup.Create(F);
+  Items := TStringList.Create;
+  try
+    Items.Add('');
+    Items.Add('');
+    Popup.Parent := F;
+    Popup.Popup(Items, 0, 34, 40, 40, 220);
+    Pump;
+    Bitmap := Popup.MakeScreenshot;
+    try
+      Check(Bitmap.Map(TMapAccess.Read, Data), 'Could not map Pastel popup screenshot');
+      try
+        Pixel.Color := Data.GetPixel(8, 12);
+        Check(Pixel.R < 245, 'Pastel popup selection has an over-rounded, pointed end');
+      finally
+        Bitmap.Unmap(Data);
+      end;
+    finally
+      Bitmap.Free;
+    end;
+    Popup.MoveHot(1);
+    Pump;
+    Bitmap := Popup.MakeScreenshot;
+    try
+      Check(Bitmap.Map(TMapAccess.Read, Data), 'Could not map selected Pastel popup screenshot');
+      try
+        Pixel.Color := Data.GetPixel(8, 12);
+        Check(Pixel.R < 250, 'Pastel selected row has an over-rounded, pointed end');
+      finally
+        Bitmap.Unmap(Data);
+      end;
+    finally
+      Bitmap.Free;
+    end;
+  finally
+    Popup.Close;
+    Popup.Free;
+    Items.Free;
+    F.Styler.ApplyTheme(dtLight);
+  end;
+end;
+{$ENDIF}
+
 procedure TestChoices(F: TPaletteDemoForm);
 var
   S, Copy: TSelect;
@@ -306,8 +359,21 @@ begin
     Application.Initialize;
     F := TPaletteDemoForm.Create(nil);
     try
-      F.pcMain.ActivePage := F.tabSelect;
+      F.pcMain.ActivePage := F.tabToggle;
       F.Show;
+      Pump;
+{$IFDEF SELECT_FMX}
+      Check(F.ed_tgPrimary.Position.X + F.ed_tgPrimary.Width <= F.ed_tgSecondary.Position.X,
+        'Primary toggle action caption overlaps the next example');
+      Check(F.ed_tgSuccess.Position.X + F.ed_tgSuccess.Width <= F.ed_tgWarning.Position.X,
+        'Success toggle action caption overlaps the next example');
+{$ELSE}
+      Check(F.ed_tgPrimary.Left + F.ed_tgPrimary.Width <= F.ed_tgSecondary.Left,
+        'Primary toggle action caption overlaps the next example');
+      Check(F.ed_tgSuccess.Left + F.ed_tgSuccess.Width <= F.ed_tgWarning.Left,
+        'Success toggle action caption overlaps the next example');
+{$ENDIF}
+      F.pcMain.ActivePage := F.tabSelect;
       Pump;
       Check((F.selSVGOnly.Parent = F.tabSelect) and
         (F.selSVGOnly.SVGItems.Count = 3) and (F.selSVGOnly.Items.Count = 0),
@@ -320,6 +386,9 @@ begin
       Check(Pos('item 2', F.lblStatusLine.Caption) > 0, 'Demo selection feedback failed');
 {$ENDIF}
       TestRendering(F);
+{$IFDEF SELECT_FMX}
+      TestPastelPopupShape(F);
+{$ENDIF}
       TestChoices(F);
     finally
       F.Free;

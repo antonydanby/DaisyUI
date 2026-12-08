@@ -22,8 +22,10 @@ type
     procedure SetIconPosition(const Value: TDaisyBadgeIconPosition);
   protected
     function IsInteractive: Boolean; override;
+    function DrawsFocusRing: Boolean; override;
     function DefaultCornerRadius: Integer; override;
     function DefaultContentPadding: Integer; override;
+    function DefaultStyleColors(AState: TDaisyState): TDaisyColors; override;
     function GetState: TDaisyState; override;
     procedure SizeChanged; override;
     procedure DrawContent(const AColors: TDaisyColors; const ARect: TRect); override;
@@ -101,6 +103,11 @@ begin
   Result := True;
 end;
 
+function TDaisyButton.DrawsFocusRing: Boolean;
+begin
+  Result := inherited DrawsFocusRing and not ((Variant = dvDefault) and (Style = dsSolid));
+end;
+
 function TDaisyButton.DefaultCornerRadius: Integer;
 begin
   Result := Theme.RadiusField;
@@ -109,6 +116,46 @@ end;
 function TDaisyButton.DefaultContentPadding: Integer;
 begin
   Result := DaisyFieldPaddingX(SizeKind);
+end;
+
+function TDaisyButton.DefaultStyleColors(AState: TDaisyState): TDaisyColors;
+var
+  Palette: TDaisyPalette;
+begin
+  Result := inherited DefaultStyleColors(AState);
+  Result := DaisyPastelButtonColors(Theme, Variant, Style, AState, Result);
+  if ((Theme.Name = 'silk') or (Theme.Name = 'lofi')) and (Style = dsSolid) and
+    (Variant in [dvPrimary, dvSecondary, dvAccent, dvNeutral]) and
+    (AState in [dstHover, dstPressed]) then
+  begin
+    Palette := DaisyVariantPalette(Theme, Variant);
+    if AState = dstHover then
+      Result.Background := DaisyMix(Palette.Fill, Theme.Base100, 0.1)
+    else
+    begin
+      Result.Background := DaisyMix(Palette.Fill, Theme.Base100, 0.2);
+      if (Theme.Name = 'silk') and (Variant = dvSecondary) then
+        Result.Text := DaisyMix(Palette.Content, Theme.Base100, 0.4);
+    end;
+    Result.Border := DaisyMix(Result.Background, $FF000000, 0.05);
+  end;
+  // A darkened fill is not a visible boundary on a Base-200 canvas.
+  if (Variant = dvDefault) and (Style = dsSolid) and (AState <> dstDisabled) then
+  begin
+    if Theme.IsDark then
+      case AState of
+        dstHover: Result.Background := DaisyMix(Theme.Base200, Theme.BaseContent, 0.1);
+        dstPressed: Result.Background := DaisyMix(Theme.Base200, Theme.BaseContent, 0.18);
+      end;
+    if Focused and ShowFocusCue then
+      Result.Border := Theme.BaseContent
+    else
+    begin
+      Result.Border := Theme.BorderColor;
+      if ResolvedThemeKind in [dtLight, dtCupcake, dtWireframe, dtCmyk, dtWinter, dtNord, dtSilk, dtBumblebee, dtLofi] then
+        Result.Border := DaisyMix(Theme.Base100, Theme.BaseContent, 0.2);
+    end;
+  end;
 end;
 
 function TDaisyButton.GetState: TDaisyState;

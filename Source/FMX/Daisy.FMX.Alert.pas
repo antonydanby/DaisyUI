@@ -15,6 +15,7 @@ type
     procedure SetIconKind(const Value: TDaisyIconKind);
   protected
     function DefaultContentPadding: Integer; override;
+    function DefaultStyleColors(AState: TDaisyState): TDaisyColors; override;
     procedure DrawContent(const AColors: TDaisyColors; const ARect: TRectF); override;
   public
     constructor Create(AOwner: TComponent); override;
@@ -61,6 +62,13 @@ end;
 function TDaisyFmxAlert.DefaultContentPadding: Integer;
 begin
   Result := 16;
+end;
+
+function TDaisyFmxAlert.DefaultStyleColors(AState: TDaisyState): TDaisyColors;
+begin
+  Result := inherited DefaultStyleColors(AState);
+  if (AState <> dstDisabled) and (Style in [dsSoft, dsOutline, dsDash]) then
+    Result.Text := DaisyAlertTextColor(Theme, Result);
 end;
 
 procedure TDaisyFmxAlert.DrawContent(const AColors: TDaisyColors; const ARect: TRectF);

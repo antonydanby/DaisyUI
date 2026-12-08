@@ -525,7 +525,7 @@ var
   LState: TDaisyState;
   LRect: TRectF;
   LPath: TPathData;
-  LRadius, LBorder, LRoundLeft, LRoundRight: Single;
+  LRadius, LBorder, LCellBorder, LRoundLeft, LRoundRight: Single;
   I, LLast: Integer;
 begin
   LCells := BuildCells;
@@ -580,14 +580,23 @@ begin
         Canvas.Fill.Color := LColors[I].Background;
         Canvas.FillPath(LPath, AbsoluteOpacity);
       end;
+      LCellBorder := LBorder;
+      if LCells[I].Active and IsFocused and ShowFocusCue then
+      begin
+        LColors[I].Border := LColors[I].Text;
+        if TAlphaColorRec(LColors[I].Border).A = 0 then
+          LColors[I].Border := Theme.BaseContent;
+        LColors[I].Dashed := False;
+        LCellBorder := System.Math.Max(LBorder, 2);
+      end;
       if TAlphaColorRec(LColors[I].Border).A > 0 then
       begin
-        LRect.Inflate(-LBorder / 2, -LBorder / 2);
-        BuildSideRoundPath(LPath, LRect, System.Math.Max(0, LRoundLeft - LBorder / 2),
-          System.Math.Max(0, LRoundRight - LBorder / 2));
+        LRect.Inflate(-LCellBorder / 2, -LCellBorder / 2);
+        BuildSideRoundPath(LPath, LRect, System.Math.Max(0, LRoundLeft - LCellBorder / 2),
+          System.Math.Max(0, LRoundRight - LCellBorder / 2));
         Canvas.Stroke.Kind := TBrushKind.Solid;
         Canvas.Stroke.Color := LColors[I].Border;
-        Canvas.Stroke.Thickness := LBorder;
+        Canvas.Stroke.Thickness := LCellBorder;
         Canvas.Stroke.Join := TStrokeJoin.Round;
         if LColors[I].Dashed then
           Canvas.Stroke.Dash := TStrokeDash.Dash
@@ -600,10 +609,6 @@ begin
     LPath.Free;
   end;
   Canvas.Stroke.Dash := TStrokeDash.Solid;
-  if IsFocused then
-    for I := 0 to High(LCells) do
-      if LCells[I].Active then
-        DrawItemFocus(LCells[I].Rect, LRadius);
 
   for I := 0 to High(LCells) do
     DrawText(LCells[I].Text, LCells[I].Rect, LColors[I].Text, DaisyFontSize(SizeKind), False,

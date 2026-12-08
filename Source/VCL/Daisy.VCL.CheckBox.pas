@@ -276,19 +276,17 @@ begin
     LFillColor := Theme.Base100;
     LBorder := DaisyMix(Theme.Base100, Theme.BaseContent, 0.35);
   end;
+  if Focused and ShowFocusCue then
+    if LOn2 then
+      LBorder := DaisyMix(LBorder, Theme.Base100, 0.6)
+    else
+      LBorder := DaisyMix(LBorder, Theme.BaseContent, 0.6);
 
   LGraphics := NewGraphics;
   try
     FillRoundRect(LGraphics, LBox, ResolvedCornerRadius, DaisyWithAlpha(LFillColor, LFade));
     StrokeRoundRect(LGraphics, LBox, ResolvedCornerRadius, DaisyWithAlpha(LBorder, LFade),
       Max(1, ScaleValue(Theme.BorderWidth)), False);
-    if Focused then
-    begin
-      LMark := LBox;
-      LMark.Inflate(ScaleValue(2), ScaleValue(2));
-      StrokeRoundRect(LGraphics, LMark, ResolvedCornerRadius + ScaleValue(2),
-        DaisyWithAlpha(Theme.BaseContent, 0.45 * LFade), ScaleValue(1), False);
-    end;
   finally
     LGraphics.Free;
   end;

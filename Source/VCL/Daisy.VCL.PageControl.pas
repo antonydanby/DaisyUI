@@ -39,6 +39,8 @@ type
     FIcon: TDaisyIconSource;
     FTabVisible: Boolean;
     FTabColor: TColor;
+    FBase200Background: Boolean;
+    procedure SetBase200Background(const Value: Boolean);
     procedure SetTabColor(const Value: TColor);
     function GetCaption: string;
     procedure SetCaption(const Value: string);
@@ -77,6 +79,8 @@ type
     property TabVisible: Boolean read FTabVisible write SetTabVisible default True;
     // Custom colour of the active tab (fill for box/lift, underline for border); clNone uses the theme
     property TabColor: TColor read FTabColor write SetTabColor default Vcl.Graphics.clNone;
+    // Use the page control's base-200 for this page's content; False keeps base-100.
+    property Base200Background: Boolean read FBase200Background write SetBase200Background default True;
     // False hides the sheet's tab (same as TabVisible); the page control shows only the active sheet,
     // so this is never streamed
     property Visible: Boolean read GetSheetVisible write SetSheetVisible stored False;
@@ -201,6 +205,7 @@ constructor TDaisyTabSheet.Create(AOwner: TComponent);
 begin
   inherited Create(AOwner);
   FPageTabOrder := -1;
+  FBase200Background := True;
   ControlStyle := ControlStyle + [csAcceptsControls];
   FTabVisible := True;
   FTabColor := Vcl.Graphics.clNone;
@@ -316,6 +321,21 @@ begin
     FTabColor := Value;
     if FPageControl <> nil then
       FPageControl.PageChanged;
+  end;
+end;
+
+procedure TDaisyTabSheet.SetBase200Background(const Value: Boolean);
+begin
+  if FBase200Background <> Value then
+  begin
+    FBase200Background := Value;
+    if FPageControl <> nil then
+    begin
+      FPageControl.PageChanged;
+      // Transparent child windows also cache the parent surface.
+      if HandleAllocated then
+        RedrawWindow(Handle, nil, 0, RDW_INVALIDATE or RDW_ALLCHILDREN);
+    end;
   end;
 end;
 
@@ -946,7 +966,7 @@ var
   LBox: TRectF;
   LTab: TRect;
   LBorder, LRadius, LFieldRadius, LHalf: Single;
-  LTint, LTextColor, LOnTint: TAlphaColor;
+  LTint, LTextColor, LOnTint, LContentFill: TAlphaColor;
   LFade: Single;
   LPalette: TDaisyPalette;
   LActiveFill: TAlphaColor;
@@ -977,9 +997,12 @@ begin
     LFade := 0.4;
   LFont := DaisyFontSize(SizeKind);
 
+  LContentFill := Theme.Base200;
+  if (FActive <> nil) and not FActive.Base200Background then
+    LContentFill := Theme.Base100;
   LGraphics := NewGraphics;
   try
-    FillRoundRect(LGraphics, LBox, LRadius, DaisyWithAlpha(Theme.Base100, LFade));
+    FillRoundRect(LGraphics, LBox, LRadius, DaisyWithAlpha(LContentFill, LFade));
     if FVisibleBorder then
       StrokeRoundRect(LGraphics, LBox, LRadius, DaisyWithAlpha(Theme.BorderColor, LFade), LBorder, False);
 
@@ -1064,7 +1087,7 @@ begin
               if LCustom then
                 LActiveFill := LTabTint
               else
-                LActiveFill := Theme.Base100;
+                LActiveFill := LContentFill;
               LBrush := TGPSolidBrush.Create(DaisyWithAlpha(LActiveFill, LFade));
               LPen := TGPPen.Create(DaisyWithAlpha(Theme.BorderColor, LFade), LBorder);
               try

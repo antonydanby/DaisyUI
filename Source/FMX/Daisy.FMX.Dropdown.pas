@@ -18,11 +18,14 @@ uses
 type
   TDaisyFmxMenuPopup = class(TDaisyControl)
   strict private
+    FDismissLayer: TControl;
     FItems: TDaisyItems;
     FHotIndex: Integer;
     FOnSelect: TDaisyItemClickEvent;
     FOnClosed: TNotifyEvent;
     procedure SetHotIndex(const Value: Integer);
+    procedure DismissMouseDown(Sender: TObject; Button: TMouseButton;
+      Shift: TShiftState; X, Y: Single);
     function ItemHeight(AItem: TDaisyItem): Single;
     function ItemRect(AIndex: Integer): TRectF;
     function ItemAt(const APoint: TPointF): Integer;
@@ -61,6 +64,7 @@ type
   protected
     procedure DrawContent(const AColors: TDaisyColors; const ARect: TRectF); override;
     procedure KeyDown(var Key: Word; var KeyChar: WideChar; Shift: TShiftState); override;
+    procedure DoExit; override;
   public
     constructor Create(AOwner: TComponent); override;
     destructor Destroy; override;
@@ -107,6 +111,13 @@ begin
   Visible := False;
   CanFocus := False;
   AutoCapture := False;
+  FDismissLayer := TControl.Create(Self);
+  FDismissLayer.Visible := False;
+  FDismissLayer.CanFocus := False;
+  FDismissLayer.AutoCapture := False;
+  FDismissLayer.HitTest := True;
+  FDismissLayer.Align := TAlignLayout.Contents;
+  FDismissLayer.OnMouseDown := DismissMouseDown;
 end;
 
 function TDaisyFmxMenuPopup.DefaultCornerRadius: Integer;
@@ -184,6 +195,12 @@ begin
   FItems := AItems;
   FHotIndex := -1;
   SetBounds(ALeft, ATop, AWidth, MeasureHeight(AItems));
+  if (Root <> nil) and (Root.GetObject is TCommonCustomForm) then
+  begin
+    FDismissLayer.Parent := TCommonCustomForm(Root.GetObject);
+    FDismissLayer.Visible := True;
+    FDismissLayer.BringToFront;
+  end;
   Visible := True;
   BringToFront;
   Capture;
@@ -196,8 +213,15 @@ begin
     Exit;
   ReleaseCapture;
   Visible := False;
+  FDismissLayer.Visible := False;
   if Assigned(FOnClosed) then
     FOnClosed(Self);
+end;
+
+procedure TDaisyFmxMenuPopup.DismissMouseDown(Sender: TObject; Button: TMouseButton;
+  Shift: TShiftState; X, Y: Single);
+begin
+  Close;
 end;
 
 procedure TDaisyFmxMenuPopup.SetHotIndex(const Value: Integer);
@@ -291,8 +315,8 @@ begin
     end;
     if I = FHotIndex then
     begin
-      Canvas.Fill.Color := DaisyWithAlpha(Theme.BaseContent, 0.1);
-      Canvas.FillRect(LRect, Theme.RadiusField, Theme.RadiusField, AllCorners, 1);
+      FillRound(LRect, Min(Theme.RadiusField, Min(LRect.Width, LRect.Height) / 2),
+        DaisyWithAlpha(Theme.BaseContent, 0.1));
     end;
     if LItem.Enabled then
       LColor := AColors.Text
@@ -431,6 +455,12 @@ begin
       if not (csDestroying in ComponentState) then
         DropDown;
     end);
+end;
+
+procedure TDaisyFmxDropdownMenu.DoExit;
+begin
+  inherited;
+  CloseUp;
 end;
 
 procedure TDaisyFmxDropdownMenu.KeyDown(var Key: Word; var KeyChar: WideChar; Shift: TShiftState);

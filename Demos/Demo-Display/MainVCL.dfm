@@ -33,27 +33,27 @@ object PaletteDemoForm: TPaletteDemoForm
       TabOrder = 0
       TabStop = True
       Items.Strings = (
-        'Light'
-        'Dark'
-        'Cupcake'
-        'Dracula'
-        'Corporate'
-        'Pastel'
-        'Wireframe'
-        'CMYK'
-        'Winter'
-        'Dim'
-        'Nord'
-        'Silk'
+        'Autumn'
         'Bumblebee'
+        'CMYK'
+        'Corporate'
+        'Cupcake'
+        'Dark'
+        'Dim'
+        'Dracula'
         'Emerald'
-        'Halloween'
-        'Garden'
-        'Forest'
-        'Lofi'
         'Fantasy'
-        'Autumn')
-      ItemIndex = 0
+        'Forest'
+        'Garden'
+        'Halloween'
+        'Light'
+        'Lofi'
+        'Nord'
+        'Pastel'
+        'Silk'
+        'Winter'
+        'Wireframe')
+      ItemIndex = 13
       Placeholder = 'Pick one'
       LabelText = 'Theme'
       LabelMode = slmBefore
@@ -1089,6 +1089,7 @@ object PaletteDemoForm: TPaletteDemoForm
       Top = 41
       Width = 1358
       Height = 690
+      Base200Background = True
       TabOrder = 3
       Caption = 'Card'
       object b1_lblCards: TLabel

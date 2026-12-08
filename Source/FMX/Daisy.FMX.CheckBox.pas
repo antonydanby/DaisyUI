@@ -261,17 +261,15 @@ begin
     LFillColor := Theme.Base100;
     LBorder := DaisyMix(Theme.Base100, Theme.BaseContent, 0.35);
   end;
+  if IsFocused and ShowFocusCue then
+    if LMarked then
+      LBorder := DaisyMix(LBorder, Theme.Base100, 0.6)
+    else
+      LBorder := DaisyMix(LBorder, Theme.BaseContent, 0.6);
 
   FillRound(LBox, ResolvedCornerRadius, DaisyWithAlpha(LFillColor, LFade));
   StrokeRound(LBox, ResolvedCornerRadius, DaisyWithAlpha(LBorder, LFade),
     Max(1, Theme.BorderWidth), False);
-  if IsFocused then
-  begin
-    LMark := LBox;
-    LMark.Inflate(2, 2);
-    StrokeRound(LMark, ResolvedCornerRadius + 2, DaisyWithAlpha(Theme.BaseContent, 0.45 * LFade),
-      1, False);
-  end;
 
   if LMarked then
   begin

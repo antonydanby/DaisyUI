@@ -15,6 +15,7 @@ type
     procedure SetBody(const Value: string);
   protected
     function DefaultShadowSize: Integer; override;
+    function DefaultStyleColors(AState: TDaisyState): TDaisyColors; override;
     procedure DrawContent(const AColors: TDaisyColors; const ARect: TRectF); override;
   published
     property Title: string read FTitle write SetTitle;
@@ -49,6 +50,14 @@ end;
 function TDaisyFmxCard.DefaultShadowSize: Integer;
 begin
   Result := 2;
+end;
+
+function TDaisyFmxCard.DefaultStyleColors(AState: TDaisyState): TDaisyColors;
+begin
+  Result := inherited DefaultStyleColors(AState);
+  if Enabled and (Variant = dvDefault) and (Style = dsSolid) and
+    (ResolvedThemeKind = dtDark) then
+    Result.Background := DaisyMix(Theme.Base100, Theme.BaseContent, 0.1);
 end;
 
 procedure TDaisyFmxCard.DrawContent(const AColors: TDaisyColors; const ARect: TRectF);
