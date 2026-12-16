@@ -139,7 +139,9 @@ begin
       LFore := LTheme.BaseContent;
       // the colour properties only take a value while SystemColors is False
       SystemColors := False;
+      {$IF CompilerVersion >= 37.0}
       StyleColors := False;
+      {$IFEND}
       BackgroundColor := DaisyToColor(LBack);
       InactiveBackgroundColor := DaisyToColor(LBack);
       ForegroundColor := DaisyToColor(LFore);
