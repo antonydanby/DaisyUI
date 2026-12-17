@@ -62,6 +62,7 @@ type
     procedure PreviousMonth;
     procedure GoToday;
   published
+    property Background;
     property SelectedDate: TDateTime read FSelected write SetSelected;
     property SelectionMode: TDaisyCalendarSelection read FMode write SetMode default csSingle;
     property RangeStart: TDateTime read FRangeStart write SetRangeStart;
@@ -204,7 +205,7 @@ end;
 function TDaisyFmxCalendar.DefaultStyleColors(AState: TDaisyState): TDaisyColors;
 begin
   Result := Default(TDaisyColors);
-  Result.Background := Theme.Base100;
+  Result.Background := DaisyBaseColor(Theme, Background);
   Result.Border := Theme.BorderColor;
   Result.Text := Theme.BaseContent;
 end;
@@ -411,19 +412,23 @@ var
   I, LFont: Integer;
   LRadius: Single;
   LInMonth, LEnd: Boolean;
-  LColor: TAlphaColor;
+  LColor, LHoverColor: TAlphaColor;
   LPath: TDaisyIconPaths;
 begin
   LAccent := AccentPalette;
   LInner := ContentRect;
   LRadius := Theme.RadiusField;
   LFont := DaisyFontSize(SizeKind);
+  if Background = dbBase200 then
+    LHoverColor := Theme.Base300
+  else
+    LHoverColor := Theme.Base200;
 
   for I := 0 to 1 do
   begin
     LArrow := ArrowRect(I = 1);
     if FHotItem = 100 + I then
-      FillRound(LArrow, LRadius, Theme.Base200);
+      FillRound(LArrow, LRadius, LHoverColor);
     LBox := LArrow;
     LBox.Inflate(-LBox.Width * 0.3, -LBox.Height * 0.3);
     if I = 0 then
@@ -460,7 +465,7 @@ begin
     if LEnd then
       FillRound(LBox, LRadius, LAccent.Fill)
     else if FHotItem = I then
-      FillRound(LBox, LRadius, Theme.Base200);
+      FillRound(LBox, LRadius, LHoverColor);
     if SameDate(LDate, Now) and not LEnd then
       StrokeRound(LBox, LRadius, DaisyWithAlpha(Theme.BaseContent, 0.5), 1, False);
   end;

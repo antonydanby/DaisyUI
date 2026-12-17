@@ -4,9 +4,9 @@ interface
 
 uses
   System.SysUtils, System.Classes, System.Types, System.UITypes,
-  Vcl.Forms, Vcl.Controls, Vcl.Graphics, Vcl.ExtCtrls, Daisy.Theme, Daisy.Widgets, Daisy.Menus, Daisy.Tables,
+  Vcl.Forms, Vcl.Controls, Vcl.Graphics, Daisy.Theme, Daisy.Widgets, Daisy.Menus, Daisy.Tables,
   Daisy.Charts, Daisy.Navigation,
-  Daisy.VCL.Control, Daisy.VCL.Alert, Daisy.VCL.Badge, Daisy.VCL.Button, Daisy.VCL.Calendar, Daisy.VCL.CheckBox, Daisy.VCL.FormStyler, Daisy.VCL.Labels, Daisy.VCL.List, Daisy.VCL.PageControl, Daisy.VCL.Panel, Daisy.VCL.RadialProgress, Daisy.VCL.Select, Daisy.VCL.ThemeController;
+  Daisy.VCL.Control, Daisy.VCL.Alert, Daisy.VCL.Badge, Daisy.VCL.Button, Daisy.VCL.Calendar, Daisy.VCL.CheckBox, Daisy.VCL.FormStyler, Daisy.VCL.Labels, Daisy.VCL.List, Daisy.VCL.PageControl, Daisy.VCL.Panel, Daisy.VCL.RadialProgress, Daisy.VCL.ScrollBox, Daisy.VCL.Select, Daisy.VCL.ThemeController;
 
 type
   TUseCaseForm = class(TForm)
@@ -49,7 +49,7 @@ type
     tabSaved: TDaisyTabSheet;
     lblSavedTitle: TDaisyLabel;
     lblSavedNote: TDaisyLabel;
-    scrollSaved: TScrollBox;
+    scrollSaved: TDaisyScrollBox;
     listSaved: TDaisyList;
     pnlScheduleSummary: TDaisyPanel;
     lblScheduleSummary: TDaisyLabel;
@@ -155,6 +155,7 @@ const
 
 procedure TUseCaseForm.FormCreate(Sender: TObject);
 begin
+  Styler.Background := dbBase200;
   DaisyThemes.AddListener(ThemeChanged);
   Styler.ApplyTheme(dtLight);
   ThemeChanged(Self);
@@ -298,6 +299,7 @@ begin
   finally
     listSaved.Items.EndUpdate;
   end;
+  scrollSaved.UpdateScrollBars;
   radSaved.Value := Count;
   radSaved.DisplayText := IntToStr(Count) + ' / 9';
   lblSavedCount.Caption := IntToStr(Count) + ' sessions saved';

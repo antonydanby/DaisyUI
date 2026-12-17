@@ -25,6 +25,7 @@ object UseCaseForm: TUseCaseForm
     Align = alTop
     TabOrder = 0
     Style = dsGhost
+    Background = dbBase200
     object selTheme: TDaisySelect
       Left = 24
       Top = 18
@@ -502,7 +503,6 @@ object UseCaseForm: TUseCaseForm
           end>
         Zebra = True
         HoverRows = True
-        Bordered = True
         AutoHeight = False
         OnRowClick = OrderClick
       end

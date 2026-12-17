@@ -203,6 +203,7 @@ implementation
 
 procedure TPaletteDemoForm.FormCreate(Sender: TObject);
 begin
+  Styler.Background := dbBase200;
   DaisyThemes.AddListener(ThemeChanged);
   Styler.ApplyTheme(dtLight);
   ThemeChanged(Self);
@@ -256,7 +257,7 @@ procedure TPaletteDemoForm.MenuAppearanceChange(Sender: TObject);
 begin
   if selMenuBackground.ItemIndex < 0 then
     Exit;
-  ed_mmMain.Background := TDaisyMainMenuBackground(selMenuBackground.ItemIndex);
+  ed_mmMain.Background := TDaisyBackground(selMenuBackground.ItemIndex);
   ed_mmMain.Border := chkMenuBorder.Checked;
 end;
 

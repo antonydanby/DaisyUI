@@ -23,6 +23,8 @@ type
 
   TDaisyStyle = (dsSolid, dsOutline, dsDash, dsSoft, dsGhost);
 
+  TDaisyBackground = (dbBase100, dbBase200, dbBase300);
+
   TDaisySize = (dzXS, dzSM, dzMD, dzLG, dzXL);
 
   TDaisyState = (dstNormal, dstHover, dstPressed, dstDisabled);
@@ -80,6 +82,7 @@ function DaisyThemes: TDaisyThemeManager;
 procedure DaisyRemoveThemeListener(const AListener: TNotifyEvent);
 
 function DaisyGetTheme(AKind: TDaisyThemeKind): TDaisyTheme;
+function DaisyBaseColor(const ATheme: TDaisyTheme; ABackground: TDaisyBackground): TAlphaColor;
 // Display name of a theme ('Light', 'Dark' ...); dtInherit gives the current theme's name
 function DaisyThemeCaption(AKind: TDaisyThemeKind): string;
 function DaisyThemeFromCaption(const ACaption: string): TDaisyThemeKind;
@@ -91,6 +94,8 @@ function DaisyVariantPalette(const ATheme: TDaisyTheme; AVariant: TDaisyVariant)
 function DaisyIndicatorTint(const ATheme: TDaisyTheme; AVariant: TDaisyVariant): TAlphaColor;
 function DaisyLoadingTint(const ATheme: TDaisyTheme; AVariant: TDaisyVariant): TAlphaColor;
 function DaisyAlertTextColor(const ATheme: TDaisyTheme; const AColors: TDaisyColors): TAlphaColor;
+function DaisyAlertColors(const ATheme: TDaisyTheme; AVariant: TDaisyVariant;
+  AStyle: TDaisyStyle; AState: TDaisyState; ABackground: TDaisyBackground): TDaisyColors;
 function DaisyPastelButtonColors(const ATheme: TDaisyTheme; AVariant: TDaisyVariant;
   AStyle: TDaisyStyle; AState: TDaisyState; const AColors: TDaisyColors): TDaisyColors;
 function DaisyResolveColors(const ATheme: TDaisyTheme; AVariant: TDaisyVariant;
@@ -195,6 +200,17 @@ procedure DaisyRemoveThemeListener(const AListener: TNotifyEvent);
 begin
   if GManager <> nil then
     GManager.RemoveListener(AListener);
+end;
+
+function DaisyBaseColor(const ATheme: TDaisyTheme; ABackground: TDaisyBackground): TAlphaColor;
+begin
+  case ABackground of
+    dbBase100: Result := ATheme.Base100;
+    dbBase200: Result := ATheme.Base200;
+    dbBase300: Result := ATheme.Base300;
+  else
+    raise EArgumentOutOfRangeException.Create('Invalid Daisy background');
+  end;
 end;
 
 { TDaisyThemeManager }
@@ -1139,6 +1155,25 @@ begin
     Result.Border := DaisyMix(Result.Background, CBlack, 0.05);
     Result.Text := LPalette.Content;
   end;
+end;
+
+function DaisyAlertColors(const ATheme: TDaisyTheme; AVariant: TDaisyVariant;
+  AStyle: TDaisyStyle; AState: TDaisyState; ABackground: TDaisyBackground): TDaisyColors;
+var
+  LTheme: TDaisyTheme;
+  LBackground: TAlphaColor;
+begin
+  LBackground := DaisyBaseColor(ATheme, ABackground);
+  LTheme := ATheme;
+  LTheme.Base100 := LBackground;
+  if AVariant = dvDefault then
+    LTheme.Base200 := LBackground;
+  Result := DaisyResolveColors(LTheme, AVariant, AStyle, AState);
+  if TAlphaColorRec(Result.Background).A < 255 then
+    Result.Background := DaisyMix(LBackground, Result.Background or $FF000000,
+      TAlphaColorRec(Result.Background).A / 255);
+  if (AState <> dstDisabled) and (AStyle in [dsSoft, dsOutline, dsDash, dsGhost]) then
+    Result.Text := DaisyAlertTextColor(ATheme, Result);
 end;
 
 { Metrics }

@@ -24,6 +24,8 @@ type
     FThemeKind: TDaisyThemeKind;
     FVariant: TDaisyVariant;
     FStyle: TDaisyStyle;
+    FBaseBackground: TDaisyBackground;
+    FSurfaceBordered: Boolean;
     FSizeKind: TDaisySize;
     FContentPadding: Integer;
     FWordWrap: Boolean;
@@ -75,6 +77,8 @@ type
     procedure SetThemeKind(const Value: TDaisyThemeKind);
     procedure SetVariant(const Value: TDaisyVariant);
     procedure SetStyle(const Value: TDaisyStyle);
+    procedure SetBaseBackground(const Value: TDaisyBackground);
+    procedure SetSurfaceBordered(const Value: Boolean);
     procedure ReadLegacyStyle(Reader: TReader);
     procedure SetSizeKind(const Value: TDaisySize);
     procedure SetContentPadding(const Value: Integer);
@@ -115,6 +119,8 @@ type
     // Only controls whose look has solid / outline / dash / soft / ghost forms (buttons, badges,
     // fields, panels, alerts ...) redeclare Style as published; elsewhere it would do nothing.
     property Style: TDaisyStyle read FStyle write SetStyle default dsSolid;
+    property Background: TDaisyBackground read FBaseBackground write SetBaseBackground default dbBase100;
+    property Bordered: Boolean read FSurfaceBordered write SetSurfaceBordered default True;
     property WordWrap: Boolean read FWordWrap write SetWordWrap default False;
     property CaptionAlignment: TDaisyCaptionAlignment read FCaptionAlignment
       write SetCaptionAlignment default caCentreAligned;
@@ -134,6 +140,7 @@ type
     function DefaultContentPadding: Integer; virtual;
     function DefaultStyleColors(AState: TDaisyState): TDaisyColors; virtual;
     procedure SizeChanged; virtual;
+    procedure SurfaceChanged; virtual;
 
     { Right-to-left support: components lay out in left-to-right coordinates and
       the canvas and mouse are mirrored when RTL }
@@ -337,8 +344,7 @@ begin
     begin
       LStyler := TDaisyFmxFormStyler(AForm.Components[I]);
       if LStyler.StyleForm then
-        if LStyler.Base200Background then Result := ATheme.Base200
-        else Result := ATheme.Base100;
+        Result := DaisyBaseColor(ATheme, LStyler.Background);
     end;
 end;
 
@@ -390,6 +396,7 @@ begin
   FThemeKind := dtInherit;
   FVariant := dvDefault;
   FStyle := dsSolid;
+  FSurfaceBordered := True;
   FSizeKind := dzMD;
   FContentPadding := -1;
   FCaptionAlignment := caCentreAligned;
@@ -450,6 +457,29 @@ begin
 end;
 
 { Tooltips }
+
+procedure TDaisyControl.SetBaseBackground(const Value: TDaisyBackground);
+begin
+  if FBaseBackground <> Value then
+  begin
+    FBaseBackground := Value;
+    SurfaceChanged;
+  end;
+end;
+
+procedure TDaisyControl.SetSurfaceBordered(const Value: Boolean);
+begin
+  if FSurfaceBordered <> Value then
+  begin
+    FSurfaceBordered := Value;
+    SurfaceChanged;
+  end;
+end;
+
+procedure TDaisyControl.SurfaceChanged;
+begin
+  Repaint;
+end;
 
 procedure TDaisyControl.SetHintSVG(const Value: TStrings);
 begin
@@ -664,7 +694,7 @@ begin
   if FThemeKind <> Value then
   begin
     FThemeKind := Value;
-    Repaint;
+    SurfaceChanged;
   end;
 end;
 

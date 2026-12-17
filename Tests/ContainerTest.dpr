@@ -3,7 +3,7 @@ program ContainerTest;
 {$APPTYPE CONSOLE}
 
 uses
-  System.SysUtils, System.Classes, System.Types, System.UITypes,
+  System.SysUtils, System.Classes, System.Types, System.UITypes, System.TypInfo,
 {$IFDEF CONTAINERS_FMX}
   FMX.Forms, FMX.Types, FMX.Controls, FMX.StdCtrls, FMX.Graphics,
   Daisy.FMX.Control, Daisy.FMX.Join, Daisy.FMX.ScrollBox, Daisy.FMX.Button,
@@ -204,8 +204,8 @@ begin
     LTheme := DaisyGetTheme(dtDark);
     Check(DaisyThemes.Current = dtCorporate, 'Designer changed the global theme');
     Check(Button.Theme.Base200 = LTheme.Base200, 'Inherited button did not preview the form theme');
-    Check(Card.NormalColors.Background = DaisyMix(LTheme.Base100, LTheme.BaseContent, 0.1),
-      'Dark card did not use the design theme');
+    Check(Card.NormalColors.Background = LTheme.Base100,
+      'Dark card did not use the selected design-theme background');
     Check(DesignControlPixel(Card, 40, 40) = Card.NormalColors.Background,
       'Dark card preview did not render the design theme');
 {$IFDEF CONTAINERS_FMX}
@@ -224,13 +224,21 @@ begin
     Button.ThemeKind := dtLight;
     Check(Button.Theme.Base200 = DaisyGetTheme(dtLight).Base200, 'Explicit button theme was overridden');
     Button.ThemeKind := dtInherit;
-    Styler1.Base200Background := False;
+    Styler1.Background := dbBase100;
 {$IFDEF CONTAINERS_FMX}
     Check(F1.Fill.Color = LTheme.Base100, 'FMX Base-100 option did not update the preview');
 {$ELSE}
     Check(F1.Color = DaisyToColor(LTheme.Base100), 'VCL Base-100 option did not update the preview');
 {$ENDIF}
-    Styler1.Base200Background := True;
+    Styler1.Background := dbBase300;
+{$IFDEF CONTAINERS_FMX}
+    Check(F1.Fill.Color = LTheme.Base300, 'FMX Base-300 option did not update the preview');
+{$ELSE}
+    Check(F1.Color = DaisyToColor(LTheme.Base300), 'VCL Base-300 option did not update the preview');
+{$ENDIF}
+    Check(TDaisyControl.TitleBarBackground(F1, LTheme) = LTheme.Base300,
+      'Title bar did not follow Base-300');
+    Styler1.Background := dbBase200;
     Stream.WriteComponent(Styler1);
     Stream.Position := 0;
     Stream.ReadComponent(Styler2);
@@ -283,6 +291,8 @@ var
   Styler, StylerCopy: TFormStyler;
   Sheet, SheetCopy: TSheet;
   Stream: TMemoryStream;
+  Text: TStringStream;
+  Background: TDaisyBackground;
 begin
   Styler := TFormStyler.Create(nil);
   StylerCopy := TFormStyler.Create(nil);
@@ -290,19 +300,41 @@ begin
   SheetCopy := TSheet.Create(nil);
   Stream := TMemoryStream.Create;
   try
-    Check(Styler.Base200Background, 'New form styler must default to Base-200');
-    Check(Sheet.Base200Background, 'New tab must default to Base-200');
-    Styler.Base200Background := False;
-    Sheet.Base200Background := False;
+    Check(Styler.Background = dbBase200, 'New form styler must default to Base-200');
+    Check(GetPropInfo(Styler.ClassInfo, 'Base200Background') = nil, 'Legacy form property remains published');
+    Check(Sheet.Background = dbBase200, 'New tab must default to Base-200');
+    Styler.Background := dbBase100;
+    Sheet.Background := dbBase300;
     Stream.WriteComponent(Styler);
     Stream.Position := 0;
     Stream.ReadComponent(StylerCopy);
-    Check(not StylerCopy.Base200Background, 'Form backdrop opt-out did not persist');
+    Check(StylerCopy.Background = dbBase100, 'Form backdrop opt-out did not persist');
+    for Background := Low(TDaisyBackground) to High(TDaisyBackground) do
+    begin
+      Styler.Background := Background;
+      Stream.Clear;
+      Stream.WriteComponent(Styler);
+      Stream.Position := 0;
+      StylerCopy.Background := dbBase200;
+      Stream.ReadComponent(StylerCopy);
+      Check(StylerCopy.Background = Background, 'Form background did not round-trip');
+    end;
+    Text := TStringStream.Create('object Styler: ' + Styler.ClassName + sLineBreak +
+      '  Base200Background = False' + sLineBreak + 'end' + sLineBreak);
+    try
+      Stream.Clear;
+      ObjectTextToBinary(Text, Stream);
+      Stream.Position := 0;
+      Stream.ReadComponent(StylerCopy);
+      Check(StylerCopy.Background = dbBase100, 'Legacy form background did not load');
+    finally
+      Text.Free;
+    end;
     Stream.Clear;
     Stream.WriteComponent(Sheet);
     Stream.Position := 0;
     Stream.ReadComponent(SheetCopy);
-    Check(not SheetCopy.Base200Background, 'Tab backdrop opt-out did not persist');
+    Check(SheetCopy.Background = dbBase300, 'Tab background did not persist');
   finally
     Stream.Free;
     SheetCopy.Free;

@@ -21,6 +21,7 @@ type
     constructor Create(AOwner: TComponent); override;
   published
     property Style;
+    property Background;
     property Text: string read FText write SetText;
     property IconKind: TDaisyIconKind read FIconKind write SetIconKind default diAuto;
   end;
@@ -66,9 +67,7 @@ end;
 
 function TDaisyFmxAlert.DefaultStyleColors(AState: TDaisyState): TDaisyColors;
 begin
-  Result := inherited DefaultStyleColors(AState);
-  if (AState <> dstDisabled) and (Style in [dsSoft, dsOutline, dsDash]) then
-    Result.Text := DaisyAlertTextColor(Theme, Result);
+  Result := DaisyAlertColors(Theme, Variant, Style, AState, Background);
 end;
 
 procedure TDaisyFmxAlert.DrawContent(const AColors: TDaisyColors; const ARect: TRectF);

@@ -43,6 +43,7 @@ type
     procedure SetShowExpandCollapse(const Value: Boolean);
     procedure SetVisibleState(const Value: TDaisyDockVisibleState);
     procedure SetVisibleBorder(const Value: Boolean);
+    procedure ReadLegacyVisibleBorder(Reader: TReader);
     procedure SetShowLabels(const Value: Boolean);
     procedure SetAutoThickness(const Value: Boolean);
     procedure SetItemIndex(const Value: Integer);
@@ -67,6 +68,7 @@ type
     procedure ActivateItem(AIndex: Integer);
     procedure MoveSelection(ADelta: Integer);
   protected
+    procedure DefineProperties(Filer: TFiler); override;
     function IsInteractive: Boolean; override;
     function DrawsFocusRing: Boolean; override;
     function DefaultCornerRadius: Integer; override;
@@ -85,6 +87,7 @@ type
     constructor Create(AOwner: TComponent); override;
     destructor Destroy; override;
   published
+    property Background;
     property Items: TDaisyDockItems read FItems write SetItems;
     property ItemIndex: Integer read FItemIndex write SetItemIndex default 0;
     // The edge the dock belongs to. When Align is already one of the edges it follows
@@ -105,7 +108,7 @@ type
     property VisibleState: TDaisyDockVisibleState read FVisibleState write SetVisibleState
       default vsExpanded;
     // Draws the border around the dock
-    property VisibleBorder: Boolean read FVisibleBorder write SetVisibleBorder default True;
+    property Bordered: Boolean read FVisibleBorder write SetVisibleBorder default True;
     property ShowLabels: Boolean read FShowLabels write SetShowLabels default True;
     // The thickness of the bar (its height, or its width when docked left/right) follows SizeKind
     property AutoThickness: Boolean read FAutoThickness write SetAutoThickness default True;
@@ -130,6 +133,17 @@ const
   CExpandItem = -3;
 
 { TDaisyFmxDock }
+
+procedure TDaisyFmxDock.ReadLegacyVisibleBorder(Reader: TReader);
+begin
+  Bordered := Reader.ReadBoolean;
+end;
+
+procedure TDaisyFmxDock.DefineProperties(Filer: TFiler);
+begin
+  inherited;
+  Filer.DefineProperty('VisibleBorder', ReadLegacyVisibleBorder, nil, False);
+end;
 
 constructor TDaisyFmxDock.Create(AOwner: TComponent);
 var
@@ -194,8 +208,10 @@ end;
 function TDaisyFmxDock.DefaultStyleColors(AState: TDaisyState): TDaisyColors;
 begin
   Result := Default(TDaisyColors);
-  Result.Background := Theme.Base100;
+  Result.Background := DaisyBaseColor(Theme, Background);
   Result.Border := Theme.Base300;
+  if Background = dbBase300 then
+    Result.Border := DaisyMix(Result.Background, Theme.BaseContent, 0.2);
   Result.Text := Theme.BaseContent;
   // a transparent border is not drawn
   if not FVisibleBorder then

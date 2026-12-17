@@ -48,7 +48,7 @@ var
   F: TPaletteDemoForm;
   Bitmap: TBitmap;
   Theme: TDaisyTheme;
-  Background: TDaisyMainMenuBackground;
+  Background: TDaisyBackground;
   Kind: TDaisyThemeKind;
   Copy: TMenuAccess;
   Stream: TMemoryStream;
@@ -99,7 +99,7 @@ begin
     F.pcMain.ActivePage := F.tabMainmenu;
     F.Show;
     Pump;
-    Check((F.ed_mmMain.Background = mbStandard) and F.ed_mmMain.Border,
+    Check((F.ed_mmMain.Background = dbBase200) and F.ed_mmMain.Border,
       'Existing main-menu defaults changed');
     for Kind := dtLight to High(TDaisyThemeKind) do
     begin
@@ -107,19 +107,16 @@ begin
       F.menuParentExample.ThemeKind := Kind;
       Theme := DaisyGetTheme(Kind);
       F.menuParentExample.Border := False;
-      for Background := Low(TDaisyMainMenuBackground) to High(TDaisyMainMenuBackground) do
+      for Background := Low(TDaisyBackground) to High(TDaisyBackground) do
       begin
         F.selMenuBackground.ItemIndex := Ord(Background);
         F.MenuAppearanceChange(F.selMenuBackground);
         Check(F.ed_mmMain.Background = Background, 'Background selector did not apply');
         F.menuParentExample.Background := Background;
-        case Background of
-          mbStandard: Check(ParentPixel(20) = Theme.Base200, 'Standard must paint base-200');
-          mbTheme: Check(ParentPixel(20) = Theme.Base100, 'Theme must paint base-100');
-          mbParent: Check(ParentPixel(20) = $FFD9E4CF, 'Parent must paint the custom parent fill');
-        end;
+        Check(ParentPixel(20) = DaisyBaseColor(Theme, Background),
+          'Main-menu background did not paint the selected base colour');
       end;
-      F.menuParentExample.Background := mbTheme;
+      F.menuParentExample.Background := dbBase100;
       F.menuParentExample.Border := True;
       Check(ParentPixel(0) <> ParentPixel(20), 'Top-level border was not painted');
       F.menuParentExample.Border := False;
@@ -128,13 +125,14 @@ begin
     F.chkMenuBorder.Checked := False;
     F.MenuAppearanceChange(F.chkMenuBorder);
     Check(not F.ed_mmMain.Border, 'Border checkbox did not apply');
-    F.menuParentExample.Background := mbParent;
+    F.menuParentExample.Background := dbBase300;
 {$IFDEF NAVIGATION_FMX}
     F.pnlMenuParent.Fill.Color := $FF91B7D3;
 {$ELSE}
     F.pnlMenuParent.Color := $00D3B791;
 {$ENDIF}
-    Check(ParentPixel(20) = $FF91B7D3, 'Parent background changes did not repaint');
+    Check(ParentPixel(20) = Theme.Base300,
+      'Main-menu background should not change with the parent fill');
 {$IFDEF NAVIGATION_FMX}
     TMenuAccess(F.menuParentExample).MouseUp(TMouseButton.mbLeft, [], 20, 20);
 {$ELSE}
@@ -166,7 +164,7 @@ begin
     Stream.WriteComponent(F.menuParentExample);
     Stream.Position := 0;
     Stream.ReadComponent(Copy);
-    Check((Copy.Background = mbParent) and not Copy.Border,
+    Check((Copy.Background = dbBase300) and not Copy.Border,
       'Main-menu appearance did not survive streaming');
   finally
     Copy.Free;

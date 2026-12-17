@@ -21,7 +21,6 @@ type
   strict private
     FItems: TDaisyMenuItems;
     FIconSize: TDaisyMenuIconSize;
-    FBackground: TDaisyMainMenuBackground;
     FBorder: Boolean;
     FPopup: TDaisyMenuPopup;
     FHotIndex: Integer;
@@ -30,7 +29,6 @@ type
     FOnItemClick: TDaisyMenuItemEvent;
     procedure SetItems(const Value: TDaisyMenuItems);
     procedure SetIconSize(const Value: TDaisyMenuIconSize);
-    procedure SetBackground(const Value: TDaisyMainMenuBackground);
     procedure SetBorder(const Value: Boolean);
     procedure ItemsChanged(Sender: TObject);
     function BarHeight: Integer;
@@ -58,8 +56,7 @@ type
     procedure InitiateAction; override;
     procedure CloseUp;
   published
-    property Background: TDaisyMainMenuBackground read FBackground write SetBackground
-      default mbStandard;
+    property Background default dbBase200;
     property Border: Boolean read FBorder write SetBorder default True;
     property Items: TDaisyMenuItems read FItems write SetItems;
     // Icons are drawn at 16, 24 or 32 pixels
@@ -72,6 +69,7 @@ implementation
 constructor TDaisyMainMenu.Create(AOwner: TComponent);
 begin
   inherited Create(AOwner);
+  Background := dbBase200;
   FItems := TDaisyMenuItems.Create(Self);
   FItems.OnChange := ItemsChanged;
   FHotIndex := -1;
@@ -109,23 +107,10 @@ end;
 function TDaisyMainMenu.DefaultStyleColors(AState: TDaisyState): TDaisyColors;
 begin
   Result := Default(TDaisyColors);
-  case FBackground of
-    mbStandard: Result.Background := Theme.Base200;
-    mbTheme: Result.Background := Theme.Base100;
-    mbParent: Result.Background := 0; // Composite the actual parent, including custom fills.
-  end;
+  Result.Background := DaisyBaseColor(Theme, Background);
   if FBorder then
     Result.Border := DaisyWithAlpha(Theme.BaseContent, 0.08);
   Result.Text := Theme.BaseContent;
-end;
-
-procedure TDaisyMainMenu.SetBackground(const Value: TDaisyMainMenuBackground);
-begin
-  if FBackground <> Value then
-  begin
-    FBackground := Value;
-    Invalidate;
-  end;
 end;
 
 procedure TDaisyMainMenu.SetBorder(const Value: Boolean);

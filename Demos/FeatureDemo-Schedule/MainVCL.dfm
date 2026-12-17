@@ -25,6 +25,7 @@ object UseCaseForm: TUseCaseForm
     Align = alTop
     TabOrder = 0
     Style = dsGhost
+    Background = dbBase200
     object selTheme: TDaisySelect
       Left = 24
       Top = 18
@@ -506,20 +507,18 @@ object UseCaseForm: TUseCaseForm
         AutoFit = False
         Muted = True
       end
-      object scrollSaved: TScrollBox
+      object scrollSaved: TDaisyScrollBox
         Left = 16
         Top = 124
         Width = 936
         Height = 456
-        HorzScrollBar.Visible = False
-        BorderStyle = bsNone
-        Color = clWhite
-        ParentColor = False
         TabOrder = 2
+        TabStop = True
+        Bordered = False
         object listSaved: TDaisyList
           Left = 0
           Top = 0
-          Width = 936
+          Width = 934
           Height = 184
           Align = alTop
           TabOrder = 0

@@ -87,6 +87,7 @@ implementation
 
 procedure TUseCaseForm.FormCreate(Sender: TObject);
 begin
+  Styler.Background := dbBase200;
   DaisyThemes.AddListener(ThemeChanged);
   Styler.ApplyTheme(dtLight);
   ThemeChanged(Self);

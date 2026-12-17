@@ -875,16 +875,19 @@ begin
       for Variant := Low(TDaisyVariant) to High(TDaisyVariant) do
       begin
         Alert.Variant := Variant;
-        for AlertStyle in [dsSoft, dsOutline, dsDash] do
+        for AlertStyle in [dsSoft, dsOutline, dsDash, dsGhost] do
         begin
           Alert.Style := AlertStyle;
           for State in [dstNormal, dstHover, dstPressed] do
           begin
             Original := DaisyResolveColors(Theme, Variant, AlertStyle, State);
             Colors := Alert.ColorsFor(State);
+            if TAlphaColorRec(Original.Background).A < 255 then
+              Original.Background := DaisyMix(Theme.Base100, Original.Background or $FF000000,
+                TAlphaColorRec(Original.Background).A / 255);
             Check((Colors.Background = Original.Background) and
               (Colors.Border = Original.Border) and (Colors.Dashed = Original.Dashed),
-              'Alert contrast changed its fill or border');
+              'Alert surface or border is incorrect');
             Back := DaisyMix(Theme.Base100, Colors.Background or $FF000000,
               TAlphaColorRec(Colors.Background).A / 255);
             Back200 := DaisyMix(Theme.Base200, Colors.Background or $FF000000,
@@ -903,14 +906,20 @@ begin
           end;
           Original := DaisyResolveColors(Theme, Variant, AlertStyle, dstDisabled);
           Colors := Alert.ColorsFor(dstDisabled);
-          Check((Colors.Text = Original.Text) and (Colors.Background = Original.Background) and
-            (Colors.Border = Original.Border), 'Disabled alert colours changed');
+          Back := DaisyMix(Theme.Base100, Original.Background or $FF000000,
+            TAlphaColorRec(Original.Background).A / 255);
+          Check((Colors.Text = Original.Text) and (Colors.Background = Back) and
+            (Colors.Border = Original.Border), 'Disabled alert surface or colours changed');
         end;
         Alert.Style := dsSolid;
         Original := DaisyResolveColors(Theme, Variant, dsSolid, dstNormal);
         Colors := Alert.ColorsFor(dstNormal);
-        Check((Colors.Text = Original.Text) and (Colors.Background = Original.Background) and
-          (Colors.Border = Original.Border), 'Solid alert colours changed');
+        if Variant = dvDefault then
+          Check((Colors.Text = Theme.BaseContent) and (Colors.Background = Theme.Base100),
+            'Default solid alert must use the selected base surface')
+        else
+          Check((Colors.Text = Original.Text) and (Colors.Background = Original.Background) and
+            (Colors.Border = Original.Border), 'Coloured solid alert colours changed');
       end;
     end;
     Alert.ThemeKind := dtCorporate;
@@ -929,6 +938,79 @@ begin
     Check((BackL + 0.05) / (InkL + 0.05) >= 4.2,
       'Rendered Corporate warning text has insufficient contrast');
   finally
+    Alert.Free;
+  end;
+end;
+
+procedure TestAlertBackground(Form: TForm);
+var
+  Alert, Copy: TAlertAccess;
+  Stream: TMemoryStream;
+  Theme: TDaisyTheme;
+  Colors: TDaisyColors;
+  Kind: TDaisyThemeKind;
+  Surface: TDaisyBackground;
+  AlertStyle: TDaisyStyle;
+  Base: TAlphaColor;
+  Ink, Back: Double;
+  Image: TArray<Cardinal>;
+begin
+  Alert := TAlertAccess.Create(Form);
+  Copy := TAlertAccess.Create(nil);
+  Stream := TMemoryStream.Create;
+  try
+    Check(Alert.Background = dbBase100, 'Alert background must default to Base-100');
+    Check(GetPropInfo(Alert.ClassInfo, 'Background') <> nil, 'Alert background must be published');
+    Check(GetPropInfo(TButton.ClassInfo, 'Background') = nil, 'Button background must stay hidden');
+    Alert.Parent := Form;
+    Alert.SetBounds(20, 80, 360, 48);
+    for Kind in [dtLight, dtDark] do
+    begin
+      Alert.ThemeKind := Kind;
+      Theme := Alert.Theme;
+      for Surface := Low(TDaisyBackground) to High(TDaisyBackground) do
+      begin
+        Alert.Background := Surface;
+        Base := DaisyBaseColor(Theme, Surface);
+        Alert.Variant := dvDefault;
+        Alert.Style := dsSolid;
+        Colors := Alert.ColorsFor(dstNormal);
+        Check(Colors.Background = Base, 'Default solid alert background is incorrect');
+        Image := Pixels(Alert);
+        Check(Abs(PixelLuminance(Image[5 * Round(Alert.Width) + 200]) - AlphaLuminance(Base)) < 0.02,
+          'Selected alert background was not painted');
+        Alert.Variant := dvInfo;
+        for AlertStyle in [dsOutline, dsDash, dsGhost] do
+        begin
+          Alert.Style := AlertStyle;
+          Colors := Alert.ColorsFor(dstNormal);
+          Check(Colors.Background = Base, 'Transparent alert did not use the selected surface');
+          Ink := AlphaLuminance(Colors.Text);
+          Back := AlphaLuminance(Colors.Background);
+          Check((Max(Ink, Back) + 0.05) / (Min(Ink, Back) + 0.05) >= 4.5,
+            'Alert text contrast is too low on the selected surface');
+        end;
+        Alert.Style := dsSoft;
+        Colors := Alert.ColorsFor(dstNormal);
+        Check(Colors.Background = DaisyMix(Base, Theme.Info, 0.08),
+          'Soft alert did not tint the selected surface');
+        Ink := AlphaLuminance(Colors.Text);
+        Back := AlphaLuminance(Colors.Background);
+        Check((Max(Ink, Back) + 0.05) / (Min(Ink, Back) + 0.05) >= 4.5,
+          'Soft alert text contrast is too low on the selected surface');
+        Alert.Style := dsSolid;
+        Colors := Alert.ColorsFor(dstNormal);
+        Check(Colors.Background = Theme.Info, 'Solid variant colour changed');
+      end;
+    end;
+    Alert.Background := dbBase300;
+    Stream.WriteComponent(Alert);
+    Stream.Position := 0;
+    Stream.ReadComponent(Copy);
+    Check(Copy.Background = dbBase300, 'Alert background must survive streaming');
+  finally
+    Stream.Free;
+    Copy.Free;
     Alert.Free;
   end;
 end;
@@ -1170,6 +1252,7 @@ begin
       Form.ClientHeight := 480;
       Form.Show;
       Pump;
+{$IFNDEF ALERT_ONLY}
       TestButton(Form);
       TestPastelButtonColors(Form);
       TestPastelLoadingContrast(Form);
@@ -1181,15 +1264,23 @@ begin
       TestOtherCaptions(Form);
       TestOptionFocus(Form);
       TestDarkBadgeBorder(Form);
+{$ENDIF}
       TestAlertContrast(Form);
+      TestAlertBackground(Form);
+{$IFNDEF ALERT_ONLY}
       TestNeutralRadioContrast(Form);
       TestNeutralRangeContrast(Form);
       TestButtonFocusBorder(Form);
       TestPaginationFocusBorder(Form);
+{$ENDIF}
     finally
       Form.Free;
     end;
+{$IFDEF ALERT_ONLY}
+    Writeln('PASS: alert backgrounds and contrast');
+{$ELSE}
     Writeln('PASS: caption wrapping, alignment, resizing, SVG, RTL and streaming');
+{$ENDIF}
   except
     on E: Exception do
     begin

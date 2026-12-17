@@ -6,7 +6,8 @@ uses
   System.SysUtils, System.Classes, System.Types, System.UITypes,
   FMX.Forms, FMX.Types, FMX.Controls, FMX.Graphics, Daisy.Theme, Daisy.Widgets, Daisy.Menus, Daisy.Tables,
   Daisy.Charts, Daisy.Navigation,
-  Daisy.FMX.Control, Daisy.FMX.Alert, Daisy.FMX.Button, Daisy.FMX.Chart, Daisy.FMX.Chat, Daisy.FMX.CheckBox, Daisy.FMX.Drawer, Daisy.FMX.FormStyler, Daisy.FMX.Labels, Daisy.FMX.List, Daisy.FMX.Menu, Daisy.FMX.PageControl, Daisy.FMX.Panel, Daisy.FMX.Select, Daisy.FMX.Stat, Daisy.FMX.Table, Daisy.FMX.TextInput, Daisy.FMX.ThemeController;
+  Daisy.FMX.Control, Daisy.FMX.Alert, Daisy.FMX.Button, Daisy.FMX.Chart, Daisy.FMX.Chat, Daisy.FMX.CheckBox, Daisy.FMX.Drawer, Daisy.FMX.FormStyler, Daisy.FMX.Labels, Daisy.FMX.List, Daisy.FMX.Menu, Daisy.FMX.PageControl, Daisy.FMX.Panel, Daisy.FMX.Select, Daisy.FMX.Stat, Daisy.FMX.Table, Daisy.FMX.TextInput, Daisy.FMX.ThemeController,
+  Daisy.FMX.MenuPopup;
 
 type
   TUseCaseForm = class(TForm)
@@ -86,6 +87,7 @@ implementation
 
 procedure TUseCaseForm.FormCreate(Sender: TObject);
 begin
+  Styler.Background := dbBase200;
   DaisyThemes.AddListener(ThemeChanged);
   Styler.ApplyTheme(dtLight);
   ThemeChanged(Self);

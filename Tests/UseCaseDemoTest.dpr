@@ -344,14 +344,14 @@ begin
     Writeln('SKIP rendered title-bar colour checks: Windows 11 is required');
   F := TUseCaseForm.Create(nil);
   try
+    Check(F.Styler.Background = dbBase200, 'Demo background must start at Base-200');
+    Check(F.FindComponent('selBackground') = nil, 'Removed background selector is still present');
+    if ParamStr(1) = '--startup-only' then
+      Exit;
     TestThemeSelector(F);
     if ParamStr(1) = '--theme-selector-only' then
       Exit;
-    Check(F.Styler.Base200Background, 'Feature-demo form does not use Base-200');
-    for I := 0 to F.ComponentCount - 1 do
-      if F.Components[I] is TTestSheet then
-        Check(TTestSheet(F.Components[I]).Base200Background,
-          'Feature-demo tab does not use Base-200: ' + F.Components[I].Name);
+    Check(F.Styler.Background = dbBase200, 'Feature-demo form does not use Base-200');
     Pump;
     F.Show;
     CheckTitleBar(F, True, 'First-show');

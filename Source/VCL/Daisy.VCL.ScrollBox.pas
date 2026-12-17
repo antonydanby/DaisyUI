@@ -48,6 +48,7 @@ type
     procedure DrawContent(const AColors: TDaisyColors; const ARect: TRect); override;
     procedure Resize; override;
     procedure SizeChanged; override;
+    procedure SurfaceChanged; override;
     procedure Loaded; override;
     procedure MouseDown(Button: TMouseButton; Shift: TShiftState; X, Y: Integer); override;
     procedure MouseMove(Shift: TShiftState; X, Y: Integer); override;
@@ -69,6 +70,8 @@ type
     property ExtentWidth: Integer read FExtentWidth;
     property ExtentHeight: Integer read FExtentHeight;
   published
+    property Background default dbBase200;
+    property Bordered;
     property ContentWidth: Integer read FContentWidth write SetContentWidth default 0;
     property ContentHeight: Integer read FContentHeight write SetContentHeight default 0;
     property HorzPosition: Integer read FHorzPosition write SetHorzPosition default 0;
@@ -113,6 +116,7 @@ end;
 constructor TDaisyScrollBox.Create(AOwner: TComponent);
 begin
   inherited;
+  Background := dbBase200;
   ControlStyle := ControlStyle + [csAcceptsControls];
   TabStop := True;
   FViewport := TDaisyScrollSurface.Create(Self);
@@ -160,9 +164,17 @@ end;
 function TDaisyScrollBox.DefaultStyleColors(AState: TDaisyState): TDaisyColors;
 begin
   Result := Default(TDaisyColors);
-  Result.Background := Theme.Base100;
-  Result.Border := Theme.BorderColor;
+  Result.Background := DaisyBaseColor(Theme, Background);
+  if Bordered then
+    Result.Border := DaisyWithAlpha(Theme.BaseContent, 0.2);
   Result.Text := Theme.BaseContent;
+end;
+
+procedure TDaisyScrollBox.SurfaceChanged;
+begin
+  inherited;
+  if HandleAllocated then
+    RedrawWindow(Handle, nil, 0, RDW_INVALIDATE or RDW_ALLCHILDREN);
 end;
 
 procedure TDaisyScrollBox.UpdateScrollBars;

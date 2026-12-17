@@ -19,16 +19,18 @@ type
     FTheme: TDaisyThemeKind;
     FThemedTitleBar: Boolean;
     FStyleForm: Boolean;
-    FBase200Background: Boolean;
+    FBackground: TDaisyBackground;
     FStyleStdControls: Boolean;
     procedure SetTheme(const Value: TDaisyThemeKind);
     procedure SetThemedTitleBar(const Value: Boolean);
     procedure SetStyleForm(const Value: Boolean);
-    procedure SetBase200Background(const Value: Boolean);
+    procedure SetBackground(const Value: TDaisyBackground);
+    procedure ReadLegacyBackground(Reader: TReader);
     procedure SetStyleStdControls(const Value: Boolean);
     function OwnerForm: TCustomForm;
     procedure GlobalThemeChanged(Sender: TObject);
   protected
+    procedure DefineProperties(Filer: TFiler); override;
     procedure Loaded; override;
   public
     constructor Create(AOwner: TComponent); override;
@@ -42,8 +44,8 @@ type
     property ThemedTitleBar: Boolean read FThemedTitleBar write SetThemedTitleBar default True;
     // Paints the form background with the theme's base colour
     property StyleForm: Boolean read FStyleForm write SetStyleForm default True;
-    // Use a base-200 form canvas and themed caption; child surfaces keep their own roles.
-    property Base200Background: Boolean read FBase200Background write SetBase200Background default True;
+    // Sets the form canvas and themed caption; child surfaces keep their own roles.
+    property Background: TDaisyBackground read FBackground write SetBackground default dbBase200;
     // Colours the font of the form's plain TLabel / TCheckBox / TRadioButton controls
     property StyleStdControls: Boolean read FStyleStdControls write SetStyleStdControls default True;
   end;
@@ -59,7 +61,7 @@ begin
   FTheme := dtLight;
   FThemedTitleBar := True;
   FStyleForm := True;
-  FBase200Background := True;
+  FBackground := dbBase200;
   FStyleStdControls := True;
   DaisyThemes.AddListener(GlobalThemeChanged);
 end;
@@ -76,6 +78,20 @@ begin
     Result := TCustomForm(Owner)
   else
     Result := nil;
+end;
+
+procedure TDaisyFormStyler.ReadLegacyBackground(Reader: TReader);
+begin
+  if Reader.ReadBoolean then
+    Background := dbBase200
+  else
+    Background := dbBase100;
+end;
+
+procedure TDaisyFormStyler.DefineProperties(Filer: TFiler);
+begin
+  inherited;
+  Filer.DefineProperty('Base200Background', ReadLegacyBackground, nil, False);
 end;
 
 procedure TDaisyFormStyler.Loaded;
@@ -145,10 +161,7 @@ begin
   else
     LTheme := DaisyGetTheme(dtInherit);
   if FStyleForm then
-    if FBase200Background then
-      LForm.Color := DaisyToColor(LTheme.Base200)
-    else
-      LForm.Color := DaisyToColor(LTheme.Base100);
+    LForm.Color := DaisyToColor(DaisyBaseColor(LTheme, FBackground));
   if FStyleStdControls then
   begin
     LColor := DaisyToColor(LTheme.BaseContent);
@@ -198,11 +211,11 @@ begin
   end;
 end;
 
-procedure TDaisyFormStyler.SetBase200Background(const Value: Boolean);
+procedure TDaisyFormStyler.SetBackground(const Value: TDaisyBackground);
 begin
-  if FBase200Background <> Value then
+  if FBackground <> Value then
   begin
-    FBase200Background := Value;
+    FBackground := Value;
     if not (csLoading in ComponentState) then
       Refresh;
   end;

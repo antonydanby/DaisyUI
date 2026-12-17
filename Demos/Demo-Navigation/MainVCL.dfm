@@ -538,6 +538,7 @@ object PaletteDemoForm: TPaletteDemoForm
         Height = 300
         TabOrder = 4
         TabStop = True
+        Background = dbBase300
         Items = <
           item
             Caption = 'Home'
@@ -567,6 +568,7 @@ object PaletteDemoForm: TPaletteDemoForm
           end>
         Placement = ddpLeft
         DirectionFlow = difTopToBottom
+        Bordered = False
         OnChange = b1_DockChange
       end
       object b1_dockLeftNormal: TDaisyDock
@@ -901,9 +903,9 @@ object PaletteDemoForm: TPaletteDemoForm
         TabOrder = 1
         Style = dsOutline
         object b4_pnlRailPage: TDaisyPanel
-          Left = 200
+          Left = 0
           Top = 0
-          Width = 390
+          Width = 590
           Height = 220
           CornerRadius = 0
           ShadowSize = 0
@@ -1018,9 +1020,9 @@ object PaletteDemoForm: TPaletteDemoForm
         TabOrder = 2
         Style = dsOutline
         object b4_pnlPinnedPage: TDaisyPanel
-          Left = 256
+          Left = 0
           Top = 0
-          Width = 940
+          Width = 1326
           Height = 220
           CornerRadius = 0
           ShadowSize = 0
@@ -1253,7 +1255,7 @@ object PaletteDemoForm: TPaletteDemoForm
       object ed_mmMain: TDaisyMainMenu
         Left = 0
         Top = 0
-        Width = 1284
+        Width = 1358
         Height = 38
         SizeKind = dzSM
         Align = alTop
@@ -1397,11 +1399,11 @@ object PaletteDemoForm: TPaletteDemoForm
         TabOrder = 1
         TabStop = True
         Items.Strings = (
-          'Standard (base-200)'
-          'Theme (base-100)'
-          'Parent (actual parent fill)')
+          'Base-100'
+          'Base-200'
+          'Base-300')
         SVGItems = <>
-        ItemIndex = 0
+        ItemIndex = 1
         Placeholder = 'Pick one'
         OnChange = MenuAppearanceChange
       end
@@ -1434,11 +1436,11 @@ object PaletteDemoForm: TPaletteDemoForm
           ThemeKind = dtLight
           Align = alTop
           TabOrder = 0
-          Background = mbParent
+          Background = dbBase100
           Border = False
           Items = <
             item
-              Caption = 'Parent background'
+              Caption = 'Base-100 background'
               Items = <
                 item
                   Caption = 'Popup borders remain'
@@ -1463,8 +1465,8 @@ object PaletteDemoForm: TPaletteDemoForm
           ThemeKind = dtLight
           TabOrder = 1
           Caption = 
-            'Parent uses this custom green panel, not the theme background. O' +
-            'pen the menu to see the popup border.'
+            'The menu uses Base-100 over the green panel. Open the menu to se' +
+            'e the popup border.'
           WordWrap = True
           AutoFit = False
         end
@@ -1486,8 +1488,6 @@ object PaletteDemoForm: TPaletteDemoForm
         TabOrder = 0
         TabStop = True
         ActivePageIndex = 0
-        ExplicitWidth = 200
-        ExplicitHeight = 120
         object tabMenuExample1: TDaisyTabSheet
           Left = 1
           Top = 41
@@ -1849,6 +1849,7 @@ object PaletteDemoForm: TPaletteDemoForm
           Height = 202
           TabOrder = 0
           Caption = 'Overview'
+          Bordered = False
           object pageStyle1Help0: TDaisyLabel
             Left = 24
             Top = 24
@@ -1866,6 +1867,7 @@ object PaletteDemoForm: TPaletteDemoForm
           Height = 202
           TabOrder = 1
           Caption = 'Details'
+          Bordered = False
           object pageStyle1Help1: TDaisyLabel
             Left = 24
             Top = 24
@@ -1883,6 +1885,7 @@ object PaletteDemoForm: TPaletteDemoForm
           Height = 202
           TabOrder = 2
           Caption = 'Settings'
+          Bordered = False
           object pageStyle1Help2: TDaisyLabel
             Left = 24
             Top = 24
@@ -2088,6 +2091,8 @@ object PaletteDemoForm: TPaletteDemoForm
         Variant = dvSecondary
         TabOrder = 3
         TabStop = True
+        Background = dbBase200
+        Bordered = False
         PageCount = 7
         CurrentPage = 2
         PrevCaption = #171
@@ -2109,6 +2114,7 @@ object PaletteDemoForm: TPaletteDemoForm
         Width = 300
         Height = 140
         TabOrder = 0
+        Bordered = False
         object ed_lblRightClick: TDaisyLabel
           Left = 16
           Top = 16
@@ -2301,6 +2307,7 @@ object PaletteDemoForm: TPaletteDemoForm
       Height = 690
       TabOrder = 10
       Caption = 'Tab sheet'
+      Bordered = False
       object sheetExamples: TDaisyPageControl
         Left = 24
         Top = 24

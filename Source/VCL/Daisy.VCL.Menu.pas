@@ -78,13 +78,14 @@ type
     procedure InitiateAction; override;
     procedure CloseUp;
   published
+    property Background;
     property Items: TDaisyMenuItems read FItems write SetItems;
     property Orientation: TDaisyMenuOrientation read FOrientation write SetOrientation
       default moVertical;
     // Icons are drawn at 16, 24 or 32 pixels
     property IconSize: TDaisyMenuIconSize read FIconSize write SetIconSize default mis16;
     property IconsOnly: Boolean read FIconsOnly write SetIconsOnly default False;
-    // A rounded base-200 box behind the items
+    // Draws a border around the menu
     property Bordered: Boolean read FBordered write SetBordered default True;
     // The size follows the items
     property AutoFit: Boolean read FAutoFit write SetAutoFit default True;
@@ -139,8 +140,9 @@ end;
 function TDaisyMenu.DefaultStyleColors(AState: TDaisyState): TDaisyColors;
 begin
   Result := Default(TDaisyColors);
+  Result.Background := DaisyBaseColor(Theme, Background);
   if FBordered then
-    Result.Background := Theme.Base200;
+    Result.Border := DaisyWithAlpha(Theme.BaseContent, 0.2);
   Result.Text := Theme.BaseContent;
 end;
 

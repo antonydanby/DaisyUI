@@ -66,6 +66,7 @@ type
     procedure PreviousMonth;
     procedure GoToday;
   published
+    property Background;
     property SelectedDate: TDateTime read FSelected write SetSelected;
     property SelectionMode: TDaisyCalendarSelection read FMode write SetMode default csSingle;
     property RangeStart: TDateTime read FRangeStart write SetRangeStart;
@@ -203,7 +204,7 @@ end;
 function TDaisyCalendar.DefaultStyleColors(AState: TDaisyState): TDaisyColors;
 begin
   Result := Default(TDaisyColors);
-  Result.Background := Theme.Base100;
+  Result.Background := DaisyBaseColor(Theme, Background);
   Result.Border := Theme.BorderColor;
   Result.Text := Theme.BaseContent;
 end;
@@ -425,7 +426,7 @@ var
   LInner, LText: TRect;
   I, LRadius, LFont: Integer;
   LInMonth, LEnd, LToday: Boolean;
-  LColor: TAlphaColor;
+  LColor, LHoverColor: TAlphaColor;
   LArrow: TRect;
   LPath: TDaisyIconPaths;
 begin
@@ -433,6 +434,10 @@ begin
   LInner := ContentRect;
   LRadius := ScaleValue(Theme.RadiusField);
   LFont := DaisyFontSize(SizeKind);
+  if Background = dbBase200 then
+    LHoverColor := Theme.Base300
+  else
+    LHoverColor := Theme.Base200;
 
   LGraphics := NewGraphics;
   try
@@ -442,7 +447,7 @@ begin
       LArrow := ArrowRect(I = 1);
       LBox := RectF(LArrow.Left, LArrow.Top, LArrow.Right, LArrow.Bottom);
       if FHotItem = 100 + I then
-        FillRoundRect(LGraphics, LBox, LRadius, Theme.Base200);
+        FillRoundRect(LGraphics, LBox, LRadius, LHoverColor);
       LBox.Inflate(-LBox.Width * 0.3, -LBox.Height * 0.3);
       if I = 0 then
         LPath := [[PointF(15, 5), PointF(8, 12), PointF(15, 19)]]
@@ -479,7 +484,7 @@ begin
       if LEnd then
         FillRoundRect(LGraphics, LBox, LRadius, LAccent.Fill)
       else if FHotItem = I then
-        FillRoundRect(LGraphics, LBox, LRadius, Theme.Base200);
+        FillRoundRect(LGraphics, LBox, LRadius, LHoverColor);
       if LToday and not LEnd then
         StrokeRoundRect(LGraphics, LBox, LRadius, DaisyWithAlpha(Theme.BaseContent, 0.5), 1, False);
     end;

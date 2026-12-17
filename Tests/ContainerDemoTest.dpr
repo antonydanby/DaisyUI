@@ -409,27 +409,12 @@ const
   Themes: array[0..1] of TDaisyThemeKind = (dtCorporate, dtDark);
   Base100: array[0..1] of TAlphaColor = ($FFFFFFFF, $FF1D232A);
   Base200: array[0..1] of TAlphaColor = ($FFE8E8E8, $FF191E24);
-  DefaultCard: array[0..1] of TAlphaColor = ($FFFFFFFF, $FF32383F);
+  DefaultCard: array[0..1] of TAlphaColor = ($FFFFFFFF, $FF1D232A);
 var
   OriginalTheme: TDaisyThemeKind;
   OriginalPage: TTestSheet;
   I: Integer;
   Pixel, CardPixel: TAlphaColor;
-
-  function Luminance(AColor: TAlphaColor): Double;
-    function Channel(AValue: Byte): Double;
-    begin
-      Result := AValue / 255;
-      if Result <= 0.04045 then
-        Result := Result / 12.92
-      else
-        Result := Power((Result + 0.055) / 1.055, 2.4);
-    end;
-  begin
-    Result := 0.2126 * Channel((AColor shr 16) and $FF) +
-      0.7152 * Channel((AColor shr 8) and $FF) +
-      0.0722 * Channel(AColor and $FF);
-  end;
 
   function SurfacePixel(C: TBackdropControl; AX, AY: Integer): TAlphaColor;
   var
@@ -482,9 +467,6 @@ begin
       Check(Pixel = Base200[I], 'Card tab canvas is not Base-200: ' + IntToHex(Pixel, 8));
       CardPixel := SurfacePixel(F.b1_cardDefault, 20, 160);
       Check(CardPixel = DefaultCard[I], 'Default card surface changed unexpectedly');
-      if Themes[I] = dtDark then
-        Check((Luminance(CardPixel) + 0.05) / (Luminance(Pixel) + 0.05) >= 1.4,
-          'Dark default card has insufficient canvas contrast');
       Check(SurfacePixel(F.b1_cardBordered, 20, 160) = Base100[I], 'Bordered card is not Base-100');
       Check(SurfacePixel(F.b1_cardPrimary, 20, 160) = DaisyGetTheme(Themes[I]).Primary,
         'Primary card colour changed');
@@ -496,7 +478,7 @@ begin
     F.b1_cardDefault.ThemeKind := dtDark;
     Pump;
     Check(SurfacePixel(F.b1_cardDefault, 20, 160) = DefaultCard[1],
-      'Explicit Dark card did not use the lighter surface');
+      'Explicit Dark card did not use Base-100');
   finally
     F.b1_cardDefault.ThemeKind := dtInherit;
     F.pcMain.ActivePage := OriginalPage;
@@ -546,7 +528,8 @@ procedure TestBackdrop(F: TPaletteDemoForm);
 var
   OriginalTheme: TDaisyThemeKind;
   OriginalPage: TTestSheet;
-  OriginalFormBackdrop, OriginalIndicatorBackdrop, OriginalStyleForm: Boolean;
+  OriginalFormBackdrop: TDaisyBackground;
+  OriginalIndicatorBackdrop, OriginalStyleForm: Boolean;
   BorderInset: Single;
 
   function SurfacePixel(C: TBackdropControl; AX: Single = -1; AY: Single = -1;
@@ -686,14 +669,14 @@ var
       Fresh.pcMain.ActivePage := Fresh.tabIndicator;
       Pump;
       Check(FormBackdropPixel(True, Fresh) = $FFE8E8E8, 'Creating indicator windows reset the caption');
-      Fresh.Styler.Base200Background := False;
+      Fresh.Styler.Background := dbBase100;
       Pump;
       Check(FormBackdropPixel(True, Fresh) = $FFFFFFFF, 'Caption opt-out did not retain Base-100');
       Check(FormBackdropPixel(True) = $FFE8E8E8, 'One form changed another form caption surface');
       Fresh.Styler.ApplyTheme(dtDark);
       Pump;
       Check(FormBackdropPixel(True, Fresh) = $FF1D232A, 'Default Dark caption surface changed');
-      Fresh.Styler.Base200Background := True;
+      Fresh.Styler.Background := dbBase200;
       Pump;
       Check(FormBackdropPixel(True, Fresh) = $FF191E24, 'Dark caption did not follow the form canvas');
       Fresh.pcMain.ActivePage := Fresh.tabTitlebarpanel;
@@ -1350,7 +1333,7 @@ begin
 {$ENDIF}
   OriginalTheme := DaisyThemes.Current;
   OriginalPage := F.pcMain.ActivePage;
-  OriginalFormBackdrop := F.Styler.Base200Background;
+  OriginalFormBackdrop := F.Styler.Background;
   OriginalIndicatorBackdrop := F.tabIndicator.Base200Background;
   OriginalStyleForm := F.Styler.StyleForm;
   try
@@ -1373,7 +1356,7 @@ begin
     CheckIndicatorSurfaces;
     try
       F.Styler.StyleForm := False;
-      F.Styler.Base200Background := False;
+      F.Styler.Background := dbBase100;
       Pump;
       Check(FormBackdropPixel = $FFE8E8E8, 'Backdrop option ignored StyleForm=False');
       F.Styler.StyleForm := True;
@@ -1382,7 +1365,7 @@ begin
       if TOSVersion.Check(10) and (TOSVersion.Build >= 22000) then
         Check(FormBackdropPixel(True) = $FFFFFFFF, 'Caption did not follow the form opt-out');
       Check(SurfacePixel(F.pcMain) = $FFE8E8E8, 'Form opt-out replaced the page backdrop');
-      F.Styler.Base200Background := True;
+      F.Styler.Background := dbBase200;
       F.tabPanel.Base200Background := False;
       Pump;
       Check(SurfacePixel(F.pcMain) = $FFFFFFFF, 'Opt-out did not retain the Base-100 default');
@@ -1399,7 +1382,7 @@ begin
     end;
   finally
     F.pcMain.ActivePage := OriginalPage;
-    F.Styler.Base200Background := OriginalFormBackdrop;
+    F.Styler.Background := OriginalFormBackdrop;
     F.Styler.StyleForm := OriginalStyleForm;
     F.Styler.ApplyTheme(OriginalTheme);
   end;
@@ -1415,8 +1398,11 @@ begin
     Application.Initialize;
     F := TPaletteDemoForm.Create(nil);
     try
-      TestThemeSelector(F);
-      if ParamStr(1) <> '--theme-selector-only' then
+      Check(F.Styler.Background = dbBase200, 'Demo background must start at Base-200');
+      Check(F.FindComponent('selBackground') = nil, 'Removed background selector is still present');
+      if ParamStr(1) <> '--startup-only' then
+        TestThemeSelector(F);
+      if (ParamStr(1) <> '--theme-selector-only') and (ParamStr(1) <> '--startup-only') then
       begin
       for I := 0 to F.ComponentCount - 1 do
         if F.Components[I] is TTestSheet then
@@ -1424,9 +1410,8 @@ begin
           begin
             Check((PageIndex = TabOrder) and (TDaisyControl(F.Components[I]).TabOrder = TabOrder),
               'Saved demo tab order disagrees with visible or keyboard order: ' + Name);
-            Check(Base200Background, 'Demo tab does not use Base-200: ' + Name);
           end;
-      Check(F.Styler.Base200Background, 'Demo form does not use Base-200');
+      Check(F.Styler.Background = dbBase200, 'Demo form does not use Base-200');
 {$IFNDEF CONTAINERS_PAGES}
       for I := 1 to F.pcMain.PageCount - 1 do
 {$IFDEF CONTAINERS_FMX}

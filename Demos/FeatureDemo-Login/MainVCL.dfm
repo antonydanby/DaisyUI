@@ -25,6 +25,7 @@ object UseCaseForm: TUseCaseForm
     Align = alTop
     TabOrder = 0
     Style = dsGhost
+    Background = dbBase200
     object selTheme: TDaisySelect
       Left = 24
       Top = 18
@@ -747,5 +748,7 @@ object UseCaseForm: TUseCaseForm
     end
   end
   object Styler: TDaisyFormStyler
+    Left = 1176
+    Top = 40
   end
 end

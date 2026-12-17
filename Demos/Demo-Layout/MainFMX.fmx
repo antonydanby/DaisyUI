@@ -1176,6 +1176,5 @@
       end
   end
   object Styler: TDaisyFmxFormStyler
-    Base200Background = True
   end
 end

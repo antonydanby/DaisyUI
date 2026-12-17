@@ -25,6 +25,7 @@ object UseCaseForm: TUseCaseForm
     Align = alTop
     TabOrder = 0
     Style = dsGhost
+    Background = dbBase200
     object selTheme: TDaisySelect
       Left = 24
       Top = 18
@@ -431,7 +432,6 @@ object UseCaseForm: TUseCaseForm
             end>
           Zebra = True
           HoverRows = True
-          Bordered = True
           AutoHeight = False
         end
         object pnlNewProject: TDaisyPanel
@@ -733,6 +733,7 @@ object UseCaseForm: TUseCaseForm
         Height = 250
         Anchors = [akLeft, akTop, akRight]
         TabOrder = 1
+        Background = dbBase200
         Items = <
           item
             Caption = 'Workspace'
@@ -788,5 +789,7 @@ object UseCaseForm: TUseCaseForm
     end
   end
   object Styler: TDaisyFormStyler
+    Left = 848
+    Top = 56
   end
 end

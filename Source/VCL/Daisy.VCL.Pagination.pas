@@ -61,6 +61,7 @@ type
     procedure Activate(const ACell: TCell);
     procedure WMGetDlgCode(var Message: TWMGetDlgCode); message WM_GETDLGCODE;
   protected
+    procedure Paint; override;
     function IsInteractive: Boolean; override;
     function DrawsFocusRing: Boolean; override;
     function DefaultCornerRadius: Integer; override;
@@ -79,6 +80,8 @@ type
     constructor Create(AOwner: TComponent); override;
   published
     property Style;
+    property Background;
+    property Bordered;
     property PageCount: Integer read FPageCount write SetPageCount default 10;
     property CurrentPage: Integer read FCurrentPage write SetCurrentPage default 1;
     // Pages shown on each side of the current page
@@ -179,7 +182,26 @@ end;
 function TDaisyPagination.DefaultStyleColors(AState: TDaisyState): TDaisyColors;
 begin
   Result := Default(TDaisyColors);
+  Result.Background := DaisyBaseColor(Theme, Background);
   Result.Text := Theme.BaseContent;
+end;
+
+procedure TDaisyPagination.Paint;
+var
+  LGraphics: TGPGraphics;
+begin
+  inherited Paint;
+  // Button fills reach the control edge, so the outer border must be painted last.
+  if Bordered then
+  begin
+    LGraphics := NewGraphics;
+    try
+      StrokeRoundRect(LGraphics, TRectF.Create(BodyRect), ResolvedCornerRadius,
+        DaisyWithAlpha(Theme.BaseContent, 0.2), ScaleValue(Theme.BorderWidth), False, JoinCorners);
+    finally
+      LGraphics.Free;
+    end;
+  end;
 end;
 
 procedure TDaisyPagination.SetPageCount(const Value: Integer);
@@ -547,6 +569,7 @@ var
   LGraphics: TGPGraphics;
   LColors: array of TDaisyColors;
   LState: TDaisyState;
+  LTheme: TDaisyTheme;
   LRect: TRectF;
   LPath: TGPGraphicsPath;
   LBrush: TGPSolidBrush;
@@ -561,6 +584,9 @@ begin
   LBorder := Max(1, ScaleValue(Theme.BorderWidth));
   LFirst := 0;
   LLast := High(LCells);
+  LTheme := Theme;
+  LTheme.Base100 := DaisyBaseColor(Theme, Background);
+  LTheme.Base200 := LTheme.Base100;
   SetLength(LColors, Length(LCells));
   for I := 0 to High(LCells) do
   begin
@@ -575,12 +601,12 @@ begin
     if LCells[I].Active then
     begin
       if Variant = dvDefault then
-        LColors[I] := DaisyResolveColors(Theme, dvDefault, Style, dstPressed)
+        LColors[I] := DaisyResolveColors(LTheme, dvDefault, Style, dstPressed)
       else
-        LColors[I] := DaisyResolveColors(Theme, Variant, dsSolid, dstNormal);
+        LColors[I] := DaisyResolveColors(LTheme, Variant, dsSolid, dstNormal);
     end
     else
-      LColors[I] := DaisyResolveColors(Theme, dvDefault, Style, LState);
+      LColors[I] := DaisyResolveColors(LTheme, dvDefault, Style, LState);
     if Style = dsGhost then
       LColors[I].Dashed := False;
   end;
