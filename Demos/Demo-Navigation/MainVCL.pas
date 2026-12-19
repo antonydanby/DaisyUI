@@ -18,7 +18,7 @@ uses
 
 type
   TPaletteDemoForm = class(TForm)
-    header: TPanel;
+    header: TDaisyPanel;
     selTheme: TDaisySelect;
     chkTitleBar: TDaisyCheckBox;
     themeCtl: TDaisyThemeController;
@@ -95,7 +95,7 @@ type
     lblMainMenuHelp: TDaisyLabel;
     selMenuBackground: TDaisySelect;
     chkMenuBorder: TDaisyCheckBox;
-    pnlMenuParent: TPanel;
+    pnlMenuParent: TDaisyPanel;
     menuParentExample: TDaisyMainMenu;
     lblMenuParentHelp: TDaisyLabel;
     tabMenu: TDaisyTabSheet;

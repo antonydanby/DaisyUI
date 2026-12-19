@@ -1,0 +1,180 @@
+program DpiTest;
+
+{$APPTYPE CONSOLE}
+
+uses
+  System.SysUtils, System.Classes, System.Types, System.IOUtils, System.Math, Winapi.Windows,
+  Vcl.Forms, Vcl.Controls, Vcl.Graphics, System.UITypes, Daisy.Theme, Daisy.VCL.Button;
+
+var
+  Failures: Integer;
+
+procedure Check(ACondition: Boolean; const AMessage: string);
+begin
+  if not ACondition then
+  begin
+    Inc(Failures);
+    Writeln('FAIL: ', AMessage);
+  end;
+end;
+
+// The root cause of the blur: a project without this setting is DPI-unaware and
+// Windows bitmap-stretches the whole window at 125% and above.
+procedure CheckProjectsAreDpiAware(const ARoot: string);
+var
+  LFile, LText: string;
+begin
+  for LFile in TDirectory.GetFiles(ARoot, '*-VCL.dproj', TSearchOption.soAllDirectories) do
+  begin
+    LText := TFile.ReadAllText(LFile);
+    Check(LText.Contains('<AppDPIAwarenessMode>PerMonitorV2</AppDPIAwarenessMode>'),
+      'Project is not Per-Monitor V2 aware: ' + ExtractFileName(LFile));
+  end;
+end;
+
+// Height of the text ink inside the button, found as the pixels that differ from the fill
+function CaptionInkHeight(AButton: TDaisyButton): Integer;
+var
+  LBitmap: TBitmap;
+  LFill: TColor;
+  X, Y, LTop, LBottom, LInset: Integer;
+begin
+  LBitmap := TBitmap.Create;
+  try
+    LBitmap.PixelFormat := pf24bit;
+    LBitmap.SetSize(AButton.Width, AButton.Height);
+    AButton.PaintTo(LBitmap.Canvas, 0, 0);
+    LInset := AButton.Height div 5;
+    LFill := LBitmap.Canvas.Pixels[LInset, AButton.Height div 2];
+    LTop := MaxInt;
+    LBottom := -1;
+    for Y := LInset to AButton.Height - LInset - 1 do
+      for X := LInset to AButton.Width - LInset - 1 do
+        if LBitmap.Canvas.Pixels[X, Y] <> LFill then
+        begin
+          LTop := Min(LTop, Y);
+          LBottom := Max(LBottom, Y);
+        end;
+    Result := Max(0, LBottom - LTop + 1);
+  finally
+    LBitmap.Free;
+  end;
+end;
+
+function Luminance(AColor: TAlphaColor): Double;
+
+  function Channel(AValue: Byte): Double;
+  begin
+    Result := AValue / 255;
+    if Result <= 0.03928 then
+      Result := Result / 12.92
+    else
+      Result := Power((Result + 0.055) / 1.055, 2.4);
+  end;
+
+begin
+  Result := 0.2126 * Channel(TAlphaColorRec(AColor).R) + 0.7152 * Channel(TAlphaColorRec(AColor).G) +
+    0.0722 * Channel(TAlphaColorRec(AColor).B);
+end;
+
+function Contrast(AText, ASurface: TAlphaColor): Double;
+var
+  LHigh, LLow: Double;
+begin
+  LHigh := Max(Luminance(AText), Luminance(ASurface));
+  LLow := Min(Luminance(AText), Luminance(ASurface));
+  Result := (LHigh + 0.05) / (LLow + 0.05);
+end;
+
+// Wireframe's primary is light grey; tinted text in the soft/outline/ghost styles was unreadable
+procedure CheckWireframeLegibility;
+var
+  LTheme: TDaisyTheme;
+  LVariant: TDaisyVariant;
+  LStyle: TDaisyStyle;
+  LColors: TDaisyColors;
+begin
+  LTheme := DaisyGetTheme(dtWireframe);
+  for LVariant := Low(TDaisyVariant) to High(TDaisyVariant) do
+    for LStyle in [dsOutline, dsDash, dsSoft, dsGhost] do
+    begin
+      LColors := DaisyBadgeColors(LTheme, LVariant, LStyle);
+      if LStyle <> dsGhost then
+        Check(Contrast(LColors.Text, DaisyMix(LTheme.Base100, LColors.Background or $FF000000,
+          TAlphaColorRec(LColors.Background).A / 255)) >= 2,
+          Format('Wireframe badge text is illegible (variant %d, style %d)', [Ord(LVariant), Ord(LStyle)]));
+      LColors := DaisyResolveColors(LTheme, LVariant, LStyle, dstNormal);
+      Check(Contrast(LColors.Text, DaisyMix(LTheme.Base100, LColors.Background or $FF000000,
+        TAlphaColorRec(LColors.Background).A / 255)) >= 2,
+        Format('Wireframe control text is illegible (variant %d, style %d)', [Ord(LVariant), Ord(LStyle)]));
+    end;
+end;
+
+procedure CheckControlScaling;
+const
+  PPIs: array[0..2] of Integer = (120, 144, 192);
+var
+  LForm: TForm;
+  LButton: TDaisyButton;
+  LBaseWidth, LBaseHeight, LBaseInk, I: Integer;
+  LRatio: Double;
+begin
+  LForm := TForm.CreateNew(nil);
+  try
+    LForm.PixelsPerInch := 96;
+    LForm.Scaled := False; // CurrentPPI then follows ScaleForPPI instead of the real monitor
+    LForm.SetBounds(0, 0, 500, 300);
+    LButton := TDaisyButton.Create(LForm);
+    LButton.Parent := LForm;
+    LButton.SetBounds(20, 20, 200, 60);
+    LButton.Caption := 'Hxg';
+    LForm.Show;
+    Application.ProcessMessages;
+    Check(LButton.CurrentPPI = 96, 'Baseline PPI is not 96');
+    LBaseWidth := LButton.Width;
+    LBaseHeight := LButton.Height;
+    LBaseInk := CaptionInkHeight(LButton);
+    Check(LBaseInk > 0, 'No caption ink at 96 DPI');
+    for I := Low(PPIs) to High(PPIs) do
+    begin
+      LButton.ScaleForPPI(PPIs[I]);
+      Application.ProcessMessages;
+      LRatio := PPIs[I] / 96;
+      Check(LButton.CurrentPPI = PPIs[I], Format('Button PPI is %d, expected %d', [LButton.CurrentPPI, PPIs[I]]));
+      Check(Abs(LButton.Width - LBaseWidth * LRatio) <= 2,
+        Format('Width at %d DPI is %d, expected %.0f', [PPIs[I], LButton.Width, LBaseWidth * LRatio]));
+      Check(Abs(LButton.Height - LBaseHeight * LRatio) <= 2,
+        Format('Height at %d DPI is %d, expected %.0f', [PPIs[I], LButton.Height, LBaseHeight * LRatio]));
+      // text must be redrawn with a larger font, not stretched, so its ink grows in step
+      Check(Abs(CaptionInkHeight(LButton) - LBaseInk * LRatio) <= Max(3, LBaseInk * LRatio * 0.15),
+        Format('Caption ink at %d DPI is %d px, expected about %.0f', [PPIs[I], CaptionInkHeight(LButton), LBaseInk * LRatio]));
+    end;
+  finally
+    LForm.Free;
+  end;
+end;
+
+var
+  LRoot: string;
+begin
+  try
+    SetProcessDpiAwarenessContext(DPI_AWARENESS_CONTEXT_PER_MONITOR_AWARE_V2);
+    Application.Initialize;
+    if ParamCount > 0 then
+      LRoot := ParamStr(1)
+    else
+      LRoot := GetCurrentDir;
+    CheckProjectsAreDpiAware(TPath.Combine(LRoot, 'Demos'));
+    CheckControlScaling;
+    CheckWireframeLegibility;
+  except
+    on E: Exception do
+    begin
+      Writeln('FAIL: ', E.ClassName, ': ', E.Message);
+      Inc(Failures);
+    end;
+  end;
+  if Failures = 0 then
+    Writeln('All DPI checks passed.');
+  ExitCode := Failures;
+end.

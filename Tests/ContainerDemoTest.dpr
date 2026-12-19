@@ -1360,6 +1360,10 @@ begin
       Pump;
       Check(FormBackdropPixel = $FFE8E8E8, 'Backdrop option ignored StyleForm=False');
       F.Styler.StyleForm := True;
+{$IFNDEF CONTAINERS_FMX}
+      // The VCL header is a Daisy panel that covers the sampled pixel, so it follows the form.
+      F.header.Background := F.Styler.Background;
+{$ENDIF}
       Pump;
       Check(FormBackdropPixel = $FFFFFFFF, 'Form opt-out did not retain the Base-100 default');
       if TOSVersion.Check(10) and (TOSVersion.Build >= 22000) then
@@ -1383,6 +1387,9 @@ begin
   finally
     F.pcMain.ActivePage := OriginalPage;
     F.Styler.Background := OriginalFormBackdrop;
+{$IFNDEF CONTAINERS_FMX}
+    F.header.Background := OriginalFormBackdrop;
+{$ENDIF}
     F.Styler.StyleForm := OriginalStyleForm;
     F.Styler.ApplyTheme(OriginalTheme);
   end;

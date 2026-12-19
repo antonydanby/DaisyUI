@@ -46,7 +46,7 @@ type
     btnScrollNested: TDaisyButton;
     lblScrollCanvasEnd: TDaisyLabel;
     lblScrollPosition: TDaisyLabel;
-    header: TPanel;
+    header: TDaisyPanel;
     selTheme: TDaisySelect;
     chkTitleBar: TDaisyCheckBox;
     themeCtl: TDaisyThemeController;
