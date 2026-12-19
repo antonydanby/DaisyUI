@@ -357,6 +357,11 @@ begin
   LOffFill := DaisyMix(Theme.Base100, Theme.BaseContent, 0.5);
   LTrackFill := DaisyMix(Theme.Base100, LTint, FPos);
   LBorder := DaisyMix(LOffFill, LTint, FPos);
+  if Focused and ShowFocusCue then
+    if FPos >= 0.5 then
+      LBorder := DaisyMix(LBorder, Theme.Base100, 0.6)
+    else
+      LBorder := DaisyMix(LBorder, Theme.BaseContent, 0.6);
   LKnob := DaisyMix(LOffFill, LOn, FPos);
   LFade := 1;
   if not Enabled then
@@ -374,13 +379,6 @@ begin
       Max(1, ScaleValue(Theme.BorderWidth)), False);
     FillRoundRect(LGraphics, RectF(LKnobX, LKnobY, LKnobX + LDia, LKnobY + LDia), LDia / 2,
       DaisyWithAlpha(LKnob, LFade));
-    if Focused then
-    begin
-      LBox := LTrack;
-      LBox.Inflate(ScaleValue(2), ScaleValue(2));
-      StrokeRoundRect(LGraphics, LBox, LBox.Height / 2, DaisyWithAlpha(Theme.BaseContent, 0.45 * LFade),
-        ScaleValue(1), False);
-    end;
   finally
     LGraphics.Free;
   end;

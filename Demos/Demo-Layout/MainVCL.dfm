@@ -4,7 +4,7 @@ object PaletteDemoForm: TPaletteDemoForm
   Caption = 'Demo-Layout-VCL'
   ClientHeight = 840
   ClientWidth = 1360
-  Color = clBtnFace
+  Color = 16316664
   Font.Charset = DEFAULT_CHARSET
   Font.Color = clWindowText
   Font.Height = -12
@@ -33,27 +33,28 @@ object PaletteDemoForm: TPaletteDemoForm
       TabOrder = 0
       TabStop = True
       Items.Strings = (
-        'Light'
-        'Dark'
-        'Cupcake'
-        'Dracula'
-        'Corporate'
-        'Pastel'
-        'Wireframe'
-        'CMYK'
-        'Winter'
-        'Dim'
-        'Nord'
-        'Silk'
+        'Autumn'
         'Bumblebee'
+        'CMYK'
+        'Corporate'
+        'Cupcake'
+        'Dark'
+        'Dim'
+        'Dracula'
         'Emerald'
-        'Halloween'
-        'Garden'
-        'Forest'
-        'Lofi'
         'Fantasy'
-        'Autumn')
-      ItemIndex = 0
+        'Forest'
+        'Garden'
+        'Halloween'
+        'Light'
+        'Lofi'
+        'Nord'
+        'Pastel'
+        'Silk'
+        'Winter'
+        'Wireframe')
+      SVGItems = <>
+      ItemIndex = 13
       Placeholder = 'Pick one'
       LabelText = 'Theme'
       LabelMode = slmBefore
@@ -167,7 +168,7 @@ object PaletteDemoForm: TPaletteDemoForm
         Height = 21
         Caption = 'Indicator'
         Font.Charset = DEFAULT_CHARSET
-        Font.Color = clWindowText
+        Font.Color = 1775640
         Font.Height = -16
         Font.Name = 'Segoe UI'
         Font.Style = [fsBold]
@@ -179,6 +180,12 @@ object PaletteDemoForm: TPaletteDemoForm
         Width = 160
         Height = 15
         Caption = 'Placement: start / center / end'
+        Font.Charset = DEFAULT_CHARSET
+        Font.Color = 1775640
+        Font.Height = -12
+        Font.Name = 'Segoe UI'
+        Font.Style = []
+        ParentFont = False
       end
       object b1_lblIndicatorResult: TLabel
         Left = 16
@@ -186,6 +193,12 @@ object PaletteDemoForm: TPaletteDemoForm
         Width = 245
         Height = 15
         Caption = 'Click the Inbox button item to update this text.'
+        Font.Charset = DEFAULT_CHARSET
+        Font.Color = 1775640
+        Font.Height = -12
+        Font.Name = 'Segoe UI'
+        Font.Style = []
+        ParentFont = False
       end
       object b1_indBadge: TDaisyIndicator
         Left = 16
@@ -199,10 +212,9 @@ object PaletteDemoForm: TPaletteDemoForm
           Top = 10
           Width = 106
           Height = 78
-          Variant = dvNeutral
           ShadowSize = 0
           TabOrder = 0
-          Style = dsSoft
+          Style = dsOutline
         end
       end
       object b1_indStatus: TDaisyIndicator
@@ -219,10 +231,9 @@ object PaletteDemoForm: TPaletteDemoForm
           Top = 4
           Width = 116
           Height = 84
-          Variant = dvNeutral
           ShadowSize = 0
           TabOrder = 0
-          Style = dsSoft
+          Style = dsOutline
         end
       end
       object b1_indButton: TDaisyIndicator
@@ -240,10 +251,9 @@ object PaletteDemoForm: TPaletteDemoForm
           Top = 20
           Width = 130
           Height = 68
-          Variant = dvNeutral
           ShadowSize = 0
           TabOrder = 0
-          Style = dsSoft
+          Style = dsOutline
         end
       end
       object b1_indLarge: TDaisyIndicator
@@ -260,10 +270,9 @@ object PaletteDemoForm: TPaletteDemoForm
           Top = 14
           Width = 104
           Height = 74
-          Variant = dvNeutral
           ShadowSize = 0
           TabOrder = 0
-          Style = dsSoft
+          Style = dsOutline
         end
       end
       object b1_indNew: TDaisyIndicator
@@ -280,10 +289,9 @@ object PaletteDemoForm: TPaletteDemoForm
           Top = 10
           Width = 124
           Height = 78
-          Variant = dvNeutral
           ShadowSize = 0
           TabOrder = 0
-          Style = dsSoft
+          Style = dsOutline
         end
       end
       object b1_indP1: TDaisyIndicator
@@ -301,10 +309,9 @@ object PaletteDemoForm: TPaletteDemoForm
           Top = 4
           Width = 96
           Height = 64
-          Variant = dvNeutral
           ShadowSize = 0
           TabOrder = 0
-          Style = dsSoft
+          Style = dsOutline
         end
       end
       object b1_indP2: TDaisyIndicator
@@ -321,10 +328,9 @@ object PaletteDemoForm: TPaletteDemoForm
           Top = 4
           Width = 96
           Height = 64
-          Variant = dvNeutral
           ShadowSize = 0
           TabOrder = 0
-          Style = dsSoft
+          Style = dsOutline
         end
       end
       object b1_indP3: TDaisyIndicator
@@ -342,10 +348,9 @@ object PaletteDemoForm: TPaletteDemoForm
           Top = 4
           Width = 96
           Height = 64
-          Variant = dvNeutral
           ShadowSize = 0
           TabOrder = 0
-          Style = dsSoft
+          Style = dsOutline
         end
       end
       object b1_indP4: TDaisyIndicator
@@ -364,10 +369,9 @@ object PaletteDemoForm: TPaletteDemoForm
           Top = 4
           Width = 96
           Height = 64
-          Variant = dvNeutral
           ShadowSize = 0
           TabOrder = 0
-          Style = dsSoft
+          Style = dsOutline
         end
       end
       object b1_indP5: TDaisyIndicator
@@ -386,10 +390,9 @@ object PaletteDemoForm: TPaletteDemoForm
           Top = 4
           Width = 96
           Height = 64
-          Variant = dvNeutral
           ShadowSize = 0
           TabOrder = 0
-          Style = dsSoft
+          Style = dsOutline
         end
       end
       object b1_indP6: TDaisyIndicator
@@ -407,10 +410,9 @@ object PaletteDemoForm: TPaletteDemoForm
           Top = 4
           Width = 96
           Height = 64
-          Variant = dvNeutral
           ShadowSize = 0
           TabOrder = 0
-          Style = dsSoft
+          Style = dsOutline
         end
       end
     end
@@ -620,6 +622,7 @@ object PaletteDemoForm: TPaletteDemoForm
             'All products'
             'Books'
             'Music')
+          SVGItems = <>
           ItemIndex = 0
           Placeholder = 'Pick one'
         end
@@ -838,7 +841,7 @@ object PaletteDemoForm: TPaletteDemoForm
         Height = 21
         Caption = 'Stack'
         Font.Charset = DEFAULT_CHARSET
-        Font.Color = clWindowText
+        Font.Color = 1775640
         Font.Height = -16
         Font.Name = 'Segoe UI'
         Font.Style = [fsBold]
@@ -850,6 +853,12 @@ object PaletteDemoForm: TPaletteDemoForm
         Width = 225
         Height = 15
         Caption = 'Click a stack to bring the next card forward'
+        Font.Charset = DEFAULT_CHARSET
+        Font.Color = 1775640
+        Font.Height = -12
+        Font.Name = 'Segoe UI'
+        Font.Style = []
+        ParentFont = False
       end
       object b1_lblStackBottom: TLabel
         Left = 16
@@ -857,6 +866,12 @@ object PaletteDemoForm: TPaletteDemoForm
         Width = 40
         Height = 15
         Caption = 'Bottom'
+        Font.Charset = DEFAULT_CHARSET
+        Font.Color = 1775640
+        Font.Height = -12
+        Font.Name = 'Segoe UI'
+        Font.Style = []
+        ParentFont = False
       end
       object b1_lblStackTop: TLabel
         Left = 256
@@ -864,6 +879,12 @@ object PaletteDemoForm: TPaletteDemoForm
         Width = 20
         Height = 15
         Caption = 'Top'
+        Font.Charset = DEFAULT_CHARSET
+        Font.Color = 1775640
+        Font.Height = -12
+        Font.Name = 'Segoe UI'
+        Font.Style = []
+        ParentFont = False
       end
       object b1_lblStackStart: TLabel
         Left = 496
@@ -871,6 +892,12 @@ object PaletteDemoForm: TPaletteDemoForm
         Width = 24
         Height = 15
         Caption = 'Start'
+        Font.Charset = DEFAULT_CHARSET
+        Font.Color = 1775640
+        Font.Height = -12
+        Font.Name = 'Segoe UI'
+        Font.Style = []
+        ParentFont = False
       end
       object b1_lblStackEnd: TLabel
         Left = 736
@@ -878,6 +905,12 @@ object PaletteDemoForm: TPaletteDemoForm
         Width = 20
         Height = 15
         Caption = 'End'
+        Font.Charset = DEFAULT_CHARSET
+        Font.Color = 1775640
+        Font.Height = -12
+        Font.Name = 'Segoe UI'
+        Font.Style = []
+        ParentFont = False
       end
       object b1_stkBottom: TDaisyStack
         Left = 16

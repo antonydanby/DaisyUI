@@ -438,6 +438,11 @@ begin
   LOffFill := DaisyMix(Theme.Base100, Theme.BaseContent, 0.5);
   LTrackFill := DaisyMix(Theme.Base100, LTint, FPos);
   LBorder := DaisyMix(LOffFill, LTint, FPos);
+  if IsFocused and ShowFocusCue then
+    if FPos >= 0.5 then
+      LBorder := DaisyMix(LBorder, Theme.Base100, 0.6)
+    else
+      LBorder := DaisyMix(LBorder, Theme.BaseContent, 0.6);
   LKnob := DaisyMix(LOffFill, LOn, FPos);
   LFade := IfThen(Enabled, 1.0, 0.3);
   LInset := System.Math.Max(2.0, LH / 8);
@@ -461,12 +466,6 @@ begin
 
   FillRound(RectF(LKnobX, LKnobY, LKnobX + LDia, LKnobY + LDia), LDia / 2,
     DaisyWithAlpha(LKnob, LFade));
-  if IsFocused then
-  begin
-    LBox := LTrack;
-    LBox.Inflate(2, 2);
-    StrokeRound(LBox, LBox.Height / 2, DaisyWithAlpha(Theme.BaseContent, 0.45 * LFade), 1, False);
-  end;
 end;
 
 procedure TDaisyFmxThemeController.DrawCheckBox(AX, AY: Single);
@@ -481,16 +480,14 @@ begin
   LFade := IfThen(Enabled, 1.0, 0.3);
   LFill := DaisyMix(Theme.Base100, LTint, FPos);
   LBorder := DaisyMix(DaisyMix(Theme.Base100, Theme.BaseContent, 0.5), LTint, FPos);
+  if IsFocused and ShowFocusCue then
+    if FPos >= 0.5 then
+      LBorder := DaisyMix(LBorder, Theme.Base100, 0.6)
+    else
+      LBorder := DaisyMix(LBorder, Theme.BaseContent, 0.6);
   FillRound(LBox, Theme.RadiusSelector, DaisyWithAlpha(LFill, LFade));
   StrokeRound(LBox, Theme.RadiusSelector, DaisyWithAlpha(LBorder, LFade),
     System.Math.Max(1, Theme.BorderWidth), False);
-  if IsFocused then
-  begin
-    LBox.Inflate(2, 2);
-    StrokeRound(LBox, Theme.RadiusSelector + 2, DaisyWithAlpha(Theme.BaseContent, 0.45 * LFade),
-      1, False);
-    LBox.Inflate(-2, -2);
-  end;
   if FPos > 0.05 then
   begin
     LBox.Inflate(-LSide * 0.12, -LSide * 0.12);

@@ -79,6 +79,9 @@ The usual standard properties (`Align`, `Anchors`, `Constraints`, `Cursor`, `Ena
 Common behavior:
 
 - **Theming:** change `ThemeKind` on a parent (for example a `TDaisyPanel` or the form via `TDaisyFormStyler`) and all children set to inherit follow it.
+- **Theme names:** `DaisyThemeCaption` returns a theme's display name;
+  `DaisyThemeFromCaption` converts it back, ignoring case and raising an
+  exception for an unknown name.
 - **AutoFit / AutoHeight:** on components that have it, the control sizes itself to its content.
 - **Icons:** `SVG` properties take SVG markup; `Emoji` properties take a text character. In the `SVG` property editor, **Load...** and **Save...** default to `.svg` files.
 - **Drawing:** all controls are drawn with anti-aliasing and no flicker.
@@ -126,7 +129,12 @@ A vertical list of collapsible panels, like daisyUI's *collapse/accordion*. Each
 ### TDaisyAlert, TDaisyFmxAlert
 
 A banner showing a message with an icon, for information, success, warning or error. The colour comes from `Variant` and the look from `Style` (solid, outline, dash, soft).
+Soft, outline, dashed and ghost alerts adjust low-contrast text and icons for readability
+against their actual surface.
 
+- `Background`: `dbBase100` (default), `dbBase200` or `dbBase300` selects the theme's
+  base surface. Soft alerts tint that surface; solid coloured variants retain their
+  variant fill. Transparent and disabled fills are composited onto the selected surface.
 - `Caption`: the message text.
 - `IconKind`: the icon shown at the start (info, success, warning, error, or none).
 
@@ -175,6 +183,7 @@ renderer, qualify the latter as `Daisy.SVG.Animated.TDaisyAnimatedSVG`.
 ### TDaisyBadge, TDaisyFmxBadge
 
 A small pill used for counts, tags and short status text.
+The default solid Dark badge uses a strengthened single border for visibility.
 
 - `Caption`: the text.
 - `Icon`, `SVG`: an optional icon, and `IconPosition` (before or after the text).
@@ -202,7 +211,29 @@ A navigation trail (daisyUI "Breadcrumbs"), for example *Home > Documents > Add 
 
 The standard button. Supports every variant, style and size, hover and pressed states, and keyboard focus.
 
+Default-variant solid buttons retain their Base-200 fill and use the theme's
+neutral boundary colour, keeping them visible on Base-200 canvases. Keyboard focus
+strengthens that same single border rather than adding an inset ring; mouse
+clicks do not leave a keyboard-focus cue. This is
+a native contrast adaptation; coloured variants, other styles and disabled
+colour treatment retain their existing behaviour.
+On dark themes these neutral buttons lighten on hover and lighten further while
+pressed, so their interaction states remain visible against the dark canvas.
+Light, Cupcake, Wireframe, CMYK, Winter, Nord, Silk, Bumblebee and Lofi neutral buttons use a content-derived boundary instead
+of the very pale Base-300, retaining their original fills and border widths.
+Corporate and the other themes keep their existing boundary colours.
+Silk's and Lofi's dark solid primary, secondary, accent and neutral buttons lighten on hover
+and press; selected Join buttons use the pressed appearance.
+Pastel soft primary, accent and error buttons use light tinted fills and visible
+boundaries; primary soft buttons use `#F8F3FD` normally and `#F1E6FD` on hover,
+and error soft buttons use `#FEF2F2` and `#FDE0E0` respectively.
+Pastel coloured ghost, outline and dashed buttons use readable
+captions while ghost buttons remain borderless. The Pastel primary ghost hover
+uses a translucent lavender that appears as `#F8F3FD` over Base-200.
+
 - `Caption`: button text.
+- `Action`: links a standard action; an explicitly assigned `OnClick` takes
+  precedence over the action's execute handler.
 - `SVG`, `IconPosition`: optional icon and its placement.
 - `ModalResult`: (VCL) closes a modal form with the given result when clicked.
 - `WordWrap` (default False): wraps the caption within the available width and
@@ -252,6 +283,7 @@ single-line layout unless wrapping is enabled.
 
 A month calendar with month navigation, based on daisyUI's calendar.
 
+- `Background`: `dbBase100` (default), `dbBase200` or `dbBase300` selects the theme's surface.
 - `SelectedDate`: the chosen date (single mode).
 - `SelectionMode`: `csSingle` or `csRange`.
 - `RangeStart`, `RangeEnd`: the chosen range (range mode).
@@ -271,6 +303,7 @@ A container with a title, body text and a soft shadow. It is a panel, so other c
 
 A chart in the style of Flowbite (ApexCharts). Drawing and layout are shared by the VCL and FMX versions. An empty chart shows sample data at design time.
 
+- `Background`: `dbBase100` (default), `dbBase200` or `dbBase300`; `Bordered` defaults to True.
 - `ChartType`: `dctLine`, `dctArea`, `dctColumn`, `dctBar`, `dctPie`, `dctDonut` or `dctRadial`.
 - `Series`: a collection of items with `Name`, `Data` (comma-separated numbers, such as `6500, 6418, 6456`) and `Color` (an HTML colour such as `#1C64F2`; empty uses the theme palette).
 - `Labels`: one category (or slice) name per line.
@@ -313,6 +346,7 @@ A round button that shows only an icon. Set `SVG` for the glyph. Same options as
 
 A display of numeric segments (for example hours, minutes, seconds) with animated digit changes.
 
+- `Background`: `dbBase100` (default), `dbBase200` or `dbBase300`; `Bordered` defaults to True.
 - `Segments`: the values shown.
 - `Separator`: character between segments.
 - `LabelPlacement`: where unit labels appear.
@@ -340,6 +374,7 @@ A text input that opens a calendar popup. The picked date is written back into t
 
 A bar of icon buttons with labels (daisyUI "Dock"). It sits at the bottom by default and can also dock to the top, left or right. Left and right docks lay their items out vertically.
 
+- `Background`: Base-100 (default), Base-200 or Base-300.
 - `Items`: the dock items (`Caption`, `Icon`, `Enabled`, `Tag`, `OnClick`).
 - `ItemIndex`: the selected item (default 0).
 - `Placement`: `ddpBottom` (default), `ddpTop`, `ddpLeft` or `ddpRight`.
@@ -347,7 +382,7 @@ A bar of icon buttons with labels (daisyUI "Dock"). It sits at the bottom by def
 - `DirectionFlow`: the direction the items flow: `difTopToBottom`, `difBottomToTop`, `difLeftToRight` or `difRightToLeft`. A value for the other axis is converted to its equivalent.
 - `ShowLabels`: shows the captions under the icons.
 - `AutoThickness`: sizes the dock's thickness from `SizeKind`.
-- `VisibleBorder`: shows or hides the dock's border (default True).
+- `Bordered`: shows or hides the dock's border (default True).
 - `ShowExpandCollapse`: left and right docks show a `<` / `>` button that steps `VisibleState` between `vsExpanded` (the full `SizeKind` width), `vsCollapsed` (a narrow strip of icons without labels) and `vsFullyCollapsed` (a 16 pixel strip with only the expand button).
 - `OnChange`: raised when `ItemIndex` changes. `OnItemClick`: raised with the clicked index. `OnVisibleStateChange`: raised when `VisibleState` changes.
 - In a right-to-left layout the items run right to left and left and right docks swap sides.
@@ -384,6 +419,8 @@ Notes:
 ### TDaisyDropdownMenu, TDaisyFmxDropdownMenu
 
 A button that opens a popup list of items when clicked.
+Click the button again, click outside the popup, or press Escape to dismiss it
+without choosing an item.
 
 - `Items`: the menu entries.
 - `Placement`: where the popup opens.
@@ -394,6 +431,8 @@ A button that opens a popup list of items when clicked.
 
 A bordered group container with a legend and an optional description, used to group related input fields. Child controls are placed inside it.
 
+- `Background`: `dbBase100` (default), `dbBase200` or `dbBase300` selects the surface. Solid and soft coloured variants tint the selected base colour.
+- `Bordered`: shows the border independently of style (default True). Dash style draws a dashed border.
 - `Legend`: the group heading.
 - `Description`: small text under the group.
 
@@ -410,14 +449,30 @@ A round button that expands to show a set of round action buttons (a speed dial)
 
 A non-visual component that applies a Daisy theme to its form.
 
-- `Theme`: the theme for the form and every inheriting control.
+- `Theme`: the theme for the form and inheriting controls. Changing it in the
+  designer previews that form independently of other open forms; explicit control
+  themes are preserved. `dtInherit` follows the current global theme. At run time,
+  changing the styler's theme still changes the global theme.
 - `ThemedTitleBar`: also themes the window title bar (caption colours require Windows 11). Assigning the current value again reapplies it to existing windows, so it can be used in `OnShow` even if startup updates ran before the form was visible.
 - `StyleForm`: paints the form background.
-- `StyleStdControls`: also styles standard controls (such as edit boxes and panels) placed on the form.
+- `Background`: selects Base-100, Base-200 (default) or Base-300 for the form
+  canvas and themed caption when `StyleForm` is True. Child surfaces retain
+  their own colours. Legacy `Base200Background` form values are still loaded.
+- `StyleStdControls`: also colours standard labels and check boxes (and VCL radio
+  buttons; VCL scroll-box backgrounds are styled when `StyleForm` is enabled).
+
+The design-time preview updates the form's native colour/fill and these standard
+controls' colour properties when their respective styling options are enabled;
+the designer can save those properties with the form. It does not theme the IDE's
+native title bar.
 
 ### TDaisyIndicator, TDaisyFmxIndicator
 
 A wrapper that attaches a small item (badge, status dot or button) to a corner of the control placed inside it, such as a notification count on a card.
+
+The wrapper is transparent. The Layout examples use bordered Base-100 panels
+(`Style = dsOutline`) for their content; badge/status variants retain their own colours. An explicitly
+soft or coloured content panel remains a different surface by choice.
 
 - `ItemKind`: `ikBadge`, `ikStatus` (a solid dot) or `ikButton`.
 - `ItemText`: the badge or button text (not used for a status dot).
@@ -469,6 +524,7 @@ A text link (daisyUI "Link"), coloured by `Variant`.
 
 A list of rows, each with an image or icon, title, subtitle and optional action buttons.
 
+- `Background`: `dbBase100` (default), `dbBase200` or `dbBase300`; `Bordered` defaults to True.
 - `Items`: the rows.
 - `Header`: an optional heading above the list.
 - `Layout`: arrangement of row content.
@@ -484,6 +540,9 @@ A standalone loading animation (daisyUI "Loading").
 - `Active`: runs the animation (default True); a stopped indicator is not drawn.
 - `AutoFit`: sizes the control from `SizeKind` (16, 20, 24, 32 or 40 pixels).
 - `Variant`: colours the animation (default is the text colour).
+
+On Pastel, enabled coloured indicators use a more visible tint on Base-100 and
+Base-200; default and disabled colours remain unchanged.
 
 ### TDaisyLoadingButton, TDaisyFmxLoadingButton
 
@@ -502,25 +561,17 @@ A themed horizontal menu bar for the top of a form, with drop-down sub menus.
 - `IconSize`: icon size.
 - `OnItemClick`: raised when an entry is clicked.
 
-`Background` uses `TDaisyMainMenuBackground` from `Daisy.Menus`:
+`Background` uses `TDaisyBackground`: `dbBase100`, `dbBase200` (default), or
+`dbBase300`. `Border` defaults to True and affects only the menu bar, not its
+drop-down or cascading submenu borders.
 
-| Value | Background |
-| --- | --- |
-| `mbStandard` (default) | The existing base-200 menu-bar fill. |
-| `mbTheme` | Base-100 from the menu's resolved theme. |
-| `mbParent` | Composites the actual parent background, including a custom panel colour or FMX fill; it does not substitute the theme's base-100. |
+**Migration:** replace old `mbStandard` and `mbTheme` values in code and form
+files with `dbBase200` and `dbBase100` respectively. The former `mbParent`
+transparent-parent option has no equivalent; replace it with a base colour.
+Rebuild the design-time packages before opening migrated forms in the designer.
 
-`Border` defaults to True. False removes only the level-0 menu-bar outline.
-Drop-down and cascading submenu borders, highlights and separators are unchanged.
-Both properties can be changed at design time or run time and are streamed with
-the form. Parent backgrounds continue to follow repainting of the parent.
-
-Try **Demo-Navigation > Main menu** in either framework: the selector and
-checkbox change the existing top menu, while the green custom-parent example
-uses `Background = mbParent` and `Border = False`. Its explicit Light theme keeps
-text readable on that fixed light-green fill. All controls and menu items are
-designer-persisted. Rebuild/reload the installed design-time packages before
-opening the updated forms in the designer.
+Try **Demo-Navigation > Main menu**: the selector and checkbox change the top
+menu, and the example on the green panel uses Base-100 without a bar border.
 
 ### TDaisyMenu, TDaisyFmxMenu
 
@@ -529,7 +580,8 @@ A menu that can be vertical or horizontal, with icons, separators, titles and ne
 - `Items`: the entries.
 - `Orientation`: vertical or horizontal.
 - `IconSize`, `IconsOnly`: icon display.
-- `Bordered`: draws a border.
+- `Background`: Base-100 (default), Base-200 or Base-300.
+- `Bordered`: draws a border without changing the background.
 - `AutoFit`: sizes to its items.
 - `AutoActive`: highlights the clicked item.
 - `OnItemClick`: raised when an entry is clicked.
@@ -561,8 +613,9 @@ A tabbed container. Add pages with **New Page** at design time; each page is a `
 
 - `TabStyle`: `dtsNone`, `dtsBox`, `dtsBorder` (default) or `dtsLift`. With `dtsBorder` the bar sits directly under the tab caption and is only as long as the caption.
 - `TabPosition`: tabs at the top or bottom.
-- `VisibleBorder`: draws the single line around the page area (default True).
-- `StretchBox`: with `dtsBox`, the box behind the tabs spans the whole control (default True); False wraps only the tabs. The box uses the page background colour.
+- `Background`: Base-100, Base-200 (default) or Base-300 for the area behind the tabs and page. The active sheet's `Background` controls its own content area.
+- `Bordered`: enables the line around the page area (default True); the active sheet's `Bordered` must also be True. `VisibleBorder` remains a legacy alias.
+- `StretchBox`: with `dtsBox`, the box behind the tabs spans the whole control (default True); False wraps only the tabs. The box uses the page control's background colour.
 - A sheet's `TabOrder` sets its position in the tab strip immediately, including in the form designer. Moving a tab renumbers its siblings; the runtime `PageIndex` API uses the same order. Reordering does not change the active page.
 - Tab order is preserved when saving the form, independently of the active page or child-window Z-order. Saved `TabOrder` values are also respected when loading older forms whose object blocks are in a different order.
 
@@ -570,6 +623,8 @@ A tabbed container. Add pages with **New Page** at design time; each page is a `
 
 Page buttons (daisyUI "Pagination") with previous and next buttons, a highlighted current page and collapsed ranges such as `1 ... 9 10 11 ... 20`.
 
+- `Background`: Base-100 (default), Base-200 or Base-300.
+- `Bordered`: shows the outer border (default True), independently of button borders.
 - `PageCount`, `CurrentPage`: the number of pages (default 10) and the current one (default 1). `OnChange` is raised when the current page changes.
 - `Siblings`: pages shown each side of the current page (default 1). `Boundary`: pages always shown at each end (default 1).
 - `ShowPageNumbers`, `ShowPrevNext`: show the page buttons and the previous/next buttons.
@@ -581,6 +636,8 @@ Page buttons (daisyUI "Pagination") with previous and next buttons, a highlighte
 ### TDaisyPanel, TDaisyFmxPanel
 
 A plain themed container with a background, optional border and a soft shadow. Use it to group controls or to set a theme for everything inside it.
+
+`Background` selects `dbBase100` (default), `dbBase200` or `dbBase300` for neutral surfaces; coloured solid and soft variants retain their variant colours. `Bordered` defaults to True and can be set independently of `Style`.
 
 ### TDaisyPopupMenu, TDaisyFmxPopupMenu
 
@@ -616,7 +673,7 @@ A radio button (daisyUI "Radio"): a circle with a dot when checked, plus a capti
 - `Checked`: selects this radio; the others in its group are cleared.
 - `GroupIndex`: radios with the same parent and `GroupIndex` are mutually exclusive (default 0). Give each group on a shared parent its own index.
 - `Caption` (VCL) / `Text` (FMX): the label.
-- `SizeKind`: circle size (16, 20, 24, 28 or 32 pixels). `Variant`: colour when checked.
+- `SizeKind`: circle size (16, 20, 24, 28 or 32 pixels). `Variant`: colour when checked. If the neutral colour has insufficient contrast against Base-100, the neutral-content or base-content colour is used instead.
 - `AutoFit`: sizes to the circle and caption.
 - `OnChange`: raised when `Checked` changes. Space selects the radio; the arrow keys move to the previous or next radio in the group.
 
@@ -626,7 +683,7 @@ A slider.
 
 - `Min`, `Max`, `Value`, `Step`: range and position.
 - `Orientation`: `roHorizontal` or `roVertical`.
-- `ShowFill`: colours the track up to the thumb.
+- `ShowFill`: colours the track up to the thumb. If the neutral colour has insufficient contrast against Base-100, the neutral-content or base-content colour is used for the fill and thumb instead.
 - `TickCount`, `TickLabels`: tick marks and their labels.
 - `AutoFit`: sizes to its content.
 - `OnChange`: raised when the value changes.
@@ -650,6 +707,8 @@ A star or heart rating.
 A themed scrolling container on the Display palette pages, implemented as a
 `TDaisyControl` descendant rather than a standard scrollbox with an OS scrollbar.
 The VCL version uses GDI+; FMX uses its canvas and a clipped viewport.
+
+`Background` selects `dbBase100`, `dbBase200` (default) or `dbBase300`; `Bordered` defaults to True. Existing forms without a stored `Background` now use Base-200.
 
 - Place visual children inside it in the form designer. Children are saved
   directly under the ScrollBox in DFM/FMX; internal viewport machinery is not
@@ -763,7 +822,10 @@ A data table drawn from `Columns` and `Rows`.
 - `ShowHeader`, `ShowFooter`.
 - `Zebra`: alternating row shading.
 - `HoverRows`: highlights the row under the mouse.
-- `Bordered`: draws a border.
+- `Background`, `HeaderBackground`, `FooterBackground`: independently choose `dbBase100`,
+  `dbBase200` or `dbBase300` from the current theme. All default to `dbBase100`.
+- `Bordered`: draws an outer border; defaults to True and does not change the background.
+  Existing streamed tables that did not explicitly store `Bordered` now use True.
 - `RightToLeft`: reverses column order.
 - `PinRows`: keeps header and footer visible while scrolling.
 - `AutoHeight`: sizes to the row count.
@@ -772,6 +834,11 @@ A data table drawn from `Columns` and `Rows`.
 ### TDaisyTabSheet, TDaisyFmxTabSheet
 
 A single page of a `TDaisyPageControl`. Place the page's controls on it. Use its `Caption` (`Text` in FMX) for the tab text. It is created by the page control and can be selected at design time. `Visible` maps to `TabVisible`: False hides the tab (and the page) without removing it.
+
+`Background` selects `dbBase100`, `dbBase200` (default) or `dbBase300`.
+`Bordered` defaults to True; the page control's `Bordered` must also be True.
+The legacy `Base200Background` property still loads and maps True to Base-200
+and False to Base-100. Existing pages without an explicit setting use Base-200.
 
 ### TDaisyTextArea, TDaisyFmxTextArea
 
@@ -798,8 +865,11 @@ A toggle that switches the form between two themes, for example *Corporate* and 
 
 Not a daisyUI component: a themed title bar that can host other controls (dock, text input, toggle, swap, buttons, badges, labels).
 
-- **VCL**: a `TTitleBarPanel` (it descends from `TCustomTitleBarPanel`, so it is not a `TDaisyControl`). Drop it on the form; the form's `CustomTitleBar.Control` is set to it and `CustomTitleBar.Enabled` to True at run time when `AutoAttach` is True and the form has no title bar control yet. While the form styler's `ThemedTitleBar` is True it colours `CustomTitleBar` from the theme (the base-100 caption; there is no `Variant`) and recolours it when the theme changes. When it is False the system colours are used. Colours are only applied at run time. The panel overlays the top of the form's client area, so place the other controls below it. `CustomButtons` and `OnPaint` work as on `TTitleBarPanel`.
+- **VCL**: a `TTitleBarPanel` (it descends from `TCustomTitleBarPanel`, so it is not a `TDaisyControl`). Drop it on the form; the form's `CustomTitleBar.Control` is set to it and `CustomTitleBar.Enabled` to True at run time when `AutoAttach` is True and the form has no title bar control yet. While the form styler's `ThemedTitleBar` is True it colours `CustomTitleBar` from the form's selected canvas surface (there is no `Variant`) and recolours it when the theme changes. When it is False the system colours are used. Colours are only applied at run time. The panel overlays the top of the form's client area, so place the other controls below it. `CustomButtons` and `OnPaint` work as on `TTitleBarPanel`.
 - **FMX**: FMX has no custom title bar, so this is one: a bar aligned to the top that draws the form's caption and the minimize, maximize and close buttons, drags the window and maximises on double-click. `HideNativeTitleBar` (default True) sets the form's `BorderStyle` to `None` at run time, so a form with it cannot be resized from its edges; set it to False to keep the native title bar and use the panel as a themed container. `ShowCaption`, `CaptionAlignment`, `SystemButtons` adjust the bar.
+
+When used as actual window chrome, both versions follow the styled form canvas.
+Standalone themed containers, including the Layout previews, use Base-100.
 
 ### TDaisyToast, TDaisyFmxToast
 

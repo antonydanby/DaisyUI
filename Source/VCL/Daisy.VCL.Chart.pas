@@ -82,6 +82,8 @@ type
     constructor Create(AOwner: TComponent); override;
     destructor Destroy; override;
   published
+    property Background;
+    property Bordered;
     property ChartType: TDaisyChartType read FChartType write SetChartType default dctLine;
     // The data series; each item has a Name, a Data list ("6500, 6418, 6456") and a Color
     property Series: TDaisyChartSeriesCollection read FSeries write SetSeries;
@@ -176,10 +178,12 @@ begin
   Result := 0;
 end;
 
-// The chart is transparent: it sits on a card or panel
 function TDaisyChart.DefaultStyleColors(AState: TDaisyState): TDaisyColors;
 begin
   Result := Default(TDaisyColors);
+  Result.Background := DaisyBaseColor(Theme, Background);
+  if Bordered then
+    Result.Border := DaisyWithAlpha(Theme.BaseContent, 0.2);
   Result.Text := Theme.BaseContent;
 end;
 
@@ -207,8 +211,12 @@ begin
 end;
 
 procedure TDaisyChart.PrepareEngine;
+var
+  LTheme: TDaisyTheme;
 begin
-  FEngine.ApplyTheme(Theme, ChartFontSize, ScaleValue(100) / 100);
+  LTheme := Theme;
+  LTheme.Base100 := DaisyBaseColor(LTheme, Background);
+  FEngine.ApplyTheme(LTheme, ChartFontSize, ScaleValue(100) / 100);
   FEngine.LoadData(Theme, FSeries, FLabels, FColors, csDesigning in ComponentState);
   FEngine.Options.ChartType := FChartType;
   FEngine.Options.DataLabels := FDataLabels;

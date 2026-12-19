@@ -459,7 +459,6 @@ end;
 procedure TDaisyRange.DrawContent(const AColors: TDaisyColors; const ARect: TRect);
 var
   LGraphics: TGPGraphics;
-  LPalette: TDaisyPalette;
   LTint, LTrackColor, LTickColor: TAlphaColor;
   LD, LT, LCentre, LRing, LFade, LPos: Single;
   LTrack, LFill, LThumb, LBox: TRectF;
@@ -467,13 +466,7 @@ var
   I, LLabelFont: Integer;
   LText: TRect;
 begin
-  if Variant = dvDefault then
-    LTint := Theme.BaseContent
-  else
-  begin
-    LPalette := DaisyVariantPalette(Theme, Variant);
-    LTint := LPalette.Fill;
-  end;
+  LTint := DaisyIndicatorTint(Theme, Variant);
   LFade := 1;
   if not Enabled then
     LFade := 0.3;

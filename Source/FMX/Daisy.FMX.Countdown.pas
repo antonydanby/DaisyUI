@@ -73,6 +73,8 @@ type
     destructor Destroy; override;
   published
     // Numbers shown left to right; the last is seconds, then minutes, hours and days
+    property Background;
+    property Bordered;
     property Segments: TDaisyCountdownSegments read FSegments write SetSegments;
     // Drawn between the numbers, for example ":"
     property Separator: string read FSeparator write SetSeparator;
@@ -421,6 +423,10 @@ end;
 function TDaisyFmxCountdown.DefaultStyleColors(AState: TDaisyState): TDaisyColors;
 begin
   Result := Default(TDaisyColors);
+  Result.Background := DaisyBaseColor(Theme, Background);
+  if Bordered then
+    Result.Border := DaisyWithAlpha(Theme.BaseContent, 0.2);
+  Result.Text := Theme.BaseContent;
 end;
 
 function TDaisyFmxCountdown.DigitSize: Integer;
@@ -513,9 +519,17 @@ begin
     ASize.cy := Max(ASize.cy, LCellH);
     Result[I] := LCell;
   end;
-  if FBoxed then
-    for I := 0 to High(Result) do
+  for I := 0 to High(Result) do
+  begin
+    if FBoxed then
       Result[I].Cell.Bottom := ASize.cy;
+    Result[I].Cell.Offset(2, 2);
+    Result[I].Number.Offset(2, 2);
+    Result[I].Caption.Offset(2, 2);
+    Result[I].Sep.Offset(2, 2);
+  end;
+  ASize.cx := ASize.cx + 4;
+  ASize.cy := ASize.cy + 4;
 end;
 
 procedure TDaisyFmxCountdown.UpdateSize;

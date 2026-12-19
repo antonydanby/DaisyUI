@@ -20,6 +20,8 @@ type
     constructor Create(AOwner: TComponent); override;
   published
     property Style;
+    property Background;
+    property Bordered;
   end;
 
 implementation
@@ -42,11 +44,11 @@ var
   LTheme: TDaisyTheme;
 begin
   LTheme := Theme;
+  LTheme.Base100 := DaisyBaseColor(Theme, Background);
+  LTheme.Base200 := LTheme.Base100;
   Result := DaisyResolveColors(LTheme, Variant, Style, dstNormal);
-  if not Enabled then
-    Exit;
 
-  // A panel is not a button: its neutral look sits on base-100 and has no hover state
+  // A panel has a stable surface rather than button hover states.
   case Style of
     dsSolid:
       begin
@@ -62,7 +64,12 @@ begin
         Result.Background := LTheme.Base100;
         Result.Text := LTheme.BaseContent;
         if Variant = dvDefault then
+        begin
           Result.Border := LTheme.BorderColor;
+          if (Style = dsOutline) and
+            (ResolvedThemeKind in [dtWireframe, dtWinter, dtNord, dtSilk, dtBumblebee, dtLofi]) then
+            Result.Border := DaisyMix(LTheme.Base100, LTheme.BaseContent, 0.2);
+        end;
       end;
     dsSoft:
       begin
@@ -71,7 +78,13 @@ begin
           Result.Background := LTheme.Base200;
         Result.Text := LTheme.BaseContent;
       end;
+    dsGhost:
+      Result.Background := LTheme.Base100;
   end;
+  if not Bordered then
+    Result.Border := TAlphaColors.Null
+  else if (TAlphaColorRec(Result.Border).A = 0) or (Result.Border = Result.Background) then
+    Result.Border := DaisyWithAlpha(LTheme.BaseContent, 0.2);
 end;
 
 end.

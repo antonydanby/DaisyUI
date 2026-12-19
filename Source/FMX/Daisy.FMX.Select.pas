@@ -398,9 +398,9 @@ begin
   begin
     LRect := ItemRect(I);
     if I = FHotIndex then
-      FillRound(LRect, Theme.RadiusField, DaisyWithAlpha(Theme.BaseContent, 0.1))
+      FillRound(LRect, Min(Theme.RadiusField, LRect.Height / 2), DaisyWithAlpha(Theme.BaseContent, 0.1))
     else if I = FSelected then
-      FillRound(LRect, Theme.RadiusField, DaisyWithAlpha(Theme.BaseContent, 0.05));
+      FillRound(LRect, Min(Theme.RadiusField, LRect.Height / 2), DaisyWithAlpha(Theme.BaseContent, 0.05));
     LText := LRect;
     LText.Inflate(-10, 0);
     if FIndicator = siTick then

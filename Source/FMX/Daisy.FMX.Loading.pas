@@ -165,7 +165,9 @@ var
   LColor: TAlphaColor;
   LTime: Double;
 begin
-  if Variant = dvDefault then
+  if Enabled then
+    LColor := DaisyLoadingTint(Theme, Variant)
+  else if Variant = dvDefault then
     LColor := Theme.BaseContent
   else
     LColor := DaisyVariantPalette(Theme, Variant).Fill;

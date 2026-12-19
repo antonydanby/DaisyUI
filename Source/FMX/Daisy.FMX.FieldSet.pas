@@ -3,8 +3,8 @@ unit Daisy.FMX.FieldSet;
 {
   TDaisyFmxFieldSet - the DaisyUI "fieldset": a themed group with a legend on top and a
   description underneath. Drop the labelled inputs in the area between the two.
-  Style: solid = tinted background and border, outline = border only, soft = background
-  only, dash = dashed border, ghost = plain (no background, no border).
+  Solid and soft styles tint coloured variants; dash uses a dashed border.
+  Background and Bordered independently control the surface and border.
 }
 
 interface
@@ -31,6 +31,8 @@ type
   public
     constructor Create(AOwner: TComponent); override;
   published
+    property Background;
+    property Bordered;
     property Style;
     property Legend: string read FLegend write SetLegend;
     property Description: string read FDescription write SetDescription;
@@ -69,40 +71,31 @@ end;
 function TDaisyFmxFieldSet.DefaultStyleColors(AState: TDaisyState): TDaisyColors;
 var
   LTheme: TDaisyTheme;
-  LTint: TAlphaColor;
+  LBase, LTint: TAlphaColor;
 begin
   LTheme := Theme;
+  LBase := DaisyBaseColor(LTheme, Background);
   Result := Default(TDaisyColors);
   Result.Text := LTheme.BaseContent;
   if not Enabled then
     Result.Text := DaisyWithAlpha(LTheme.BaseContent, 0.4);
 
+  Result.Background := LBase;
   if Variant = dvDefault then
-  begin
-    Result.Background := LTheme.Base200;
-    Result.Border := LTheme.BorderColor;
-  end
+    Result.Border := LTheme.BorderColor
   else
   begin
     LTint := DaisyVariantPalette(LTheme, Variant).Fill;
-    Result.Background := DaisyMix(LTheme.Base100, LTint, 0.1);
-    Result.Border := DaisyMix(LTheme.Base100, LTint, 0.5);
+    if Style in [dsSolid, dsSoft] then
+      Result.Background := DaisyMix(LBase, LTint, 0.1);
+    Result.Border := DaisyMix(LBase, LTint, 0.5);
   end;
 
-  case Style of
-    dsOutline: Result.Background := TAlphaColors.Null;
-    dsSoft: Result.Border := TAlphaColors.Null;
-    dsDash:
-      begin
-        Result.Background := TAlphaColors.Null;
-        Result.Dashed := True;
-      end;
-    dsGhost:
-      begin
-        Result.Background := TAlphaColors.Null;
-        Result.Border := TAlphaColors.Null;
-      end;
-  end;
+  Result.Dashed := Style = dsDash;
+  if not Bordered then
+    Result.Border := TAlphaColors.Null
+  else if (TAlphaColorRec(Result.Border).A = 0) or (Result.Border = Result.Background) then
+    Result.Border := DaisyWithAlpha(LTheme.BaseContent, 0.2);
 end;
 
 procedure TDaisyFmxFieldSet.SetLegend(const AValue: string);

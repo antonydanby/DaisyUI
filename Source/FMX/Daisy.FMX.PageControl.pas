@@ -35,6 +35,8 @@ type
     FText: string;
     FTabVisible: Boolean;
     FTabColor: TAlphaColor;
+    function GetBase200Background: Boolean;
+    procedure SetBase200Background(const Value: Boolean);
     procedure SetTabColor(const Value: TAlphaColor);
     procedure SetText(const Value: string);
     function GetEmoji: string;
@@ -54,6 +56,7 @@ type
     function DefaultStyleColors(AState: TDaisyState): TDaisyColors; override;
     procedure ParentChanged; override;
     procedure EnabledChanged; override;
+    procedure SurfaceChanged; override;
     procedure DrawContent(const AColors: TDaisyColors; const ARect: TRectF); override;
   public
     constructor Create(AOwner: TComponent); override;
@@ -71,6 +74,10 @@ type
     property TabVisible: Boolean read FTabVisible write SetTabVisible default True;
     // Custom colour of the active tab (fill for box/lift, underline for border); Null uses the theme
     property TabColor: TAlphaColor read FTabColor write SetTabColor default TAlphaColors.Null;
+    property Background default dbBase200;
+    property Bordered;
+    // Legacy alias; new forms stream Background instead.
+    property Base200Background: Boolean read GetBase200Background write SetBase200Background stored False;
     // False hides the sheet's tab (same as TabVisible); the page control shows only the active sheet,
     // so this is never streamed
     property Visible: Boolean read GetSheetVisible write SetSheetVisible stored False;
@@ -152,8 +159,10 @@ type
     property ActivePageIndex: Integer read GetActivePageIndex write SetActivePageIndex default -1;
     property TabStyle: TDaisyTabStyle read FTabStyle write SetTabStyle default dtsBorder;
     property TabPosition: TDaisyTabPosition read FTabPosition write SetTabPosition default dtpTop;
-    // The single line drawn around the page area
-    property VisibleBorder: Boolean read FVisibleBorder write SetVisibleBorder default True;
+    property Background default dbBase200;
+    property Bordered: Boolean read FVisibleBorder write SetVisibleBorder default True;
+    // Legacy alias; new forms stream Bordered instead.
+    property VisibleBorder: Boolean read FVisibleBorder write SetVisibleBorder stored False;
     // dtsBox only: the box behind the tabs spans the whole control; False wraps just the tabs
     property StretchBox: Boolean read FStretchBox write SetStretchBox default True;
     property OnChange: TNotifyEvent read FOnChange write FOnChange;
@@ -191,6 +200,7 @@ end;
 constructor TDaisyFmxTabSheet.Create(AOwner: TComponent);
 begin
   inherited Create(AOwner);
+  Background := dbBase200;
   FPageTabOrder := -1;
   FTabVisible := True;
   FTabColor := TAlphaColors.Null;
@@ -306,6 +316,26 @@ begin
   end;
 end;
 
+function TDaisyFmxTabSheet.GetBase200Background: Boolean;
+begin
+  Result := Background = dbBase200;
+end;
+
+procedure TDaisyFmxTabSheet.SetBase200Background(const Value: Boolean);
+begin
+  if Value then
+    Background := dbBase200
+  else
+    Background := dbBase100;
+end;
+
+procedure TDaisyFmxTabSheet.SurfaceChanged;
+begin
+  inherited;
+  if FPageControl <> nil then
+    FPageControl.PageChanged;
+end;
+
 procedure TDaisyFmxTabSheet.SetTabVisible(const Value: Boolean);
 begin
   if FTabVisible <> Value then
@@ -361,6 +391,7 @@ end;
 constructor TDaisyFmxPageControl.Create(AOwner: TComponent);
 begin
   inherited Create(AOwner);
+  Background := dbBase200;
   FPages := TList<TDaisyFmxTabSheet>.Create;
   FLoadedIndex := -1;
   FHotTab := -1;
@@ -409,6 +440,7 @@ end;
 function TDaisyFmxPageControl.DefaultStyleColors(AState: TDaisyState): TDaisyColors;
 begin
   Result := Default(TDaisyColors);
+  Result.Background := DaisyBaseColor(Theme, Background);
   Result.Text := Theme.BaseContent;
 end;
 
@@ -916,7 +948,7 @@ procedure TDaisyFmxPageControl.DrawContent(const AColors: TDaisyColors; const AR
 var
   LBox, LTab, LRect, LIconBox, LText: TRectF;
   LBorder, LFieldRadius, LBoxRadius, LFade, LX, LIconSize, LBar, LHalf: Single;
-  LTint, LTextColor, LOnTint, LActiveFill, LTabTint: TAlphaColor;
+  LTint, LTextColor, LOnTint, LActiveFill, LTabTint, LContentFill, LContentBorder: TAlphaColor;
   LCustom: Boolean;
   LSaved: TCanvasSaveState;
   LPalette: TDaisyPalette;
@@ -943,12 +975,19 @@ begin
     LFade := 0.4;
   LFont := DaisyFontSize(SizeKind);
 
-  FillRound(LBox, LBoxRadius, DaisyWithAlpha(Theme.Base100, LFade));
-  if FVisibleBorder then
-    StrokeRound(LBox, LBoxRadius, DaisyWithAlpha(Theme.BorderColor, LFade), LBorder, False);
+  LContentFill := Theme.Base200;
+  LContentBorder := Theme.BaseContent;
+  if FActive <> nil then
+  begin
+    LContentFill := DaisyBaseColor(FActive.Theme, FActive.Background);
+    LContentBorder := FActive.Theme.BaseContent;
+  end;
+  FillRound(LBox, LBoxRadius, DaisyWithAlpha(LContentFill, LFade));
+  if FVisibleBorder and ((FActive = nil) or FActive.Bordered) then
+    StrokeRound(LBox, LBoxRadius, DaisyWithAlpha(LContentBorder, 0.2 * LFade), LBorder, False);
 
   if FTabStyle = dtsBox then
-    FillRound(FStripRect, LFieldRadius + 4, DaisyWithAlpha(Theme.Base100, LFade));
+    FillRound(FStripRect, LFieldRadius + 4, DaisyWithAlpha(DaisyBaseColor(Theme, Background), LFade));
 
   LSaved := Canvas.SaveState;
   Canvas.IntersectClipRect(RectF(0, 0, Width, Height));
@@ -1006,7 +1045,7 @@ begin
           end;
           LHalf := LFieldRadius + 2;
           Canvas.Fill.Kind := TBrushKind.Solid;
-          Canvas.Fill.Color := DaisyWithAlpha(IfThenColor(LCustom, LTabTint, Theme.Base100), LFade);
+          Canvas.Fill.Color := DaisyWithAlpha(IfThenColor(LCustom, LTabTint, LContentFill), LFade);
           Canvas.FillRect(LRect, LHalf, LHalf, LCorners, AbsoluteOpacity);
           Canvas.Stroke.Kind := TBrushKind.Solid;
           Canvas.Stroke.Color := DaisyWithAlpha(Theme.BorderColor, LFade);
@@ -1020,7 +1059,7 @@ begin
             LRect := RectF(LTab.Left + LBorder, LTab.Bottom, LTab.Right - LBorder, LTab.Bottom + LBorder)
           else
             LRect := RectF(LTab.Left + LBorder, LTab.Top - LBorder, LTab.Right - LBorder, LTab.Top);
-          FillRound(LRect, 0, DaisyWithAlpha(IfThenColor(LCustom, LTabTint, Theme.Base100), LFade));
+          FillRound(LRect, 0, DaisyWithAlpha(IfThenColor(LCustom, LTabTint, LContentFill), LFade));
           LBox := BoxRectF;
         end;
     end;

@@ -204,6 +204,7 @@ implementation
 
 procedure TPaletteDemoForm.FormCreate(Sender: TObject);
 begin
+  Styler.Background := dbBase200;
   DaisyThemes.AddListener(ThemeChanged);
   Styler.ApplyTheme(dtLight);
   ThemeChanged(Self);
@@ -223,7 +224,7 @@ procedure TPaletteDemoForm.ThemeChanged(Sender: TObject);
 begin
   FUpdatingTheme := True;
   try
-    selTheme.ItemIndex := Ord(DaisyThemes.Current) - 1;
+    selTheme.ItemIndex := selTheme.Items.IndexOf(DaisyThemeCaption(DaisyThemes.Current));
   finally
     FUpdatingTheme := False;
   end;
@@ -233,7 +234,7 @@ procedure TPaletteDemoForm.ThemeSelectChange(Sender: TObject);
 begin
   if FUpdatingTheme or (selTheme.ItemIndex < 0) then
     Exit;
-  Styler.ApplyTheme(TDaisyThemeKind(selTheme.ItemIndex + 1));
+  Styler.ApplyTheme(DaisyThemeFromCaption(selTheme.Items[selTheme.ItemIndex]));
 end;
 
 procedure TPaletteDemoForm.ThemeControllerChange(Sender: TObject);
@@ -259,7 +260,7 @@ procedure TPaletteDemoForm.MenuAppearanceChange(Sender: TObject);
 begin
   if selMenuBackground.ItemIndex < 0 then
     Exit;
-  ed_mmMain.Background := TDaisyMainMenuBackground(selMenuBackground.ItemIndex);
+  ed_mmMain.Background := TDaisyBackground(selMenuBackground.ItemIndex);
   ed_mmMain.Border := chkMenuBorder.Checked;
 end;
 

@@ -470,6 +470,11 @@ begin
   LOffFill := DaisyMix(Theme.Base100, Theme.BaseContent, 0.5);
   LTrackFill := DaisyMix(Theme.Base100, LTint, FPos);
   LBorder := DaisyMix(LOffFill, LTint, FPos);
+  if Focused and ShowFocusCue then
+    if FPos >= 0.5 then
+      LBorder := DaisyMix(LBorder, Theme.Base100, 0.6)
+    else
+      LBorder := DaisyMix(LBorder, Theme.BaseContent, 0.6);
   LKnob := DaisyMix(LOffFill, LOn, FPos);
   LFade := IfThen(Enabled, 1.0, 0.3);
   LInset := System.Math.Max(2.0, LH / 8);
@@ -501,13 +506,6 @@ begin
   try
     FillRoundRect(LGraphics, RectF(LKnobX, LKnobY, LKnobX + LDia, LKnobY + LDia), LDia / 2,
       DaisyWithAlpha(LKnob, LFade));
-    if Focused then
-    begin
-      LBox := LTrack;
-      LBox.Inflate(ScaleValue(2), ScaleValue(2));
-      StrokeRoundRect(LGraphics, LBox, LBox.Height / 2,
-        DaisyWithAlpha(Theme.BaseContent, 0.45 * LFade), ScaleValue(1), False);
-    end;
   finally
     LGraphics.Free;
   end;
@@ -526,18 +524,16 @@ begin
   LFade := IfThen(Enabled, 1.0, 0.3);
   LFill := DaisyMix(Theme.Base100, LTint, FPos);
   LBorder := DaisyMix(DaisyMix(Theme.Base100, Theme.BaseContent, 0.5), LTint, FPos);
+  if Focused and ShowFocusCue then
+    if FPos >= 0.5 then
+      LBorder := DaisyMix(LBorder, Theme.Base100, 0.6)
+    else
+      LBorder := DaisyMix(LBorder, Theme.BaseContent, 0.6);
   LGraphics := NewGraphics;
   try
     FillRoundRect(LGraphics, LBox, Theme.RadiusSelector, DaisyWithAlpha(LFill, LFade));
     StrokeRoundRect(LGraphics, LBox, Theme.RadiusSelector, DaisyWithAlpha(LBorder, LFade),
       System.Math.Max(1, ScaleValue(Theme.BorderWidth)), False);
-    if Focused then
-    begin
-      LBox.Inflate(ScaleValue(2), ScaleValue(2));
-      StrokeRoundRect(LGraphics, LBox, Theme.RadiusSelector + 2,
-        DaisyWithAlpha(Theme.BaseContent, 0.45 * LFade), ScaleValue(1), False);
-      LBox.Inflate(-ScaleValue(2), -ScaleValue(2));
-    end;
   finally
     LGraphics.Free;
   end;

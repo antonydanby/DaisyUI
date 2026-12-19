@@ -4,7 +4,7 @@ object PaletteDemoForm: TPaletteDemoForm
   Caption = 'Demo-Display-VCL'
   ClientHeight = 840
   ClientWidth = 1360
-  Color = clBtnFace
+  Color = 16316664
   Font.Charset = DEFAULT_CHARSET
   Font.Color = clWindowText
   Font.Height = -12
@@ -33,27 +33,28 @@ object PaletteDemoForm: TPaletteDemoForm
       TabOrder = 0
       TabStop = True
       Items.Strings = (
-        'Light'
-        'Dark'
-        'Cupcake'
-        'Dracula'
-        'Corporate'
-        'Pastel'
-        'Wireframe'
-        'CMYK'
-        'Winter'
-        'Dim'
-        'Nord'
-        'Silk'
+        'Autumn'
         'Bumblebee'
+        'CMYK'
+        'Corporate'
+        'Cupcake'
+        'Dark'
+        'Dim'
+        'Dracula'
         'Emerald'
-        'Halloween'
-        'Garden'
-        'Forest'
-        'Lofi'
         'Fantasy'
-        'Autumn')
-      ItemIndex = 0
+        'Forest'
+        'Garden'
+        'Halloween'
+        'Light'
+        'Lofi'
+        'Nord'
+        'Pastel'
+        'Silk'
+        'Winter'
+        'Wireframe')
+      SVGItems = <>
+      ItemIndex = 13
       Placeholder = 'Pick one'
       LabelText = 'Theme'
       LabelMode = slmBefore
@@ -130,7 +131,7 @@ object PaletteDemoForm: TPaletteDemoForm
         Height = 21
         Caption = 'Accordion (arrow)'
         Font.Charset = DEFAULT_CHARSET
-        Font.Color = clWindowText
+        Font.Color = 1775640
         Font.Height = -16
         Font.Name = 'Segoe UI'
         Font.Style = [fsBold]
@@ -143,7 +144,7 @@ object PaletteDemoForm: TPaletteDemoForm
         Height = 21
         Caption = 'Accordion (+ / -, joined)'
         Font.Charset = DEFAULT_CHARSET
-        Font.Color = clWindowText
+        Font.Color = 1775640
         Font.Height = -16
         Font.Name = 'Segoe UI'
         Font.Style = [fsBold]
@@ -155,6 +156,12 @@ object PaletteDemoForm: TPaletteDemoForm
         Width = 117
         Height = 15
         Caption = 'Accordion: no change'
+        Font.Charset = DEFAULT_CHARSET
+        Font.Color = 1775640
+        Font.Height = -12
+        Font.Name = 'Segoe UI'
+        Font.Style = []
+        ParentFont = False
       end
       object b2_accSeparate: TDaisyAccordion
         Left = 16
@@ -387,7 +394,7 @@ object PaletteDemoForm: TPaletteDemoForm
             Height = 21
             Caption = 'Badge'
             Font.Charset = DEFAULT_CHARSET
-            Font.Color = clWindowText
+            Font.Color = 1775640
             Font.Height = -16
             Font.Name = 'Segoe UI'
             Font.Style = [fsBold]
@@ -400,7 +407,7 @@ object PaletteDemoForm: TPaletteDemoForm
             Height = 21
             Caption = 'Badge sizes'
             Font.Charset = DEFAULT_CHARSET
-            Font.Color = clWindowText
+            Font.Color = 1775640
             Font.Height = -16
             Font.Name = 'Segoe UI'
             Font.Style = [fsBold]
@@ -413,7 +420,7 @@ object PaletteDemoForm: TPaletteDemoForm
             Height = 21
             Caption = 'Badge with colors'
             Font.Charset = DEFAULT_CHARSET
-            Font.Color = clWindowText
+            Font.Color = 1775640
             Font.Height = -16
             Font.Name = 'Segoe UI'
             Font.Style = [fsBold]
@@ -608,7 +615,7 @@ object PaletteDemoForm: TPaletteDemoForm
             Height = 21
             Caption = 'Badge with soft style'
             Font.Charset = DEFAULT_CHARSET
-            Font.Color = clWindowText
+            Font.Color = 1775640
             Font.Height = -16
             Font.Name = 'Segoe UI'
             Font.Style = [fsBold]
@@ -621,7 +628,7 @@ object PaletteDemoForm: TPaletteDemoForm
             Height = 21
             Caption = 'Badge with outline style'
             Font.Charset = DEFAULT_CHARSET
-            Font.Color = clWindowText
+            Font.Color = 1775640
             Font.Height = -16
             Font.Name = 'Segoe UI'
             Font.Style = [fsBold]
@@ -634,7 +641,7 @@ object PaletteDemoForm: TPaletteDemoForm
             Height = 21
             Caption = 'Badge with dash style'
             Font.Charset = DEFAULT_CHARSET
-            Font.Color = clWindowText
+            Font.Color = 1775640
             Font.Height = -16
             Font.Name = 'Segoe UI'
             Font.Style = [fsBold]
@@ -895,7 +902,7 @@ object PaletteDemoForm: TPaletteDemoForm
             Height = 21
             Caption = 'Neutral badge with outline or dash style'
             Font.Charset = DEFAULT_CHARSET
-            Font.Color = clWindowText
+            Font.Color = 1775640
             Font.Height = -16
             Font.Name = 'Segoe UI'
             Font.Style = [fsBold]
@@ -908,7 +915,7 @@ object PaletteDemoForm: TPaletteDemoForm
             Height = 21
             Caption = 'Badge ghost'
             Font.Charset = DEFAULT_CHARSET
-            Font.Color = clWindowText
+            Font.Color = 1775640
             Font.Height = -16
             Font.Name = 'Segoe UI'
             Font.Style = [fsBold]
@@ -921,7 +928,7 @@ object PaletteDemoForm: TPaletteDemoForm
             Height = 21
             Caption = 'Empty badge'
             Font.Charset = DEFAULT_CHARSET
-            Font.Color = clWindowText
+            Font.Color = 1775640
             Font.Height = -16
             Font.Name = 'Segoe UI'
             Font.Style = [fsBold]
@@ -934,7 +941,7 @@ object PaletteDemoForm: TPaletteDemoForm
             Height = 21
             Caption = 'Badge with icon'
             Font.Charset = DEFAULT_CHARSET
-            Font.Color = clWindowText
+            Font.Color = 1775640
             Font.Height = -16
             Font.Name = 'Segoe UI'
             Font.Style = [fsBold]
@@ -1098,7 +1105,7 @@ object PaletteDemoForm: TPaletteDemoForm
         Height = 21
         Caption = 'Cards'
         Font.Charset = DEFAULT_CHARSET
-        Font.Color = clWindowText
+        Font.Color = 1775640
         Font.Height = -16
         Font.Name = 'Segoe UI'
         Font.Style = [fsBold]
@@ -1110,6 +1117,7 @@ object PaletteDemoForm: TPaletteDemoForm
         Width = 300
         Height = 210
         TabOrder = 0
+        Bordered = False
         Title = 'Life hack'
         Body = 
           'How to park your car at your garage, and then actually get out o' +
@@ -1140,6 +1148,7 @@ object PaletteDemoForm: TPaletteDemoForm
         BiDiMode = bdLeftToRight
         ParentBiDiMode = False
         TabOrder = 1
+        Bordered = False
         Title = 'Primary card'
         Body = 'Cards can use any variant, just like buttons.'
         DesignSize = (
@@ -1835,8 +1844,8 @@ object PaletteDemoForm: TPaletteDemoForm
       object b4_cdPlain: TDaisyCountdown
         Left = 24
         Top = 8
-        Width = 40
-        Height = 48
+        Width = 44
+        Height = 52
         Cursor = crHandPoint
         TabOrder = 0
         OnClick = b4_CountdownClick
@@ -1849,8 +1858,8 @@ object PaletteDemoForm: TPaletteDemoForm
       object b4_cdLarge: TDaisyCountdown
         Left = 100
         Top = 8
-        Width = 66
-        Height = 81
+        Width = 70
+        Height = 85
         Cursor = crHandPoint
         SizeKind = dzXL
         TabOrder = 1
@@ -1864,8 +1873,8 @@ object PaletteDemoForm: TPaletteDemoForm
       object b4_cdClock: TDaisyCountdown
         Left = 240
         Top = 8
-        Width = 144
-        Height = 48
+        Width = 148
+        Height = 52
         Cursor = crHandPoint
         TabOrder = 2
         OnClick = b4_CountdownClick
@@ -1885,8 +1894,8 @@ object PaletteDemoForm: TPaletteDemoForm
       object b4_cdLabels: TDaisyCountdown
         Left = 440
         Top = 8
-        Width = 349
-        Height = 48
+        Width = 353
+        Height = 52
         Cursor = crHandPoint
         TabOrder = 3
         OnClick = b4_CountdownClick
@@ -1913,11 +1922,13 @@ object PaletteDemoForm: TPaletteDemoForm
       object b4_cdBelow: TDaisyCountdown
         Left = 24
         Top = 104
-        Width = 160
-        Height = 67
+        Width = 164
+        Height = 71
         Cursor = crHandPoint
         TabOrder = 4
         OnClick = b4_CountdownClick
+        Background = dbBase200
+        Bordered = False
         Segments = <
           item
             Value = 10
@@ -1937,11 +1948,13 @@ object PaletteDemoForm: TPaletteDemoForm
       object b4_cdBoxed: TDaisyCountdown
         Left = 320
         Top = 104
-        Width = 232
-        Height = 79
+        Width = 236
+        Height = 83
         Cursor = crHandPoint
         TabOrder = 5
         OnClick = b4_CountdownClick
+        Background = dbBase200
+        Bordered = False
         Segments = <
           item
             Value = 10
@@ -1962,12 +1975,14 @@ object PaletteDemoForm: TPaletteDemoForm
       object b4_cdLive: TDaisyCountdown
         Left = 620
         Top = 104
-        Width = 148
-        Height = 79
+        Width = 152
+        Height = 83
         Cursor = crHandPoint
         Variant = dvPrimary
         TabOrder = 6
         OnClick = b4_CountdownClick
+        Background = dbBase200
+        Bordered = False
         Segments = <
           item
             Caption = 'min'
@@ -1984,12 +1999,14 @@ object PaletteDemoForm: TPaletteDemoForm
       object b4_cdMinutes: TDaisyCountdown
         Left = 24
         Top = 220
-        Width = 148
-        Height = 79
+        Width = 152
+        Height = 83
         Cursor = crHandPoint
         Variant = dvAccent
         TabOrder = 7
         OnClick = b4_CountdownClick
+        Background = dbBase200
+        Bordered = False
         Segments = <
           item
             Value = 10
@@ -2322,6 +2339,7 @@ object PaletteDemoForm: TPaletteDemoForm
           Width = 500
           Height = 180
           TabOrder = 3
+          Bordered = False
           object lblScrollMiddle: TDaisyLabel
             Left = 20
             Top = 20
@@ -2378,6 +2396,7 @@ object PaletteDemoForm: TPaletteDemoForm
           Width = 940
           Height = 640
           TabOrder = 0
+          Bordered = False
           object lblScrollCanvas: TDaisyLabel
             Left = 20
             Top = 20
@@ -2626,6 +2645,12 @@ object PaletteDemoForm: TPaletteDemoForm
         Width = 25
         Height = 15
         Caption = 'Sizes'
+        Font.Charset = DEFAULT_CHARSET
+        Font.Color = 1775640
+        Font.Height = -12
+        Font.Name = 'Segoe UI'
+        Font.Style = []
+        ParentFont = False
       end
       object b5_lblStatusColors: TLabel
         Left = 300
@@ -2633,6 +2658,12 @@ object PaletteDemoForm: TPaletteDemoForm
         Width = 34
         Height = 15
         Caption = 'Colors'
+        Font.Charset = DEFAULT_CHARSET
+        Font.Color = 1775640
+        Font.Height = -12
+        Font.Name = 'Segoe UI'
+        Font.Style = []
+        ParentFont = False
       end
       object b5_lblStatusMore: TLabel
         Left = 660
@@ -2640,6 +2671,12 @@ object PaletteDemoForm: TPaletteDemoForm
         Width = 153
         Height = 15
         Caption = 'Ping, bounce, emoji and SVG'
+        Font.Charset = DEFAULT_CHARSET
+        Font.Color = 1775640
+        Font.Height = -12
+        Font.Name = 'Segoe UI'
+        Font.Style = []
+        ParentFont = False
       end
       object b5_stSizeXs: TDaisyStatus
         Left = 24
@@ -2940,7 +2977,7 @@ object PaletteDemoForm: TPaletteDemoForm
         Align = alClient
         TabOrder = 0
         TabStop = True
-        ActivePageIndex = 0
+        ActivePageIndex = 2
         object tabTableExample1: TDaisyTabSheet
           Left = 1
           Top = 41
@@ -2952,7 +2989,7 @@ object PaletteDemoForm: TPaletteDemoForm
             Left = 24
             Top = 16
             Width = 580
-            Height = 176
+            Height = 178
             TabOrder = 0
             Columns = <
               item
@@ -2988,7 +3025,7 @@ object PaletteDemoForm: TPaletteDemoForm
             Left = 640
             Top = 16
             Width = 580
-            Height = 176
+            Height = 178
             TabOrder = 1
             Columns = <
               item
@@ -3056,13 +3093,12 @@ object PaletteDemoForm: TPaletteDemoForm
                   'Tax Accountant'
                   'Red')
               end>
-            Bordered = True
           end
           object b5_tbHover: TDaisyTable
             Left = 640
             Top = 208
             Width = 580
-            Height = 176
+            Height = 178
             TabOrder = 3
             Columns = <
               item
@@ -3099,7 +3135,7 @@ object PaletteDemoForm: TPaletteDemoForm
             Left = 24
             Top = 400
             Width = 580
-            Height = 176
+            Height = 178
             TabOrder = 4
             Columns = <
               item
@@ -3136,7 +3172,7 @@ object PaletteDemoForm: TPaletteDemoForm
             Left = 640
             Top = 400
             Width = 580
-            Height = 176
+            Height = 178
             TabOrder = 5
             Columns = <
               item
@@ -3188,7 +3224,7 @@ object PaletteDemoForm: TPaletteDemoForm
             Left = 24
             Top = 16
             Width = 580
-            Height = 260
+            Height = 262
             TabOrder = 0
             Columns = <
               item
@@ -3247,7 +3283,7 @@ object PaletteDemoForm: TPaletteDemoForm
             Left = 640
             Top = 16
             Width = 580
-            Height = 220
+            Height = 222
             TabOrder = 1
             Columns = <
               item
@@ -3437,7 +3473,7 @@ object PaletteDemoForm: TPaletteDemoForm
             Left = 24
             Top = 16
             Width = 580
-            Height = 69
+            Height = 71
             SizeKind = dzXS
             TabOrder = 0
             Columns = <
@@ -3468,7 +3504,7 @@ object PaletteDemoForm: TPaletteDemoForm
             Left = 640
             Top = 16
             Width = 580
-            Height = 99
+            Height = 101
             SizeKind = dzSM
             TabOrder = 1
             Columns = <
@@ -3499,7 +3535,7 @@ object PaletteDemoForm: TPaletteDemoForm
             Left = 24
             Top = 140
             Width = 580
-            Height = 132
+            Height = 134
             TabOrder = 2
             Columns = <
               item
@@ -3529,7 +3565,7 @@ object PaletteDemoForm: TPaletteDemoForm
             Left = 640
             Top = 140
             Width = 580
-            Height = 171
+            Height = 173
             SizeKind = dzLG
             TabOrder = 3
             Columns = <
@@ -3560,7 +3596,7 @@ object PaletteDemoForm: TPaletteDemoForm
             Left = 24
             Top = 336
             Width = 580
-            Height = 213
+            Height = 215
             SizeKind = dzXL
             TabOrder = 4
             Columns = <
@@ -3591,7 +3627,7 @@ object PaletteDemoForm: TPaletteDemoForm
             Left = 640
             Top = 336
             Width = 580
-            Height = 132
+            Height = 134
             BiDiMode = bdRightToLeft
             ParentBiDiMode = False
             TabOrder = 5

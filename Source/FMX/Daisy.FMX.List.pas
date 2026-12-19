@@ -57,6 +57,8 @@ type
     constructor Create(AOwner: TComponent); override;
     destructor Destroy; override;
   published
+    property Background;
+    property Bordered;
     property Items: TDaisyListItems read FItems write SetItems;
     // Small dimmed title above the first row
     property Header: string read FHeader write SetHeader;
@@ -166,9 +168,10 @@ end;
 function TDaisyFmxList.DefaultStyleColors(AState: TDaisyState): TDaisyColors;
 begin
   Result := Default(TDaisyColors);
-  Result.Background := Theme.Base100;
+  Result.Background := DaisyBaseColor(Theme, Background);
   Result.Text := Theme.BaseContent;
-  Result.Border := Theme.BorderColor;
+  if Bordered then
+    Result.Border := DaisyWithAlpha(Theme.BaseContent, 0.2);
 end;
 
 procedure TDaisyFmxList.SizeChanged;
@@ -356,7 +359,7 @@ var
   LBodyH: Single;
   I, A: Integer;
   LItem: TDaisyListItem;
-  LText, LDim: TAlphaColor;
+  LText, LDim, LTile: TAlphaColor;
   LHover: TDaisyColors;
   LSubtitle: string;
   LRadius: Single;
@@ -364,6 +367,9 @@ begin
   LRows := BuildLayout(LBodyH, LHeader);
   LText := Theme.BaseContent;
   LDim := DaisyWithAlpha(LText, 0.6);
+  LTile := Theme.Base200;
+  if Background = dbBase200 then
+    LTile := Theme.Base300;
   LHover := DaisyResolveColors(Theme, dvDefault, dsGhost, dstHover);
   Canvas.Fill.Kind := TBrushKind.Solid;
 
@@ -372,7 +378,7 @@ begin
     if LRows[I].Tile.Width > 0 then
     begin
       LRadius := Theme.RadiusBox;
-      Canvas.Fill.Color := Theme.Base200;
+      Canvas.Fill.Color := LTile;
       Canvas.FillRect(LRows[I].Tile, LRadius, LRadius, AllCorners, AbsoluteOpacity);
     end;
     for A := 1 to 2 do

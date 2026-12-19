@@ -280,10 +280,7 @@ begin
   LSize := BoxSize;
   LBox := RectF(CMargin, (Height - LSize) / 2, CMargin + LSize, (Height - LSize) / 2 + LSize);
 
-  if Variant = dvDefault then
-    LTint := Theme.BaseContent
-  else
-    LTint := DaisyVariantPalette(Theme, Variant).Fill;
+  LTint := DaisyIndicatorTint(Theme, Variant);
   LFade := 1;
   if not Enabled then
     LFade := 0.3;
@@ -292,6 +289,11 @@ begin
     LBorder := LTint
   else
     LBorder := DaisyMix(Theme.Base100, Theme.BaseContent, 0.35);
+  if IsFocused and ShowFocusCue then
+    if FChecked then
+      LBorder := DaisyMix(LBorder, Theme.Base100, 0.6)
+    else
+      LBorder := DaisyMix(LBorder, Theme.BaseContent, 0.6);
 
   FillRound(LBox, LSize / 2, DaisyWithAlpha(Theme.Base100, LFade));
   StrokeRound(LBox, LSize / 2, DaisyWithAlpha(LBorder, LFade), Max(1, Theme.BorderWidth), False);
@@ -300,12 +302,6 @@ begin
     LDot := LBox;
     LDot.Inflate(-LSize * 0.25, -LSize * 0.25);
     FillRound(LDot, LDot.Width / 2, DaisyWithAlpha(LTint, LFade));
-  end;
-  if IsFocused then
-  begin
-    LDot := LBox;
-    LDot.Inflate(2, 2);
-    StrokeRound(LDot, LDot.Width / 2, DaisyWithAlpha(Theme.BaseContent, 0.45 * LFade), 1, False);
   end;
 
   if FText <> '' then

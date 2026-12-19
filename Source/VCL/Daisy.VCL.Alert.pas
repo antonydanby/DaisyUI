@@ -15,11 +15,13 @@ type
     procedure SetIconKind(const Value: TDaisyIconKind);
   protected
     function DefaultContentPadding: Integer; override;
+    function DefaultStyleColors(AState: TDaisyState): TDaisyColors; override;
     procedure DrawContent(const AColors: TDaisyColors; const ARect: TRect); override;
   public
     constructor Create(AOwner: TComponent); override;
   published
     property Style;
+    property Background;
     property Caption: string read GetCaption write SetCaption;
     property IconKind: TDaisyIconKind read FIconKind write SetIconKind default diAuto;
   end;
@@ -62,6 +64,11 @@ end;
 function TDaisyAlert.DefaultContentPadding: Integer;
 begin
   Result := 16;
+end;
+
+function TDaisyAlert.DefaultStyleColors(AState: TDaisyState): TDaisyColors;
+begin
+  Result := DaisyAlertColors(Theme, Variant, Style, AState, Background);
 end;
 
 procedure TDaisyAlert.DrawContent(const AColors: TDaisyColors; const ARect: TRect);

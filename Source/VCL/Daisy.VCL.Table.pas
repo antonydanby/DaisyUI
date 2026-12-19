@@ -32,6 +32,7 @@ type
     FZebra: Boolean;
     FHoverRows: Boolean;
     FBordered: Boolean;
+    FHeaderBackground, FFooterBackground: TDaisyBackground;
     FPinRows: Boolean;
     FAutoHeight: Boolean;
     FScrollX, FScrollY: Integer;
@@ -48,6 +49,8 @@ type
     procedure SetZebra(const Value: Boolean);
     procedure SetHoverRows(const Value: Boolean);
     procedure SetBordered(const Value: Boolean);
+    procedure SetHeaderBackground(const Value: TDaisyBackground);
+    procedure SetFooterBackground(const Value: TDaisyBackground);
     procedure SetRightToLeft(const Value: Boolean);
     function GetRightToLeft: Boolean;
     procedure SetPinRows(const Value: Boolean);
@@ -116,8 +119,11 @@ type
     // Every other row is shaded
     property Zebra: Boolean read FZebra write SetZebra default False;
     property HoverRows: Boolean read FHoverRows write SetHoverRows default False;
-    // Draws the outer border and the base-100 background
-    property Bordered: Boolean read FBordered write SetBordered default False;
+    property Background;
+    property HeaderBackground: TDaisyBackground read FHeaderBackground write SetHeaderBackground default dbBase100;
+    property FooterBackground: TDaisyBackground read FFooterBackground write SetFooterBackground default dbBase100;
+    // Draws the outer border
+    property Bordered: Boolean read FBordered write SetBordered default True;
     // Mirrors the columns and the text alignment
     property RightToLeft: Boolean read GetRightToLeft write SetRightToLeft stored False;
     // Header and footer stay in view while the rows scroll
@@ -141,6 +147,7 @@ var
 begin
   inherited Create(AOwner);
   FShowHeader := True;
+  FBordered := True;
   FAutoHeight := True;
   FHotRow := CNoHit;
   FHotCol := -1;
@@ -170,7 +177,10 @@ end;
 
 function TDaisyTable.DefaultCornerRadius: Integer;
 begin
-  Result := Theme.RadiusBox;
+  if FBordered then
+    Result := Theme.RadiusBox
+  else
+    Result := 0;
 end;
 
 function TDaisyTable.DefaultShadowSize: Integer;
@@ -187,11 +197,9 @@ function TDaisyTable.DefaultStyleColors(AState: TDaisyState): TDaisyColors;
 begin
   Result := Default(TDaisyColors);
   Result.Text := Theme.BaseContent;
+  Result.Background := DaisyBaseColor(Theme, Background);
   if FBordered then
-  begin
-    Result.Background := Theme.Base100;
     Result.Border := DaisyWithAlpha(Theme.BaseContent, 0.12);
-  end;
 end;
 
 procedure TDaisyTable.SetColumns(const Value: TDaisyTableColumns);
@@ -246,6 +254,24 @@ begin
   begin
     FBordered := Value;
     Relayout;
+  end;
+end;
+
+procedure TDaisyTable.SetHeaderBackground(const Value: TDaisyBackground);
+begin
+  if FHeaderBackground <> Value then
+  begin
+    FHeaderBackground := Value;
+    Invalidate;
+  end;
+end;
+
+procedure TDaisyTable.SetFooterBackground(const Value: TDaisyBackground);
+begin
+  if FFooterBackground <> Value then
+  begin
+    FFooterBackground := Value;
+    Invalidate;
   end;
 end;
 
@@ -560,12 +586,16 @@ end;
 function TDaisyTable.RowBackground(ARow: Integer): TAlphaColor;
 begin
   Result := TAlphaColors.Null;
-  if FZebra and Odd(ARow) then
-    Result := Theme.Base200;
-  if FRows[ARow].Active then
-    Result := Theme.Base200;
+  if (FZebra and Odd(ARow)) or FRows[ARow].Active then
+    if Background = dbBase200 then
+      Result := Theme.Base300
+    else
+      Result := Theme.Base200;
   if FHoverRows and (ARow = FHotRow) then
-    Result := Theme.Base300;
+    if Background = dbBase100 then
+      Result := Theme.Base300
+    else
+      Result := Theme.Base100;
 end;
 
 function TDaisyTable.EffectiveAlign(AColumn: TDaisyTableColumn): TDaisyTextAlign;
@@ -999,7 +1029,7 @@ begin
       LGraphics := NewGraphics;
       try
         FillRoundRect(LGraphics, RectF(LCell.Left, LCell.Top, LCell.Right, LCell.Bottom), 0,
-          Theme.Base100);
+          DaisyBaseColor(Theme, Background));
         LColor := RowBackground(R);
         if TAlphaColorRec(LColor).A > 0 then
           FillRoundRect(LGraphics, RectF(LCell.Left, LCell.Top, LCell.Right, LCell.Bottom), 0, LColor);
@@ -1017,6 +1047,7 @@ procedure TDaisyTable.DrawBand(AHeader: Boolean; const AX, AW: TArray<Integer>);
 var
   LArea, LBand, LCell: TRect;
   LGraphics: TGPGraphics;
+  LBandColor: TAlphaColor;
   I, LRow, LPass: Integer;
 begin
   LArea := Area;
@@ -1028,11 +1059,13 @@ begin
   LBand.Bottom := LBand.Top + IfThen(AHeader, HeaderHeight, FooterHeight);
   if (LBand.Bottom < LArea.Top) or (LBand.Top > LArea.Bottom) then
     Exit;
+  if AHeader then
+    LBandColor := DaisyBaseColor(Theme, FHeaderBackground)
+  else
+    LBandColor := DaisyBaseColor(Theme, FFooterBackground);
   LGraphics := NewGraphics;
   try
-    if FPinRows then
-      FillRoundRect(LGraphics, RectF(LBand.Left, LBand.Top, LBand.Right, LBand.Bottom), 0,
-        Theme.Base100);
+    FillRoundRect(LGraphics, RectF(LBand.Left, LBand.Top, LBand.Right, LBand.Bottom), 0, LBandColor);
     if AHeader then
       FillRoundRect(LGraphics, RectF(LBand.Left, LBand.Bottom - 1, LBand.Right, LBand.Bottom), 0,
         DaisyWithAlpha(Theme.BaseContent, 0.1))
@@ -1052,7 +1085,7 @@ begin
           LGraphics := NewGraphics;
           try
             FillRoundRect(LGraphics, RectF(LCell.Left, LCell.Top, LCell.Right, LCell.Bottom), 0,
-              Theme.Base100);
+              LBandColor);
           finally
             LGraphics.Free;
           end;
@@ -1079,7 +1112,7 @@ begin
 
   LSaved := SaveDC(Canvas.Handle);
   try
-    if FBordered then
+    if ResolvedCornerRadius > 0 then
     begin
       LRadius := Max(0, 2 * (ResolvedCornerRadius - Inset));
       LClip := MirrorRect(LArea);

@@ -81,6 +81,7 @@ implementation
 
 procedure TUseCaseForm.FormCreate(Sender: TObject);
 begin
+  Styler.Background := dbBase200;
   DaisyThemes.AddListener(ThemeChanged);
   Styler.ApplyTheme(dtLight);
   ThemeChanged(Self);
@@ -100,7 +101,7 @@ procedure TUseCaseForm.ThemeChanged(Sender: TObject);
 begin
   FUpdatingTheme := True;
   try
-    selTheme.ItemIndex := Ord(DaisyThemes.Current) - 1;
+    selTheme.ItemIndex := selTheme.Items.IndexOf(DaisyThemeCaption(DaisyThemes.Current));
   finally
     FUpdatingTheme := False;
   end;
@@ -109,7 +110,7 @@ end;
 procedure TUseCaseForm.ThemeSelectChange(Sender: TObject);
 begin
   if not FUpdatingTheme and (selTheme.ItemIndex >= 0) then
-    Styler.ApplyTheme(TDaisyThemeKind(selTheme.ItemIndex + 1));
+    Styler.ApplyTheme(DaisyThemeFromCaption(selTheme.Items[selTheme.ItemIndex]));
 end;
 
 procedure TUseCaseForm.ThemeControllerChange(Sender: TObject);

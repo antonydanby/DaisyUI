@@ -35,6 +35,7 @@ type
     procedure SetHideNativeTitleBar(const Value: Boolean);
     procedure TitleBarThemeChanged(Sender: TObject);
     function ParentForm: TCommonCustomForm;
+    function IsThemedTitleBar: Boolean;
     // Gives the borderless form back the drop shadow and thin border of a normal window
     procedure ApplyWindowFrame;
     function DrawsChrome: Boolean;
@@ -73,7 +74,7 @@ uses
 {$IFDEF MSWINDOWS}
   Winapi.Windows, Winapi.Dwmapi, Winapi.UxTheme, FMX.Platform.Win,
 {$ENDIF}
-  System.Math;
+  System.Math, Daisy.FMX.FormStyler;
 
 const
   CButtonWidth = 46;
@@ -170,6 +171,30 @@ begin
     Result := TCommonCustomForm(Root.GetObject);
 end;
 
+function TDaisyFmxTitleBarPanel.IsThemedTitleBar: Boolean;
+var
+  LForm: TCommonCustomForm;
+  LOwner: TComponent;
+  I: Integer;
+begin
+  Result := TDaisyControl.ThemedTitleBar;
+  if not (csDesigning in ComponentState) then
+    Exit;
+  LForm := ParentForm;
+  LOwner := Owner;
+  while (LForm = nil) and (LOwner <> nil) do
+  begin
+    if LOwner is TCommonCustomForm then
+      LForm := TCommonCustomForm(LOwner)
+    else
+      LOwner := LOwner.Owner;
+  end;
+  if LForm <> nil then
+    for I := 0 to LForm.ComponentCount - 1 do
+      if LForm.Components[I] is TDaisyFmxFormStyler then
+        Exit(TDaisyFmxFormStyler(LForm.Components[I]).ThemedTitleBar);
+end;
+
 // The caption and buttons are drawn when this panel stands in for the native title bar
 function TDaisyFmxTitleBarPanel.DrawsChrome: Boolean;
 var
@@ -247,14 +272,17 @@ begin
   Result.Border := TAlphaColors.Null;
   if not Enabled then
     Exit;
-  if not TDaisyControl.ThemedTitleBar then
+  if not IsThemedTitleBar then
   begin
     Result.Background := TAlphaColor($FFF3F3F3);
     Result.Text := TAlphaColors.Black;
   end
   else
   begin
-    Result.Background := LTheme.Base100;
+    if DrawsChrome then
+      Result.Background := TDaisyControl.TitleBarBackground(ParentForm, LTheme)
+    else
+      Result.Background := LTheme.Base100;
     Result.Text := LTheme.BaseContent;
   end;
 end;

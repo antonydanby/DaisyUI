@@ -14,7 +14,7 @@ interface
 uses
   Winapi.Windows, Winapi.Messages, Winapi.GDIPAPI, Winapi.GDIPOBJ,
   System.SysUtils, System.Classes, System.Types, System.UITypes, System.Math, System.TypInfo,
-  Vcl.Controls, Vcl.Graphics, Vcl.Direct2D, Vcl.ExtCtrls, Daisy.Theme, Daisy.SVG, Daisy.Animation, Daisy.Widgets,
+  Vcl.Controls, Vcl.Forms, Vcl.Graphics, Vcl.Direct2D, Vcl.ExtCtrls, Daisy.Theme, Daisy.SVG, Daisy.Animation, Daisy.Widgets,
   Daisy.Tooltips, Daisy.VCL.Hint, Daisy.Containers;
 
 type
@@ -23,6 +23,8 @@ type
     FThemeKind: TDaisyThemeKind;
     FVariant: TDaisyVariant;
     FStyle: TDaisyStyle;
+    FBaseBackground: TDaisyBackground;
+    FSurfaceBordered: Boolean;
     FSize: TDaisySize;
     FContentPadding: Integer;
     FWordWrap: Boolean;
@@ -61,6 +63,8 @@ type
     procedure SetThemeKind(const Value: TDaisyThemeKind);
     procedure SetVariant(const Value: TDaisyVariant);
     procedure SetStyle(const Value: TDaisyStyle);
+    procedure SetBaseBackground(const Value: TDaisyBackground);
+    procedure SetSurfaceBordered(const Value: Boolean);
     procedure ReadLegacyStyle(Reader: TReader);
     procedure SetSizeKind(const Value: TDaisySize);
     procedure SetContentPadding(const Value: Integer);
@@ -96,12 +100,15 @@ type
     // Only controls whose look has solid / outline / dash / soft / ghost forms (buttons, badges,
     // fields, panels, alerts ...) redeclare Style as published; elsewhere it would do nothing.
     property Style: TDaisyStyle read FStyle write SetStyle default dsSolid;
+    property Background: TDaisyBackground read FBaseBackground write SetBaseBackground default dbBase100;
+    property Bordered: Boolean read FSurfaceBordered write SetSurfaceBordered default True;
     property WordWrap: Boolean read FWordWrap write SetWordWrap default False;
     property CaptionAlignment: TDaisyCaptionAlignment read FCaptionAlignment
       write SetCaptionAlignment default caCentreAligned;
 
     { Hooks for descendants }
     function IsInteractive: Boolean; virtual;
+    property ShowFocusCue: Boolean read FShowFocus;
     // False when a descendant draws its own focus indication
     function DrawsFocusRing: Boolean; virtual;
     function DefaultCornerRadius: Integer; virtual;
@@ -109,9 +116,11 @@ type
     function DefaultContentPadding: Integer; virtual;
     function DefaultStyleColors(AState: TDaisyState): TDaisyColors; virtual;
     procedure SizeChanged; virtual;
+    procedure SurfaceChanged; virtual;
     procedure DrawContent(const AColors: TDaisyColors; const ARect: TRect); virtual;
 
     { State and metrics }
+    function ResolvedThemeKind: TDaisyThemeKind;
     function GetState: TDaisyState; virtual;
     function ResolveColors: TDaisyColors;
     function ScaleValue(AValue: Integer): Integer;
@@ -207,6 +216,7 @@ type
     procedure Invalidate; override;
     // Re-colours the caption of every open form from the current theme
     class procedure ApplyTitleBars;
+    class function TitleBarBackground(AForm: TCustomForm; const ATheme: TDaisyTheme): TAlphaColor; static;
     // Called at the end of ApplyTitleBars (the theme changed or ThemedTitleBar was switched), so
     // title bar controls can restyle themselves
     class procedure AddTitleBarListener(AListener: TNotifyEvent);
@@ -276,7 +286,7 @@ procedure StrokeRoundRect(AGraphics: TGPGraphics; const ARect: TRectF; ARadius: 
 implementation
 
 uses
-  Vcl.Forms;
+  Daisy.VCL.FormStyler;
 
 type
   TTitleBarHook = class
@@ -307,6 +317,23 @@ begin
       Delete(GTitleBarListeners, I, 1);
 end;
 
+class function TDaisyControl.TitleBarBackground(AForm: TCustomForm;
+  const ATheme: TDaisyTheme): TAlphaColor;
+var
+  I: Integer;
+  LStyler: TDaisyFormStyler;
+begin
+  Result := ATheme.Base100;
+  if AForm = nil then Exit;
+  for I := 0 to AForm.ComponentCount - 1 do
+    if AForm.Components[I] is TDaisyFormStyler then
+    begin
+      LStyler := TDaisyFormStyler(AForm.Components[I]);
+      if LStyler.StyleForm then
+        Result := DaisyBaseColor(ATheme, LStyler.Background);
+    end;
+end;
+
 class procedure TDaisyControl.ApplyTitleBars;
 var
   I: Integer;
@@ -316,7 +343,8 @@ begin
   LTheme := DaisyGetTheme(dtInherit);
   for I := 0 to Screen.FormCount - 1 do
     if Screen.Forms[I].HandleAllocated then
-      DaisySetTitleBarColors(Screen.Forms[I].Handle, FThemedTitleBar, LTheme);
+      DaisySetTitleBarColors(Screen.Forms[I].Handle, FThemedTitleBar, LTheme,
+        TitleBarBackground(Screen.Forms[I], LTheme));
   LListeners := Copy(GTitleBarListeners);
   for I := 0 to High(LListeners) do
     LListeners[I](nil);
@@ -341,13 +369,17 @@ end;
 procedure TDaisyControl.CreateWnd;
 var
   LForm: TCustomForm;
+  LTheme: TDaisyTheme;
 begin
   inherited CreateWnd;
   if FThemedTitleBar then
   begin
     LForm := GetParentForm(Self);
     if (LForm <> nil) and LForm.HandleAllocated then
-      DaisySetTitleBarColors(LForm.Handle, True, DaisyGetTheme(dtInherit));
+    begin
+      LTheme := DaisyGetTheme(dtInherit);
+      DaisySetTitleBarColors(LForm.Handle, True, LTheme, TitleBarBackground(LForm, LTheme));
+    end;
   end;
 end;
 
@@ -369,6 +401,7 @@ begin
   FThemeKind := dtInherit;
   FVariant := dvDefault;
   FStyle := dsSolid;
+  FSurfaceBordered := True;
   FSize := dzMD;
   FContentPadding := -1;
   FCaptionAlignment := caCentreAligned;
@@ -400,6 +433,30 @@ procedure TDaisyControl.Loaded;
 begin
   inherited;
   UpdateOpenHint;
+  Invalidate;
+end;
+
+procedure TDaisyControl.SetBaseBackground(const Value: TDaisyBackground);
+begin
+  if FBaseBackground <> Value then
+  begin
+    FBaseBackground := Value;
+
+    SurfaceChanged;
+  end;
+end;
+
+procedure TDaisyControl.SetSurfaceBordered(const Value: Boolean);
+begin
+  if FSurfaceBordered <> Value then
+  begin
+    FSurfaceBordered := Value;
+    SurfaceChanged;
+  end;
+end;
+
+procedure TDaisyControl.SurfaceChanged;
+begin
   Invalidate;
 end;
 
@@ -582,7 +639,7 @@ begin
   if FThemeKind <> Value then
   begin
     FThemeKind := Value;
-    Invalidate;
+    SurfaceChanged;
   end;
 end;
 
@@ -730,7 +787,39 @@ end;
 
 function TDaisyControl.GetTheme: TDaisyTheme;
 begin
-  Result := DaisyGetTheme(FThemeKind);
+  Result := DaisyGetTheme(ResolvedThemeKind);
+end;
+
+function TDaisyControl.ResolvedThemeKind: TDaisyThemeKind;
+var
+  LForm: TCustomForm;
+  LOwner: TComponent;
+  I: Integer;
+begin
+  Result := FThemeKind;
+  if Result <> dtInherit then
+    Exit;
+  if csDesigning in ComponentState then
+  begin
+    LForm := GetParentForm(Self);
+    LOwner := Owner;
+    while (LForm = nil) and (LOwner <> nil) do
+    begin
+      if LOwner is TCustomForm then
+        LForm := TCustomForm(LOwner)
+      else
+        LOwner := LOwner.Owner;
+    end;
+    if LForm <> nil then
+      for I := 0 to LForm.ComponentCount - 1 do
+        if LForm.Components[I] is TDaisyFormStyler then
+        begin
+          Result := TDaisyFormStyler(LForm.Components[I]).Theme;
+          Break;
+        end;
+  end;
+  if Result = dtInherit then
+    Result := DaisyThemes.Current;
 end;
 
 { Hooks }
@@ -1011,6 +1100,8 @@ var
   LRadius, LShadow, LOffset, I: Integer;
   LLayer: TRectF;
   LBorder: Single;
+  LPaintBorder: TAlphaColor;
+  LDashed: Boolean;
 begin
   LColors := ResolveColors;
   LRadius := ResolvedCornerRadius;
@@ -1018,6 +1109,16 @@ begin
   LOffset := LShadow div 2;
   LBody := RectF(BodyRect.Left, BodyRect.Top, BodyRect.Right, BodyRect.Bottom);
   LBorder := ScaleValue(Theme.BorderWidth);
+  LPaintBorder := LColors.Border;
+  LDashed := LColors.Dashed;
+  if FShowFocus and Focused and DrawsFocusRing then
+  begin
+    LPaintBorder := LColors.Text;
+    if TAlphaColorRec(LPaintBorder).A = 0 then
+      LPaintBorder := Theme.BaseContent;
+    LBorder := Max(LBorder, ScaleValue(2));
+    LDashed := False;
+  end;
 
   LGraphics := NewGraphics;
   try
@@ -1034,16 +1135,8 @@ begin
 
     if TAlphaColorRec(LColors.Background).A > 0 then
       FillRoundRect(LGraphics, LBody, LRadius, LColors.Background, FJoinCorners);
-    if (TAlphaColorRec(LColors.Border).A > 0) and (LBorder > 0) then
-      StrokeRoundRect(LGraphics, LBody, LRadius, LColors.Border, LBorder, LColors.Dashed, FJoinCorners);
-
-    if FShowFocus and Focused and DrawsFocusRing then
-    begin
-      LLayer := LBody;
-      LLayer.Inflate(-ScaleValue(2), -ScaleValue(2));
-      StrokeRoundRect(LGraphics, LLayer, Max(0, LRadius - ScaleValue(2)),
-        DaisyWithAlpha(Theme.BaseContent, 0.6), ScaleValue(2), False);
-    end;
+    if (TAlphaColorRec(LPaintBorder).A > 0) and (LBorder > 0) then
+      StrokeRoundRect(LGraphics, LBody, LRadius, LPaintBorder, LBorder, LDashed, FJoinCorners);
   finally
     LGraphics.Free; // flushes the GDI+ batch before any GDI text is drawn
   end;

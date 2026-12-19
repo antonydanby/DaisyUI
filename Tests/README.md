@@ -11,7 +11,9 @@ emoji-only, SVG-only and SVG-with-caption examples. Checks actual coloured
 pixels in both selected fields and popups under Light/Dark and LTR/RTL,
 keyboard commit/cancel, mouse selection, scrolling, optional/mismatched
 captions, item edits/removal, collection copying and form streaming. Existing
-text selection is also checked. Captures are saved under `Tests\Output\Select`.
+text selection and Pastel FMX popup highlight geometry are also checked. The
+persisted Toggle tab is checked for action-caption overlap.
+Captures are saved under `Tests\Output\Select`.
 
 ## Join and ScrollBox
 
@@ -25,12 +27,54 @@ removal. ScrollBox checks cover child parenting/streaming, automatic bounds,
 clamping and notifications, wheel/Shift-wheel, keyboard navigation, thumb
 dragging, VCL focus scrolling, hidden/removed content and aligned-child resizing.
 Also loads all six component demos and checks their saved tab orders, including
-nested page controls. Exercises immediate `TabOrder` property edits in runtime
+nested page controls. New sheets default to Base-200; alternate surfaces and
+form backgrounds survive streaming. Exercises immediate `TabOrder` property edits in runtime
 and design mode, header hit testing, sibling renumbering, reparenting, arbitrary
 saved object order, and streaming after page-index/Z-order changes.
 The Layout/Display cases exercise their saved controls and actions, check
 alphabetical tab order, and capture Light and Dark/RTL examples under
-`Tests\Output\Containers`. Use `-Platforms Win32` for a shorter run.
+`Tests\Output\Containers`. Display also checks the Card tab's Base-200 fixture,
+Base-100 neutral cards and primary card surfaces. Feedback checks the Progress and Radial Progress Add and Reset buttons,
+including synchronized values and wrapping at maximum.
+Use `-Platforms Win32` for a shorter run.
+
+Use `.\Tests\RunContainerTests.ps1 -BackdropOnly` for focused Layout VCL/FMX
+backdrop and boundary regressions: rendered form and page Base-200/Base-100 colours,
+preserved primary fill, `StyleForm` gating, independent form/page opt-outs and
+restoration. These use the saved Layout examples and independently recorded
+Corporate daisyUI 5.8.3 colours.
+Also checks the eleven Indicator content panels, themed-caption startup/toggle
+roundtrips, per-form canvas selection and standalone/replacement title-bar
+surfaces. Native caption colour checks explicitly skip Windows versions before 11.
+The same focused run checks neutral Join boundaries in
+Light/Corporate/Dark/Cupcake/Dracula/Pastel/Wireframe/CMYK/Winter/Nord/Silk/Bumblebee/Halloween/Garden/Forest/Lofi, mouse-click and single keyboard-focus borders, bordered Indicator content,
+and preserved responsive layout, selection and search events.
+Dark vertical Join checks also require visibly lighter hover and pressed fills,
+restoration on mouse leave, unchanged adjacent buttons and preserved Corporate
+interaction colours. Light checks use independently recorded daisyUI 5.8.3
+base swatches, check the form, page and caption surfaces, preserve the stronger
+neutral button boundary and verify distinct hover and pressed states.
+Cupcake checks independently recorded daisyUI 5.8.3 base swatches, Indicator
+content and single-pixel boundary, contrast-adapted neutral button borders and
+interaction states, without changing the other themes' approved boundaries.
+Dracula checks independently recorded daisyUI 5.8.3 base and content swatches,
+Indicator and Join boundaries, and dark hover and pressed states.
+Pastel checks its independently recorded base swatches and original neutral Join
+boundary while preserving its two-pixel width and focus treatment.
+Wireframe checks its independently recorded base swatches and strengthened
+one-pixel Join and Indicator boundaries, while preserving Base-100 content.
+CMYK checks its independently recorded base swatches and strengthened
+one-pixel Join boundaries without changing Indicator surfaces.
+Winter checks its independently recorded base swatches and strengthened
+one-pixel Join and Indicator boundaries, while preserving Base-100 content.
+Nord checks the same boundaries and its independently recorded base swatches.
+Silk checks its base swatches and strengthened two-pixel Join and Indicator boundaries.
+Silk's dark Join buttons also check visible hover and selection states.
+Lofi checks its base swatches, one-pixel Join and Indicator boundaries, and distinct dark-button hover and selection states.
+Bumblebee checks its base swatches and strengthened one-pixel Join and Indicator boundaries.
+Halloween checks its reference base swatches and existing dark Layout boundaries and interactions.
+Garden checks its reference base swatches and existing Layout boundaries and interactions.
+Forest checks its reference base swatches and existing dark Layout boundaries and interactions.
 
 ## Main-menu appearance
 
@@ -39,16 +83,53 @@ alphabetical tab order, and capture Light and Dark/RTL examples under
 ```
 
 Runs Win32/Win64 VCL/FMX Navigation regressions against the existing persisted
-forms. Checks painted Standard/Theme/Parent menu backgrounds, custom-parent
-changes and top-level border toggling across the bundled themes. Also checks
-streaming, demo controls, opening popups and preservation of cascading borders.
+forms. Checks painted Base-100/200/300 menu backgrounds and top-level border
+toggling across the bundled themes. Also checks streaming, demo controls,
+opening popups and preservation of cascading borders.
+
+`NavigationBackgroundTest.dpr` checks Dock, Menu, MainMenu and Pagination
+backgrounds, rendered menu and pagination borders, selected buttons and streaming.
+Compile with `Source\Common` and the appropriate framework source directory on
+the unit search path; define `NAVIGATION_FMX` for FMX.
+
+## Surface backgrounds and borders
+
+`SurfaceBackgroundTest.dpr` checks selected backgrounds, painted borders,
+streaming and legacy property aliases for Dock, PageControl, TabSheet, Panel,
+Card, Chart, Countdown, List, ScrollBox and FieldSet. Compile with `Source\Common` and the
+appropriate framework source directory; define `SURFACE_FMX` for FMX.
+
+## Schedule demo scrolling
+
+`ScheduleScrollTest.dpr` loads the Schedule demo, adds and removes saved sessions,
+and checks scroll extents and position clamping. Compile with `Source\Common`, the
+appropriate framework source directory and `Demos\FeatureDemo-Schedule` on the
+unit search path; define `SCHEDULE_FMX` for FMX.
+
+## Calendar backgrounds
+
+`CalendarBackgroundTest.dpr` checks selected theme surfaces, day and arrow hover,
+selected dates, property visibility and streaming in VCL and FMX. Compile with
+`Source\Common` and the appropriate framework source directory on the unit search
+path; define `CALENDAR_FMX` for FMX.
 
 ## CaptionLayoutTest
 
 Renders actual VCL/FMX controls and compares caption pixel bounds for wrapping,
 left/centre/right alignment, explicit line breaks, resizing, SVG placement,
 RTL and component streaming. Exercises badge/dropdown/loading/animation buttons
-and check box, radio, toggle and external theme-controller captions.
+and check box, radio, toggle and external theme-controller captions. Checks
+single-border keyboard focus for option controls, coloured buttons and pagination,
+neutral radio selection and range thumb contrast across bundled themes, and
+the default Dark badge's visible single border. Alert checks cover soft,
+outline, dashed and ghost text contrast across themes and variants, rendered warning
+text on selected backgrounds, streaming, and preserved solid variant colours. Define `ALERT_ONLY`
+to run only the alert checks. Button checks also cover linked actions, explicit `OnClick` handlers,
+Pastel button caption and boundary contrast, light soft fills and unchanged
+disabled colours, and the Pastel dropdown selection highlight shape.
+Standalone Pastel loading checks cover visible variant tints and rendered bars.
+FMX dropdown checks cover repeated clicks, outside dismissal, keyboard and item
+selection, resizing, and cleanup.
 
 ```powershell
 .\Tests\RunCaptionLayoutTests.ps1
@@ -72,7 +153,8 @@ No external service is contacted.
 
 On Windows 11, also checks the actual rendered caption colour at first show
 after draining startup callbacks, across every theme, and after toggling the
-title bar under Light and Cupcake. Caption strips are saved as `*-caption.bmp`
+title bar under Light and Cupcake, along with Base-200 form backgrounds and
+loaded form/tab settings. Caption strips are saved as `*-caption.bmp`
 beside each executable under `Tests\Output\UseCaseDemos`; older Windows versions
 explicitly skip these colour checks.
 

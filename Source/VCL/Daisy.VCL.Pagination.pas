@@ -61,6 +61,7 @@ type
     procedure Activate(const ACell: TCell);
     procedure WMGetDlgCode(var Message: TWMGetDlgCode); message WM_GETDLGCODE;
   protected
+    procedure Paint; override;
     function IsInteractive: Boolean; override;
     function DrawsFocusRing: Boolean; override;
     function DefaultCornerRadius: Integer; override;
@@ -79,6 +80,8 @@ type
     constructor Create(AOwner: TComponent); override;
   published
     property Style;
+    property Background;
+    property Bordered;
     property PageCount: Integer read FPageCount write SetPageCount default 10;
     property CurrentPage: Integer read FCurrentPage write SetCurrentPage default 1;
     // Pages shown on each side of the current page
@@ -179,7 +182,26 @@ end;
 function TDaisyPagination.DefaultStyleColors(AState: TDaisyState): TDaisyColors;
 begin
   Result := Default(TDaisyColors);
+  Result.Background := DaisyBaseColor(Theme, Background);
   Result.Text := Theme.BaseContent;
+end;
+
+procedure TDaisyPagination.Paint;
+var
+  LGraphics: TGPGraphics;
+begin
+  inherited Paint;
+  // Button fills reach the control edge, so the outer border must be painted last.
+  if Bordered then
+  begin
+    LGraphics := NewGraphics;
+    try
+      StrokeRoundRect(LGraphics, TRectF.Create(BodyRect), ResolvedCornerRadius,
+        DaisyWithAlpha(Theme.BaseContent, 0.2), ScaleValue(Theme.BorderWidth), False, JoinCorners);
+    finally
+      LGraphics.Free;
+    end;
+  end;
 end;
 
 procedure TDaisyPagination.SetPageCount(const Value: Integer);
@@ -547,11 +569,12 @@ var
   LGraphics: TGPGraphics;
   LColors: array of TDaisyColors;
   LState: TDaisyState;
+  LTheme: TDaisyTheme;
   LRect: TRectF;
   LPath: TGPGraphicsPath;
   LBrush: TGPSolidBrush;
   LPen: TGPPen;
-  LRadius, LBorder, I, LFirst, LLast: Integer;
+  LRadius, LBorder, LCellBorder, I, LFirst, LLast: Integer;
   LRoundLeft, LRoundRight: Single;
 begin
   LCells := BuildCells;
@@ -561,6 +584,9 @@ begin
   LBorder := Max(1, ScaleValue(Theme.BorderWidth));
   LFirst := 0;
   LLast := High(LCells);
+  LTheme := Theme;
+  LTheme.Base100 := DaisyBaseColor(Theme, Background);
+  LTheme.Base200 := LTheme.Base100;
   SetLength(LColors, Length(LCells));
   for I := 0 to High(LCells) do
   begin
@@ -575,12 +601,12 @@ begin
     if LCells[I].Active then
     begin
       if Variant = dvDefault then
-        LColors[I] := DaisyResolveColors(Theme, dvDefault, Style, dstPressed)
+        LColors[I] := DaisyResolveColors(LTheme, dvDefault, Style, dstPressed)
       else
-        LColors[I] := DaisyResolveColors(Theme, Variant, dsSolid, dstNormal);
+        LColors[I] := DaisyResolveColors(LTheme, Variant, dsSolid, dstNormal);
     end
     else
-      LColors[I] := DaisyResolveColors(Theme, dvDefault, Style, LState);
+      LColors[I] := DaisyResolveColors(LTheme, dvDefault, Style, LState);
     if Style = dsGhost then
       LColors[I].Dashed := False;
   end;
@@ -612,12 +638,21 @@ begin
           LPath.Free;
         end;
       end;
+      LCellBorder := LBorder;
+      if LCells[I].Active and Focused and ShowFocusCue then
+      begin
+        LColors[I].Border := LColors[I].Text;
+        if TAlphaColorRec(LColors[I].Border).A = 0 then
+          LColors[I].Border := Theme.BaseContent;
+        LColors[I].Dashed := False;
+        LCellBorder := Max(LBorder, ScaleValue(2));
+      end;
       if TAlphaColorRec(LColors[I].Border).A > 0 then
       begin
-        LRect.Inflate(-LBorder / 2, -LBorder / 2);
-        LPath := TDaisySideRoundPath.Build(LRect, Max(0, LRoundLeft - LBorder / 2),
-          Max(0, LRoundRight - LBorder / 2));
-        LPen := TGPPen.Create(LColors[I].Border, LBorder);
+        LRect.Inflate(-LCellBorder / 2, -LCellBorder / 2);
+        LPath := TDaisySideRoundPath.Build(LRect, Max(0, LRoundLeft - LCellBorder / 2),
+          Max(0, LRoundRight - LCellBorder / 2));
+        LPen := TGPPen.Create(LColors[I].Border, LCellBorder);
         try
           if LColors[I].Dashed then
             LPen.SetDashStyle(DashStyleDash);
@@ -628,11 +663,6 @@ begin
         end;
       end;
     end;
-    if Focused then
-      for I := 0 to High(LCells) do
-        if LCells[I].Active then
-          DrawItemFocus(LGraphics, RectF(LCells[I].Rect.Left, LCells[I].Rect.Top,
-            LCells[I].Rect.Right, LCells[I].Rect.Bottom), LRadius);
   finally
     LGraphics.Free;
   end;

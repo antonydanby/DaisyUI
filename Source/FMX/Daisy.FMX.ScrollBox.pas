@@ -70,6 +70,8 @@ type
     property ExtentWidth: Integer read FExtentWidth;
     property ExtentHeight: Integer read FExtentHeight;
   published
+    property Background default dbBase200;
+    property Bordered;
     property ContentWidth: Integer read FContentWidth write SetContentWidth default 0;
     property ContentHeight: Integer read FContentHeight write SetContentHeight default 0;
     property HorzPosition: Integer read FHorzPosition write SetHorzPosition default 0;
@@ -124,6 +126,7 @@ end;
 constructor TDaisyFmxScrollBox.Create(AOwner: TComponent);
 begin
   inherited;
+  Background := dbBase200;
   TabStop := True;
   CanFocus := True;
   FViewport := TDaisyFmxScrollSurface.Create(Self);
@@ -168,8 +171,9 @@ end;
 function TDaisyFmxScrollBox.DefaultStyleColors(AState: TDaisyState): TDaisyColors;
 begin
   Result := Default(TDaisyColors);
-  Result.Background := Theme.Base100;
-  Result.Border := Theme.BorderColor;
+  Result.Background := DaisyBaseColor(Theme, Background);
+  if Bordered then
+    Result.Border := DaisyWithAlpha(Theme.BaseContent, 0.2);
   Result.Text := Theme.BaseContent;
 end;
 

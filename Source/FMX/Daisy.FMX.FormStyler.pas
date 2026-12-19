@@ -11,7 +11,7 @@ interface
 
 uses
   System.SysUtils, System.Classes, System.UITypes, FMX.Types, FMX.Graphics, FMX.Forms,
-  FMX.StdCtrls, Daisy.Theme, Daisy.FMX.Control;
+  FMX.StdCtrls, Daisy.Theme;
 
 type
   TDaisyFmxFormStyler = class(TComponent)
@@ -19,15 +19,19 @@ type
     FTheme: TDaisyThemeKind;
     FThemedTitleBar: Boolean;
     FStyleForm: Boolean;
+    FBackground: TDaisyBackground;
     FStyleStdControls: Boolean;
     procedure SetTheme(const Value: TDaisyThemeKind);
     procedure SetThemedTitleBar(const Value: Boolean);
     procedure SetStyleForm(const Value: Boolean);
+    procedure SetBackground(const Value: TDaisyBackground);
+    procedure ReadLegacyBackground(Reader: TReader);
     procedure SetStyleStdControls(const Value: Boolean);
     function OwnerForm: TCustomForm;
     function IsRuntime: Boolean;
     procedure GlobalThemeChanged(Sender: TObject);
   protected
+    procedure DefineProperties(Filer: TFiler); override;
     procedure Loaded; override;
   public
     constructor Create(AOwner: TComponent); override;
@@ -41,11 +45,16 @@ type
     property ThemedTitleBar: Boolean read FThemedTitleBar write SetThemedTitleBar default True;
     // Fills the form background with the theme's base colour
     property StyleForm: Boolean read FStyleForm write SetStyleForm default True;
+    // Sets the form canvas and themed caption; child surfaces keep their own roles.
+    property Background: TDaisyBackground read FBackground write SetBackground default dbBase200;
     // Colours the font of the form's plain TLabel / TCheckBox controls
     property StyleStdControls: Boolean read FStyleStdControls write SetStyleStdControls default True;
   end;
 
 implementation
+
+uses
+  Daisy.FMX.Control;
 
 constructor TDaisyFmxFormStyler.Create(AOwner: TComponent);
 begin
@@ -53,9 +62,9 @@ begin
   FTheme := dtLight;
   FThemedTitleBar := True;
   FStyleForm := True;
+  FBackground := dbBase200;
   FStyleStdControls := True;
-  if not (csDesigning in ComponentState) then
-    DaisyThemes.AddListener(GlobalThemeChanged);
+  DaisyThemes.AddListener(GlobalThemeChanged);
 end;
 
 destructor TDaisyFmxFormStyler.Destroy;
@@ -77,11 +86,28 @@ begin
     Result := nil;
 end;
 
+procedure TDaisyFmxFormStyler.ReadLegacyBackground(Reader: TReader);
+begin
+  if Reader.ReadBoolean then
+    Background := dbBase200
+  else
+    Background := dbBase100;
+end;
+
+procedure TDaisyFmxFormStyler.DefineProperties(Filer: TFiler);
+begin
+  inherited;
+  Filer.DefineProperty('Base200Background', ReadLegacyBackground, nil, False);
+end;
+
 procedure TDaisyFmxFormStyler.Loaded;
 begin
   inherited;
   if csDesigning in ComponentState then
+  begin
+    Refresh;
     Exit;
+  end;
   TDaisyControl.ThemedTitleBar := FThemedTitleBar;
   ApplyTheme(FTheme);
   // the form window only exists once the form is shown
@@ -90,11 +116,18 @@ end;
 
 procedure TDaisyFmxFormStyler.GlobalThemeChanged(Sender: TObject);
 begin
-  Refresh;
+  if not (csDesigning in ComponentState) or (FTheme = dtInherit) then
+    Refresh;
 end;
 
 procedure TDaisyFmxFormStyler.ApplyTheme(const aTheme: TDaisyThemeKind);
 begin
+  if csDesigning in ComponentState then
+  begin
+    FTheme := aTheme;
+    Refresh;
+    Exit;
+  end;
   if aTheme = dtInherit then
     FTheme := DaisyThemes.Current
   else
@@ -104,6 +137,22 @@ begin
 end;
 
 procedure TDaisyFmxFormStyler.Refresh;
+  procedure RepaintDaisyControls(AOwner: TComponent);
+  var
+    J: Integer;
+    LComponent: TComponent;
+  begin
+    for J := 0 to AOwner.ComponentCount - 1 do
+    begin
+      LComponent := AOwner.Components[J];
+      if not (csDestroying in LComponent.ComponentState) then
+      begin
+        if LComponent is TDaisyControl then
+          TDaisyControl(LComponent).Repaint;
+        RepaintDaisyControls(LComponent);
+      end;
+    end;
+  end;
 var
   LForm: TCustomForm;
   LTheme: TDaisyTheme;
@@ -113,11 +162,14 @@ begin
   LForm := OwnerForm;
   if (LForm = nil) or (csDestroying in LForm.ComponentState) then
     Exit;
-  LTheme := DaisyGetTheme(dtInherit);
+  if csDesigning in ComponentState then
+    LTheme := DaisyGetTheme(FTheme)
+  else
+    LTheme := DaisyGetTheme(dtInherit);
   if FStyleForm then
   begin
     LForm.Fill.Kind := TBrushKind.Solid;
-    LForm.Fill.Color := LTheme.Base100;
+    LForm.Fill.Color := DaisyBaseColor(LTheme, FBackground);
   end;
   if FStyleStdControls then
     for I := 0 to LForm.ComponentCount - 1 do
@@ -134,8 +186,10 @@ begin
         TCheckBox(LComp).TextSettings.FontColor := LTheme.BaseContent;
       end;
     end;
-  if FThemedTitleBar then
+  if FThemedTitleBar and not (csDesigning in ComponentState) then
     TDaisyControl.ApplyTitleBars;
+  if csDesigning in ComponentState then
+    RepaintDaisyControls(LForm);
   LForm.Invalidate;
 end;
 
@@ -144,7 +198,7 @@ begin
   if FTheme = Value then
     Exit;
   FTheme := Value;
-  if IsRuntime then
+  if not (csLoading in ComponentState) then
     ApplyTheme(Value);
 end;
 
@@ -155,7 +209,9 @@ begin
     if TDaisyControl.ThemedTitleBar <> Value then
       TDaisyControl.ThemedTitleBar := Value
     else
-      TDaisyControl.ApplyTitleBars; // FormShow may repeat the setting after the startup queue ran.
+      TDaisyControl.ApplyTitleBars // FormShow may repeat the setting after the startup queue ran.
+  else if (csDesigning in ComponentState) and not (csLoading in ComponentState) then
+    Refresh;
 end;
 
 procedure TDaisyFmxFormStyler.SetStyleForm(const Value: Boolean);
@@ -163,7 +219,17 @@ begin
   if FStyleForm <> Value then
   begin
     FStyleForm := Value;
-    if IsRuntime then
+    if not (csLoading in ComponentState) then
+      Refresh;
+  end;
+end;
+
+procedure TDaisyFmxFormStyler.SetBackground(const Value: TDaisyBackground);
+begin
+  if FBackground <> Value then
+  begin
+    FBackground := Value;
+    if not (csLoading in ComponentState) then
       Refresh;
   end;
 end;
@@ -173,7 +239,7 @@ begin
   if FStyleStdControls <> Value then
   begin
     FStyleStdControls := Value;
-    if IsRuntime then
+    if not (csLoading in ComponentState) then
       Refresh;
   end;
 end;

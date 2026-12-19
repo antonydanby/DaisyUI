@@ -4,9 +4,9 @@ interface
 
 uses
   System.SysUtils, System.Classes, System.Types, System.UITypes,
-  FMX.Forms, FMX.Types, FMX.Controls, FMX.Graphics, FMX.Layouts, Daisy.Theme, Daisy.Widgets, Daisy.Menus, Daisy.Tables,
+  FMX.Forms, FMX.Types, FMX.Controls, FMX.Graphics, Daisy.Theme, Daisy.Widgets, Daisy.Menus, Daisy.Tables,
   Daisy.Charts, Daisy.Navigation,
-  Daisy.FMX.Control, Daisy.FMX.Alert, Daisy.FMX.Badge, Daisy.FMX.Button, Daisy.FMX.Calendar, Daisy.FMX.CheckBox, Daisy.FMX.FormStyler, Daisy.FMX.Labels, Daisy.FMX.List, Daisy.FMX.PageControl, Daisy.FMX.Panel, Daisy.FMX.RadialProgress, Daisy.FMX.Select, Daisy.FMX.ThemeController;
+  Daisy.FMX.Control, Daisy.FMX.Alert, Daisy.FMX.Badge, Daisy.FMX.Button, Daisy.FMX.Calendar, Daisy.FMX.CheckBox, Daisy.FMX.FormStyler, Daisy.FMX.Labels, Daisy.FMX.List, Daisy.FMX.PageControl, Daisy.FMX.Panel, Daisy.FMX.RadialProgress, Daisy.FMX.ScrollBox, Daisy.FMX.Select, Daisy.FMX.ThemeController;
 
 type
   TUseCaseForm = class(TForm)
@@ -49,7 +49,7 @@ type
     tabSaved: TDaisyFmxTabSheet;
     lblSavedTitle: TDaisyFmxLabel;
     lblSavedNote: TDaisyFmxLabel;
-    scrollSaved: TVertScrollBox;
+    scrollSaved: TDaisyFmxScrollBox;
     listSaved: TDaisyFmxList;
     pnlScheduleSummary: TDaisyFmxPanel;
     lblScheduleSummary: TDaisyFmxLabel;
@@ -155,6 +155,7 @@ const
 
 procedure TUseCaseForm.FormCreate(Sender: TObject);
 begin
+  Styler.Background := dbBase200;
   DaisyThemes.AddListener(ThemeChanged);
   Styler.ApplyTheme(dtLight);
   ThemeChanged(Self);
@@ -178,7 +179,7 @@ procedure TUseCaseForm.ThemeChanged(Sender: TObject);
 begin
   FUpdatingTheme := True;
   try
-    selTheme.ItemIndex := Ord(DaisyThemes.Current) - 1;
+    selTheme.ItemIndex := selTheme.Items.IndexOf(DaisyThemeCaption(DaisyThemes.Current));
   finally
     FUpdatingTheme := False;
   end;
@@ -187,7 +188,7 @@ end;
 procedure TUseCaseForm.ThemeSelectChange(Sender: TObject);
 begin
   if not FUpdatingTheme and (selTheme.ItemIndex >= 0) then
-    Styler.ApplyTheme(TDaisyThemeKind(selTheme.ItemIndex + 1));
+    Styler.ApplyTheme(DaisyThemeFromCaption(selTheme.Items[selTheme.ItemIndex]));
 end;
 
 procedure TUseCaseForm.ThemeControllerChange(Sender: TObject);
@@ -298,6 +299,7 @@ begin
   finally
     listSaved.Items.EndUpdate;
   end;
+  scrollSaved.UpdateScrollBars;
   radSaved.Value := Count;
   radSaved.DisplayText := IntToStr(Count) + ' / 9';
   lblSavedCount.Text := IntToStr(Count) + ' sessions saved';
