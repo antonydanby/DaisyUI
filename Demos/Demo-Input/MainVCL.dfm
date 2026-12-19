@@ -15,15 +15,17 @@ object PaletteDemoForm: TPaletteDemoForm
   OnDestroy = FormDestroy
   OnShow = FormShow
   TextHeight = 15
-  object header: TPanel
+  object header: TDaisyPanel
     Left = 0
     Top = 0
     Width = 1360
     Height = 108
+    CornerRadius = 0
+    ShadowSize = 0
     Align = alTop
-    BevelOuter = bvNone
-    ParentColor = True
     TabOrder = 0
+    Style = dsGhost
+    Background = dbBase200
     object selTheme: TDaisySelect
       Left = 24
       Top = 16
@@ -42,19 +44,24 @@ object PaletteDemoForm: TPaletteDemoForm
         'Dim'
         'Dracula'
         'Emerald'
+        'Enterprise'
         'Fantasy'
         'Forest'
         'Garden'
+        'Grass Green'
         'Halloween'
         'Light'
         'Lofi'
+        'Minimal'
         'Nord'
         'Pastel'
+        'Professional'
         'Silk'
+        'Soft Grey'
         'Winter'
         'Wireframe')
       SVGItems = <>
-      ItemIndex = 13
+      ItemIndex = 15
       Placeholder = 'Pick one'
       LabelText = 'Theme'
       LabelMode = slmBefore

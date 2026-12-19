@@ -16,7 +16,8 @@ uses
 type
   TDaisyThemeKind = (dtInherit, dtLight, dtDark, dtCupcake, dtDracula, dtCorporate, dtPastel,
     dtWireframe, dtCmyk, dtWinter, dtDim, dtNord, dtSilk, dtBumblebee, dtEmerald, dtHalloween,
-    dtGarden, dtForest, dtLofi, dtFantasy, dtAutumn);
+    dtGarden, dtForest, dtLofi, dtFantasy, dtAutumn, dtProfessional, dtGrassGreen, dtEnterprise,
+    dtMinimal, dtSoftGrey);
 
   TDaisyVariant = (dvDefault, dvNeutral, dvPrimary, dvSecondary, dvAccent,
     dvInfo, dvSuccess, dvWarning, dvError);
@@ -781,6 +782,143 @@ begin
         Result.RadiusField := 8;
         Result.RadiusBox := 16;
       end;
+    // The themes below come from dressdaisy.shipit.dev. Content colours the source does not
+    // define (info, success, warning and error) are taken from dtCorporate.
+    dtProfessional:
+      begin
+        Result.Name := 'professional';
+        Result.Base100 := $FFFFFFFF;
+        Result.Base200 := $FFF9FAFB;
+        Result.Base300 := $FFF3F4F6;
+        Result.BaseContent := $FF1F2937;
+        Result.Primary := $FF0061A8;
+        Result.PrimaryContent := $FFFFFFFF;
+        Result.Secondary := $FF6B7280;
+        Result.SecondaryContent := $FFFFFFFF;
+        Result.Accent := $FF1E40AF;
+        Result.AccentContent := $FFFFFFFF;
+        Result.Neutral := $FF1F2937;
+        Result.NeutralContent := $FFFFFFFF;
+        Result.Info := $FF2563EB;
+        Result.InfoContent := $FFFFFFFF;
+        Result.Success := $FF059669;
+        Result.SuccessContent := $FFFFFFFF;
+        Result.Warning := $FFD97706;
+        Result.WarningContent := $FF000000;
+        Result.Error := $FFDC2626;
+        Result.ErrorContent := $FF000000;
+        Result.RadiusSelector := 6;
+        Result.RadiusField := 6;
+        Result.RadiusBox := 8;
+      end;
+    dtGrassGreen:
+      begin
+        Result.Name := 'grass-green';
+        Result.Base100 := $FFFFFFFF;
+        Result.Base200 := $FFF8F8F8;
+        Result.Base300 := $FFE0E0E0;
+        Result.BaseContent := $FF000000;
+        Result.Primary := $FF2E7D32;
+        Result.PrimaryContent := $FFFFFFFF;
+        Result.Secondary := $FFFFD600;
+        Result.SecondaryContent := $FF000000;
+        Result.Accent := $FFFFAB00;
+        Result.AccentContent := $FF000000;
+        Result.Neutral := $FFFFFFFF;
+        Result.NeutralContent := $FF000000;
+        Result.Info := $FF13C9D0;
+        Result.InfoContent := $FFFFFFFF;
+        Result.Success := $FF4CAF50;
+        Result.SuccessContent := $FFFFFFFF;
+        Result.Warning := $FFFF9800;
+        Result.WarningContent := $FF000000;
+        Result.Error := $FFF44336;
+        Result.ErrorContent := $FF000000;
+        Result.RadiusSelector := 8;
+        Result.RadiusField := 8;
+        Result.RadiusBox := 8;
+      end;
+    dtEnterprise:
+      begin
+        Result.Name := 'enterprise';
+        Result.Base100 := $FFFFFFFF;
+        Result.Base200 := $FFF8FAFC;
+        Result.Base300 := $FFF1F5F9;
+        Result.BaseContent := $FF1E293B;
+        Result.Primary := $FF3B82F6;
+        Result.PrimaryContent := $FFFFFFFF;
+        Result.Secondary := $FF64748B;
+        Result.SecondaryContent := $FFFFFFFF;
+        Result.Accent := $FF60A5FA;
+        Result.AccentContent := $FFFFFFFF;
+        Result.Neutral := $FFE2E8F0;
+        Result.NeutralContent := $FF1E293B;
+        Result.Info := $FF38BDF8;
+        Result.InfoContent := $FFFFFFFF;
+        Result.Success := $FF22C55E;
+        Result.SuccessContent := $FFFFFFFF;
+        Result.Warning := $FFF59E0B;
+        Result.WarningContent := $FF000000;
+        Result.Error := $FFEF4444;
+        Result.ErrorContent := $FF000000;
+        Result.RadiusSelector := 6;
+        Result.RadiusField := 6;
+        Result.RadiusBox := 8;
+      end;
+    dtMinimal:
+      begin
+        Result.Name := 'minimal';
+        Result.Base100 := $FFFFFFFF;
+        Result.Base200 := $FFF5F5F5;
+        Result.Base300 := $FFE0E0E0;
+        Result.BaseContent := $FF212121;
+        Result.Primary := $FF757575;
+        Result.PrimaryContent := $FFFFFFFF;
+        Result.Secondary := $FF9E9E9E;
+        Result.SecondaryContent := $FFFFFFFF;
+        Result.Accent := $FF616161;
+        Result.AccentContent := $FFFFFFFF;
+        Result.Neutral := $FF424242;
+        Result.NeutralContent := $FFFFFFFF;
+        Result.Info := $FF90CAF9;
+        Result.InfoContent := $FFFFFFFF;
+        Result.Success := $FFA5D6A7;
+        Result.SuccessContent := $FFFFFFFF;
+        Result.Warning := $FFFFCC80;
+        Result.WarningContent := $FF000000;
+        Result.Error := $FFEF9A9A;
+        Result.ErrorContent := $FF000000;
+        Result.RadiusSelector := 4;
+        Result.RadiusField := 4;
+        Result.RadiusBox := 4;
+      end;
+    dtSoftGrey:
+      begin
+        Result.Name := 'soft-gray';
+        Result.Base100 := $FFFFFFFF;
+        Result.Base200 := $FFF0F0F0;
+        Result.Base300 := $FFE0E0E0;
+        Result.BaseContent := $FF000000;
+        Result.Primary := $FFD9D9D9;
+        Result.PrimaryContent := $FF000000;
+        Result.Secondary := $FFFFFFFF;
+        Result.SecondaryContent := $FF000000;
+        Result.Accent := $FFA0A0A0;
+        Result.AccentContent := $FF000000;
+        Result.Neutral := $FFF8F8F8;
+        Result.NeutralContent := $FF000000;
+        Result.Info := $FF3B82F6;
+        Result.InfoContent := $FFFFFFFF;
+        Result.Success := $FF22C55E;
+        Result.SuccessContent := $FFFFFFFF;
+        Result.Warning := $FFFBBF24;
+        Result.WarningContent := $FF000000;
+        Result.Error := $FFEF4444;
+        Result.ErrorContent := $FF000000;
+        Result.RadiusSelector := 8;
+        Result.RadiusField := 8;
+        Result.RadiusBox := 8;
+      end;
   else
     Result.Name := 'light';
     Result.Base100 := $FFFFFFFF;
@@ -823,7 +961,8 @@ function DaisyThemeCaption(AKind: TDaisyThemeKind): string;
 const
   CNames: array[TDaisyThemeKind] of string = ('', 'Light', 'Dark', 'Cupcake', 'Dracula',
     'Corporate', 'Pastel', 'Wireframe', 'CMYK', 'Winter', 'Dim', 'Nord', 'Silk',
-    'Bumblebee', 'Emerald', 'Halloween', 'Garden', 'Forest', 'Lofi', 'Fantasy', 'Autumn');
+    'Bumblebee', 'Emerald', 'Halloween', 'Garden', 'Forest', 'Lofi', 'Fantasy', 'Autumn',
+    'Professional', 'Grass Green', 'Enterprise', 'Minimal', 'Soft Grey');
 begin
   if AKind = dtInherit then
     AKind := DaisyThemes.Current;

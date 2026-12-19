@@ -29,19 +29,24 @@
           'Dim'
           'Dracula'
           'Emerald'
+          'Enterprise'
           'Fantasy'
           'Forest'
           'Garden'
+          'Grass Green'
           'Halloween'
           'Light'
           'Lofi'
+          'Minimal'
           'Nord'
           'Pastel'
+          'Professional'
           'Silk'
+          'Soft Grey'
           'Winter'
           'Wireframe'
         )
-      ItemIndex = 13
+      ItemIndex = 15
       OnChange = ThemeSelectChange
     end
     object chkTitleBar: TDaisyFmxCheckBox

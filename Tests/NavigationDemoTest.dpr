@@ -129,7 +129,7 @@ begin
 {$IFDEF NAVIGATION_FMX}
     F.pnlMenuParent.Fill.Color := $FF91B7D3;
 {$ELSE}
-    F.pnlMenuParent.Color := $00D3B791;
+    F.pnlMenuParent.Background := dbBase100;
 {$ENDIF}
     Check(ParentPixel(20) = Theme.Base300,
       'Main-menu background should not change with the parent fill');

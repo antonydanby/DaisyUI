@@ -49,7 +49,7 @@ type
     btnJoinChoice2: TDaisyButton;
     btnJoinChoice3: TDaisyButton;
     lblJoinResult: TDaisyLabel;
-    header: TPanel;
+    header: TDaisyPanel;
     selTheme: TDaisySelect;
     chkTitleBar: TDaisyCheckBox;
     themeCtl: TDaisyThemeController;

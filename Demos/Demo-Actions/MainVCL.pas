@@ -16,7 +16,7 @@ uses
 
 type
   TPaletteDemoForm = class(TForm)
-    header: TPanel;
+    header: TDaisyPanel;
     selTheme: TDaisySelect;
     chkTitleBar: TDaisyCheckBox;
     themeCtl: TDaisyThemeController;

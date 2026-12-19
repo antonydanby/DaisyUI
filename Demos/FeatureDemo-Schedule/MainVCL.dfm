@@ -44,19 +44,24 @@ object UseCaseForm: TUseCaseForm
         'Dim'
         'Dracula'
         'Emerald'
+        'Enterprise'
         'Fantasy'
         'Forest'
         'Garden'
+        'Grass Green'
         'Halloween'
         'Light'
         'Lofi'
+        'Minimal'
         'Nord'
         'Pastel'
+        'Professional'
         'Silk'
+        'Soft Grey'
         'Winter'
         'Wireframe')
       SVGItems = <>
-      ItemIndex = 13
+      ItemIndex = 15
       Placeholder = 'Pick one'
       LabelText = 'Theme'
       LabelMode = slmBefore
