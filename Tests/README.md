@@ -250,3 +250,11 @@ streaming. No demo form changes are required.
 
 The same harness can be compiled with `TABLE_FMX` defined and `Source\Common` /
 `Source\FMX` on the unit search path to exercise `TDaisyFmxTable`.
+
+## Gallery screenshots
+
+```powershell
+.\Tests\RunScreenshots.ps1 [-Demos Demo-Actions] [-SkipBackground]
+```
+
+Builds `CaptureScreenshots.dpr` for each demo, drives the form (themes, nested tabs, RTL) from the image list in `Screenshots.md`, and copies the window from the screen into `Screenshots\`. It also writes the `Background-*` set (dbBase100/200/300 for four themes). Keep the desktop unlocked and the demo window uncovered while it runs. Images that need a manual state (open toasts, tooltips and the open drawer) are skipped and keep their existing file.
