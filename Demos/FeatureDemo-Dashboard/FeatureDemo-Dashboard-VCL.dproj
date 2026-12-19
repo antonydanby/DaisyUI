@@ -42,6 +42,7 @@
         <DCC_Namespace>System;System.Win;Winapi;Data;Xml;Vcl;Vcl.Imaging;$(DCC_Namespace)</DCC_Namespace>
         <Icon_MainIcon>$(BDS)\bin\delphi_PROJECTICON.ico</Icon_MainIcon>
         <Manifest_File>$(BDS)\bin\default_app.manifest</Manifest_File>
+        <AppDPIAwarenessMode>PerMonitorV2</AppDPIAwarenessMode>
         <VerInfo_IncludeVerInfo>true</VerInfo_IncludeVerInfo>
         <SanitizedProjectName>FeatureDemo-Dashboard-VCL</SanitizedProjectName>
     </PropertyGroup>

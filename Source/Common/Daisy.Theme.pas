@@ -998,6 +998,20 @@ begin
   Result := DaisyMix(AColors.Text, LTarget, LHigh);
 end;
 
+// Tinted text on a pale surface (Wireframe's light-grey variants) can be almost invisible.
+// Only text below 2:1 against its surface is corrected, so other themes keep their palettes.
+function DaisyLegibleText(const ATheme: TDaisyTheme; const AColors: TDaisyColors): TAlphaColor;
+var
+  LSurface: TAlphaColor;
+begin
+  LSurface := DaisyMix(ATheme.Base100, AColors.Background or $FF000000,
+    TAlphaColorRec(AColors.Background).A / 255);
+  if DaisyColorContrast(AColors.Text, LSurface) >= 2 then
+    Result := AColors.Text
+  else
+    Result := DaisyAlertTextColor(ATheme, AColors);
+end;
+
 function DaisyPastelButtonColors(const ATheme: TDaisyTheme; AVariant: TDaisyVariant;
   AStyle: TDaisyStyle; AState: TDaisyState; const AColors: TDaisyColors): TDaisyColors;
 var
@@ -1155,6 +1169,8 @@ begin
     Result.Border := DaisyMix(Result.Background, CBlack, 0.05);
     Result.Text := LPalette.Content;
   end;
+  if AStyle in [dsOutline, dsDash, dsSoft, dsGhost] then
+    Result.Text := DaisyLegibleText(ATheme, Result);
 end;
 
 function DaisyAlertColors(const ATheme: TDaisyTheme; AVariant: TDaisyVariant;
@@ -1278,6 +1294,8 @@ begin
       Result.Text := LPalette.Content;
     end;
   end;
+  if AStyle in [dsOutline, dsDash, dsSoft] then
+    Result.Text := DaisyLegibleText(ATheme, Result);
 end;
 
 { Icons }

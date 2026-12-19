@@ -164,6 +164,22 @@ explicitly skip these colour checks.
 
 Both Win32 and Win64 run by default. Use `-Platforms Win32` for a shorter run.
 
+## DpiTest
+
+VCL checks for Windows display scaling (issue 21). Confirms every VCL demo project declares
+`PerMonitorV2` DPI awareness (without it Windows bitmap-stretches the window at 125%+ and
+all text and edges go soft), that a `TDaisyButton` re-lays out and re-renders its caption at
+120, 144 and 192 DPI instead of stretching, and that Wireframe's soft/outline/dash/ghost
+text keeps at least 2:1 contrast. The scaling check drives `ScaleForPPI` with the form's
+`Scaled` off, so it does not need a high-DPI monitor, but it cannot replace a visual check
+on one.
+
+```powershell
+.\Tests\RunDpiTests.ps1
+```
+
+Both Win32 and Win64 run by default.
+
 ## ImeTest
 
 Console test for the VCL text editors (`TDaisyTextInput`, `TDaisyTextArea`). It feeds the controls the data a real IME would send (composing, replacing, committing and cancelling Korean, Japanese and Arabic text) in LTR and RTL, and checks plain typing still works.
