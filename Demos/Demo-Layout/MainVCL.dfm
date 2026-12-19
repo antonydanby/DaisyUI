@@ -787,6 +787,7 @@ object PaletteDemoForm: TPaletteDemoForm
         Width = 280
         Height = 120
         TabOrder = 0
+        Bordered = False
         object b5_lblPanelTitle: TDaisyLabel
           Left = 16
           Top = 16
@@ -814,6 +815,7 @@ object PaletteDemoForm: TPaletteDemoForm
         Height = 120
         Variant = dvPrimary
         TabOrder = 1
+        Bordered = False
         object b5_lblPrimaryTitle: TDaisyLabel
           Left = 16
           Top = 16
