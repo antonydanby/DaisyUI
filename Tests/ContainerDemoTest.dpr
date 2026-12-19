@@ -457,7 +457,7 @@ begin
   OriginalTheme := DaisyThemes.Current;
   OriginalPage := F.pcMain.ActivePage;
   try
-    Check(F.tabCard.Base200Background, 'Card tab must use Base-200');
+    Check(F.tabCard.Background = dbBase200, 'Card tab must use Base-200');
     F.pcMain.ActivePage := F.tabCard;
     for I := Low(Themes) to High(Themes) do
     begin
@@ -529,7 +529,8 @@ var
   OriginalTheme: TDaisyThemeKind;
   OriginalPage: TTestSheet;
   OriginalFormBackdrop: TDaisyBackground;
-  OriginalIndicatorBackdrop, OriginalStyleForm: Boolean;
+  OriginalIndicatorBackdrop: TDaisyBackground;
+  OriginalStyleForm: Boolean;
   BorderInset: Single;
 
   function SurfacePixel(C: TBackdropControl; AX: Single = -1; AY: Single = -1;
@@ -1335,13 +1336,13 @@ begin
   OriginalTheme := DaisyThemes.Current;
   OriginalPage := F.pcMain.ActivePage;
   OriginalFormBackdrop := F.Styler.Background;
-  OriginalIndicatorBackdrop := F.tabIndicator.Base200Background;
+  OriginalIndicatorBackdrop := F.tabIndicator.Background;
   OriginalStyleForm := F.Styler.StyleForm;
   try
     F.Styler.ApplyTheme(dtCorporate);
     F.pcMain.ActivePage := F.tabPanel;
     Pump;
-    Check(F.tabPanel.Base200Background, 'Panel backdrop opt-in was not persisted');
+    Check(F.tabPanel.Background = dbBase200, 'Panel backdrop opt-in was not persisted');
     // Corporate daisyUI 5.8.3 reference, not values obtained from the theme implementation.
     Check(FormBackdropPixel = $FFE8E8E8, 'Corporate form canvas must use Base-200');
     Check(SurfacePixel(F.pcMain) = $FFE8E8E8, 'Corporate gallery must use Base-200');
@@ -1372,19 +1373,19 @@ begin
       Pump;
       Check(SurfacePixel(F.pcMain) = $FFD1D1D1, 'Base-300 did not swap into the Base-200 canvas');
       F.Styler.Background := dbBase200;
-      F.tabPanel.Base200Background := False;
+      F.tabPanel.Background := dbBase100;
       Pump;
       Check(SurfacePixel(F.pcMain) = $FFFFFFFF, 'Opt-out did not retain the Base-100 default');
-      F.tabPanel.Base200Background := True;
+      F.tabPanel.Background := dbBase200;
       Pump;
       Check(SurfacePixel(F.pcMain) = $FFE8E8E8, 'Restoring the backdrop did not repaint');
-      F.tabIndicator.Base200Background := False;
+      F.tabIndicator.Background := dbBase100;
       F.pcMain.ActivePage := F.tabIndicator;
       Pump;
       Check(SurfacePixel(F.pcMain) = $FFFFFFFF, 'Backdrop leaked to a different page');
     finally
-      F.tabPanel.Base200Background := True;
-      F.tabIndicator.Base200Background := OriginalIndicatorBackdrop;
+      F.tabPanel.Background := dbBase200;
+      F.tabIndicator.Background := OriginalIndicatorBackdrop;
     end;
   finally
     F.pcMain.ActivePage := OriginalPage;

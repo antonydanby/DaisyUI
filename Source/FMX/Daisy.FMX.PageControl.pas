@@ -35,8 +35,6 @@ type
     FText: string;
     FTabVisible: Boolean;
     FTabColor: TAlphaColor;
-    function GetBase200Background: Boolean;
-    procedure SetBase200Background(const Value: Boolean);
     procedure SetTabColor(const Value: TAlphaColor);
     procedure SetText(const Value: string);
     function GetEmoji: string;
@@ -76,8 +74,6 @@ type
     property TabColor: TAlphaColor read FTabColor write SetTabColor default TAlphaColors.Null;
     property Background default dbBase200;
     property Bordered;
-    // Legacy alias; new forms stream Background instead.
-    property Base200Background: Boolean read GetBase200Background write SetBase200Background stored False;
     // False hides the sheet's tab (same as TabVisible); the page control shows only the active sheet,
     // so this is never streamed
     property Visible: Boolean read GetSheetVisible write SetSheetVisible stored False;
@@ -314,19 +310,6 @@ begin
     if FPageControl <> nil then
       FPageControl.PageChanged;
   end;
-end;
-
-function TDaisyFmxTabSheet.GetBase200Background: Boolean;
-begin
-  Result := Background = dbBase200;
-end;
-
-procedure TDaisyFmxTabSheet.SetBase200Background(const Value: Boolean);
-begin
-  if Value then
-    Background := dbBase200
-  else
-    Background := dbBase100;
 end;
 
 procedure TDaisyFmxTabSheet.SurfaceChanged;

@@ -123,6 +123,7 @@ A vertical list of collapsible panels, like daisyUI's *collapse/accordion*. Each
 - `Items`: the panels (title, body, expanded state).
 - `Icon`: the expand indicator (none, arrow or plus/minus).
 - `Joined`: draws the panels as one connected block instead of separate cards.
+- `Background`: `dbBase100`, `dbBase200` (default) or `dbBase300` selects the theme base surface used for the panels.
 - `AllowMultiple`: lets several panels stay open.
 - `OnToggle`: raised when a panel opens or closes.
 
@@ -397,6 +398,7 @@ The daisyUI *drawer*: a side panel that slides in over the page and dims it, or 
 - `Mode`: `ddmOverlay` (default) slides over the page. `ddmInline` takes its own space and pushes the page aside (a persistent sidebar).
 - `Open`: opens or closes the drawer. At design time the drawer always shows fully open at the size you gave it.
 - `SideWidth`: the width of the open drawer (default 320, daisyUI `w-80`).
+- `Background`: `dbBase100`, `dbBase200` (default) or `dbBase300` selects the theme base surface used for the drawer.
 - `RailWidth`: when greater than 0 the drawer is an inline icon rail of that width when closed and expands to `SideWidth` when opened (daisyUI *icon-only drawer*). Default 0.
 - `PinWidth`: when greater than 0 and the parent is at least that wide the drawer is pinned: open, inline and not dismissible (daisyUI `lg:drawer-open`). Narrower than that it is a normal overlay drawer again. Default 0.
 - `Overlay`: dims the rest of the parent while an overlay drawer is open (default True).
@@ -837,8 +839,7 @@ A single page of a `TDaisyPageControl`. Place the page's controls on it. Use its
 
 `Background` selects `dbBase100`, `dbBase200` (default) or `dbBase300`.
 `Bordered` defaults to True; the page control's `Bordered` must also be True.
-The legacy `Base200Background` property still loads and maps True to Base-200
-and False to Base-100. Existing pages without an explicit setting use Base-200.
+The deprecated `Base200Background` property has been removed; use `Background`.
 
 ### TDaisyTextArea, TDaisyFmxTextArea
 

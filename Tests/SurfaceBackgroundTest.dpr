@@ -8,10 +8,12 @@ uses
   FMX.Forms, FMX.Types, FMX.Graphics, Daisy.FMX.Control, Daisy.FMX.Dock,
   Daisy.FMX.PageControl, Daisy.FMX.Panel, Daisy.FMX.Card, Daisy.FMX.Chart,
   Daisy.FMX.Countdown, Daisy.FMX.List, Daisy.FMX.ScrollBox, Daisy.FMX.FieldSet,
+  Daisy.FMX.Accordion, Daisy.FMX.Drawer,
 {$ELSE}
   Vcl.Forms, Vcl.Controls, Vcl.Graphics, Daisy.VCL.Control, Daisy.VCL.Dock,
   Daisy.VCL.PageControl, Daisy.VCL.Panel, Daisy.VCL.Card, Daisy.VCL.Chart,
   Daisy.VCL.Countdown, Daisy.VCL.List, Daisy.VCL.ScrollBox, Daisy.VCL.FieldSet,
+  Daisy.VCL.Accordion, Daisy.VCL.Drawer,
 {$ENDIF}
   Daisy.Theme, Daisy.Widgets;
 
@@ -28,6 +30,8 @@ type
   TTestList = TDaisyFmxList;
   TTestScrollBox = TDaisyFmxScrollBox;
   TTestFieldSet = TDaisyFmxFieldSet;
+  TTestAccordion = TDaisyFmxAccordion;
+  TTestDrawer = TDaisyFmxDrawer;
 {$ELSE}
   TTestDock = TDaisyDock;
   TTestSheet = TDaisyTabSheet;
@@ -39,6 +43,8 @@ type
   TTestList = TDaisyList;
   TTestScrollBox = TDaisyScrollBox;
   TTestFieldSet = TDaisyFieldSet;
+  TTestAccordion = TDaisyAccordion;
+  TTestDrawer = TDaisyDrawer;
 {$ENDIF}
 
 procedure Check(ACondition: Boolean; const AMessage: string);
@@ -186,6 +192,43 @@ begin
   end;
 end;
 
+procedure TestBackgroundOnly(AForm: TForm; AClass: TComponentClass);
+var
+  C, LCopy: TDaisyControl;
+  LTheme: TDaisyTheme;
+  LKind: TDaisyThemeKind;
+  LBackground: TDaisyBackground;
+  LStream: TMemoryStream;
+begin
+  C := TDaisyControl(AClass.Create(AForm));
+  LCopy := TDaisyControl(AClass.Create(AForm));
+  LStream := TMemoryStream.Create;
+  try
+    Check(GetPropInfo(C.ClassInfo, 'Background') <> nil, C.ClassName + ': missing Background');
+    Check(GetOrdProp(C, 'Background') = Ord(dbBase200), C.ClassName + ': wrong default background');
+    for LKind in [dtLight, dtDark] do
+    begin
+      C.ThemeKind := LKind;
+      LTheme := C.Theme;
+      for LBackground := Low(TDaisyBackground) to High(TDaisyBackground) do
+      begin
+        SetOrdProp(C, 'Background', Ord(LBackground));
+        Check(TControlProbe(C).DefaultStyleColors(dstNormal).Background = DaisyBaseColor(LTheme, LBackground),
+          C.ClassName + ': wrong background');
+      end;
+    end;
+    SetOrdProp(C, 'Background', Ord(dbBase300));
+    LStream.WriteComponent(C);
+    LStream.Position := 0;
+    LStream.ReadComponent(LCopy);
+    Check(GetOrdProp(LCopy, 'Background') = Ord(dbBase300), C.ClassName + ': background did not stream');
+  finally
+    LStream.Free;
+    LCopy.Free;
+    C.Free;
+  end;
+end;
+
 procedure TestPage(AForm: TForm);
 var
   P: TTestPage;
@@ -283,14 +326,6 @@ begin
     LWithoutBorder := ControlPixel(P, 0, 100);
     S.Bordered := False;
     Check(LWithoutBorder = ControlPixel(P, 0, 100), 'Page-control border opt-out was ignored');
-    S.Base200Background := True;
-    Check(S.Background = dbBase200, 'Legacy tab background alias did not apply');
-    S.Base200Background := False;
-    Check(S.Background = dbBase100, 'Legacy tab background alias did not clear');
-    ReadLegacy(S, 'Base200Background', 'True');
-    Check(S.Background = dbBase200, 'Legacy tab background did not load');
-    ReadLegacy(S, 'Base200Background', 'False');
-    Check(S.Background = dbBase100, 'Legacy tab opt-out did not load');
     CheckStreaming(S);
   finally
     S.Free;
@@ -585,6 +620,8 @@ begin
       TestScrollBoxStreaming;
       Writeln('FieldSet'); TestControl(F, TTestFieldSet);
       TestFieldSetStyles;
+      Writeln('Accordion'); TestBackgroundOnly(F, TTestAccordion);
+      Writeln('Drawer'); TestBackgroundOnly(F, TTestDrawer);
     finally
       F.Free;
     end;
