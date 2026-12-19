@@ -7,6 +7,7 @@ The designs are inspired by [daisyUI](https://daisyui.com). They are not exact c
 ## Contents
 
 - [Common features](#common-features)
+  - [Lighter and darker themes with Background](#lighter-and-darker-themes-with-background)
 - [Palette-organized demos](#palette-organized-demos)
 - [Components (A-Z)](#components-a-z)
 - [Upgrading and migration](#upgrading-and-migration)
@@ -66,7 +67,7 @@ All visual components descend from `TDaisyControl` (VCL) or `TDaisyFmxControl` (
 
 | Property | Description |
 | --- | --- |
-| `ThemeKind` | Theme to use. `dtInherit` (default) takes the theme from the parent control, then from the form's `TDaisyFormStyler`. Others: light, dark, cupcake, dracula, corporate, pastel, wireframe, cmyk, winter, dim, nord, silk, bumblebee, emerald, halloween, garden, forest, lofi, fantasy, autumn. |
+| `ThemeKind` | Theme to use. `dtInherit` (default) takes the theme from the parent control, then from the form's `TDaisyFormStyler`. Others: light, dark, cupcake, dracula, corporate, pastel, wireframe, cmyk, winter, dim, nord, silk, bumblebee, emerald, halloween, garden, forest, lofi, fantasy, autumn, professional, grass green, enterprise, minimal, soft grey. |
 | `Variant` | Colour role: `dvDefault`, `dvNeutral`, `dvPrimary`, `dvSecondary`, `dvAccent`, `dvInfo`, `dvSuccess`, `dvWarning`, `dvError`. |
 | `Style` | `dsSolid`, `dsOutline`, `dsDash`, `dsSoft`, `dsGhost`. Only on the components that have these looks: buttons (`TDaisyButton` and its variants), `TDaisyBadge`, `TDaisyAlert`, `TDaisyPanel`/`TDaisyCard`, `TDaisyFieldSet`, `TDaisyTextInput`/`TDaisyTextArea`/`TDaisyDatePicker`, `TDaisySelect`, `TDaisyPagination`, `TDaisyToast` and `TDaisyFloatingActionButton`. Other components follow `Variant` and the theme only and have no `Style`. |
 | `SizeKind` | `dzXS`, `dzSM`, `dzMD` (default), `dzLG`, `dzXL`. Controls fonts and default metrics. |
@@ -90,6 +91,36 @@ Common behavior:
 - **Input methods (IME):** the VCL `TDaisyTextInput` and `TDaisyTextArea` support Korean, Japanese and Chinese input. The composition is drawn inline at the caret and the IME windows are placed beside it.
 - **Design time:** animations and timers are not started at design time.
 - **Tooltips:** see [Tooltips](#tooltips). Every component shows a daisyUI tooltip through its normal `Hint` and `ShowHint` properties.
+
+### Lighter and darker themes with Background
+
+Every theme has three base surface colours: **Base-100**, **Base-200** and **Base-300**. In light themes Base-100 is the lightest surface and Base-200 and Base-300 are progressively deeper. In dark themes it is the other way round: Base-100 is the darkest surface and Base-200 and Base-300 are progressively lighter. Which surface a control paints with is controlled by its `Background` property (`TDaisyBackground`):
+
+| Value | Meaning |
+| --- | --- |
+| `dbBase100` | Use the theme's Base-100 surface. |
+| `dbBase200` | Use the theme's Base-200 surface. This is the default for form-level containers. |
+| `dbBase300` | Use the theme's Base-300 surface. |
+
+`Background` is published on the containers and surfaces: `TDaisyPanel`, `TDaisyPageControl`, `TDaisyTabSheet`, `TDaisyAccordion`, `TDaisyDrawer` and the other surface controls (and their `TDaisyFmx` equivalents). Set it per control to choose that control's surface.
+
+**Getting a lighter or darker version of any theme.** Set `Background` on the form's `TDaisyFormStyler` (or `TDaisyFmxFormStyler`). Base-200 always remains the form's base, but its value is swapped with another surface, so every control that follows the theme shifts with it:
+
+| Styler `Background` | Base-100 becomes | Base-200 becomes | Base-300 becomes |
+| --- | --- | --- | --- |
+| `dbBase200` (default) | Base-100 | Base-200 | Base-300 |
+| `dbBase100` | Base-200 | Base-100 | Base-300 |
+| `dbBase300` | Base-100 | Base-300 | Base-200 |
+
+In practice:
+
+- Choose **`dbBase200`** for the theme exactly as designed.
+- Choose **`dbBase100`** for the lightest version of a light theme (the form uses the white or near-white surface). On a dark theme it gives the darkest version.
+- Choose **`dbBase300`** for the darkest version of a light theme (the form uses the deepest surface). On a dark theme it gives the lightest version.
+
+The change applies at once: at design time the form preview updates, and at run time the styler calls `ApplyTheme` so the whole form repaints. Because the swap happens in the theme, no control needs individual changes, and every theme, including the new light themes (`dtProfessional`, `dtGrassGreen`, `dtEnterprise`, `dtMinimal` and `dtSoftGrey`), gets three looks for free. At run time the value is global (shared by all forms), not per form.
+
+A control's own `Background` is still applied on top of the form's choice. For example, a panel set to `dbBase100` uses whatever the form's styler has made Base-100.
 
 ### Tooltips
 
@@ -457,9 +488,13 @@ A non-visual component that applies a Daisy theme to its form.
   changing the styler's theme still changes the global theme.
 - `ThemedTitleBar`: also themes the window title bar (caption colours require Windows 11). Assigning the current value again reapplies it to existing windows, so it can be used in `OnShow` even if startup updates ran before the form was visible.
 - `StyleForm`: paints the form background.
-- `Background`: selects Base-100, Base-200 (default) or Base-300 for the form
-  canvas and themed caption when `StyleForm` is True. Child surfaces retain
-  their own colours. Legacy `Base200Background` form values are still loaded.
+- `Background`: selects Base-100, Base-200 (default) or Base-300. Base-200 stays the
+  form canvas and themed caption colour, but its value is swapped with the chosen
+  surface, which gives a lighter or darker version of the theme (see
+  [Lighter and darker themes with Background](#lighter-and-darker-themes-with-background)).
+  Changing it calls `ApplyTheme`, so the IDE and running form update immediately.
+  Legacy `Base200Background` form values are still loaded.
+- `ApplyTheme`, `Refresh`: reapply the theme and repaint the form.
 - `StyleStdControls`: also colours standard labels and check boxes (and VCL radio
   buttons; VCL scroll-box backgrounds are styled when `StyleForm` is enabled).
 

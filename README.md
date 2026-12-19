@@ -31,7 +31,8 @@ The palette pages follow the component groups on [daisyui.com](https://daisyui.c
 
 ## Themes, variants, styles and sizes
 
-- **Themes (21):** light, dark, cupcake, dracula, corporate, pastel, wireframe, cmyk, winter, dim, nord, silk, bumblebee, emerald, halloween, garden, forest, lofi, fantasy, autumn, plus *inherit*.
+- **Themes (26):** light, dark, cupcake, dracula, corporate, pastel, wireframe, cmyk, winter, dim, nord, silk, bumblebee, emerald, halloween, garden, forest, lofi, fantasy, autumn, professional, grass green, enterprise, minimal, soft grey, plus *inherit*.
+- **Lighter or darker themes:** set `Background` (`dbBase100`, `dbBase200` or `dbBase300`) on the form styler to get a lighter or darker version of any theme. Containers, tab sheets, accordions and drawers also have their own `Background`. See the [manual](Manual.md#lighter-and-darker-themes-with-background).
 - **Variants:** default, neutral, primary, secondary, accent, info, success, warning, error.
 - **Styles:** solid, outline, dash, soft, ghost.
 - **Sizes:** XS, SM, MD, LG, XL.
