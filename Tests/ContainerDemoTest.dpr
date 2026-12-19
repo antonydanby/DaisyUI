@@ -672,7 +672,8 @@ var
       Fresh.Styler.Background := dbBase100;
       Pump;
       Check(FormBackdropPixel(True, Fresh) = $FFFFFFFF, 'Caption opt-out did not retain Base-100');
-      Check(FormBackdropPixel(True) = $FFE8E8E8, 'One form changed another form caption surface');
+      // Background is a global swap, so every form follows it.
+      Check(FormBackdropPixel(True) = $FFFFFFFF, 'Another form caption did not follow the swapped Base-200');
       Fresh.Styler.ApplyTheme(dtDark);
       Pump;
       Check(FormBackdropPixel(True, Fresh) = $FF1D232A, 'Default Dark caption surface changed');
@@ -1358,17 +1359,18 @@ begin
       F.Styler.StyleForm := False;
       F.Styler.Background := dbBase100;
       Pump;
+{$IFDEF CONTAINERS_FMX}
       Check(FormBackdropPixel = $FFE8E8E8, 'Backdrop option ignored StyleForm=False');
-      F.Styler.StyleForm := True;
-{$IFNDEF CONTAINERS_FMX}
-      // The VCL header is a Daisy panel that covers the sampled pixel, so it follows the form.
-      F.header.Background := F.Styler.Background;
 {$ENDIF}
+      F.Styler.StyleForm := True;
       Pump;
-      Check(FormBackdropPixel = $FFFFFFFF, 'Form opt-out did not retain the Base-100 default');
+      Check(FormBackdropPixel = $FFFFFFFF, 'Base-100 did not swap into the Base-200 form canvas');
       if TOSVersion.Check(10) and (TOSVersion.Build >= 22000) then
-        Check(FormBackdropPixel(True) = $FFFFFFFF, 'Caption did not follow the form opt-out');
-      Check(SurfacePixel(F.pcMain) = $FFE8E8E8, 'Form opt-out replaced the page backdrop');
+        Check(FormBackdropPixel(True) = $FFFFFFFF, 'Caption did not follow the swapped canvas');
+      Check(SurfacePixel(F.pcMain) = $FFFFFFFF, 'Page backdrop did not follow the swapped Base-200');
+      F.Styler.Background := dbBase300;
+      Pump;
+      Check(SurfacePixel(F.pcMain) = $FFD1D1D1, 'Base-300 did not swap into the Base-200 canvas');
       F.Styler.Background := dbBase200;
       F.tabPanel.Base200Background := False;
       Pump;
@@ -1387,9 +1389,6 @@ begin
   finally
     F.pcMain.ActivePage := OriginalPage;
     F.Styler.Background := OriginalFormBackdrop;
-{$IFNDEF CONTAINERS_FMX}
-    F.header.Background := OriginalFormBackdrop;
-{$ENDIF}
     F.Styler.StyleForm := OriginalStyleForm;
     F.Styler.ApplyTheme(OriginalTheme);
   end;

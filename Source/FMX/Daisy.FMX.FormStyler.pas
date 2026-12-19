@@ -45,7 +45,8 @@ type
     property ThemedTitleBar: Boolean read FThemedTitleBar write SetThemedTitleBar default True;
     // Fills the form background with the theme's base colour
     property StyleForm: Boolean read FStyleForm write SetStyleForm default True;
-    // Sets the form canvas and themed caption; child surfaces keep their own roles.
+    // Which base surface is seated in Base-200, the form canvas. Base-100 swaps Base-100 and
+    // Base-200, Base-300 swaps Base-200 and Base-300; Base-200 keeps the theme's own values.
     property Background: TDaisyBackground read FBackground write SetBackground default dbBase200;
     // Colours the font of the form's plain TLabel / TCheckBox controls
     property StyleStdControls: Boolean read FStyleStdControls write SetStyleStdControls default True;
@@ -132,7 +133,7 @@ begin
     FTheme := DaisyThemes.Current
   else
     FTheme := aTheme;
-  DaisyThemes.Current := FTheme;
+  DaisyThemes.Apply(FTheme, FBackground);
   Refresh;
 end;
 
@@ -163,13 +164,13 @@ begin
   if (LForm = nil) or (csDestroying in LForm.ComponentState) then
     Exit;
   if csDesigning in ComponentState then
-    LTheme := DaisyGetTheme(FTheme)
+    LTheme := DaisyGetTheme(FTheme, FBackground)
   else
     LTheme := DaisyGetTheme(dtInherit);
   if FStyleForm then
   begin
     LForm.Fill.Kind := TBrushKind.Solid;
-    LForm.Fill.Color := DaisyBaseColor(LTheme, FBackground);
+    LForm.Fill.Color := LTheme.Base200;
   end;
   if FStyleStdControls then
     for I := 0 to LForm.ComponentCount - 1 do
@@ -230,7 +231,7 @@ begin
   begin
     FBackground := Value;
     if not (csLoading in ComponentState) then
-      Refresh;
+      ApplyTheme(FTheme);
   end;
 end;
 
