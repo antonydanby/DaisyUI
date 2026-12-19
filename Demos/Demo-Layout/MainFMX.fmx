@@ -100,7 +100,6 @@
       object tabFormstyler: TDaisyFmxTabSheet
         TabOrder = 0
         Text = 'Form styler'
-        Base200Background = True
         object lblStylerHelp: TDaisyFmxLabel
           Position.X = 24
           Position.Y = 16
@@ -130,7 +129,6 @@
       object tabIndicator: TDaisyFmxTabSheet
         TabOrder = 1
         Text = 'Indicator'
-        Base200Background = True
         object b1_lblIndicator: TLabel
           AutoSize = True
           StyledSettings = [Family, Other]
@@ -397,7 +395,6 @@
       object tabJoin: TDaisyFmxTabSheet
         TabOrder = 2
         Text = 'Join'
-        Base200Background = True
         object lblJoinHorizontal: TDaisyFmxLabel
           Position.X = 24
           Position.Y = 12
@@ -702,7 +699,6 @@
       object tabPanel: TDaisyFmxTabSheet
         TabOrder = 3
         Text = 'Panel'
-        Base200Background = True
         object b5_pnlPlain: TDaisyFmxPanel
           Position.X = 24.000000000000000000
           Position.Y = 16.000000000000000000
@@ -765,7 +761,6 @@
       object tabStack: TDaisyFmxTabSheet
         TabOrder = 4
         Text = 'Stack'
-        Base200Background = True
         object b1_lblStack: TLabel
           AutoSize = True
           StyledSettings = [Family, Other]
@@ -1128,7 +1123,6 @@
       object tabTitlebarpanel: TDaisyFmxTabSheet
         TabOrder = 5
         Text = 'Title bar panel'
-        Base200Background = True
               object b1_tbpMain: TDaisyFmxTitleBarPanel
                 Position.Y = 64
                 Align = None

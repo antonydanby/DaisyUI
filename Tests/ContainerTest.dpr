@@ -52,12 +52,21 @@ type
     function NormalColors: TDaisyColors;
   end;
 {$ENDIF}
+  TNotifyCounter = class
+    Count: Integer;
+    procedure Notify(Sender: TObject);
+  end;
   TEvents = class
     Changes, Clicks, Scrolls: Integer;
     procedure Change(Sender: TObject);
     procedure Click(Sender: TObject);
     procedure Scroll(Sender: TObject);
   end;
+
+procedure TNotifyCounter.Notify(Sender: TObject);
+begin
+  Inc(Count);
+end;
 
 procedure TEvents.Change(Sender: TObject);
 begin
@@ -236,7 +245,7 @@ begin
 {$ELSE}
     Check(F1.Color = DaisyToColor(LTheme.Base300), 'VCL Base-300 option did not update the preview');
 {$ENDIF}
-    Check(TDaisyControl.TitleBarBackground(F1, LTheme) = LTheme.Base300,
+    Check(TDaisyControl.TitleBarBackground(F1, DaisyGetTheme(dtDark, dbBase300)) = LTheme.Base300,
       'Title bar did not follow Base-300');
     Styler1.Background := dbBase200;
     Stream.WriteComponent(Styler1);
@@ -293,7 +302,11 @@ var
   Stream: TMemoryStream;
   Text: TStringStream;
   Background: TDaisyBackground;
+  SavedKind: TDaisyThemeKind;
+  SavedBackground: TDaisyBackground;
 begin
+  SavedKind := DaisyThemes.Current;
+  SavedBackground := DaisyThemes.Background;
   Styler := TFormStyler.Create(nil);
   StylerCopy := TFormStyler.Create(nil);
   Sheet := TSheet.Create(nil);
@@ -341,6 +354,49 @@ begin
     Sheet.Free;
     StylerCopy.Free;
     Styler.Free;
+    DaisyThemes.Apply(SavedKind, SavedBackground);
+  end;
+end;
+
+procedure TestBackgroundSwap;
+var
+  LTheme, LSwapped: TDaisyTheme;
+  LNotified: Integer;
+  SavedKind: TDaisyThemeKind;
+  SavedBackground: TDaisyBackground;
+  Counter: TNotifyCounter;
+begin
+  SavedKind := DaisyThemes.Current;
+  SavedBackground := DaisyThemes.Background;
+  Counter := TNotifyCounter.Create;
+  try
+    LTheme := DaisyGetTheme(dtCorporate, dbBase200);
+    LSwapped := DaisyGetTheme(dtCorporate, dbBase100);
+    Check((LSwapped.Base100 = LTheme.Base200) and (LSwapped.Base200 = LTheme.Base100) and
+      (LSwapped.Base300 = LTheme.Base300), 'Base-100 did not swap Base-100 and Base-200');
+    LSwapped := DaisyGetTheme(dtCorporate, dbBase300);
+    Check((LSwapped.Base100 = LTheme.Base100) and (LSwapped.Base200 = LTheme.Base300) and
+      (LSwapped.Base300 = LTheme.Base200), 'Base-300 did not swap Base-200 and Base-300');
+    Check((LSwapped.BorderColor = LTheme.BorderColor) and (LSwapped.Primary = LTheme.Primary),
+      'Swap changed more than the base surfaces');
+    LSwapped := DaisyGetTheme(dtCorporate, dbBase200);
+    Check((LSwapped.Base100 = LTheme.Base100) and (LSwapped.Base200 = LTheme.Base200) and
+      (LSwapped.Base300 = LTheme.Base300), 'Base-200 did not restore the original values');
+    DaisyThemes.AddListener(Counter.Notify);
+    try
+      DaisyThemes.Apply(dtCorporate, dbBase100);
+      DaisyThemes.Apply(dtCorporate, dbBase100);
+      LNotified := Counter.Count;
+      Check(LNotified = 1, 'Apply must notify once and only on a change');
+      Check(DaisyGetTheme(dtInherit).Base200 = LTheme.Base100, 'Global background did not reach inherited themes');
+      DaisyThemes.Apply(dtCorporate, dbBase200);
+      Check(DaisyGetTheme(dtInherit).Base200 = LTheme.Base200, 'Base-200 did not restore the global theme');
+    finally
+      DaisyThemes.RemoveListener(Counter.Notify);
+    end;
+  finally
+    Counter.Free;
+    DaisyThemes.Apply(SavedKind, SavedBackground);
   end;
 end;
 
@@ -567,6 +623,7 @@ begin
   try
     Application.Initialize;
     TestBackgroundDefaults;
+    TestBackgroundSwap;
     TestThemeNames;
     TestDesignThemePreview;
     DaisyThemes.Current := dtLight;

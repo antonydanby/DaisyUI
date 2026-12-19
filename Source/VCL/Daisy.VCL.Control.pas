@@ -121,6 +121,7 @@ type
 
     { State and metrics }
     function ResolvedThemeKind: TDaisyThemeKind;
+    function DesignFormStyler: TComponent;
     function GetState: TDaisyState; virtual;
     function ResolveColors: TDaisyColors;
     function ScaleValue(AValue: Integer): Integer;
@@ -330,7 +331,7 @@ begin
     begin
       LStyler := TDaisyFormStyler(AForm.Components[I]);
       if LStyler.StyleForm then
-        Result := DaisyBaseColor(ATheme, LStyler.Background);
+        Result := ATheme.Base200;
     end;
 end;
 
@@ -786,37 +787,52 @@ begin
 end;
 
 function TDaisyControl.GetTheme: TDaisyTheme;
+var
+  LStyler: TComponent;
 begin
-  Result := DaisyGetTheme(ResolvedThemeKind);
+  LStyler := nil;
+  if (FThemeKind = dtInherit) and (csDesigning in ComponentState) then
+    LStyler := DesignFormStyler;
+  if LStyler <> nil then
+    Result := DaisyGetTheme(TDaisyFormStyler(LStyler).Theme, TDaisyFormStyler(LStyler).Background)
+  else
+    Result := DaisyGetTheme(ResolvedThemeKind);
 end;
 
-function TDaisyControl.ResolvedThemeKind: TDaisyThemeKind;
+function TDaisyControl.DesignFormStyler: TComponent;
 var
   LForm: TCustomForm;
   LOwner: TComponent;
   I: Integer;
+begin
+  Result := nil;
+  LForm := GetParentForm(Self);
+  LOwner := Owner;
+  while (LForm = nil) and (LOwner <> nil) do
+  begin
+    if LOwner is TCustomForm then
+      LForm := TCustomForm(LOwner)
+    else
+      LOwner := LOwner.Owner;
+  end;
+  if LForm <> nil then
+    for I := 0 to LForm.ComponentCount - 1 do
+      if LForm.Components[I] is TDaisyFormStyler then
+        Exit(TDaisyFormStyler(LForm.Components[I]));
+end;
+
+function TDaisyControl.ResolvedThemeKind: TDaisyThemeKind;
+var
+  LStyler: TComponent;
 begin
   Result := FThemeKind;
   if Result <> dtInherit then
     Exit;
   if csDesigning in ComponentState then
   begin
-    LForm := GetParentForm(Self);
-    LOwner := Owner;
-    while (LForm = nil) and (LOwner <> nil) do
-    begin
-      if LOwner is TCustomForm then
-        LForm := TCustomForm(LOwner)
-      else
-        LOwner := LOwner.Owner;
-    end;
-    if LForm <> nil then
-      for I := 0 to LForm.ComponentCount - 1 do
-        if LForm.Components[I] is TDaisyFormStyler then
-        begin
-          Result := TDaisyFormStyler(LForm.Components[I]).Theme;
-          Break;
-        end;
+    LStyler := DesignFormStyler;
+    if LStyler <> nil then
+      Result := TDaisyFormStyler(LStyler).Theme;
   end;
   if Result = dtInherit then
     Result := DaisyThemes.Current;

@@ -39,8 +39,6 @@ type
     FIcon: TDaisyIconSource;
     FTabVisible: Boolean;
     FTabColor: TColor;
-    function GetBase200Background: Boolean;
-    procedure SetBase200Background(const Value: Boolean);
     procedure SetTabColor(const Value: TColor);
     function GetCaption: string;
     procedure SetCaption(const Value: string);
@@ -82,8 +80,6 @@ type
     property TabColor: TColor read FTabColor write SetTabColor default Vcl.Graphics.clNone;
     property Background default dbBase200;
     property Bordered;
-    // Legacy alias; new forms stream Background instead.
-    property Base200Background: Boolean read GetBase200Background write SetBase200Background stored False;
     // False hides the sheet's tab (same as TabVisible); the page control shows only the active sheet,
     // so this is never streamed
     property Visible: Boolean read GetSheetVisible write SetSheetVisible stored False;
@@ -327,19 +323,6 @@ begin
     if FPageControl <> nil then
       FPageControl.PageChanged;
   end;
-end;
-
-function TDaisyTabSheet.GetBase200Background: Boolean;
-begin
-  Result := Background = dbBase200;
-end;
-
-procedure TDaisyTabSheet.SetBase200Background(const Value: Boolean);
-begin
-  if Value then
-    Background := dbBase200
-  else
-    Background := dbBase100;
 end;
 
 procedure TDaisyTabSheet.SurfaceChanged;

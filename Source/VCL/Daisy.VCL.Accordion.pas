@@ -65,6 +65,7 @@ type
     procedure ToggleItem(AIndex: Integer);
   published
     property Items: TDaisyAccordionItems read FItems write SetItems;
+    property Background default dbBase200;
     property Icon: TDaisyAccordionIcon read FIcon write SetIcon default aiArrow;
     property Joined: Boolean read FJoined write SetJoined default False;
     // False = opening a section closes the others
@@ -106,6 +107,7 @@ begin
   inherited Create(AOwner);
   FItems := TDaisyAccordionItems.Create(Self);
   FItems.OnChange := ItemsChanged;
+  Background := dbBase200;
   FIcon := aiArrow;
   FHotIndex := NoHot;
   FFocusIndex := 0;
@@ -137,7 +139,7 @@ begin
   Result := DaisyResolveColors(LTheme, Variant, dsSolid, dstNormal);
   if Variant = dvDefault then
   begin
-    Result.Background := LTheme.Base100;
+    Result.Background := DaisyBaseColor(LTheme, Background);
     Result.Border := LTheme.BorderColor;
     Result.Text := LTheme.BaseContent;
   end;

@@ -69,20 +69,33 @@ type
   TDaisyThemeManager = class
   strict private
     FCurrent: TDaisyThemeKind;
+    FBackground: TDaisyBackground;
     FListeners: TList<TNotifyEvent>;
     procedure SetCurrent(const Value: TDaisyThemeKind);
+    procedure SetBackground(const Value: TDaisyBackground);
   public
     constructor Create;
     destructor Destroy; override;
     procedure AddListener(const AListener: TNotifyEvent);
     procedure RemoveListener(const AListener: TNotifyEvent);
+    // Sets the theme and the background together and notifies the listeners once
+    procedure Apply(AKind: TDaisyThemeKind; ABackground: TDaisyBackground);
     property Current: TDaisyThemeKind read FCurrent write SetCurrent;
+    // Which of the theme's base surfaces is seated in Base-200, the form canvas (see DaisyApplyBackground)
+    property Background: TDaisyBackground read FBackground write SetBackground;
   end;
 
 function DaisyThemes: TDaisyThemeManager;
 procedure DaisyRemoveThemeListener(const AListener: TNotifyEvent);
 
-function DaisyGetTheme(AKind: TDaisyThemeKind): TDaisyTheme;
+// The theme with the manager's Background applied
+function DaisyGetTheme(AKind: TDaisyThemeKind): TDaisyTheme; overload;
+// The theme with an explicit Background applied (for example a form styler previewed at design time)
+function DaisyGetTheme(AKind: TDaisyThemeKind; ABackground: TDaisyBackground): TDaisyTheme; overload;
+// Re-seats the base surfaces so Base-200 stays the form canvas but holds the chosen surface:
+//   dbBase100: Base-100 and Base-200 swap;  dbBase200: unchanged;  dbBase300: Base-200 and Base-300 swap.
+// The border colour keeps the value it has in the original theme.
+function DaisyApplyBackground(const ATheme: TDaisyTheme; ABackground: TDaisyBackground): TDaisyTheme;
 function DaisyBaseColor(const ATheme: TDaisyTheme; ABackground: TDaisyBackground): TAlphaColor;
 // Display name of a theme ('Light', 'Dark' ...); dtInherit gives the current theme's name
 function DaisyThemeCaption(AKind: TDaisyThemeKind): string;
@@ -220,6 +233,7 @@ constructor TDaisyThemeManager.Create;
 begin
   inherited Create;
   FCurrent := dtLight;
+  FBackground := dbBase200;
   FListeners := TList<TNotifyEvent>.Create;
 end;
 
@@ -241,17 +255,26 @@ begin
 end;
 
 procedure TDaisyThemeManager.SetCurrent(const Value: TDaisyThemeKind);
+begin
+  Apply(Value, FBackground);
+end;
+
+procedure TDaisyThemeManager.SetBackground(const Value: TDaisyBackground);
+begin
+  Apply(FCurrent, Value);
+end;
+
+procedure TDaisyThemeManager.Apply(AKind: TDaisyThemeKind; ABackground: TDaisyBackground);
 var
   LListeners: TArray<TNotifyEvent>;
   LListener: TNotifyEvent;
-  LValue: TDaisyThemeKind;
 begin
-  LValue := Value;
-  if LValue = dtInherit then
-    LValue := dtLight;
-  if LValue = FCurrent then
+  if AKind = dtInherit then
+    AKind := dtLight;
+  if (AKind = FCurrent) and (ABackground = FBackground) then
     Exit;
-  FCurrent := LValue;
+  FCurrent := AKind;
+  FBackground := ABackground;
   LListeners := FListeners.ToArray; // listeners may unregister while notified
   for LListener in LListeners do
     LListener(Self);
@@ -944,7 +967,29 @@ begin
   end;
 end;
 
+function DaisyApplyBackground(const ATheme: TDaisyTheme; ABackground: TDaisyBackground): TDaisyTheme;
+begin
+  Result := ATheme;
+  case ABackground of
+    dbBase100:
+      begin
+        Result.Base100 := ATheme.Base200;
+        Result.Base200 := ATheme.Base100;
+      end;
+    dbBase300:
+      begin
+        Result.Base200 := ATheme.Base300;
+        Result.Base300 := ATheme.Base200;
+      end;
+  end;
+end;
+
 function DaisyGetTheme(AKind: TDaisyThemeKind): TDaisyTheme;
+begin
+  Result := DaisyGetTheme(AKind, DaisyThemes.Background);
+end;
+
+function DaisyGetTheme(AKind: TDaisyThemeKind; ABackground: TDaisyBackground): TDaisyTheme;
 begin
   if AKind = dtInherit then
     AKind := DaisyThemes.Current;
@@ -955,6 +1000,7 @@ begin
     Result.BorderColor := DaisyMix(Result.Base100, Result.BaseContent, 0.2)
   else
     Result.BorderColor := Result.Base300;
+  Result := DaisyApplyBackground(Result, ABackground);
 end;
 
 function DaisyThemeCaption(AKind: TDaisyThemeKind): string;

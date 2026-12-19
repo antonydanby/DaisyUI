@@ -140,6 +140,7 @@ type
     // 0 (closed) to 1 (open); animates between the two
     property Progress: Double read FProgress;
   published
+    property Background default dbBase200;
     // The edge the drawer belongs to; the start edge is the right one in a right-to-left layout
     property Placement: TDaisyDrawerPlacement read FPlacement write SetPlacement default ddpStart;
     // ddmOverlay slides over the page; ddmInline pushes the page aside
@@ -381,6 +382,7 @@ end;
 constructor TDaisyDrawer.Create(AOwner: TComponent);
 begin
   inherited Create(AOwner);
+  Background := dbBase200;
   ControlStyle := ControlStyle + [csAcceptsControls];
   FPlacement := ddpStart;
   FMode := ddmOverlay;
@@ -423,7 +425,7 @@ begin
   Result := DaisyResolveColors(LTheme, Variant, dsSolid, dstNormal);
   if Variant = dvDefault then
   begin
-    Result.Background := LTheme.Base200;
+    Result.Background := DaisyBaseColor(LTheme, Background);
     Result.Text := LTheme.BaseContent;
   end;
   Result.Border := TAlphaColors.Null;

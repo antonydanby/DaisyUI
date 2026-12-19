@@ -457,7 +457,7 @@ begin
   OriginalTheme := DaisyThemes.Current;
   OriginalPage := F.pcMain.ActivePage;
   try
-    Check(F.tabCard.Base200Background, 'Card tab must use Base-200');
+    Check(F.tabCard.Background = dbBase200, 'Card tab must use Base-200');
     F.pcMain.ActivePage := F.tabCard;
     for I := Low(Themes) to High(Themes) do
     begin
@@ -529,7 +529,8 @@ var
   OriginalTheme: TDaisyThemeKind;
   OriginalPage: TTestSheet;
   OriginalFormBackdrop: TDaisyBackground;
-  OriginalIndicatorBackdrop, OriginalStyleForm: Boolean;
+  OriginalIndicatorBackdrop: TDaisyBackground;
+  OriginalStyleForm: Boolean;
   BorderInset: Single;
 
   function SurfacePixel(C: TBackdropControl; AX: Single = -1; AY: Single = -1;
@@ -672,7 +673,8 @@ var
       Fresh.Styler.Background := dbBase100;
       Pump;
       Check(FormBackdropPixel(True, Fresh) = $FFFFFFFF, 'Caption opt-out did not retain Base-100');
-      Check(FormBackdropPixel(True) = $FFE8E8E8, 'One form changed another form caption surface');
+      // Background is a global swap, so every form follows it.
+      Check(FormBackdropPixel(True) = $FFFFFFFF, 'Another form caption did not follow the swapped Base-200');
       Fresh.Styler.ApplyTheme(dtDark);
       Pump;
       Check(FormBackdropPixel(True, Fresh) = $FF1D232A, 'Default Dark caption surface changed');
@@ -1334,13 +1336,13 @@ begin
   OriginalTheme := DaisyThemes.Current;
   OriginalPage := F.pcMain.ActivePage;
   OriginalFormBackdrop := F.Styler.Background;
-  OriginalIndicatorBackdrop := F.tabIndicator.Base200Background;
+  OriginalIndicatorBackdrop := F.tabIndicator.Background;
   OriginalStyleForm := F.Styler.StyleForm;
   try
     F.Styler.ApplyTheme(dtCorporate);
     F.pcMain.ActivePage := F.tabPanel;
     Pump;
-    Check(F.tabPanel.Base200Background, 'Panel backdrop opt-in was not persisted');
+    Check(F.tabPanel.Background = dbBase200, 'Panel backdrop opt-in was not persisted');
     // Corporate daisyUI 5.8.3 reference, not values obtained from the theme implementation.
     Check(FormBackdropPixel = $FFE8E8E8, 'Corporate form canvas must use Base-200');
     Check(SurfacePixel(F.pcMain) = $FFE8E8E8, 'Corporate gallery must use Base-200');
@@ -1358,38 +1360,36 @@ begin
       F.Styler.StyleForm := False;
       F.Styler.Background := dbBase100;
       Pump;
+{$IFDEF CONTAINERS_FMX}
       Check(FormBackdropPixel = $FFE8E8E8, 'Backdrop option ignored StyleForm=False');
-      F.Styler.StyleForm := True;
-{$IFNDEF CONTAINERS_FMX}
-      // The VCL header is a Daisy panel that covers the sampled pixel, so it follows the form.
-      F.header.Background := F.Styler.Background;
 {$ENDIF}
+      F.Styler.StyleForm := True;
       Pump;
-      Check(FormBackdropPixel = $FFFFFFFF, 'Form opt-out did not retain the Base-100 default');
+      Check(FormBackdropPixel = $FFFFFFFF, 'Base-100 did not swap into the Base-200 form canvas');
       if TOSVersion.Check(10) and (TOSVersion.Build >= 22000) then
-        Check(FormBackdropPixel(True) = $FFFFFFFF, 'Caption did not follow the form opt-out');
-      Check(SurfacePixel(F.pcMain) = $FFE8E8E8, 'Form opt-out replaced the page backdrop');
+        Check(FormBackdropPixel(True) = $FFFFFFFF, 'Caption did not follow the swapped canvas');
+      Check(SurfacePixel(F.pcMain) = $FFFFFFFF, 'Page backdrop did not follow the swapped Base-200');
+      F.Styler.Background := dbBase300;
+      Pump;
+      Check(SurfacePixel(F.pcMain) = $FFD1D1D1, 'Base-300 did not swap into the Base-200 canvas');
       F.Styler.Background := dbBase200;
-      F.tabPanel.Base200Background := False;
+      F.tabPanel.Background := dbBase100;
       Pump;
       Check(SurfacePixel(F.pcMain) = $FFFFFFFF, 'Opt-out did not retain the Base-100 default');
-      F.tabPanel.Base200Background := True;
+      F.tabPanel.Background := dbBase200;
       Pump;
       Check(SurfacePixel(F.pcMain) = $FFE8E8E8, 'Restoring the backdrop did not repaint');
-      F.tabIndicator.Base200Background := False;
+      F.tabIndicator.Background := dbBase100;
       F.pcMain.ActivePage := F.tabIndicator;
       Pump;
       Check(SurfacePixel(F.pcMain) = $FFFFFFFF, 'Backdrop leaked to a different page');
     finally
-      F.tabPanel.Base200Background := True;
-      F.tabIndicator.Base200Background := OriginalIndicatorBackdrop;
+      F.tabPanel.Background := dbBase200;
+      F.tabIndicator.Background := OriginalIndicatorBackdrop;
     end;
   finally
     F.pcMain.ActivePage := OriginalPage;
     F.Styler.Background := OriginalFormBackdrop;
-{$IFNDEF CONTAINERS_FMX}
-    F.header.Background := OriginalFormBackdrop;
-{$ENDIF}
     F.Styler.StyleForm := OriginalStyleForm;
     F.Styler.ApplyTheme(OriginalTheme);
   end;

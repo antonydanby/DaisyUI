@@ -1,14 +1,11 @@
 # Screenshots
 
 Fresh Windows captures of the ten current **VCL** demo
-applications, taken on **1 December 2026**. These are captures of running
+applications, taken on **3 December 2026**. These are captures of running
 executables, not designer previews. Every image uses the current persisted
 demo form, including its Theme selector, title-bar switch,
 Light / Dark switch and Right to Left switch. No legacy Basic, Edits or Charts
 demo captures are used.
-
-The Main menu image was refreshed on **2 December 2026** for its background
-and border options. Other images retain their original capture date.
 
 Only VCL screenshots are shown: the FMX demos have the same appearance, so a
 duplicate FMX set is unnecessary.
@@ -31,6 +28,7 @@ application before pressing F9. See the [demo guide](Manual.md#palette-organized
 | [Schedule](#schedule) | Conference agenda, saved sessions and speakers |
 | [Dark theme](#dark-theme) | A Dark-theme view from every category |
 | [Right-to-left](#right-to-left) | A Light-theme RTL view from every category |
+| [Background](#lighter-and-darker-themes-background) | One theme at dbBase100, dbBase200 and dbBase300 |
 
 ## About these captures
 
@@ -596,3 +594,35 @@ The **Right to Left** switch is enabled using **Light**. Layout and text directi
 ### Schedule
 
 ![Schedule: Conference agenda, VCL, RTL](Screenshots/FeatureDemo-Schedule-VCL-RTL-005.png)
+
+## Lighter and darker themes (Background)
+
+The form styler's `Background` property swaps the theme's Base-100, Base-200
+and Base-300 surfaces, so any theme can be used in a lighter or darker form.
+`dbBase200` is the default and shows the theme as designed; `dbBase100` and
+`dbBase300` give the lighter and darker variants. See
+[Background](Manual.md#lighter-and-darker-themes-with-background). Each row
+shows the Display demo's Accordion tab.
+### Light
+
+| dbBase100 | dbBase200 | dbBase300 |
+| --- | --- | --- |
+| ![Light, dbBase100](Screenshots/Background-Light-Base100.png) | ![Light, dbBase200](Screenshots/Background-Light-Base200.png) | ![Light, dbBase300](Screenshots/Background-Light-Base300.png) |
+
+### Dark
+
+| dbBase100 | dbBase200 | dbBase300 |
+| --- | --- | --- |
+| ![Dark, dbBase100](Screenshots/Background-Dark-Base100.png) | ![Dark, dbBase200](Screenshots/Background-Dark-Base200.png) | ![Dark, dbBase300](Screenshots/Background-Dark-Base300.png) |
+
+### Corporate
+
+| dbBase100 | dbBase200 | dbBase300 |
+| --- | --- | --- |
+| ![Corporate, dbBase100](Screenshots/Background-Corporate-Base100.png) | ![Corporate, dbBase200](Screenshots/Background-Corporate-Base200.png) | ![Corporate, dbBase300](Screenshots/Background-Corporate-Base300.png) |
+
+### Professional
+
+| dbBase100 | dbBase200 | dbBase300 |
+| --- | --- | --- |
+| ![Professional, dbBase100](Screenshots/Background-Professional-Base100.png) | ![Professional, dbBase200](Screenshots/Background-Professional-Base200.png) | ![Professional, dbBase300](Screenshots/Background-Professional-Base300.png) |

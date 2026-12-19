@@ -195,6 +195,7 @@ object PaletteDemoForm: TPaletteDemoForm
             Title = 'How do I update my profile?'
             Content = 'Open Settings, choose Profile and edit your details, then save.'
           end>
+        Background = dbBase100
         OnToggle = b2_AccordionToggle
       end
       object b2_accJoined: TDaisyAccordion
