@@ -12,7 +12,7 @@ interface
 uses
   Winapi.Windows, Winapi.Messages, Winapi.GDIPAPI, Winapi.GDIPOBJ,
   System.SysUtils, System.Classes, System.Types, System.UITypes, System.Math,
-  Vcl.Controls, Daisy.Theme, Daisy.Animation, Daisy.Toasts, Daisy.VCL.Control;
+  Vcl.Controls, Daisy.VCL.Hint, Daisy.Theme, Daisy.Animation, Daisy.Toasts, Daisy.VCL.Control, Daisy.VCL.Layered;
 
 type
   TDaisyToast = class(TDaisyControl)
@@ -24,6 +24,13 @@ type
     FDuration: TDaisyToastDuration;
     FMaxMessages: Integer;
     FTicking: Boolean;
+    FMatte: Integer;
+    FNoLayered: Boolean;
+    procedure WMPaint(var Message: TWMPaint); message WM_PAINT;
+    procedure WMEraseBkgnd(var Message: TWMEraseBkgnd); message WM_ERASEBKGND;
+    procedure WMNCHitTest(var Message: TWMNCHitTest); message WM_NCHITTEST;
+    procedure Present;
+    procedure UpdateRegion;
     procedure SetHorizontal(const Value: TDaisyToastHPlacement);
     procedure SetVertical(const Value: TDaisyToastVPlacement);
     procedure SetMaxMessages(const Value: Integer);
@@ -31,13 +38,13 @@ type
     function Layout(AList: TDaisyToastList): TArray<TRect>;
     procedure Tick(Sender: TObject);
     procedure UpdateTicking;
-    procedure UpdateRegion;
     procedure ListChanged;
   protected
     function DefaultShadowSize: Integer; override;
     function DefaultContentPadding: Integer; override;
     function DefaultStyleColors(AState: TDaisyState): TDaisyColors; override;
     procedure SizeChanged; override;
+    procedure CreateParams(var Params: TCreateParams); override;
     procedure CreateWnd; override;
     procedure MouseDown(Button: TMouseButton; Shift: TShiftState; X, Y: Integer); override;
     procedure DrawContent(const AColors: TDaisyColors; const ARect: TRect); override;
@@ -77,6 +84,7 @@ begin
   FVertical := tvBottom;
   FDuration := tdSeconds5;
   FMaxMessages := 5;
+  FMatte := -1;
   SetBounds(Left, Top, 320, 200);
 end;
 
@@ -234,6 +242,8 @@ begin
   end;
 end;
 
+// Fallback for an application without the Windows 8 compatibility manifest, where a child window
+// cannot be layered: clip to the messages with a window region, whose edge is not smoothed
 procedure TDaisyToast.UpdateRegion;
 var
   LRects: TArray<TRect>;
@@ -241,7 +251,7 @@ var
   LRadius, I: Integer;
   LRect: TRect;
 begin
-  if (not HandleAllocated) or (csDesigning in ComponentState) then
+  if (not FNoLayered) or (not HandleAllocated) or (csDesigning in ComponentState) then
     Exit;
   LRects := Layout(FList);
   LRadius := ResolvedCornerRadius;
@@ -256,11 +266,139 @@ begin
   end;
   SetWindowRgn(Handle, LRgn, True);
 end;
+// The messages are drawn smoothed, so the control cannot be clipped to them with a window region
+// (a region edge is hard). The window is layered instead. Its alpha comes from drawing the
+// messages twice, on black and on white: a pixel that differs by d between the two has alpha
+// 255 - d, and the black rendering is already the premultiplied colour.
+procedure TDaisyToast.Present;
+var
+  LBlack, LWhite: TDaisyDIB;
+  LBlend: TBlendFunction;
+  LSrc, LDst: TPoint;
+  LSize: TSize;
+  LBits, LWhiteBits: PCardinal;
+  LAlpha, LR, LG, LB, I: Integer;
+  LB1, LW1: Cardinal;
+begin
+  if FNoLayered or (csDesigning in ComponentState) or not (HandleAllocated and Visible) or
+    (Width <= 0) or (Height <= 0) then
+    Exit;
+  LBlack := TDaisyDIB.Create(Width, Height);
+  LWhite := TDaisyDIB.Create(Width, Height);
+  try
+    FMatte := 0;
+    try
+      PaintTo(LBlack.DC, 0, 0);
+      FMatte := $FFFFFF;
+      PaintTo(LWhite.DC, 0, 0);
+    finally
+      FMatte := -1;
+    end;
+    LBits := LBlack.Bits;
+    LWhiteBits := LWhite.Bits;
+    for I := 0 to Width * Height - 1 do
+    begin
+      LB1 := LBits^;
+      LW1 := LWhiteBits^;
+      LAlpha := 255 - (Integer((LW1 shr 16) and $FF) - Integer((LB1 shr 16) and $FF) +
+        Integer((LW1 shr 8) and $FF) - Integer((LB1 shr 8) and $FF) +
+        Integer(LW1 and $FF) - Integer(LB1 and $FF)) div 3;
+      LAlpha := EnsureRange(LAlpha, 0, 255);
+      LR := Min(Integer((LB1 shr 16) and $FF), LAlpha);
+      LG := Min(Integer((LB1 shr 8) and $FF), LAlpha);
+      LB := Min(Integer(LB1 and $FF), LAlpha);
+      LBits^ := (Cardinal(LAlpha) shl 24) or (Cardinal(LR) shl 16) or (Cardinal(LG) shl 8) or Cardinal(LB);
+      Inc(LBits);
+      Inc(LWhiteBits);
+    end;
+    LBlend.BlendOp := AC_SRC_OVER;
+    LBlend.BlendFlags := 0;
+    LBlend.SourceConstantAlpha := 255;
+    LBlend.AlphaFormat := AC_SRC_ALPHA;
+    LDst := Point(Left, Top); // a child window is placed in its parent's client coordinates
+    LSize := TSize.Create(Width, Height);
+    LSrc := Point(0, 0);
+    UpdateLayeredWindow(Handle, 0, @LDst, @LSize, LBlack.DC, @LSrc, 0, @LBlend, ULW_ALPHA);
+  finally
+    LWhite.Free;
+    LBlack.Free;
+  end;
+end;
 
+procedure TDaisyToast.WMPaint(var Message: TWMPaint);
+begin
+  if (Message.DC <> 0) or FNoLayered or (csDesigning in ComponentState) then
+    inherited
+  else
+  begin
+    DaisyValidateWindow(Handle);
+    Present;
+  end;
+end;
+
+procedure TDaisyToast.WMEraseBkgnd(var Message: TWMEraseBkgnd);
+var
+  LBrush: HBRUSH;
+begin
+  if FMatte < 0 then
+    inherited
+  else
+  begin
+    LBrush := CreateSolidBrush(FMatte);
+    FillRect(Message.DC, ClientRect, LBrush);
+    DeleteObject(LBrush);
+    Message.Result := 1;
+  end;
+end;
+
+// Only the messages take the mouse; everything else falls through to what is behind
+procedure TDaisyToast.WMNCHitTest(var Message: TWMNCHitTest);
+var
+  LPoint: TPoint;
+  LRects: TArray<TRect>;
+  I: Integer;
+begin
+  inherited;
+  if FNoLayered or (csDesigning in ComponentState) or (Message.Result <> HTCLIENT) then
+    Exit;
+  LPoint := ScreenToClient(Point(Message.XPos, Message.YPos));
+  if IsRTL then
+    LPoint.X := Width - LPoint.X;
+  LRects := Layout(FList);
+  for I := 0 to High(LRects) do
+    if PtInRect(LRects[I], LPoint) then
+      Exit;
+  Message.Result := HTTRANSPARENT;
+end;
 procedure TDaisyToast.SizeChanged;
 begin
   UpdateRegion;
   Invalidate;
+end;
+
+// A layered child window needs the Windows 8 compatibility manifest; without it creation fails
+function ChildLayeredSupported: Boolean;
+var
+  LParent, LChild: HWND;
+begin
+  LParent := CreateWindowEx(0, 'STATIC', nil, WS_POPUP, 0, 0, 1, 1, 0, 0, HInstance, nil);
+  if LParent = 0 then
+    Exit(False);
+  LChild := CreateWindowEx(WS_EX_LAYERED, 'STATIC', nil, WS_CHILD, 0, 0, 1, 1, LParent, 0, HInstance, nil);
+  Result := LChild <> 0;
+  if Result then
+    DestroyWindow(LChild);
+  DestroyWindow(LParent);
+end;
+procedure TDaisyToast.CreateParams(var Params: TCreateParams);
+begin
+  inherited CreateParams(Params);
+  if csDesigning in ComponentState then
+    Exit;
+  if ChildLayeredSupported then
+    Params.ExStyle := Params.ExStyle or WS_EX_LAYERED
+  else
+    FNoLayered := True;
 end;
 
 procedure TDaisyToast.CreateWnd;

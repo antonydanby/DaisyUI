@@ -17,7 +17,7 @@ uses
   Winapi.Windows, Winapi.Messages, Winapi.GDIPAPI, Winapi.GDIPOBJ,
   System.SysUtils, System.Classes, System.Types, System.UITypes, System.Math,
   System.Generics.Collections, Vcl.Controls, Vcl.Graphics, Vcl.Forms,
-  Daisy.Theme, Daisy.Widgets, Daisy.Menus, Daisy.VCL.Control, Daisy.VCL.Hint;
+  Daisy.Theme, Daisy.Widgets, Daisy.Menus, Daisy.VCL.Control, Daisy.VCL.Layered;
 
 type
   TDaisyScreenPointEvent = procedure(Sender: TObject; const APoint: TPoint) of object;
@@ -55,7 +55,6 @@ type
     procedure WMMouseActivate(var Message: TWMMouseActivate); message WM_MOUSEACTIVATE;
     procedure WMCaptureChanged(var Message: TMessage); message WM_CAPTURECHANGED;
     procedure WMPaint(var Message: TWMPaint); message WM_PAINT;
-    procedure Present;
     function Pad: Integer;
     function PopupRadius: Integer;
     function ItemAt(const APoint: TPoint): Integer;
@@ -385,79 +384,14 @@ begin
   Result := Min(ResolvedCornerRadius, Min(ClientWidth, ClientHeight) div 2);
 end;
 
-// A layered window carries per pixel alpha, so the rounded corners can be smoothed instead of being
-// cut out with a hard edged window region. The popup is drawn opaque into a DIB, then the corner
-// pixels get their coverage as alpha.
-procedure TDaisyMenuPopup.Present;
-var
-  LDIB: TDaisyDIB;
-  LBlend: TBlendFunction;
-  LSrc, LDst: TPoint;
-  LSize: TSize;
-  LRect: TRect;
-  LRadius, LW, LH, X, Y, CX, CY: Integer;
-  LCover, LDX, LDY: Single;
-  LPixel: PCardinal;
-  LAlpha, LR, LG, LB: Cardinal;
-begin
-  if not (HandleAllocated and Visible) then
-    Exit;
-  LW := Width;
-  LH := Height;
-  LRadius := PopupRadius;
-  LDIB := TDaisyDIB.Create(LW, LH);
-  try
-    PaintTo(LDIB.DC, 0, 0);
-    for Y := 0 to LH - 1 do
-    begin
-      LPixel := PCardinal(PByte(LDIB.Bits) + Y * LW * 4);
-      for X := 0 to LW - 1 do
-      begin
-        LCover := 1;
-        if LRadius > 0 then
-        begin
-          if X < LRadius then CX := LRadius else if X >= LW - LRadius then CX := LW - LRadius else CX := -1;
-          if Y < LRadius then CY := LRadius else if Y >= LH - LRadius then CY := LH - LRadius else CY := -1;
-          if (CX >= 0) and (CY >= 0) then
-          begin
-            LDX := X + 0.5 - CX;
-            LDY := Y + 0.5 - CY;
-            LCover := EnsureRange(LRadius - Sqrt(LDX * LDX + LDY * LDY) + 0.5, 0, 1);
-          end;
-        end;
-        LAlpha := Round(LCover * 255);
-        LR := ((LPixel^ shr 16) and $FF) * LAlpha div 255;
-        LG := ((LPixel^ shr 8) and $FF) * LAlpha div 255;
-        LB := (LPixel^ and $FF) * LAlpha div 255;
-        LPixel^ := (LAlpha shl 24) or (LR shl 16) or (LG shl 8) or LB;
-        Inc(LPixel);
-      end;
-    end;
-    GetWindowRect(Handle, LRect);
-    LDst := LRect.TopLeft;
-    LSize := TSize.Create(LW, LH);
-    LSrc := Point(0, 0);
-    LBlend.BlendOp := AC_SRC_OVER;
-    LBlend.BlendFlags := 0;
-    LBlend.SourceConstantAlpha := 255;
-    LBlend.AlphaFormat := AC_SRC_ALPHA;
-    UpdateLayeredWindow(Handle, 0, @LDst, @LSize, LDIB.DC, @LSrc, 0, @LBlend, ULW_ALPHA);
-  finally
-    LDIB.Free;
-  end;
-end;
-
 procedure TDaisyMenuPopup.WMPaint(var Message: TWMPaint);
-var
-  LPaint: TPaintStruct;
 begin
   if Message.DC <> 0 then
     inherited
   else
   begin
-    BeginPaint(Handle, LPaint);
-    EndPaint(Handle, LPaint);
-    Present;
+    DaisyValidateWindow(Handle);
+    DaisyPresentRounded(Self, PopupRadius);
   end;
 end;
 
@@ -650,7 +584,7 @@ begin
   SetBounds(LX, LY, LWidth, LHeight);
   Visible := True;
   SetWindowPos(Handle, HWND_TOPMOST, LX, LY, LWidth, LHeight, SWP_NOACTIVATE or SWP_SHOWWINDOW);
-  Present;
+  DaisyPresentRounded(Self, PopupRadius);
 end;
 
 procedure TDaisyMenuPopup.Popup(AItems: TDaisyMenuItems; AIconPx: Integer; const AAnchor: TRect;

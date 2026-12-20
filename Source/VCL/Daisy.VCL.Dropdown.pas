@@ -13,7 +13,7 @@ interface
 
 uses
   Winapi.Windows, Winapi.Messages, System.Classes, System.Types, System.SysUtils,
-  Vcl.Controls, Daisy.Theme, Daisy.Items, Daisy.VCL.Control, Daisy.VCL.Button;
+  Vcl.Controls, Daisy.Theme, Daisy.Items, Daisy.VCL.Control, Daisy.VCL.Button, Daisy.VCL.Layered;
 
 const
   WM_DAISY_DROPDOWN = WM_APP + 41;
@@ -28,6 +28,7 @@ type
     procedure SetHotIndex(const Value: Integer);
     procedure WMMouseActivate(var Message: TWMMouseActivate); message WM_MOUSEACTIVATE;
     procedure WMCaptureChanged(var Message: TMessage); message WM_CAPTURECHANGED;
+    procedure WMPaint(var Message: TWMPaint); message WM_PAINT;
     function ItemHeight(AItem: TDaisyItem): Integer;
     function ItemRect(AIndex: Integer): TRect;
     function ItemAt(const APoint: TPoint): Integer;
@@ -107,13 +108,24 @@ procedure TDaisyDropdownPopup.CreateParams(var Params: TCreateParams);
 begin
   inherited CreateParams(Params);
   Params.Style := WS_POPUP or WS_CLIPCHILDREN;
-  Params.ExStyle := WS_EX_TOOLWINDOW or WS_EX_NOACTIVATE;
+  Params.ExStyle := WS_EX_TOOLWINDOW or WS_EX_NOACTIVATE or WS_EX_LAYERED;
   Params.WndParent := GetDesktopWindow;
 end;
 
 procedure TDaisyDropdownPopup.WMMouseActivate(var Message: TWMMouseActivate);
 begin
   Message.Result := MA_NOACTIVATE;
+end;
+
+procedure TDaisyDropdownPopup.WMPaint(var Message: TWMPaint);
+begin
+  if Message.DC <> 0 then
+    inherited
+  else
+  begin
+    DaisyValidateWindow(Handle);
+    DaisyPresentRounded(Self, ResolvedCornerRadius);
+  end;
 end;
 
 procedure TDaisyDropdownPopup.WMCaptureChanged(var Message: TMessage);
@@ -201,8 +213,6 @@ end;
 procedure TDaisyDropdownPopup.Popup(AItems: TDaisyItems; const ALeft, ATop, AWidth: Integer);
 var
   LHeight: Integer;
-  LRegion: HRGN;
-  LDiameter: Integer;
 begin
   FItems := AItems;
   FHotIndex := -1;
@@ -210,13 +220,10 @@ begin
   Color := DaisyToColor(Theme.Base100);
   HandleNeeded;
   SetBounds(ALeft, ATop, AWidth, LHeight);
-  LDiameter := 2 * ResolvedCornerRadius;
-  LRegion := CreateRoundRectRgn(0, 0, AWidth + 1, LHeight + 1, LDiameter, LDiameter);
-  SetWindowRgn(Handle, LRegion, False); // the system owns the region from here on
   Visible := True;
   SetWindowPos(Handle, HWND_TOPMOST, ALeft, ATop, AWidth, LHeight,
     SWP_NOACTIVATE or SWP_SHOWWINDOW);
-  Invalidate;
+  DaisyPresentRounded(Self, ResolvedCornerRadius);
   MouseCapture := True;
 end;
 

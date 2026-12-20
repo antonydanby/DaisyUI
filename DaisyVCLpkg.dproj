@@ -162,6 +162,7 @@
         <DCCReference Include="DaisyCommonpkg.dcp"/>
         <DCCReference Include="Source\VCL\Daisy.VCL.Reg.pas"/>
         <DCCReference Include="Source\VCL\Daisy.VCL.Hint.pas"/>
+        <DCCReference Include="Source\VCL\Daisy.VCL.Layered.pas"/>
         <DCCReference Include="Source\VCL\Daisy.VCL.Control.pas"/>
         <DCCReference Include="Source\VCL\Daisy.VCL.Alert.pas"/>
         <DCCReference Include="Source\VCL\Daisy.VCL.Card.pas"/>

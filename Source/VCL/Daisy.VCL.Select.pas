@@ -19,7 +19,7 @@ interface
 uses
   Winapi.Windows, Winapi.Messages, Winapi.GDIPAPI, Winapi.GDIPOBJ,
   System.SysUtils, System.Classes, System.Types, System.UITypes, System.Math,
-  Vcl.Controls, Vcl.Graphics, Vcl.Forms, Daisy.Theme, Daisy.Widgets, Daisy.VCL.Control;
+  Vcl.Controls, Vcl.Graphics, Vcl.Forms, Daisy.Theme, Daisy.Widgets, Daisy.VCL.Control, Daisy.VCL.Layered;
 
 const
   WM_DAISY_SELECT = WM_APP + 42;
@@ -51,6 +51,7 @@ type
     procedure WMMouseActivate(var Message: TWMMouseActivate); message WM_MOUSEACTIVATE;
     procedure WMLButtonUp(var Message: TWMLButtonUp); message WM_LBUTTONUP;
     procedure WMCaptureChanged(var Message: TMessage); message WM_CAPTURECHANGED;
+    procedure WMPaint(var Message: TWMPaint); message WM_PAINT;
     function ItemRect(AIndex: Integer): TRect;
     function ItemAt(const APoint: TPoint): Integer;
     function Padding: Integer;
@@ -195,7 +196,7 @@ procedure TDaisySelectPopup.CreateParams(var Params: TCreateParams);
 begin
   inherited CreateParams(Params);
   Params.Style := WS_POPUP or WS_CLIPCHILDREN;
-  Params.ExStyle := WS_EX_TOOLWINDOW or WS_EX_NOACTIVATE;
+  Params.ExStyle := WS_EX_TOOLWINDOW or WS_EX_NOACTIVATE or WS_EX_LAYERED;
   Params.WndParent := GetDesktopWindow;
 end;
 
@@ -222,6 +223,17 @@ function TDaisySelectPopup.DoMouseWheel(Shift: TShiftState; WheelDelta: Integer;
 begin
   Scroll(-Sign(WheelDelta) * 3);
   Result := True;
+end;
+
+procedure TDaisySelectPopup.WMPaint(var Message: TWMPaint);
+begin
+  if Message.DC <> 0 then
+    inherited
+  else
+  begin
+    DaisyValidateWindow(Handle);
+    DaisyPresentRounded(Self, ResolvedCornerRadius);
+  end;
 end;
 
 procedure TDaisySelectPopup.WMCaptureChanged(var Message: TMessage);
@@ -333,8 +345,7 @@ end;
 procedure TDaisySelectPopup.Popup(AItems: TStrings; ASelected, AItemHeight, ALeft, ATop,
   AWidth: Integer; ASVGItems: TDaisySelectSVGItems);
 var
-  LHeight, LDiameter: Integer;
-  LRegion: HRGN;
+  LHeight: Integer;
 begin
   FItems := AItems;
   FSVGItems := ASVGItems;
@@ -349,13 +360,10 @@ begin
   Color := DaisyToColor(Theme.Base100);
   HandleNeeded;
   SetBounds(ALeft, ATop, AWidth, LHeight);
-  LDiameter := 2 * ResolvedCornerRadius;
-  LRegion := CreateRoundRectRgn(0, 0, AWidth + 1, LHeight + 1, LDiameter, LDiameter);
-  SetWindowRgn(Handle, LRegion, False);
   Visible := True;
   SetWindowPos(Handle, HWND_TOPMOST, ALeft, ATop, AWidth, LHeight,
     SWP_NOACTIVATE or SWP_SHOWWINDOW);
-  Invalidate;
+  DaisyPresentRounded(Self, ResolvedCornerRadius);
   MouseCapture := True;
 end;
 

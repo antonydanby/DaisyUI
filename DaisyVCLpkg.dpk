@@ -38,6 +38,7 @@ requires
 contains
   Daisy.VCL.Reg in 'Source\VCL\Daisy.VCL.Reg.pas',
   Daisy.VCL.Hint in 'Source\VCL\Daisy.VCL.Hint.pas',
+  Daisy.VCL.Layered in 'Source\VCL\Daisy.VCL.Layered.pas',
   Daisy.VCL.Control in 'Source\VCL\Daisy.VCL.Control.pas',
   Daisy.VCL.Alert in 'Source\VCL\Daisy.VCL.Alert.pas',
   Daisy.VCL.Card in 'Source\VCL\Daisy.VCL.Card.pas',

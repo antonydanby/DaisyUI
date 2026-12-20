@@ -19,7 +19,7 @@ uses
   Winapi.Windows, Winapi.Messages,
   System.SysUtils, System.Classes, System.Types, System.UITypes, System.Math, System.DateUtils,
   Vcl.Controls, Vcl.Forms, Daisy.Theme, Daisy.Widgets, Daisy.Calendars, Daisy.VCL.Control,
-  Daisy.VCL.Calendar, Daisy.VCL.TextInput;
+  Daisy.VCL.Calendar, Daisy.VCL.TextInput, Daisy.VCL.Layered;
 
 const
   WM_DAISY_DATEPICK = WM_APP + 43;
@@ -32,6 +32,7 @@ type
     procedure WMMouseActivate(var Message: TWMMouseActivate); message WM_MOUSEACTIVATE;
     procedure WMLButtonUp(var Message: TWMLButtonUp); message WM_LBUTTONUP;
     procedure WMCaptureChanged(var Message: TMessage); message WM_CAPTURECHANGED;
+    procedure WMPaint(var Message: TWMPaint); message WM_PAINT;
   protected
     procedure CreateParams(var Params: TCreateParams); override;
     procedure MouseDown(Button: TMouseButton; Shift: TShiftState; X, Y: Integer); override;
@@ -121,7 +122,7 @@ procedure TDaisyDatePopup.CreateParams(var Params: TCreateParams);
 begin
   inherited CreateParams(Params);
   Params.Style := WS_POPUP or WS_CLIPCHILDREN;
-  Params.ExStyle := WS_EX_TOOLWINDOW or WS_EX_NOACTIVATE;
+  Params.ExStyle := WS_EX_TOOLWINDOW or WS_EX_NOACTIVATE or WS_EX_LAYERED;
   Params.WndParent := GetDesktopWindow;
 end;
 
@@ -141,6 +142,17 @@ begin
   end;
   if Visible and HandleAllocated and (GetCapture <> Handle) then
     MouseCapture := True;
+end;
+
+procedure TDaisyDatePopup.WMPaint(var Message: TWMPaint);
+begin
+  if Message.DC <> 0 then
+    inherited
+  else
+  begin
+    DaisyValidateWindow(Handle);
+    DaisyPresentRounded(Self, ResolvedCornerRadius);
+  end;
 end;
 
 procedure TDaisyDatePopup.WMCaptureChanged(var Message: TMessage);
@@ -164,17 +176,13 @@ begin
 end;
 
 procedure TDaisyDatePopup.Popup(ALeft, ATop, AWidth, AHeight: Integer);
-var
-  LDiameter: Integer;
 begin
   Color := DaisyToColor(Theme.Base100);
   HandleNeeded;
   SetBounds(ALeft, ATop, AWidth, AHeight);
-  LDiameter := 2 * ResolvedCornerRadius;
-  SetWindowRgn(Handle, CreateRoundRectRgn(0, 0, AWidth + 1, AHeight + 1, LDiameter, LDiameter), False);
   Visible := True;
   SetWindowPos(Handle, HWND_TOPMOST, ALeft, ATop, AWidth, AHeight, SWP_NOACTIVATE or SWP_SHOWWINDOW);
-  Invalidate;
+  DaisyPresentRounded(Self, ResolvedCornerRadius);
   MouseCapture := True;
 end;
 
