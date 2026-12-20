@@ -4,7 +4,7 @@ program DpiTest;
 
 uses
   System.SysUtils, System.Classes, System.Types, System.IOUtils, System.Math, Winapi.Windows,
-  Vcl.Forms, Vcl.Controls, Vcl.Graphics, System.UITypes, Daisy.Theme, Daisy.VCL.Button;
+  Vcl.Forms, Vcl.Controls, Vcl.Graphics, System.UITypes, Daisy.Theme, Daisy.Heroes, Daisy.VCL.Button, Daisy.VCL.Hero;
 
 var
   Failures: Integer;
@@ -154,6 +154,56 @@ begin
   end;
 end;
 
+// The controls on a hero are laid out in the text column, below the title and text, at every DPI
+procedure CheckHeroScaling;
+const
+  PPIs: array[0..3] of Integer = (96, 120, 144, 192);
+var
+  LForm: TForm;
+  LHero: TDaisyHero;
+  LButton: TDaisyButton;
+  LLayout: TDaisyHeroLayout;
+  I: Integer;
+  LRatio: Double;
+begin
+  LForm := TForm.CreateNew(nil);
+  try
+    LForm.PixelsPerInch := 96;
+    LForm.Scaled := False;
+    LForm.SetBounds(0, 0, 900, 600);
+    LHero := TDaisyHero.Create(LForm);
+    LHero.Parent := LForm;
+    LHero.SetBounds(10, 10, 640, 290);
+    LHero.Title := 'Hi, I am Maria';
+    LHero.Body := 'Set Figure to place a rounded picture beside the text.';
+    LHero.Figure.Bitmap.SetSize(40, 40);
+    LHero.CenterContent := True;
+    LButton := TDaisyButton.Create(LHero);
+    LButton.Parent := LHero;
+    LButton.SetBounds(100, 200, 120, 36);
+    LForm.Show;
+    Application.ProcessMessages;
+    for I := Low(PPIs) to High(PPIs) do
+    begin
+      if PPIs[I] <> 96 then
+        LHero.ScaleForPPI(PPIs[I]);
+      Application.ProcessMessages;
+      LRatio := PPIs[I] / 96;
+      LLayout := DaisyHeroLayout(RectF(0, 0, LHero.ClientWidth, LHero.ClientHeight), True, hfpLeft, LRatio);
+      Check(LButton.Left >= Floor(LLayout.TextRect.Left) - 1,
+        Format('Hero button at %d DPI starts at %d, left of the text column %.0f', [PPIs[I], LButton.Left,
+        LLayout.TextRect.Left]));
+      Check(LButton.Left + LButton.Width <= Ceil(LLayout.TextRect.Right) + 1,
+        Format('Hero button at %d DPI ends at %d, right of the text column %.0f', [PPIs[I],
+        LButton.Left + LButton.Width, LLayout.TextRect.Right]));
+      Check((LButton.Top >= LLayout.TextRect.Top - 1) and (LButton.Top + LButton.Height <= LLayout.TextRect.Bottom + 1),
+        Format('Hero button at %d DPI is outside the text column vertically (%d..%d)', [PPIs[I], LButton.Top,
+        LButton.Top + LButton.Height]));
+    end;
+  finally
+    LForm.Free;
+  end;
+end;
 var
   LRoot: string;
 begin
@@ -166,6 +216,7 @@ begin
       LRoot := GetCurrentDir;
     CheckProjectsAreDpiAware(TPath.Combine(LRoot, 'Demos'));
     CheckControlScaling;
+    CheckHeroScaling;
     CheckWireframeLegibility;
   except
     on E: Exception do

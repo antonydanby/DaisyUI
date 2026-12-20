@@ -76,6 +76,7 @@ type
     procedure DrawContent(const AColors: TDaisyColors; const ARect: TRect); override;
     procedure Resize; override;
     procedure Loaded; override;
+    procedure ChangeScale(M, D: Integer; isDpiChange: Boolean); override;
   public
     constructor Create(AOwner: TComponent); override;
     destructor Destroy; override;
@@ -496,6 +497,13 @@ begin
 end;
 
 procedure TDaisyHero.Resize;
+begin
+  inherited;
+  CenterChildren;
+end;
+
+// The children are scaled after the hero has been resized, so lay them out again once they are final
+procedure TDaisyHero.ChangeScale(M, D: Integer; isDpiChange: Boolean);
 begin
   inherited;
   CenterChildren;
