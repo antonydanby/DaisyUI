@@ -17,7 +17,7 @@ uses
   Winapi.Windows, Winapi.Messages, Winapi.GDIPAPI, Winapi.GDIPOBJ,
   System.SysUtils, System.Classes, System.Types, System.UITypes, System.Math,
   System.Generics.Collections, Vcl.Controls, Vcl.Graphics, Vcl.Forms,
-  Daisy.Theme, Daisy.Widgets, Daisy.Menus, Daisy.VCL.Control;
+  Daisy.Theme, Daisy.Widgets, Daisy.Menus, Daisy.VCL.Control, Daisy.VCL.Hint;
 
 type
   TDaisyScreenPointEvent = procedure(Sender: TObject; const APoint: TPoint) of object;
@@ -54,6 +54,8 @@ type
     procedure WMLButtonUp(var Message: TWMLButtonUp); message WM_LBUTTONUP;
     procedure WMMouseActivate(var Message: TWMMouseActivate); message WM_MOUSEACTIVATE;
     procedure WMCaptureChanged(var Message: TMessage); message WM_CAPTURECHANGED;
+    procedure WMPaint(var Message: TWMPaint); message WM_PAINT;
+    procedure Present;
     function Pad: Integer;
     function PopupRadius: Integer;
     function ItemAt(const APoint: TPoint): Integer;
@@ -339,7 +341,7 @@ procedure TDaisyMenuPopup.CreateParams(var Params: TCreateParams);
 begin
   inherited CreateParams(Params);
   Params.Style := WS_POPUP or WS_CLIPCHILDREN;
-  Params.ExStyle := WS_EX_TOOLWINDOW or WS_EX_NOACTIVATE;
+  Params.ExStyle := WS_EX_TOOLWINDOW or WS_EX_NOACTIVATE or WS_EX_LAYERED;
   Params.WndParent := GetDesktopWindow;
 end;
 
@@ -383,38 +385,110 @@ begin
   Result := Min(ResolvedCornerRadius, Min(ClientWidth, ClientHeight) div 2);
 end;
 
-// The window is clipped to a rounded region whose edge is not smoothed, so a smoothed border
-// stroke loses its outer pixels at the corners and breaks up. Instead the whole window is filled
-// with the border colour and the inside is filled with a region shaped like the clip, which keeps
-// the line one connected, solid border-width wide ring all the way round.
+// A layered window carries per pixel alpha, so the rounded corners can be smoothed instead of being
+// cut out with a hard edged window region. The popup is drawn opaque into a DIB, then the corner
+// pixels get their coverage as alpha.
+procedure TDaisyMenuPopup.Present;
+var
+  LDIB: TDaisyDIB;
+  LBlend: TBlendFunction;
+  LSrc, LDst: TPoint;
+  LSize: TSize;
+  LRect: TRect;
+  LRadius, LW, LH, X, Y, CX, CY: Integer;
+  LCover, LDX, LDY: Single;
+  LPixel: PCardinal;
+  LAlpha, LR, LG, LB: Cardinal;
+begin
+  if not (HandleAllocated and Visible) then
+    Exit;
+  LW := Width;
+  LH := Height;
+  LRadius := PopupRadius;
+  LDIB := TDaisyDIB.Create(LW, LH);
+  try
+    PaintTo(LDIB.DC, 0, 0);
+    for Y := 0 to LH - 1 do
+    begin
+      LPixel := PCardinal(PByte(LDIB.Bits) + Y * LW * 4);
+      for X := 0 to LW - 1 do
+      begin
+        LCover := 1;
+        if LRadius > 0 then
+        begin
+          if X < LRadius then CX := LRadius else if X >= LW - LRadius then CX := LW - LRadius else CX := -1;
+          if Y < LRadius then CY := LRadius else if Y >= LH - LRadius then CY := LH - LRadius else CY := -1;
+          if (CX >= 0) and (CY >= 0) then
+          begin
+            LDX := X + 0.5 - CX;
+            LDY := Y + 0.5 - CY;
+            LCover := EnsureRange(LRadius - Sqrt(LDX * LDX + LDY * LDY) + 0.5, 0, 1);
+          end;
+        end;
+        LAlpha := Round(LCover * 255);
+        LR := ((LPixel^ shr 16) and $FF) * LAlpha div 255;
+        LG := ((LPixel^ shr 8) and $FF) * LAlpha div 255;
+        LB := (LPixel^ and $FF) * LAlpha div 255;
+        LPixel^ := (LAlpha shl 24) or (LR shl 16) or (LG shl 8) or LB;
+        Inc(LPixel);
+      end;
+    end;
+    GetWindowRect(Handle, LRect);
+    LDst := LRect.TopLeft;
+    LSize := TSize.Create(LW, LH);
+    LSrc := Point(0, 0);
+    LBlend.BlendOp := AC_SRC_OVER;
+    LBlend.BlendFlags := 0;
+    LBlend.SourceConstantAlpha := 255;
+    LBlend.AlphaFormat := AC_SRC_ALPHA;
+    UpdateLayeredWindow(Handle, 0, @LDst, @LSize, LDIB.DC, @LSrc, 0, @LBlend, ULW_ALPHA);
+  finally
+    LDIB.Free;
+  end;
+end;
+
+procedure TDaisyMenuPopup.WMPaint(var Message: TWMPaint);
+var
+  LPaint: TPaintStruct;
+begin
+  if Message.DC <> 0 then
+    inherited
+  else
+  begin
+    BeginPaint(Handle, LPaint);
+    EndPaint(Handle, LPaint);
+    Present;
+  end;
+end;
+
+// The window is filled with the border colour and the inside is filled with a smoothed rounded
+// rect, which keeps the line one connected, border-width wide ring all the way round.
 procedure TDaisyMenuPopup.Paint;
 var
   LColors: TDaisyColors;
   LBody: TRect;
-  LBorder, LDiameter: Integer;
+  LBorder: Integer;
   LRing: TAlphaColor;
-  LInner: HRGN;
+  LGraphics: TGPGraphics;
 begin
   LColors := ResolveColors;
   LBody := BodyRect;
   LBorder := ScaleValue(Theme.BorderWidth);
-  // GDI has no alpha, so lay the translucent border colour over the background
+  // the ring is opaque here, so lay the translucent border colour over the background
   LRing := DaisyMix(LColors.Background or $FF000000, LColors.Border or $FF000000,
     TAlphaColorRec(LColors.Border).A / 255);
   Canvas.Brush.Color := DaisyToColor(LRing);
   Canvas.FillRect(LBody);
-  LDiameter := 2 * Max(0, PopupRadius - LBorder);
-  LInner := CreateRoundRectRgn(LBody.Left + LBorder, LBody.Top + LBorder,
-    LBody.Right - LBorder + 1, LBody.Bottom - LBorder + 1, LDiameter, LDiameter);
+  LGraphics := NewGraphics;
   try
-    Canvas.Brush.Color := DaisyToColor(LColors.Background or $FF000000);
-    FillRgn(Canvas.Handle, LInner, Canvas.Brush.Handle);
+    FillRoundRect(LGraphics, RectF(LBody.Left + LBorder, LBody.Top + LBorder,
+      LBody.Right - LBorder, LBody.Bottom - LBorder), Max(0, PopupRadius - LBorder),
+      LColors.Background or $FF000000);
   finally
-    DeleteObject(LInner);
+    LGraphics.Free;
   end;
   DrawContent(LColors, ContentRect);
 end;
-
 function TDaisyMenuPopup.DefaultStyleColors(AState: TDaisyState): TDaisyColors;
 begin
   Result := Default(TDaisyColors);
@@ -537,8 +611,6 @@ procedure TDaisyMenuPopup.Place(const AAnchor: TRect; ABelow: Boolean; AGap: Int
 var
   LWork: TRect;
   LX, LY, LWidth, LHeight: Integer;
-  LDiameter: Integer;
-  LRegion: HRGN;
 begin
   LWidth := ClientWidth;
   LHeight := ClientHeight;
@@ -576,11 +648,9 @@ begin
       LY := Max(LWork.Top, LWork.Bottom - LHeight);
   end;
   SetBounds(LX, LY, LWidth, LHeight);
-  LDiameter := 2 * PopupRadius;
-  LRegion := CreateRoundRectRgn(0, 0, LWidth + 1, LHeight + 1, LDiameter, LDiameter);
-  SetWindowRgn(Handle, LRegion, False);
   Visible := True;
   SetWindowPos(Handle, HWND_TOPMOST, LX, LY, LWidth, LHeight, SWP_NOACTIVATE or SWP_SHOWWINDOW);
+  Present;
 end;
 
 procedure TDaisyMenuPopup.Popup(AItems: TDaisyMenuItems; AIconPx: Integer; const AAnchor: TRect;
