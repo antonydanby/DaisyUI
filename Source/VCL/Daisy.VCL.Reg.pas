@@ -24,7 +24,7 @@ uses
   Daisy.VCL.Swap, Daisy.VCL.Stack, Daisy.VCL.ThemeController,
   Daisy.VCL.Breadcrumbs, Daisy.VCL.Dock, Daisy.VCL.Link, Daisy.VCL.Pagination, Daisy.VCL.Steps,
   Daisy.VCL.TitleBarPanel, Daisy.VCL.Loading, Daisy.VCL.Radio,
-  Daisy.VCL.Chart, Daisy.VCL.Drawer, Daisy.VCL.Join, Daisy.VCL.ScrollBox,
+  Daisy.VCL.Chart, Daisy.VCL.Drawer, Daisy.VCL.Join, Daisy.VCL.ScrollBox, Daisy.VCL.Divider, Daisy.VCL.Hero,
   Daisy.Design.Menus, Daisy.Design.SVG;
 
 const
@@ -61,7 +61,7 @@ begin
   RegisterComponents(CPageNavigation, [TDaisyBreadcrumbs, TDaisyDock, TDaisyDrawer,
     TDaisyLink, TDaisyMainMenu, TDaisyMenu, TDaisyPageControl, TDaisyPagination,
     TDaisyPopupMenu, TDaisySteps, TDaisyTabSheet]);
-  RegisterComponents(CPageLayout, [TDaisyFormStyler, TDaisyIndicator, TDaisyJoin, TDaisyPanel, TDaisyStack,
+  RegisterComponents(CPageLayout, [TDaisyDivider, TDaisyFormStyler, TDaisyHero, TDaisyIndicator, TDaisyJoin, TDaisyPanel, TDaisyStack,
     TDaisyTitleBarPanel]);
 end;
 

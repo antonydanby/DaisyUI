@@ -56,6 +56,8 @@ contains
   Daisy.Theme.Controller in 'Source\Common\Daisy.Theme.Controller.pas',
   Daisy.Design.Menus in 'Source\Design\Daisy.Design.Menus.pas',
   Daisy.Design.SVG in 'Source\Design\Daisy.Design.SVG.pas',
-  Daisy.Containers in 'Source\Common\Daisy.Containers.pas';
+  Daisy.Containers in 'Source\Common\Daisy.Containers.pas',
+  Daisy.Aura in 'Source\Common\Daisy.Aura.pas',
+  Daisy.Dividers in 'Source\Common\Daisy.Dividers.pas';
 
 end.

@@ -91,6 +91,8 @@ contains
   Daisy.FMX.TitleBarPanel in 'Source\FMX\Daisy.FMX.TitleBarPanel.pas',
   Daisy.FMX.ThemeController in 'Source\FMX\Daisy.FMX.ThemeController.pas',
   Daisy.FMX.Join in 'Source\FMX\Daisy.FMX.Join.pas',
-  Daisy.FMX.ScrollBox in 'Source\FMX\Daisy.FMX.ScrollBox.pas';
+  Daisy.FMX.ScrollBox in 'Source\FMX\Daisy.FMX.ScrollBox.pas',
+  Daisy.FMX.Divider in 'Source\FMX\Daisy.FMX.Divider.pas',
+  Daisy.FMX.Hero in 'Source\FMX\Daisy.FMX.Hero.pas';
 
 end.

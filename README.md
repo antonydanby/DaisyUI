@@ -47,21 +47,23 @@ Listed alphabetically. See [Manual.md](Manual.md) for full detail.
 - **TDaisyBadge, TDaisyFmxBadge:** a small pill label for counts, tags and status text, with optional icon.
 - **TDaisyBadgeButton, TDaisyFmxBadgeButton:** a button with a badge attached to its corner.
 - **TDaisyBreadcrumbs, TDaisyFmxBreadcrumbs:** a navigation trail of items with optional icons, chevron or slash separators, and mouse-wheel scrolling when it is too wide.
-- **TDaisyButton, TDaisyFmxButton:** the standard button, with variants, styles, sizes, an optional SVG icon, opt-in `WordWrap` and `CaptionAlignment` (left/centre/right). Badge, dropdown and loading/animation button captions support the same layout options. Check box, radio, toggle and external theme-controller captions also wrap when given fixed bounds (`AutoFit = False`).
+- **TDaisyButton, TDaisyFmxButton:** the standard button, with variants, styles, sizes, an optional SVG icon, an optional animated Aura, opt-in `WordWrap` and `CaptionAlignment` (left/centre/right). Badge, dropdown and loading/animation button captions support the same layout options. Check box, radio, toggle and external theme-controller captions also wrap when given fixed bounds (`AutoFit = False`).
 - **TDaisyCalendar, TDaisyFmxCalendar:** a month calendar with single date or date range selection.
-- **TDaisyCard, TDaisyFmxCard:** a titled container with body text and a soft shadow.
+- **TDaisyCard, TDaisyFmxCard:** a titled container with body text, a soft shadow and an optional animated Aura.
 - **TDaisyChart, TDaisyFmxChart:** line, area, column, bar, pie, donut and radial charts in the style of Flowbite (ApexCharts), driven by `ChartType`, `Series`, `Labels` and `DataLabels`, with `ChartWidth` and `ChartHeight`.
 - **TDaisyChatBubble, TDaisyFmxChatBubble:** a chat message bubble with avatar, header and footer.
 - **TDaisyCheckBox, TDaisyFmxCheckBox:** a check box with checked and indeterminate states.
 - **TDaisyCircleButton, TDaisyFmxCircleButton:** a round icon-only button.
 - **TDaisyCountdown, TDaisyFmxCountdown:** a segmented countdown display with animated digits.
 - **TDaisyDatePicker, TDaisyFmxDatePicker:** a text input that drops down a calendar and writes the chosen date back into the text.
+- **TDaisyDivider, TDaisyFmxDivider:** a line with optional text that separates content, horizontally or vertically, with the text at the start, centre or end and an optional variant colour.
 - **TDaisyDock, TDaisyFmxDock:** a bottom navigation bar of icon buttons with labels. It can also dock left, right or top. `Spacing` spaces its items evenly or normally (packed with an `IconSpacing` gap), and `DirectionFlow` makes them flow top to bottom, bottom to top, left to right or right to left. A left or right dock shows a `<` / `>` button (`ShowExpandCollapse`) that steps `VisibleState` between `vsExpanded` (the `SizeKind` width), `vsCollapsed` (a narrow strip of icons without labels) and `vsFullyCollapsed` (a 16 px strip with only the expand button). `VisibleBorder` shows or hides the dock's border.
 - **TDaisyDrawer, TDaisyFmxDrawer:** on the **Navigation** palette page. A side panel that slides in over the page and dims it (the daisyUI drawer), from the start or end side. It can also sit inline beside the page, shrink to an icon rail (`RailWidth`) or pin open when its parent is wide enough (`PinWidth`). The VCL drawer composites the page and its children with the fading overlay to avoid repaint flashes during animation.
 - **TDaisyDropdownMenu, TDaisyFmxDropdownMenu:** a button that opens a popup list of items.
 - **TDaisyFieldSet, TDaisyFmxFieldSet:** a grouping container with a legend and description.
 - **TDaisyFloatingActionButton, TDaisyFmxFloatingActionButton:** a round button that expands into a set of action buttons.
 - **TDaisyFormStyler, TDaisyFmxFormStyler:** non-visual component that applies a theme to a whole form.
+- **TDaisyHero, TDaisyFmxHero:** a large banner container with an optional background picture, a neutral overlay and automatic content centring.
 - **TDaisyIndicator, TDaisyFmxIndicator:** attaches a badge, status dot or button to the corner of another control.
 - **TDaisyJoin, TDaisyFmxJoin:** a Layout container joining buttons, inputs and selects with shared inner borders and rounded outer corners. Supports horizontal, vertical, responsive and single-select groups.
 - **TDaisyLabel, TDaisyFmxLabel:** a themed text label.
@@ -148,12 +150,12 @@ and `FeatureDemo-<Name>-FMX.dproj` in matching folders. Activate an application 
 
 | Folder under `Demos` | Component tabs |
 | --- | --- |
-| [`Demo-Actions`](Demos/Demo-Actions) | Button, square/circle/badge buttons, dropdown menu, floating action button, loading and animation buttons, swap, theme controller |
+| [`Demo-Actions`](Demos/Demo-Actions) | Button (with an Aura tab), square/circle/badge buttons, dropdown menu, floating action button, loading and animation buttons, swap, theme controller |
 | [`Demo-Display`](Demos/Demo-Display) | Accordion, animated SVG, badge, card, chart, chat bubble, countdown, label, list, scrollbox, stat, status, SVG image, table |
 | [`Demo-Feedback`](Demos/Demo-Feedback) | Alert, loading indicators and buttons, progress, radial progress, toast; also tooltip examples |
 | [`Demo-Input`](Demos/Demo-Input) | Calendar, check box, date picker, field set, radio, range, rating, select, text area, text input, toggle |
 | [`Demo-Navigation`](Demos/Demo-Navigation) | Breadcrumbs, dock, drawer, link, main menu, menu, page control, pagination, popup menu, steps, tab sheet |
-| [`Demo-Layout`](Demos/Demo-Layout) | Form styler, indicator, join, panel, stack, title bar panel |
+| [`Demo-Layout`](Demos/Demo-Layout) | Divider, form styler, hero, indicator, join, panel, stack, title bar panel |
 
 The palette demos reuse the previous demos' examples. Larger example sets have
 nested tabs; the **Loading** tabs combine indicators, loading buttons and animation buttons.

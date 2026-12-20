@@ -92,6 +92,8 @@ contains
   Daisy.VCL.TitleBarPanel in 'Source\VCL\Daisy.VCL.TitleBarPanel.pas',
   Daisy.VCL.ThemeController in 'Source\VCL\Daisy.VCL.ThemeController.pas',
   Daisy.VCL.Join in 'Source\VCL\Daisy.VCL.Join.pas',
-  Daisy.VCL.ScrollBox in 'Source\VCL\Daisy.VCL.ScrollBox.pas';
+  Daisy.VCL.ScrollBox in 'Source\VCL\Daisy.VCL.ScrollBox.pas',
+  Daisy.VCL.Divider in 'Source\VCL\Daisy.VCL.Divider.pas',
+  Daisy.VCL.Hero in 'Source\VCL\Daisy.VCL.Hero.pas';
 
 end.

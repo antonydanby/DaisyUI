@@ -8,6 +8,7 @@ The designs are inspired by [daisyUI](https://daisyui.com). They are not exact c
 
 - [Common features](#common-features)
   - [Lighter and darker themes with Background](#lighter-and-darker-themes-with-background)
+  - [Aura on buttons and cards](#aura-on-buttons-and-cards)
 - [Palette-organized demos](#palette-organized-demos)
 - [Components (A-Z)](#components-a-z)
 - [Upgrading and migration](#upgrading-and-migration)
@@ -121,6 +122,19 @@ In practice:
 The change applies at once: at design time the form preview updates, and at run time the styler calls `ApplyTheme` so the whole form repaints. Because the swap happens in the theme, no control needs individual changes, and every theme, including the new light themes (`dtProfessional`, `dtGrassGreen`, `dtEnterprise`, `dtMinimal` and `dtSoftGrey`), gets three looks for free. At run time the value is global (shared by all forms), not per form.
 
 A control's own `Background` is still applied on top of the form's choice. For example, a panel set to `dbBase100` uses whatever the form's styler has made Base-100.
+
+### Aura on buttons and cards
+
+TDaisyButton and TDaisyCard (and the button types derived from it, such as the badge, icon, loading and dropdown buttons) can be framed by an animated glow, like daisyUI's ura. It is drawn outside the control's body, so a control with an aura needs room around it: the body is inset by the aura margin (the aura size's padding plus 14 px) on every side. At design time, setting Aura grows the control by that margin and setting it back to `akNone` shrinks it again, so the body keeps its size.
+
+- Aura: `akNone` (the default), `akDefault` (a comet tail), `akDual` (two tails), `akRainbow`, `akHolo`, `akGold`, `akSilver` or `akGlow` (a pulsing radial glow).
+- AuraSize: `azXS` to `azXL` (`azMD` by default); sets the ring thickness.
+- AuraColor: the colour of `akDefault`, `akDual` and `akGlow`. The default (`clNone` / `Null`) uses the variant colour. The other kinds have their own colours.
+- AuraBackColor: an optional colour behind the light (daisyUI ura-bg-*).
+- AuraAnimated: turns the animation on (the default) or off.
+- AuraDuration: the animation period in milliseconds; 0 uses the style's default (6 s, or 20 s for `akHolo`).
+
+The animation only repaints while the control is visible. The **Aura** tab inside **Button** on Demo-Actions shows every style, size and colour option.
 
 ### Tooltips
 
@@ -330,6 +344,7 @@ A container with a title, body text and a soft shadow. It is a panel, so other c
 - `Title`, `Body`: the heading and the text.
 - `ShadowSize` adjusts the shadow.
 - Inherits everything from `TDaisyPanel`.
+- Supports an animated [aura](#aura-on-buttons-and-cards).
 
 ### TDaisyChart, TDaisyFmxChart
 
@@ -401,6 +416,15 @@ A text input that opens a calendar popup. The picked date is written back into t
 - `FirstDayOfWeek`, `ShowOutsideDays`: passed to the calendar.
 - `OnDateChange`: raised when the date changes.
 - Also has the text input properties (`Placeholder`, `LabelText`, `Legend` and others).
+
+### TDaisyDivider, TDaisyFmxDivider
+
+A line with optional text that separates content (daisyUI divider). It is transparent, has no shadow and is 240 x 32 by default.
+
+- Caption (VCL) / Text (FMX): the text in the middle of the line. Leave it empty for a plain line.
+- Direction: `ddVertical` (the default) draws a horizontal line between stacked content; `ddHorizontal` draws a vertical line between content side by side. At design time, switching Direction swaps the width and height.
+- Placement: `dvpCenter` (the default), `dvpStart` or `dvpEnd` positions the text along the line.
+- Variant: colours the line; the default is a faint line in the text colour.
 
 ### TDaisyDock, TDaisyFmxDock
 
@@ -502,6 +526,15 @@ The design-time preview updates the form's native colour/fill and these standard
 controls' colour properties when their respective styling options are enabled;
 the designer can save those properties with the form. It does not theme the IDE's
 native title bar.
+
+### TDaisyHero, TDaisyFmxHero
+
+A large banner container (daisyUI hero) that holds other controls, with an optional background picture. It is 480 x 280 by default and has no shadow.
+
+- Background: `dbBase100`, `dbBase200` (the default) or `dbBase300`.
+- Picture: an image drawn behind the content, scaled to cover the hero and centred.
+- Overlay: darkens the picture with the theme's neutral colour at 50% so the text stays readable (daisyUI hero-overlay). The VCL version clips the picture to the rounded corners; the FMX version does not.
+- CenterContent: keeps the controls that are not aligned centred in the hero as it is resized.
 
 ### TDaisyIndicator, TDaisyFmxIndicator
 

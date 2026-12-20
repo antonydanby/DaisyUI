@@ -16,12 +16,12 @@ application before pressing F9. See the [demo guide](Manual.md#palette-organized
 
 | Category | Examples |
 | --- | --- |
-| [Actions](#actions) | Buttons, dropdowns, FABs, loading, swaps and theme controllers |
+| [Actions](#actions) | Buttons (with aura), dropdowns, FABs, loading, swaps and theme controllers |
 | [Display](#display) | Accordion, badges, cards, charts, chat, countdown, labels, lists, stats, SVG and tables |
 | [Feedback](#feedback) | Alerts, loading, progress, radial progress, toasts and tooltips |
 | [Input](#input) | Calendar, check box, date picker, field set, radio, range, rating, select, text area/input and toggle |
 | [Navigation](#navigation) | Breadcrumbs, dock, drawer, links, menus, page control, pagination, steps and tab sheets |
-| [Layout](#layout) | Form styler, indicator, panel, stack and title-bar panel |
+| [Layout](#layout) | Divider, form styler, hero, indicator, panel, stack and title-bar panel |
 | [Dashboard](#dashboard) | Business overview, orders and customer service |
 | [Login](#login) | Sign in, create account and password recovery |
 | [Application](#application) | Workspace shell, projects and team inbox |
@@ -626,3 +626,16 @@ shows the Display demo's Accordion tab.
 | dbBase100 | dbBase200 | dbBase300 |
 | --- | --- | --- |
 | ![Professional, dbBase100](Screenshots/Background-Professional-Base100.png) | ![Professional, dbBase200](Screenshots/Background-Professional-Base200.png) | ![Professional, dbBase300](Screenshots/Background-Professional-Base300.png) |
+
+## Aura, divider and hero
+
+Captured from the Demo-Actions **Button > Aura** tab and the Demo-Layout **Divider** and **Hero** tabs.
+The aura animates, so a still shows one moment of the sweep.
+
+![Actions: Button, Aura, VCL, Light](Screenshots/Aura-VCL-Light.png)
+
+![Actions: Button, Aura, VCL, Dark](Screenshots/Aura-VCL-Dark.png)
+
+![Layout: Divider, VCL, Light](Screenshots/Divider-VCL-Light.png)
+
+![Layout: Hero, VCL, Light](Screenshots/Hero-VCL-Light.png)

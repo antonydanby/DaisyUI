@@ -15,7 +15,7 @@ uses
   Winapi.Windows, Winapi.Messages, Winapi.GDIPAPI, Winapi.GDIPOBJ,
   System.SysUtils, System.Classes, System.Types, System.UITypes, System.Math, System.TypInfo,
   Vcl.Controls, Vcl.Forms, Vcl.Graphics, Vcl.Direct2D, Vcl.ExtCtrls, Daisy.Theme, Daisy.SVG, Daisy.Animation, Daisy.Widgets,
-  Daisy.Tooltips, Daisy.VCL.Hint, Daisy.Containers;
+  Daisy.Tooltips, Daisy.VCL.Hint, Daisy.Containers, Daisy.Aura;
 
 type
   TDaisyControl = class(TCustomControl)
@@ -48,6 +48,23 @@ type
     FOpenWindow: TDaisyHintWindow;
     FOpenTimer: TTimer;
     FOpenSignature: string;
+    FAura: TDaisyAuraKind;
+    FAuraSize: TDaisyAuraSize;
+    FAuraColor: TColor;
+    FAuraBackColor: TColor;
+    FAuraAnimated: Boolean;
+    FAuraDuration: Integer;
+    FAuraRenderer: TDaisyAuraRenderer;
+    FAuraTicking: Boolean;
+    procedure SetAura(const Value: TDaisyAuraKind);
+    procedure SetAuraSize(const Value: TDaisyAuraSize);
+    procedure SetAuraColor(const Value: TColor);
+    procedure SetAuraBackColor(const Value: TColor);
+    procedure SetAuraAnimated(const Value: Boolean);
+    procedure SetAuraDuration(const Value: Integer);
+    procedure AuraTick(Sender: TObject);
+    procedure UpdateAuraTicking;
+    procedure DrawAura(AGraphics: TGPGraphics);
     procedure SetTrackedItem(const Value: Integer);
     procedure SetHintSVG(const Value: TStrings);
     procedure SetHintPlacement(const Value: TDaisyHintPlacement);
@@ -105,6 +122,19 @@ type
     property WordWrap: Boolean read FWordWrap write SetWordWrap default False;
     property CaptionAlignment: TDaisyCaptionAlignment read FCaptionAlignment
       write SetCaptionAlignment default caCentreAligned;
+
+    // daisyUI aura: a coloured light circling the body. Only the controls that publish these
+    // properties (buttons and cards) show it; the space it needs is kept free around the body.
+    property Aura: TDaisyAuraKind read FAura write SetAura default akNone;
+    property AuraSize: TDaisyAuraSize read FAuraSize write SetAuraSize default azMD;
+    // clNone = the variant colour (the text colour for the default variant)
+    property AuraColor: TColor read FAuraColor write SetAuraColor default Vcl.Graphics.clNone;
+    // clNone = no colour behind the light (aura-bg-*)
+    property AuraBackColor: TColor read FAuraBackColor write SetAuraBackColor default Vcl.Graphics.clNone;
+    property AuraAnimated: Boolean read FAuraAnimated write SetAuraAnimated default True;
+    // Milliseconds for one turn; 0 = the style default (6 s, 20 s for holo)
+    property AuraDuration: Integer read FAuraDuration write SetAuraDuration default 0;
+    function AuraMargin: Integer;
 
     { Hooks for descendants }
     function IsInteractive: Boolean; virtual;
@@ -415,6 +445,10 @@ begin
   FHintPlacement := dhpTop;
   FHintAlign := dhaCenter;
   FHintVariant := dvDefault;
+  FAuraSize := azMD;
+  FAuraColor := Vcl.Graphics.clNone;
+  FAuraBackColor := Vcl.Graphics.clNone;
+  FAuraAnimated := True;
   Font.Name := 'Segoe UI';
   DaisyThemes.AddListener(GlobalThemeChanged);
 end;
@@ -422,6 +456,9 @@ end;
 destructor TDaisyControl.Destroy;
 begin
   DaisyRemoveThemeListener(GlobalThemeChanged);
+  if FAuraTicking then
+    DaisyAnimationClock.RemoveListener(AuraTick);
+  FAuraRenderer.Free;
   if FOpenTimer <> nil then
     FOpenTimer.Enabled := False;
   HideOpenHint;
@@ -433,6 +470,7 @@ end;
 procedure TDaisyControl.Loaded;
 begin
   inherited;
+  UpdateAuraTicking;
   UpdateOpenHint;
   Invalidate;
 end;
@@ -946,6 +984,144 @@ begin
   LMargin := ResolvedShadowSize;
   LOffset := LMargin div 2;
   Result := Rect(LMargin, LMargin - LOffset, Width - LMargin, Height - LMargin - LOffset); // no ClientWidth: it would create the window early
+  if FAura <> akNone then
+    InflateRect(Result, -AuraMargin, -AuraMargin); // the aura sits between the body and the edge of the control
+end;
+
+{ Aura }
+
+function ColorToAlpha(AColor: TColor): TAlphaColor;
+var
+  LRef: Cardinal;
+begin
+  LRef := Cardinal(ColorToRGB(AColor));
+  Result := TAlphaColor($FF000000 or ((LRef and $FF) shl 16) or (LRef and $FF00) or ((LRef shr 16) and $FF));
+end;
+
+function TDaisyControl.AuraMargin: Integer;
+begin
+  Result := ScaleValue(DaisyAuraMargin(FAura, FAuraSize));
+end;
+
+procedure TDaisyControl.SetAura(const Value: TDaisyAuraKind);
+var
+  LGrow: Integer;
+begin
+  if FAura = Value then
+    Exit;
+  // Switching it on or off at design time makes room for it (or takes the room away) so the body keeps its size
+  if (csDesigning in ComponentState) and not (csLoading in ComponentState) and ((FAura = akNone) <> (Value = akNone)) then
+  begin
+    LGrow := ScaleValue(DaisyAuraMargin(akDefault, FAuraSize));
+    if Value = akNone then
+      LGrow := -LGrow;
+    FAura := Value;
+    SetBounds(Left - LGrow, Top - LGrow, Width + 2 * LGrow, Height + 2 * LGrow);
+  end
+  else
+    FAura := Value;
+  UpdateAuraTicking;
+  SurfaceChanged;
+end;
+
+procedure TDaisyControl.SetAuraSize(const Value: TDaisyAuraSize);
+begin
+  if FAuraSize <> Value then
+  begin
+    FAuraSize := Value;
+    SurfaceChanged;
+  end;
+end;
+
+procedure TDaisyControl.SetAuraColor(const Value: TColor);
+begin
+  if FAuraColor <> Value then
+  begin
+    FAuraColor := Value;
+    Invalidate;
+  end;
+end;
+
+procedure TDaisyControl.SetAuraBackColor(const Value: TColor);
+begin
+  if FAuraBackColor <> Value then
+  begin
+    FAuraBackColor := Value;
+    Invalidate;
+  end;
+end;
+
+procedure TDaisyControl.SetAuraAnimated(const Value: Boolean);
+begin
+  if FAuraAnimated <> Value then
+  begin
+    FAuraAnimated := Value;
+    UpdateAuraTicking;
+    Invalidate;
+  end;
+end;
+
+procedure TDaisyControl.SetAuraDuration(const Value: Integer);
+begin
+  if (FAuraDuration <> Value) and (Value >= 0) then
+  begin
+    FAuraDuration := Value;
+    Invalidate;
+  end;
+end;
+
+procedure TDaisyControl.UpdateAuraTicking;
+var
+  LWanted: Boolean;
+begin
+  LWanted := (FAura <> akNone) and FAuraAnimated and not (csLoading in ComponentState);
+  if LWanted = FAuraTicking then
+    Exit;
+  FAuraTicking := LWanted;
+  if LWanted then
+    DaisyAnimationClock.AddListener(AuraTick)
+  else
+    DaisyAnimationClock.RemoveListener(AuraTick);
+end;
+
+procedure TDaisyControl.AuraTick(Sender: TObject);
+begin
+  if HandleAllocated and Visible and IsWindowVisible(Handle) then
+    Invalidate;
+end;
+
+procedure TDaisyControl.DrawAura(AGraphics: TGPGraphics);
+var
+  LBody: TRect;
+  LColor, LBack: TAlphaColor;
+  LBitmap: TGPBitmap;
+  LTime: Double;
+begin
+  if (Width <= 0) or (Height <= 0) then
+    Exit;
+  if FAuraRenderer = nil then
+    FAuraRenderer := TDaisyAuraRenderer.Create;
+  if FAuraColor <> Vcl.Graphics.clNone then
+    LColor := ColorToAlpha(FAuraColor)
+  else
+    LColor := DaisyLoadingTint(Theme, Variant);
+  LBack := TAlphaColors.Null;
+  if FAuraBackColor <> Vcl.Graphics.clNone then
+    LBack := ColorToAlpha(FAuraBackColor);
+  if FAuraAnimated then
+    LTime := DaisyAnimationClock.Time
+  else
+    LTime := 0;
+  LBody := BodyRect;
+  FAuraRenderer.Render(Width, Height, RectF(LBody.Left, LBody.Top, LBody.Right, LBody.Bottom),
+    ResolvedCornerRadius, ScaleValue(DaisyAuraPad(FAuraSize)), ScaleValue(CAuraGlowExtent),
+    CurrentPPI / 96, FAura, LColor, LBack, LTime, FAuraDuration / 1000);
+  LBitmap := TGPBitmap.Create(Width, Height, Width * 4, PixelFormat32bppPARGB, FAuraRenderer.Bits);
+  try
+    AGraphics.DrawImage(LBitmap, 0, 0, Width, Height);
+  finally
+    LBitmap.Free;
+  end;
 end;
 
 function TDaisyControl.ContentRect: TRect;
@@ -1138,6 +1314,8 @@ begin
 
   LGraphics := NewGraphics;
   try
+    if FAura <> akNone then
+      DrawAura(LGraphics);
     // Soft shadow: stacked translucent rounded rects growing outwards
     if (LShadow > 0) and (TAlphaColorRec(LColors.Background).A = 255) then
       for I := LShadow downto 1 do

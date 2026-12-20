@@ -16,6 +16,31 @@ uses
 
 type
   TPaletteDemoForm = class(TForm)
+    tabButtonAura: TDaisyTabSheet;
+    lblAuraKinds: TDaisyLabel;
+    btnAuraDefault: TDaisyButton;
+    btnAuraDual: TDaisyButton;
+    btnAuraRainbow: TDaisyButton;
+    btnAuraHolo: TDaisyButton;
+    btnAuraGold: TDaisyButton;
+    btnAuraSilver: TDaisyButton;
+    btnAuraGlow: TDaisyButton;
+    lblAuraSizes: TDaisyLabel;
+    btnAuraSizeXS: TDaisyButton;
+    btnAuraSizeSM: TDaisyButton;
+    btnAuraSizeMD: TDaisyButton;
+    btnAuraSizeLG: TDaisyButton;
+    btnAuraSizeXL: TDaisyButton;
+    lblAuraCustom: TDaisyLabel;
+    btnAuraColour: TDaisyButton;
+    btnAuraBack: TDaisyButton;
+    btnAuraStatic: TDaisyButton;
+    btnAuraFast: TDaisyButton;
+    lblAuraCards: TDaisyLabel;
+    cardAuraDefault: TDaisyCard;
+    cardAuraRainbow: TDaisyCard;
+    cardAuraHolo: TDaisyCard;
+    cardAuraGold: TDaisyCard;
     header: TDaisyPanel;
     selTheme: TDaisySelect;
     chkTitleBar: TDaisyCheckBox;

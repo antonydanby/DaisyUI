@@ -11,10 +11,52 @@ uses
   Daisy.FMX.ThemeController, Daisy.Navigation, Daisy.FMX.Breadcrumbs, Daisy.FMX.Dock, Daisy.FMX.Link,
   Daisy.FMX.Pagination, Daisy.FMX.Steps, Daisy.FMX.Badge, Daisy.FMX.Toggle, Daisy.FMX.TitleBarPanel,
   FMX.Controls.Presentation, Daisy.Widgets, Daisy.Tables, Daisy.FMX.Labels, Daisy.FMX.SVGImage,
-  Daisy.FMX.Status, Daisy.FMX.Table, Daisy.FMX.AnimatedSVG, Daisy.FMX.Join;
+  Daisy.FMX.Status, Daisy.FMX.Table, Daisy.FMX.AnimatedSVG, Daisy.FMX.Join, Daisy.FMX.Divider, Daisy.FMX.Hero;
 
 type
   TPaletteDemoForm = class(TForm)
+    tabDivider: TDaisyFmxTabSheet;
+    lblDividerPlain: TDaisyFmxLabel;
+    dividerPlain: TDaisyFmxDivider;
+    lblDividerText: TDaisyFmxLabel;
+    dividerText: TDaisyFmxDivider;
+    lblDividerStart: TDaisyFmxLabel;
+    dividerStart: TDaisyFmxDivider;
+    lblDividerEnd: TDaisyFmxLabel;
+    dividerEnd: TDaisyFmxDivider;
+    lblDividerHorizontal: TDaisyFmxLabel;
+    pnlDividerLeft: TDaisyFmxPanel;
+    lblDividerLeft: TDaisyFmxLabel;
+    dividerHorizontal: TDaisyFmxDivider;
+    pnlDividerRight: TDaisyFmxPanel;
+    lblDividerRight: TDaisyFmxLabel;
+    lblDividerVariants: TDaisyFmxLabel;
+    dividerNeutral: TDaisyFmxDivider;
+    dividerPrimary: TDaisyFmxDivider;
+    dividerSecondary: TDaisyFmxDivider;
+    dividerAccent: TDaisyFmxDivider;
+    dividerSuccess: TDaisyFmxDivider;
+    dividerWarning: TDaisyFmxDivider;
+    dividerInfo: TDaisyFmxDivider;
+    dividerError: TDaisyFmxDivider;
+    tabHero: TDaisyFmxTabSheet;
+    lblHeroCentered: TDaisyFmxLabel;
+    heroCentered: TDaisyFmxHero;
+    lblHeroTitle1: TDaisyFmxLabel;
+    lblHeroText1: TDaisyFmxLabel;
+    btnHeroStart1: TDaisyFmxButton;
+    lblHeroOverlay: TDaisyFmxLabel;
+    heroOverlay: TDaisyFmxHero;
+    lblHeroTitle2: TDaisyFmxLabel;
+    lblHeroText2: TDaisyFmxLabel;
+    btnHeroStart2: TDaisyFmxButton;
+    lblHeroForm: TDaisyFmxLabel;
+    heroForm: TDaisyFmxHero;
+    lblHeroTitle3: TDaisyFmxLabel;
+    lblHeroText3: TDaisyFmxLabel;
+    pnlHeroForm: TDaisyFmxPanel;
+    lblHeroFormTitle: TDaisyFmxLabel;
+    btnHeroSignIn: TDaisyFmxButton;
     tabJoin: TDaisyFmxTabSheet;
     lblJoinHorizontal: TDaisyFmxLabel;
     joinHorizontal: TDaisyFmxJoin;

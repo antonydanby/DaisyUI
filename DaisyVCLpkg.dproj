@@ -217,6 +217,8 @@
         <DCCReference Include="Source\VCL\Daisy.VCL.ThemeController.pas"/>
         <DCCReference Include="Source\VCL\Daisy.VCL.Join.pas"/>
         <DCCReference Include="Source\VCL\Daisy.VCL.ScrollBox.pas"/>
+        <DCCReference Include="Source\VCL\Daisy.VCL.Divider.pas"/>
+        <DCCReference Include="Source\VCL\Daisy.VCL.Hero.pas"/>
         <BuildConfiguration Include="Base">
             <Key>Base</Key>
         </BuildConfiguration>
