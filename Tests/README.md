@@ -170,7 +170,7 @@ VCL checks for Windows display scaling (issue 21). Confirms every VCL demo proje
 `PerMonitorV2` DPI awareness (without it Windows bitmap-stretches the window at 125%+ and
 all text and edges go soft), that a `TDaisyButton` re-lays out and re-renders its caption at
 120, 144 and 192 DPI instead of stretching, and that Wireframe's soft/outline/dash/ghost
-text keeps at least 2:1 contrast. The scaling check drives `ScaleForPPI` with the form's
+text keeps at least 2:1 contrast, and that the controls on a TDaisyHero stay in its text column at 96, 120, 144 and 192 DPI. The scaling check drives `ScaleForPPI` with the form's
 `Scaled` off, so it does not need a high-DPI monitor, but it cannot replace a visual check
 on one.
 
@@ -179,6 +179,14 @@ on one.
 ```
 
 Both Win32 and Win64 run by default.
+
+## FMX Hero capture
+
+`RunScreenshots` only captures the VCL demos. `RunHeroFmxCapture.ps1` builds `CaptureHeroFMX.dpr` and saves a screenshot of the FMX Demo-Layout Hero tab to `Tests\Output\Screenshots\Demo-Layout\Hero-FMX-Light.png` so the FMX hero can be checked by eye. Run it on a desktop session at 100% scaling.
+
+```powershell
+.\Tests\RunHeroFmxCapture.ps1
+```
 
 ## ImeTest
 
