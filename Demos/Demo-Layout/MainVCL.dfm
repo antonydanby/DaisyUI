@@ -124,12 +124,230 @@ object PaletteDemoForm: TPaletteDemoForm
     TabOrder = 1
     TabStop = True
     ActivePageIndex = 0
-    object tabFormstyler: TDaisyTabSheet
+    object tabDivider: TDaisyTabSheet
       Left = 1
       Top = 41
       Width = 1358
       Height = 690
       TabOrder = 0
+      Caption = 'Divider'
+      object lblDividerPlain: TDaisyLabel
+        Left = 24
+        Top = 16
+        Width = 600
+        Height = 28
+        SizeKind = dzLG
+        TabOrder = 1
+        Caption = 'Plain divider'
+        AutoFit = False
+      end
+      object dividerPlain: TDaisyDivider
+        Left = 24
+        Top = 48
+        Width = 600
+        Height = 32
+        TabOrder = 2
+      end
+      object lblDividerText: TDaisyLabel
+        Left = 24
+        Top = 96
+        Width = 600
+        Height = 28
+        SizeKind = dzLG
+        TabOrder = 3
+        Caption = 'Divider with text'
+        AutoFit = False
+      end
+      object dividerText: TDaisyDivider
+        Left = 24
+        Top = 128
+        Width = 600
+        Height = 32
+        TabOrder = 4
+        Caption = 'OR'
+      end
+      object lblDividerStart: TDaisyLabel
+        Left = 24
+        Top = 176
+        Width = 600
+        Height = 28
+        SizeKind = dzLG
+        TabOrder = 5
+        Caption = 'Text at the start'
+        AutoFit = False
+      end
+      object dividerStart: TDaisyDivider
+        Left = 24
+        Top = 208
+        Width = 600
+        Height = 32
+        TabOrder = 6
+        Caption = 'Start'
+        Placement = dvpStart
+      end
+      object lblDividerEnd: TDaisyLabel
+        Left = 24
+        Top = 256
+        Width = 600
+        Height = 28
+        SizeKind = dzLG
+        TabOrder = 7
+        Caption = 'Text at the end'
+        AutoFit = False
+      end
+      object dividerEnd: TDaisyDivider
+        Left = 24
+        Top = 288
+        Width = 600
+        Height = 32
+        TabOrder = 8
+        Caption = 'End'
+        Placement = dvpEnd
+      end
+      object lblDividerHorizontal: TDaisyLabel
+        Left = 24
+        Top = 336
+        Width = 600
+        Height = 28
+        SizeKind = dzLG
+        TabOrder = 9
+        Caption = 'Horizontal divider between panels'
+        AutoFit = False
+      end
+      object pnlDividerLeft: TDaisyPanel
+        Left = 24
+        Top = 372
+        Width = 180
+        Height = 120
+        TabOrder = 10
+        Bordered = False
+        object lblDividerLeft: TDaisyLabel
+          Left = 16
+          Top = 48
+          Width = 148
+          Height = 22
+          TabOrder = 0
+          Caption = 'Content'
+          AutoFit = False
+          Muted = True
+        end
+      end
+      object dividerHorizontal: TDaisyDivider
+        Left = 212
+        Top = 372
+        Width = 40
+        Height = 120
+        TabOrder = 11
+        Caption = 'OR'
+        Direction = ddHorizontal
+      end
+      object pnlDividerRight: TDaisyPanel
+        Left = 260
+        Top = 372
+        Width = 180
+        Height = 120
+        TabOrder = 12
+        Bordered = False
+        object lblDividerRight: TDaisyLabel
+          Left = 16
+          Top = 48
+          Width = 148
+          Height = 22
+          TabOrder = 0
+          Caption = 'Content'
+          AutoFit = False
+          Muted = True
+        end
+      end
+      object lblDividerVariants: TDaisyLabel
+        Left = 680
+        Top = 16
+        Width = 560
+        Height = 28
+        SizeKind = dzLG
+        TabOrder = 13
+        Caption = 'Variants'
+        AutoFit = False
+      end
+      object dividerNeutral: TDaisyDivider
+        Left = 680
+        Top = 52
+        Width = 560
+        Height = 32
+        Variant = dvNeutral
+        TabOrder = 14
+        Caption = 'Neutral'
+      end
+      object dividerPrimary: TDaisyDivider
+        Left = 680
+        Top = 96
+        Width = 560
+        Height = 32
+        Variant = dvPrimary
+        TabOrder = 15
+        Caption = 'Primary'
+      end
+      object dividerSecondary: TDaisyDivider
+        Left = 680
+        Top = 140
+        Width = 560
+        Height = 32
+        Variant = dvSecondary
+        TabOrder = 16
+        Caption = 'Secondary'
+      end
+      object dividerAccent: TDaisyDivider
+        Left = 680
+        Top = 184
+        Width = 560
+        Height = 32
+        Variant = dvAccent
+        TabOrder = 17
+        Caption = 'Accent'
+      end
+      object dividerSuccess: TDaisyDivider
+        Left = 680
+        Top = 228
+        Width = 560
+        Height = 32
+        Variant = dvSuccess
+        TabOrder = 18
+        Caption = 'Success'
+      end
+      object dividerWarning: TDaisyDivider
+        Left = 680
+        Top = 272
+        Width = 560
+        Height = 32
+        Variant = dvWarning
+        TabOrder = 19
+        Caption = 'Warning'
+      end
+      object dividerInfo: TDaisyDivider
+        Left = 680
+        Top = 316
+        Width = 560
+        Height = 32
+        Variant = dvInfo
+        TabOrder = 20
+        Caption = 'Info'
+      end
+      object dividerError: TDaisyDivider
+        Left = 680
+        Top = 360
+        Width = 560
+        Height = 32
+        Variant = dvError
+        TabOrder = 0
+        Caption = 'Error'
+      end
+    end
+    object tabFormstyler: TDaisyTabSheet
+      Left = 1
+      Top = 41
+      Width = 1358
+      Height = 690
+      TabOrder = 1
       Caption = 'Form styler'
       object lblStylerHelp: TDaisyLabel
         Left = 24
@@ -148,6 +366,7 @@ object PaletteDemoForm: TPaletteDemoForm
         Width = 600
         Height = 160
         TabOrder = 1
+        Bordered = False
       end
       object lblStylerThemeHelp: TDaisyLabel
         Left = 24
@@ -161,12 +380,236 @@ object PaletteDemoForm: TPaletteDemoForm
         AutoFit = False
       end
     end
+    object tabHero: TDaisyTabSheet
+      Left = 1
+      Top = 41
+      Width = 1358
+      Height = 690
+      TabOrder = 2
+      Caption = 'Hero'
+      object lblHeroCentered: TDaisyLabel
+        Left = 24
+        Top = 8
+        Width = 600
+        Height = 28
+        SizeKind = dzLG
+        TabOrder = 1
+        Caption = 'Centred content'
+        AutoFit = False
+      end
+      object heroCentered: TDaisyHero
+        Left = 24
+        Top = 40
+        Width = 600
+        Height = 240
+        TabOrder = 2
+        Background = dbBase100
+        CenterContent = True
+        object lblHeroTitle1: TDaisyLabel
+          Left = 120
+          Top = 57
+          Width = 360
+          Height = 40
+          SizeKind = dzXL
+          TabOrder = 1
+          Caption = 'Hello there'
+          AutoFit = False
+        end
+        object lblHeroText1: TDaisyLabel
+          Left = 120
+          Top = 105
+          Width = 360
+          Height = 22
+          TabOrder = 2
+          Caption = 'A hero keeps its content centred.'
+          AutoFit = False
+          Muted = True
+        end
+        object btnHeroStart1: TDaisyButton
+          Left = 120
+          Top = 147
+          Width = 120
+          Height = 36
+          Cursor = crHandPoint
+          Variant = dvPrimary
+          TabOrder = 0
+          TabStop = True
+          Caption = 'Get started'
+        end
+      end
+      object lblHeroOverlay: TDaisyLabel
+        Left = 660
+        Top = 8
+        Width = 600
+        Height = 28
+        SizeKind = dzLG
+        TabOrder = 3
+        Caption = 'Picture with overlay'
+        AutoFit = False
+      end
+      object heroOverlay: TDaisyHero
+        Left = 660
+        Top = 40
+        Width = 640
+        Height = 240
+        TabOrder = 4
+        Picture.Data = {
+          0954506E67496D61676589504E470D0A1A0A0000000D49484452000001400000
+          007808020000000CACBC89000005874944415478DAED93B14D054014C3F8C01C
+          4CC2044CC0044CC08C949494946C018201FE3528852DF94A174FA738B93C3C7E
+          DD5C7B7797EF03FF89FFBD7BD87FCE9CE5D1931B8BDFDF5EE79706FC3FEE2922
+          CBA32737166FC063EE2922CBA32737166FC063EE2922CBA32737166FC063EE29
+          22CBA32737166FC063EE2922CBA32737166FC063EE2922CBA32737166FC063EE
+          2922CBA32737166FC063EE2922CBA32737166FC063EE2922CBA32737166FC063
+          EE2922CBA32737166FC063EE2922CBA32737166FC063EE2922CBA32737166FC0
+          63EE2922CBA32737166FC063EE2922CBA32737166FC063EE2922CBA32737166F
+          C063EE2922CBA32737166FC063EE2922CBA32737166FC063EE2922CBA3273716
+          6FC063EE2922CBA32737166FC063EE2922CBA32737166FC063EE2922CBA32737
+          166FC063EE2922CBA32737166FC063EE2922CBA32737163F0FF8E9F37088259E
+          C63D456479F4E4C6E20D78CC3D456479F4E4C6E20D78CC3D456479F4E4C6E20D
+          78CC3D456479F4E4C6E20D78CC3D456479F4E4C6E20D78CC3D456479F4E4C6E2
+          0D78CC3D456479F4E4C6E20D78CC3D456479F4E4C6E20D78CC3D456479F4E4C6
+          E20D78CC3D456479F4E4C6E20D78CC3D456479F4E4C6E20D78CC3D456479F4E4
+          C6E20D78CC3D456479F4E4C6E20D78CC3D456479F4E4C6E20D78CC3D456479F4
+          E4C6E20D78CC3D456479F4E4C6E20D78CC3D456479F4E4C6E20D78CC3D456479
+          F4E4C6E20D78CC3D456479F4E4C6E20D78CC3D456479F4E4C6E20D78CC3D4564
+          79F4E4C6E20D78CC3D456479F4E4C6E20D78CC3D456479F4E4C6E20D78CC3D45
+          6479F4E4C6E2E7013F7F1C0EB1C4D3B8A7882C8F9EDC58BC018FB9A7882C8F9E
+          DC58BC018FB9A7882C8F9EDC58BC018FB9A7882C8F9EDC58BC018FB9A7882C8F
+          9EDC58BC018FB9A7882C8F9EDC58BC018FB9A7882C8F9EDC58BC018FB9A7882C
+          8F9EDC58BC018FB9A7882C8F9EDC58BC018FB9A7882C8F9EDC58BC018FB9A788
+          2C8F9EDC58BC018FB9A7882C8F9EDC58BC018FB9A7882C8F9EDC58BC018FB9A7
+          882C8F9EDC58BC018FB9A7882C8F9EDC58BC018FB9A7882C8F9EDC58BC018FB9
+          A7882C8F9EDC58BC018FB9A7882C8F9EDC58BC018FB9A7882C8F9EDC58BC018F
+          B9A7882C8F9EDC58BC018FB9A7882C8F9EDC58BC018FB9A7882C8F9EDC58BC01
+          8FB9A7882C8F9EDC58BC018FB9A7882C8F9EDC58FC3CE097F7C32196781AF714
+          91E5D1931B8B37E031F71491E5D1931B8B37E031F71491E5D1931B8B37E031F7
+          1491E5D1931B8B37E031F71491E5D1931B8B37E031F71491E5D1931B8B37E031
+          F71491E5D1931B8B37E031F71491E5D1931B8B37E031F71491E5D1931B8B37E0
+          31F71491E5D1931B8B37E031F71491E5D1931B8B37E031F71491E5D1931B8B37
+          E031F71491E5D1931B8B37E031F71491E5D1931B8B37E031F71491E5D1931B8B
+          37E031F71491E5D1931B8B37E031F71491E5D1931B8B37E031F71491E5D1931B
+          8B37E031F71491E5D1931B8B37E031F71491E5D1931B8B37E031F71491E5D193
+          1B8B37E031F71491E5D1931B8B37E031F71491E5D1931B8B37E031F71491E5D1
+          931B8B9F07FCFA7638C4124FE39E22B23C7A7263F1063CE69E22B23C7A7263F1
+          063CE69E22B23C7A7263F1063CE69E22B23C7A7263F1063CE69E22B23C7A7263
+          F1063CE69E22B23C7A7263F1063CE69E22B23C7A7263F1063CE69E22B23C7A72
+          63F1063CE69E22B23C7A7263F1063CE69E22B23C7A7263F1063CE69E22B23C7A
+          7263F1063CE69E22B23C7A7263F1063CE69E22B23C7A7263F1063CE69E22B23C
+          7A7263F1063CE69E22B23C7A7263F1063CE69E22B23C7A7263F1063CE69E22B2
+          3C7A7263F1063CE69E22B23C7A7263F1063CE69E22B23C7A7263F1063CE69E22
+          B23C7A7263F1063CE69E22B23C7A7263F1063CE69E22B23C7A7263F1063CE69E
+          22B23C7A7263F1063CE69E22B23C7A7263F1D3807F0179EA0AB664627DE30000
+          000049454E44AE426082}
+        Overlay = True
+        CenterContent = True
+        object lblHeroTitle2: TDaisyLabel
+          Left = 140
+          Top = 57
+          Width = 360
+          Height = 40
+          Variant = dvWarning
+          SizeKind = dzXL
+          TabOrder = 1
+          Caption = 'Hello there'
+          AutoFit = False
+        end
+        object lblHeroText2: TDaisyLabel
+          Left = 140
+          Top = 105
+          Width = 360
+          Height = 22
+          Variant = dvInfo
+          TabOrder = 2
+          Caption = 'The overlay darkens the picture.'
+          AutoFit = False
+        end
+        object btnHeroStart2: TDaisyButton
+          Left = 140
+          Top = 147
+          Width = 120
+          Height = 36
+          Cursor = crHandPoint
+          Variant = dvPrimary
+          TabOrder = 0
+          TabStop = True
+          Caption = 'Get started'
+        end
+      end
+      object lblHeroForm: TDaisyLabel
+        Left = 24
+        Top = 304
+        Width = 600
+        Height = 28
+        SizeKind = dzLG
+        TabOrder = 5
+        Caption = 'Hero with a form'
+        AutoFit = False
+      end
+      object heroForm: TDaisyHero
+        Left = 24
+        Top = 340
+        Width = 1276
+        Height = 300
+        TabOrder = 0
+        Background = dbBase300
+        object lblHeroTitle3: TDaisyLabel
+          Left = 60
+          Top = 80
+          Width = 600
+          Height = 40
+          SizeKind = dzXL
+          TabOrder = 1
+          Caption = 'Sign in now!'
+          AutoFit = False
+        end
+        object lblHeroText3: TDaisyLabel
+          Left = 60
+          Top = 132
+          Width = 600
+          Height = 19
+          TabOrder = 2
+          Caption = 'Heroes can hold a figure, text and a form side by side.'
+          WordWrap = True
+          Muted = True
+        end
+        object pnlHeroForm: TDaisyPanel
+          Left = 800
+          Top = 40
+          Width = 360
+          Height = 220
+          TabOrder = 0
+          Bordered = False
+          object lblHeroFormTitle: TDaisyLabel
+            Left = 24
+            Top = 20
+            Width = 300
+            Height = 28
+            SizeKind = dzLG
+            TabOrder = 1
+            Caption = 'Sign in'
+            AutoFit = False
+          end
+          object btnHeroSignIn: TDaisyButton
+            Left = 24
+            Top = 150
+            Width = 312
+            Height = 40
+            Cursor = crHandPoint
+            Variant = dvPrimary
+            TabOrder = 0
+            TabStop = True
+            Caption = 'Sign in'
+          end
+        end
+      end
+    end
     object tabIndicator: TDaisyTabSheet
       Left = 1
       Top = 41
       Width = 1358
       Height = 690
-      TabOrder = 1
+      TabOrder = 3
       Caption = 'Indicator'
       object b1_lblIndicator: TLabel
         Left = 16
@@ -428,7 +871,7 @@ object PaletteDemoForm: TPaletteDemoForm
       Top = 41
       Width = 1358
       Height = 690
-      TabOrder = 2
+      TabOrder = 4
       Caption = 'Join'
       object lblJoinHorizontal: TDaisyLabel
         Left = 24
@@ -779,7 +1222,7 @@ object PaletteDemoForm: TPaletteDemoForm
       Top = 41
       Width = 1358
       Height = 690
-      TabOrder = 3
+      TabOrder = 5
       Caption = 'Panel'
       object b5_pnlPlain: TDaisyPanel
         Left = 24
@@ -841,7 +1284,7 @@ object PaletteDemoForm: TPaletteDemoForm
       Top = 41
       Width = 1358
       Height = 690
-      TabOrder = 4
+      TabOrder = 6
       Caption = 'Stack'
       object b1_lblStack: TLabel
         Left = 16
@@ -1207,7 +1650,7 @@ object PaletteDemoForm: TPaletteDemoForm
       Top = 41
       Width = 1358
       Height = 690
-      TabOrder = 5
+      TabOrder = 7
       Caption = 'Title bar panel'
       object b1_tbpMain: TDaisyTitleBarPanel
         Left = 0

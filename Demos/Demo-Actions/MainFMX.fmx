@@ -108,8 +108,262 @@
           Size.PlatformDefault = False
           Align = Client
           ActivePageIndex = 0
-            object tabButtonExample1: TDaisyFmxTabSheet
+            object tabButtonAura: TDaisyFmxTabSheet
               TabOrder = 0
+              Text = 'Aura'
+              object lblAuraKinds: TDaisyFmxLabel
+                SizeKind = dzLG
+                Position.X = 16
+                Position.Y = 8
+                Size.Width = 800
+                Size.Height = 28
+                Size.PlatformDefault = False
+                Text = 'Aura styles'
+                AutoFit = False
+              end
+              object btnAuraDefault: TDaisyFmxButton
+                Variant = dvPrimary
+                Aura = akDefault
+                Position.X = 16
+                Position.Y = 40
+                Size.Width = 128
+                Size.Height = 64
+                Size.PlatformDefault = False
+                Text = 'Default'
+              end
+              object btnAuraDual: TDaisyFmxButton
+                Variant = dvPrimary
+                Aura = akDual
+                Position.X = 186
+                Position.Y = 40
+                Size.Width = 128
+                Size.Height = 64
+                Size.PlatformDefault = False
+                Text = 'Dual'
+              end
+              object btnAuraRainbow: TDaisyFmxButton
+                Variant = dvPrimary
+                Aura = akRainbow
+                Position.X = 356
+                Position.Y = 40
+                Size.Width = 128
+                Size.Height = 64
+                Size.PlatformDefault = False
+                Text = 'Rainbow'
+              end
+              object btnAuraHolo: TDaisyFmxButton
+                Variant = dvPrimary
+                Aura = akHolo
+                Position.X = 526
+                Position.Y = 40
+                Size.Width = 128
+                Size.Height = 64
+                Size.PlatformDefault = False
+                Text = 'Holo'
+              end
+              object btnAuraGold: TDaisyFmxButton
+                Variant = dvPrimary
+                Aura = akGold
+                Position.X = 696
+                Position.Y = 40
+                Size.Width = 128
+                Size.Height = 64
+                Size.PlatformDefault = False
+                Text = 'Gold'
+              end
+              object btnAuraSilver: TDaisyFmxButton
+                Variant = dvPrimary
+                Aura = akSilver
+                Position.X = 866
+                Position.Y = 40
+                Size.Width = 128
+                Size.Height = 64
+                Size.PlatformDefault = False
+                Text = 'Silver'
+              end
+              object btnAuraGlow: TDaisyFmxButton
+                Variant = dvPrimary
+                Aura = akGlow
+                Position.X = 1036
+                Position.Y = 40
+                Size.Width = 128
+                Size.Height = 64
+                Size.PlatformDefault = False
+                Text = 'Glow'
+              end
+              object lblAuraSizes: TDaisyFmxLabel
+                SizeKind = dzLG
+                Position.X = 16
+                Position.Y = 124
+                Size.Width = 800
+                Size.Height = 28
+                Size.PlatformDefault = False
+                Text = 'Aura sizes'
+                AutoFit = False
+              end
+              object btnAuraSizeXS: TDaisyFmxButton
+                Variant = dvSecondary
+                Aura = akRainbow
+                AuraSize = azXS
+                Position.X = 16
+                Position.Y = 156
+                Size.Width = 124
+                Size.Height = 60
+                Size.PlatformDefault = False
+                Text = 'XS'
+              end
+              object btnAuraSizeSM: TDaisyFmxButton
+                Variant = dvSecondary
+                Aura = akRainbow
+                AuraSize = azSM
+                Position.X = 186
+                Position.Y = 156
+                Size.Width = 126
+                Size.Height = 62
+                Size.PlatformDefault = False
+                Text = 'SM'
+              end
+              object btnAuraSizeMD: TDaisyFmxButton
+                Variant = dvSecondary
+                Aura = akRainbow
+                AuraSize = azMD
+                Position.X = 356
+                Position.Y = 156
+                Size.Width = 128
+                Size.Height = 64
+                Size.PlatformDefault = False
+                Text = 'MD'
+              end
+              object btnAuraSizeLG: TDaisyFmxButton
+                Variant = dvSecondary
+                Aura = akRainbow
+                AuraSize = azLG
+                Position.X = 526
+                Position.Y = 156
+                Size.Width = 130
+                Size.Height = 66
+                Size.PlatformDefault = False
+                Text = 'LG'
+              end
+              object btnAuraSizeXL: TDaisyFmxButton
+                Variant = dvSecondary
+                Aura = akRainbow
+                AuraSize = azXL
+                Position.X = 696
+                Position.Y = 156
+                Size.Width = 132
+                Size.Height = 68
+                Size.PlatformDefault = False
+                Text = 'XL'
+              end
+              object lblAuraCustom: TDaisyFmxLabel
+                SizeKind = dzLG
+                Position.X = 16
+                Position.Y = 250
+                Size.Width = 800
+                Size.Height = 28
+                Size.PlatformDefault = False
+                Text = 'Custom colour, back colour and timing'
+                AutoFit = False
+              end
+              object btnAuraColour: TDaisyFmxButton
+                Variant = dvNeutral
+                Aura = akDefault
+                AuraColor = claFuchsia
+                Position.X = 16
+                Position.Y = 282
+                Size.Width = 128
+                Size.Height = 64
+                Size.PlatformDefault = False
+                Text = 'Colour'
+              end
+              object btnAuraBack: TDaisyFmxButton
+                Variant = dvNeutral
+                Aura = akDual
+                AuraColor = claAqua
+                AuraBackColor = claNavy
+                Position.X = 186
+                Position.Y = 282
+                Size.Width = 128
+                Size.Height = 64
+                Size.PlatformDefault = False
+                Text = 'Back'
+              end
+              object btnAuraStatic: TDaisyFmxButton
+                Variant = dvNeutral
+                Aura = akHolo
+                AuraAnimated = False
+                Position.X = 356
+                Position.Y = 282
+                Size.Width = 128
+                Size.Height = 64
+                Size.PlatformDefault = False
+                Text = 'Static'
+              end
+              object btnAuraFast: TDaisyFmxButton
+                Variant = dvNeutral
+                Aura = akRainbow
+                AuraDuration = 2000
+                Position.X = 526
+                Position.Y = 282
+                Size.Width = 128
+                Size.Height = 64
+                Size.PlatformDefault = False
+                Text = 'Fast'
+              end
+              object lblAuraCards: TDaisyFmxLabel
+                SizeKind = dzLG
+                Position.X = 16
+                Position.Y = 366
+                Size.Width = 800
+                Size.Height = 28
+                Size.PlatformDefault = False
+                Text = 'Cards with an aura'
+                AutoFit = False
+              end
+              object cardAuraDefault: TDaisyFmxCard
+                Aura = akDefault
+                Position.X = 16
+                Position.Y = 400
+                Size.Width = 292
+                Size.Height = 174
+                Size.PlatformDefault = False
+                Title = 'Default aura'
+                Body = 'A card framed by an animated aura.'
+              end
+              object cardAuraRainbow: TDaisyFmxCard
+                Aura = akRainbow
+                Position.X = 336
+                Position.Y = 400
+                Size.Width = 292
+                Size.Height = 174
+                Size.PlatformDefault = False
+                Title = 'Rainbow aura'
+                Body = 'A card framed by an animated aura.'
+              end
+              object cardAuraHolo: TDaisyFmxCard
+                Aura = akHolo
+                Position.X = 656
+                Position.Y = 400
+                Size.Width = 292
+                Size.Height = 174
+                Size.PlatformDefault = False
+                Title = 'Holo aura'
+                Body = 'A card framed by an animated aura.'
+              end
+              object cardAuraGold: TDaisyFmxCard
+                Aura = akGold
+                Position.X = 976
+                Position.Y = 400
+                Size.Width = 292
+                Size.Height = 174
+                Size.PlatformDefault = False
+                Title = 'Gold aura'
+                Body = 'A card framed by an animated aura.'
+              end
+            end
+            object tabButtonExample1: TDaisyFmxTabSheet
+              TabOrder = 1
               Text = 'Sizes'
               object b1_lblSizes: TLabel
                 AutoSize = True
@@ -184,7 +438,7 @@
               end
             end
             object tabButtonExample2: TDaisyFmxTabSheet
-              TabOrder = 1
+              TabOrder = 2
               Text = 'Styles'
               object b1_lblStyles: TLabel
                 AutoSize = True
@@ -260,7 +514,7 @@
               end
             end
             object tabButtonExample3: TDaisyFmxTabSheet
-              TabOrder = 2
+              TabOrder = 3
               Text = 'Variants'
               object b1_lblVariants: TLabel
                 AutoSize = True
@@ -374,7 +628,7 @@
               end
             end
             object tabButtonCaptions: TDaisyFmxTabSheet
-              TabOrder = 3
+              TabOrder = 4
               Text = 'Wrapping and alignment'
               object lblCaptionAlignment: TDaisyFmxLabel
                 Position.X = 24

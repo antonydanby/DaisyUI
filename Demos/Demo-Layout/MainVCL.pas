@@ -11,10 +11,53 @@ uses
   Daisy.Navigation, Daisy.VCL.Breadcrumbs, Daisy.VCL.Dock, Daisy.VCL.Link, Daisy.VCL.Pagination,
   Daisy.VCL.Steps, Daisy.VCL.Badge, Daisy.VCL.Toggle, Daisy.VCL.TitleBarPanel, Vcl.TitleBarCtrls,
   Daisy.Widgets, Daisy.VCL.Labels, Daisy.VCL.SVGImage, Daisy.VCL.Status, Daisy.VCL.Table,
-  Daisy.VCL.AnimatedSVG, System.Types, Vcl.ExtCtrls, Daisy.VCL.Join;
+  Daisy.VCL.AnimatedSVG, System.Types, Vcl.ExtCtrls, Daisy.VCL.Join, Daisy.VCL.Divider, Daisy.VCL.Hero,
+  Vcl.Imaging.pngimage;
 
 type
   TPaletteDemoForm = class(TForm)
+    tabDivider: TDaisyTabSheet;
+    lblDividerPlain: TDaisyLabel;
+    dividerPlain: TDaisyDivider;
+    lblDividerText: TDaisyLabel;
+    dividerText: TDaisyDivider;
+    lblDividerStart: TDaisyLabel;
+    dividerStart: TDaisyDivider;
+    lblDividerEnd: TDaisyLabel;
+    dividerEnd: TDaisyDivider;
+    lblDividerHorizontal: TDaisyLabel;
+    pnlDividerLeft: TDaisyPanel;
+    lblDividerLeft: TDaisyLabel;
+    dividerHorizontal: TDaisyDivider;
+    pnlDividerRight: TDaisyPanel;
+    lblDividerRight: TDaisyLabel;
+    lblDividerVariants: TDaisyLabel;
+    dividerNeutral: TDaisyDivider;
+    dividerPrimary: TDaisyDivider;
+    dividerSecondary: TDaisyDivider;
+    dividerAccent: TDaisyDivider;
+    dividerSuccess: TDaisyDivider;
+    dividerWarning: TDaisyDivider;
+    dividerInfo: TDaisyDivider;
+    dividerError: TDaisyDivider;
+    tabHero: TDaisyTabSheet;
+    lblHeroCentered: TDaisyLabel;
+    heroCentered: TDaisyHero;
+    lblHeroTitle1: TDaisyLabel;
+    lblHeroText1: TDaisyLabel;
+    btnHeroStart1: TDaisyButton;
+    lblHeroOverlay: TDaisyLabel;
+    heroOverlay: TDaisyHero;
+    lblHeroTitle2: TDaisyLabel;
+    lblHeroText2: TDaisyLabel;
+    btnHeroStart2: TDaisyButton;
+    lblHeroForm: TDaisyLabel;
+    heroForm: TDaisyHero;
+    lblHeroTitle3: TDaisyLabel;
+    lblHeroText3: TDaisyLabel;
+    pnlHeroForm: TDaisyPanel;
+    lblHeroFormTitle: TDaisyLabel;
+    btnHeroSignIn: TDaisyButton;
     tabJoin: TDaisyTabSheet;
     lblJoinHorizontal: TDaisyLabel;
     joinHorizontal: TDaisyJoin;

@@ -370,6 +370,15 @@ $draw['ScrollBox'] = {
     HL 5 13 6 $D; HL 5 11 9 $G; HL 5 13 12 $G
     FRc 18 6 20 11 $D; FRc 6 18 11 20 $D
 }
+$draw['Divider'] = {
+    RRc 5 2 18 7 $K; HL 7 14 4 $G; HL 7 11 6 $G
+    HL 1 7 12 $G; HL 16 22 12 $G; FRc 9 10 14 14 $D
+    RRc 5 17 18 21 $K; HL 7 14 19 $G
+}
+$draw['Hero'] = {
+    RRc 1 3 22 20 $K; HL 4 13 7 $D; HL 4 13 8 $D; HL 4 11 11 $G; HL 4 10 13 $G
+    FRc 4 15 9 17 $D; Rc 15 7 19 14 $K; Ln 15 14 17 11 $G; Ln 17 11 19 14 $G
+}
 
 # resource name (without TDAISY / TDAISYFMX) -> icon file
 $groups = @(
@@ -383,7 +392,7 @@ $groups = @(
         'Swap', 'ThemeController', 'Toast') },
     @{ Vcl = 'Daisy.VCL.Reg3.dcr'; Fmx = 'Daisy.FMX.Reg3.dcr'; Items = @(
         'Breadcrumbs', 'Dock', 'Link', 'Pagination', 'Steps', 'TitleBarPanel', 'Loading', 'Radio', 'Chart', 'Drawer',
-        'AnimatedSVG', 'Join', 'ScrollBox') }
+        'AnimatedSVG', 'Join', 'ScrollBox', 'Divider', 'Hero') }
 )
 
 $images = [ordered]@{}

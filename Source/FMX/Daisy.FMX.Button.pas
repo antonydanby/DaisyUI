@@ -48,6 +48,12 @@ type
     property Text: string read FText write SetText;
     property WordWrap;
     property CaptionAlignment;
+    property Aura;
+    property AuraSize;
+    property AuraColor;
+    property AuraBackColor;
+    property AuraAnimated;
+    property AuraDuration;
     // Paste SVG markup or load an .svg file; the icon is drawn next to the text
     property SVG: TStrings read FSVG write SetSVG;
     property IconPosition: TDaisyBadgeIconPosition read FIconPosition write SetIconPosition

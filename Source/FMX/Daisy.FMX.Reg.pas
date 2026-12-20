@@ -24,7 +24,7 @@ uses
   Daisy.FMX.Swap, Daisy.FMX.Stack, Daisy.FMX.ThemeController,
   Daisy.FMX.Breadcrumbs, Daisy.FMX.Dock, Daisy.FMX.Link, Daisy.FMX.Pagination, Daisy.FMX.Steps,
   Daisy.FMX.TitleBarPanel, Daisy.FMX.Loading, Daisy.FMX.Radio,
-  Daisy.FMX.Chart, Daisy.FMX.Drawer, Daisy.FMX.Join, Daisy.FMX.ScrollBox,
+  Daisy.FMX.Chart, Daisy.FMX.Drawer, Daisy.FMX.Join, Daisy.FMX.ScrollBox, Daisy.FMX.Divider, Daisy.FMX.Hero,
   Daisy.Design.Menus, Daisy.Design.SVG;
 
 const
@@ -63,7 +63,7 @@ begin
   RegisterComponents(CPageNavigation, [TDaisyFmxBreadcrumbs, TDaisyFmxDock, TDaisyFmxDrawer,
     TDaisyFmxLink, TDaisyFmxMainMenu, TDaisyFmxMenu, TDaisyFmxPageControl,
     TDaisyFmxPagination, TDaisyFmxPopupMenu, TDaisyFmxSteps, TDaisyFmxTabSheet]);
-  RegisterComponents(CPageLayout, [TDaisyFmxFormStyler, TDaisyFmxIndicator, TDaisyFmxJoin, TDaisyFmxPanel,
+  RegisterComponents(CPageLayout, [TDaisyFmxDivider, TDaisyFmxFormStyler, TDaisyFmxHero, TDaisyFmxIndicator, TDaisyFmxJoin, TDaisyFmxPanel,
     TDaisyFmxStack, TDaisyFmxTitleBarPanel]);
 end;
 

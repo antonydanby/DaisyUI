@@ -19,6 +19,12 @@ type
   published
     property Title: string read FTitle write SetTitle;
     property Body: string read FBody write SetBody;
+    property Aura;
+    property AuraSize;
+    property AuraColor;
+    property AuraBackColor;
+    property AuraAnimated;
+    property AuraDuration;
   end;
 
 implementation

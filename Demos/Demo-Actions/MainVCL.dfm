@@ -140,12 +140,286 @@ object PaletteDemoForm: TPaletteDemoForm
         TabOrder = 0
         TabStop = True
         ActivePageIndex = 0
-        object tabButtonExample1: TDaisyTabSheet
+        object tabButtonAura: TDaisyTabSheet
           Left = 1
           Top = 41
           Width = 1356
           Height = 648
           TabOrder = 0
+          Caption = 'Aura'
+          object lblAuraKinds: TDaisyLabel
+            SizeKind = dzLG
+            Left = 16
+            Top = 8
+            Width = 800
+            Height = 28
+            TabOrder = 0
+            Caption = 'Aura styles'
+            AutoFit = False
+          end
+          object btnAuraDefault: TDaisyButton
+            Variant = dvPrimary
+            Aura = akDefault
+            Left = 16
+            Top = 40
+            Width = 128
+            Height = 64
+            TabOrder = 0
+            TabStop = True
+            Caption = 'Default'
+          end
+          object btnAuraDual: TDaisyButton
+            Variant = dvPrimary
+            Aura = akDual
+            Left = 186
+            Top = 40
+            Width = 128
+            Height = 64
+            TabOrder = 0
+            TabStop = True
+            Caption = 'Dual'
+          end
+          object btnAuraRainbow: TDaisyButton
+            Variant = dvPrimary
+            Aura = akRainbow
+            Left = 356
+            Top = 40
+            Width = 128
+            Height = 64
+            TabOrder = 0
+            TabStop = True
+            Caption = 'Rainbow'
+          end
+          object btnAuraHolo: TDaisyButton
+            Variant = dvPrimary
+            Aura = akHolo
+            Left = 526
+            Top = 40
+            Width = 128
+            Height = 64
+            TabOrder = 0
+            TabStop = True
+            Caption = 'Holo'
+          end
+          object btnAuraGold: TDaisyButton
+            Variant = dvPrimary
+            Aura = akGold
+            Left = 696
+            Top = 40
+            Width = 128
+            Height = 64
+            TabOrder = 0
+            TabStop = True
+            Caption = 'Gold'
+          end
+          object btnAuraSilver: TDaisyButton
+            Variant = dvPrimary
+            Aura = akSilver
+            Left = 866
+            Top = 40
+            Width = 128
+            Height = 64
+            TabOrder = 0
+            TabStop = True
+            Caption = 'Silver'
+          end
+          object btnAuraGlow: TDaisyButton
+            Variant = dvPrimary
+            Aura = akGlow
+            Left = 1036
+            Top = 40
+            Width = 128
+            Height = 64
+            TabOrder = 0
+            TabStop = True
+            Caption = 'Glow'
+          end
+          object lblAuraSizes: TDaisyLabel
+            SizeKind = dzLG
+            Left = 16
+            Top = 124
+            Width = 800
+            Height = 28
+            TabOrder = 0
+            Caption = 'Aura sizes'
+            AutoFit = False
+          end
+          object btnAuraSizeXS: TDaisyButton
+            Variant = dvSecondary
+            Aura = akRainbow
+            AuraSize = azXS
+            Left = 16
+            Top = 156
+            Width = 124
+            Height = 60
+            TabOrder = 0
+            TabStop = True
+            Caption = 'XS'
+          end
+          object btnAuraSizeSM: TDaisyButton
+            Variant = dvSecondary
+            Aura = akRainbow
+            AuraSize = azSM
+            Left = 186
+            Top = 156
+            Width = 126
+            Height = 62
+            TabOrder = 0
+            TabStop = True
+            Caption = 'SM'
+          end
+          object btnAuraSizeMD: TDaisyButton
+            Variant = dvSecondary
+            Aura = akRainbow
+            AuraSize = azMD
+            Left = 356
+            Top = 156
+            Width = 128
+            Height = 64
+            TabOrder = 0
+            TabStop = True
+            Caption = 'MD'
+          end
+          object btnAuraSizeLG: TDaisyButton
+            Variant = dvSecondary
+            Aura = akRainbow
+            AuraSize = azLG
+            Left = 526
+            Top = 156
+            Width = 130
+            Height = 66
+            TabOrder = 0
+            TabStop = True
+            Caption = 'LG'
+          end
+          object btnAuraSizeXL: TDaisyButton
+            Variant = dvSecondary
+            Aura = akRainbow
+            AuraSize = azXL
+            Left = 696
+            Top = 156
+            Width = 132
+            Height = 68
+            TabOrder = 0
+            TabStop = True
+            Caption = 'XL'
+          end
+          object lblAuraCustom: TDaisyLabel
+            SizeKind = dzLG
+            Left = 16
+            Top = 250
+            Width = 800
+            Height = 28
+            TabOrder = 0
+            Caption = 'Custom colour, back colour and timing'
+            AutoFit = False
+          end
+          object btnAuraColour: TDaisyButton
+            Variant = dvNeutral
+            Aura = akDefault
+            AuraColor = clFuchsia
+            Left = 16
+            Top = 282
+            Width = 128
+            Height = 64
+            TabOrder = 0
+            TabStop = True
+            Caption = 'Colour'
+          end
+          object btnAuraBack: TDaisyButton
+            Variant = dvNeutral
+            Aura = akDual
+            AuraColor = clAqua
+            AuraBackColor = clNavy
+            Left = 186
+            Top = 282
+            Width = 128
+            Height = 64
+            TabOrder = 0
+            TabStop = True
+            Caption = 'Back'
+          end
+          object btnAuraStatic: TDaisyButton
+            Variant = dvNeutral
+            Aura = akHolo
+            AuraAnimated = False
+            Left = 356
+            Top = 282
+            Width = 128
+            Height = 64
+            TabOrder = 0
+            TabStop = True
+            Caption = 'Static'
+          end
+          object btnAuraFast: TDaisyButton
+            Variant = dvNeutral
+            Aura = akRainbow
+            AuraDuration = 2000
+            Left = 526
+            Top = 282
+            Width = 128
+            Height = 64
+            TabOrder = 0
+            TabStop = True
+            Caption = 'Fast'
+          end
+          object lblAuraCards: TDaisyLabel
+            SizeKind = dzLG
+            Left = 16
+            Top = 366
+            Width = 800
+            Height = 28
+            TabOrder = 0
+            Caption = 'Cards with an aura'
+            AutoFit = False
+          end
+          object cardAuraDefault: TDaisyCard
+            Aura = akDefault
+            Left = 16
+            Top = 400
+            Width = 292
+            Height = 174
+            TabOrder = 0
+            Title = 'Default aura'
+            Body = 'A card framed by an animated aura.'
+          end
+          object cardAuraRainbow: TDaisyCard
+            Aura = akRainbow
+            Left = 336
+            Top = 400
+            Width = 292
+            Height = 174
+            TabOrder = 0
+            Title = 'Rainbow aura'
+            Body = 'A card framed by an animated aura.'
+          end
+          object cardAuraHolo: TDaisyCard
+            Aura = akHolo
+            Left = 656
+            Top = 400
+            Width = 292
+            Height = 174
+            TabOrder = 0
+            Title = 'Holo aura'
+            Body = 'A card framed by an animated aura.'
+          end
+          object cardAuraGold: TDaisyCard
+            Aura = akGold
+            Left = 976
+            Top = 400
+            Width = 292
+            Height = 174
+            TabOrder = 0
+            Title = 'Gold aura'
+            Body = 'A card framed by an animated aura.'
+          end
+        end
+        object tabButtonExample1: TDaisyTabSheet
+          Left = 1
+          Top = 41
+          Width = 1356
+          Height = 648
+          TabOrder = 1
           Caption = 'Sizes'
           object b1_lblSizes: TLabel
             Left = 16
@@ -225,7 +499,7 @@ object PaletteDemoForm: TPaletteDemoForm
           Top = 41
           Width = 1356
           Height = 648
-          TabOrder = 1
+          TabOrder = 2
           Caption = 'Styles'
           object b1_lblStyles: TLabel
             Left = 16
@@ -306,7 +580,7 @@ object PaletteDemoForm: TPaletteDemoForm
           Top = 41
           Width = 1356
           Height = 648
-          TabOrder = 2
+          TabOrder = 3
           Caption = 'Variants'
           object b1_lblVariants: TLabel
             Left = 16
@@ -425,7 +699,7 @@ object PaletteDemoForm: TPaletteDemoForm
           Top = 41
           Width = 1356
           Height = 648
-          TabOrder = 3
+          TabOrder = 4
           Caption = 'Wrapping and alignment'
           object lblCaptionAlignment: TDaisyLabel
             Left = 24
