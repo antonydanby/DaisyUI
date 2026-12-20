@@ -58,6 +58,7 @@ contains
   Daisy.Design.SVG in 'Source\Design\Daisy.Design.SVG.pas',
   Daisy.Containers in 'Source\Common\Daisy.Containers.pas',
   Daisy.Aura in 'Source\Common\Daisy.Aura.pas',
-  Daisy.Dividers in 'Source\Common\Daisy.Dividers.pas';
+  Daisy.Dividers in 'Source\Common\Daisy.Dividers.pas',
+  Daisy.Heroes in 'Source\Common\Daisy.Heroes.pas';
 
 end.

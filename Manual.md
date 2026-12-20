@@ -529,12 +529,16 @@ native title bar.
 
 ### TDaisyHero, TDaisyFmxHero
 
-A large banner container (daisyUI hero) that holds other controls, with an optional background picture. It is 480 x 280 by default and has no shadow.
+A large banner (daisyUI hero) with a title, text, an optional figure and any controls you place on it, such as a call-to-action button. It is 480 x 280 by default and has no shadow.
 
 - Background: `dbBase100`, `dbBase200` (the default) or `dbBase300`.
-- Picture: an image drawn behind the content, scaled to cover the hero and centred.
-- Overlay: darkens the picture with the theme's neutral colour at 50% so the text stays readable (daisyUI hero-overlay). The VCL version clips the picture to the rounded corners; the FMX version does not.
-- CenterContent: keeps the controls that are not aligned centred in the hero as it is resized.
+- Title: the large heading.
+- Body: the text under the heading.
+- Figure: a picture shown beside the text, scaled to cover its square and drawn with rounded corners.
+- FigurePlacement: `hfpLeft` (the default) or `hfpRight`. Without a Figure the text is centred in a column.
+- Picture: an image drawn behind everything, scaled to cover the hero and centred.
+- Overlay: darkens the Picture with the theme's neutral colour at 50% (daisyUI hero-overlay) and switches the text to the neutral content colour so it stays readable.
+- CenterContent: lays the controls that are not aligned out below the text, so the title, text and buttons read as one block that is centred vertically (and horizontally when there is no Figure). It re-applies when the hero is resized.
 
 ### TDaisyIndicator, TDaisyFmxIndicator
 

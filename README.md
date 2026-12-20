@@ -63,7 +63,7 @@ Listed alphabetically. See [Manual.md](Manual.md) for full detail.
 - **TDaisyFieldSet, TDaisyFmxFieldSet:** a grouping container with a legend and description.
 - **TDaisyFloatingActionButton, TDaisyFmxFloatingActionButton:** a round button that expands into a set of action buttons.
 - **TDaisyFormStyler, TDaisyFmxFormStyler:** non-visual component that applies a theme to a whole form.
-- **TDaisyHero, TDaisyFmxHero:** a large banner container with an optional background picture, a neutral overlay and automatic content centring.
+- **TDaisyHero, TDaisyFmxHero:** a large banner with a title, text, an optional left or right figure, a background picture with a neutral overlay, and controls laid out below the text.
 - **TDaisyIndicator, TDaisyFmxIndicator:** attaches a badge, status dot or button to the corner of another control.
 - **TDaisyJoin, TDaisyFmxJoin:** a Layout container joining buttons, inputs and selects with shared inner borders and rounded outer corners. Supports horizontal, vertical, responsive and single-select groups.
 - **TDaisyLabel, TDaisyFmxLabel:** a themed text label.

@@ -166,6 +166,7 @@
         <DCCReference Include="Source\Common\Daisy.Containers.pas"/>
         <DCCReference Include="Source\Common\Daisy.Aura.pas"/>
         <DCCReference Include="Source\Common\Daisy.Dividers.pas"/>
+        <DCCReference Include="Source\Common\Daisy.Heroes.pas"/>
         <BuildConfiguration Include="Base">
             <Key>Base</Key>
         </BuildConfiguration>

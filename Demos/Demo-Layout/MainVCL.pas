@@ -12,7 +12,7 @@ uses
   Daisy.VCL.Steps, Daisy.VCL.Badge, Daisy.VCL.Toggle, Daisy.VCL.TitleBarPanel, Vcl.TitleBarCtrls,
   Daisy.Widgets, Daisy.VCL.Labels, Daisy.VCL.SVGImage, Daisy.VCL.Status, Daisy.VCL.Table,
   Daisy.VCL.AnimatedSVG, System.Types, Vcl.ExtCtrls, Daisy.VCL.Join, Daisy.VCL.Divider, Daisy.VCL.Hero,
-  Vcl.Imaging.pngimage;
+  Vcl.Imaging.pngimage, Vcl.Imaging.jpeg;
 
 type
   TPaletteDemoForm = class(TForm)
@@ -43,21 +43,16 @@ type
     tabHero: TDaisyTabSheet;
     lblHeroCentered: TDaisyLabel;
     heroCentered: TDaisyHero;
-    lblHeroTitle1: TDaisyLabel;
-    lblHeroText1: TDaisyLabel;
-    btnHeroStart1: TDaisyButton;
+    btnHeroCentered: TDaisyButton;
     lblHeroOverlay: TDaisyLabel;
     heroOverlay: TDaisyHero;
-    lblHeroTitle2: TDaisyLabel;
-    lblHeroText2: TDaisyLabel;
-    btnHeroStart2: TDaisyButton;
-    lblHeroForm: TDaisyLabel;
-    heroForm: TDaisyHero;
-    lblHeroTitle3: TDaisyLabel;
-    lblHeroText3: TDaisyLabel;
-    pnlHeroForm: TDaisyPanel;
-    lblHeroFormTitle: TDaisyLabel;
-    btnHeroSignIn: TDaisyButton;
+    btnHeroOverlay: TDaisyButton;
+    lblHeroFigureLeft: TDaisyLabel;
+    heroFigureLeft: TDaisyHero;
+    btnHeroFigureLeft: TDaisyButton;
+    lblHeroFigureRight: TDaisyLabel;
+    heroFigureRight: TDaisyHero;
+    btnHeroFigureRight: TDaisyButton;
     tabJoin: TDaisyTabSheet;
     lblJoinHorizontal: TDaisyLabel;
     joinHorizontal: TDaisyJoin;
