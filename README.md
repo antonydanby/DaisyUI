@@ -12,6 +12,14 @@ These components are **not an exact copy** of daisyUI. They are *inspired by* it
 - A massive thanks to Samer Assil for helping with Arabic RTL code. This has now been merged in main.
 - Thanks also go's to Kenneth Rundt for helping out with menu testing
 
+## ☕ Supporting my work
+
+Building these projects unfortunately isn't free.
+
+AI-assisted development can consume a significant number of tokens. 
+
+Developing the **DaisyUI component set cost me around $180 in AI tokens as of 21/12/2026**.
+
 <a href="https://ko-fi.com/antonydanby">
   <img
     src="https://storage.ko-fi.com/cdn/brandasset/v2/support_me_on_kofi_blue.png"
