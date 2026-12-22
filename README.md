@@ -12,6 +12,14 @@ These components are **not an exact copy** of daisyUI. They are *inspired by* it
 - A massive thanks to Samer Assil for helping with Arabic RTL code. This has now been merged in main.
 - Thanks also go's to Kenneth Rundt for helping out with menu testing
 
+<a href="https://ko-fi.com/antonydanby">
+  <img
+    src="https://storage.ko-fi.com/cdn/brandasset/v2/support_me_on_kofi_blue.png"
+    alt="Support me on Ko-fi"
+    width="200"
+  >
+</a>
+
 ## Two identical sets
 
 There is a VCL set and an FMX set, and **they are identical to each other** in appearance, properties and behavior.
