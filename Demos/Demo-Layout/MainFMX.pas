@@ -176,6 +176,7 @@ type
     b1_togTitle: TDaisyFmxToggle;
     lblTitleBarHelp: TDaisyFmxLabel;
     Styler: TDaisyFmxFormStyler;
+    BaseColourSelect: TDaisyFmxSelect;
     procedure JoinActionClick(Sender: TObject);
     procedure JoinResizeClick(Sender: TObject);
     procedure JoinSearchClick(Sender: TObject);
@@ -184,6 +185,7 @@ type
     procedure FormCreate(Sender: TObject);
     procedure FormDestroy(Sender: TObject);
     procedure FormShow(Sender: TObject);
+    procedure BaseColourSelectChange(Sender: TObject);
     procedure ThemeSelectChange(Sender: TObject);
     procedure ThemeControllerChange(Sender: TObject);
     procedure TitleBarChange(Sender: TObject);
@@ -281,6 +283,15 @@ const
 begin
   if (joinRadio.SelectedIndex >= Low(Sizes)) and (joinRadio.SelectedIndex <= High(Sizes)) then
     lblJoinResult.Text := 'Selected size: ' + Sizes[joinRadio.SelectedIndex];
+end;
+
+procedure TPaletteDemoForm.BaseColourSelectChange(Sender: TObject);
+begin
+  case BaseColourSelect.ItemIndex of
+    0: Styler.Background := dbBase100;
+    1: Styler.Background := dbBase200;
+    2: Styler.Background := dbBase300;
+  end;
 end;
 
 end.

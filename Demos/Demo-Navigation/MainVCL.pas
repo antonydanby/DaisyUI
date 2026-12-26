@@ -209,6 +209,7 @@ type
     ed_actNew: TAction;
     ed_actAutoSave: TAction;
     Styler: TDaisyFormStyler;
+    BaseColourSelect: TDaisySelect;
     procedure b1_CrumbClick(Sender: TObject; AIndex: Integer);
     procedure b1_DockChange(Sender: TObject);
     procedure sm_SubItemClick(Sender: TObject; AItem: TDaisyMenuItem);
@@ -231,6 +232,7 @@ type
     procedure FormCreate(Sender: TObject);
     procedure FormDestroy(Sender: TObject);
     procedure FormShow(Sender: TObject);
+    procedure BaseColourSelectChange(Sender: TObject);
     procedure ThemeSelectChange(Sender: TObject);
     procedure ThemeControllerChange(Sender: TObject);
     procedure TitleBarChange(Sender: TObject);
@@ -431,6 +433,15 @@ end;
 procedure TPaletteDemoForm.ed_MenuItemClick(Sender: TObject; AItem: TDaisyMenuItem);
 begin
   lblStatusLine.Caption := Format('%s: "%s" clicked', [(Sender as TComponent).Name, AItem.Caption]);
+end;
+
+procedure TPaletteDemoForm.BaseColourSelectChange(Sender: TObject);
+begin
+  case BaseColourSelect.ItemIndex of
+    0: Styler.Background := dbBase100;
+    1: Styler.Background := dbBase200;
+    2: Styler.Background := dbBase300;
+  end;
 end;
 
 end.

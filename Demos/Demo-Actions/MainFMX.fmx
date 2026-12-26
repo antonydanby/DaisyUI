@@ -1,1969 +1,2159 @@
-﻿object PaletteDemoForm: TPaletteDemoForm
+object PaletteDemoForm: TPaletteDemoForm
+  Left = 0
+  Top = 0
   Caption = 'Demo-Actions-FMX'
-  ClientWidth = 1360
   ClientHeight = 840
+  ClientWidth = 1360
+  Fill.Color = xFFF8F8F8
+  Fill.Kind = Solid
   Position = ScreenCenter
+  FormFactor.Width = 320
+  FormFactor.Height = 480
+  FormFactor.Devices = [Desktop, iPhone, iPad]
   OnCreate = FormCreate
   OnDestroy = FormDestroy
   OnShow = FormShow
+  DesignerMasterStyle = 0
   object header: TLayout
     Align = Top
-    Size.Width = 1360
-    Size.Height = 108
+    Size.Width = 1360.000000000000000000
+    Size.Height = 108.000000000000000000
     Size.PlatformDefault = False
+    TabOrder = 0
     object selTheme: TDaisyFmxSelect
-      Position.X = 24
-      Position.Y = 16
-      Size.Width = 300
-      Size.Height = 44
+      Cursor = crHandPoint
+      Hint = ''
+      Position.X = 24.000000000000000000
+      Position.Y = 16.000000000000000000
+      Size.Width = 240.000000000000000000
+      Size.Height = 40.000000000000000000
       Size.PlatformDefault = False
-      LabelMode = slmBefore
-      LabelText = 'Theme'
       Items.Strings = (
-          'Autumn'
-          'Bumblebee'
-          'CMYK'
-          'Corporate'
-          'Cupcake'
-          'Dark'
-          'Dim'
-          'Dracula'
-          'Emerald'
-          'Enterprise'
-          'Fantasy'
-          'Forest'
-          'Garden'
-          'Grass Green'
-          'Halloween'
-          'Light'
-          'Lofi'
-          'Minimal'
-          'Nord'
-          'Pastel'
-          'Professional'
-          'Silk'
-          'Soft Grey'
-          'Winter'
-          'Wireframe'
-        )
+        'Autumn'
+        'Bumblebee'
+        'CMYK'
+        'Corporate'
+        'Cupcake'
+        'Dark'
+        'Dim'
+        'Dracula'
+        'Emerald'
+        'Enterprise'
+        'Fantasy'
+        'Forest'
+        'Garden'
+        'Grass Green'
+        'Halloween'
+        'Light'
+        'Lofi'
+        'Minimal'
+        'Nord'
+        'Pastel'
+        'Professional'
+        'Silk'
+        'Soft Grey'
+        'Winter'
+        'Wireframe')
+      SVGItems = <>
       ItemIndex = 15
+      Placeholder = 'Pick one'
+      LabelText = 'Theme'
+      LabelMode = slmBefore
       OnChange = ThemeSelectChange
     end
+    object BaseColourSelect: TDaisyFmxSelect
+      Cursor = crHandPoint
+      Hint = ''
+      Position.X = 272.000000000000000000
+      Position.Y = 16.000000000000000000
+      Size.Width = 130.000000000000000000
+      Size.Height = 40.000000000000000000
+      Size.PlatformDefault = False
+      Items.Strings = (
+        '100'
+        '200'
+        '300')
+      SVGItems = <>
+      ItemIndex = 1
+      Placeholder = 'Pick one'
+      LabelText = 'Base'
+      LabelMode = slmBefore
+      OnChange = BaseColourSelectChange
+    end
     object chkTitleBar: TDaisyFmxCheckBox
-      Position.X = 360
-      Position.Y = 20
-      Size.Width = 220
-      Size.Height = 40
+      Cursor = crHandPoint
+      Position.X = 432.000000000000000000
+      Position.Y = 20.000000000000000000
+      Size.Width = 142.000000000000000000
+      Size.Height = 30.000000000000000000
       Size.PlatformDefault = False
       Checked = True
       Text = 'Themed title bar'
       OnChange = TitleBarChange
     end
     object themeCtl: TDaisyFmxThemeController
-      Position.X = 620
-      Position.Y = 20
-      Size.Width = 210
-      Size.Height = 40
+      Cursor = crHandPoint
+      Position.X = 604.000000000000000000
+      Position.Y = 20.000000000000000000
+      Size.Width = 133.000000000000000000
+      Size.Height = 30.000000000000000000
       Size.PlatformDefault = False
-      UncheckedTheme = dtLight
       CheckedTheme = dtDark
+      UncheckedTheme = dtLight
       Text = 'Light / Dark'
       OnChange = ThemeControllerChange
     end
     object chkRTL: TDaisyFmxCheckBox
-      Position.X = 900
-      Position.Y = 20
-      Size.Width = 190
-      Size.Height = 40
+      Cursor = crHandPoint
+      Position.X = 780.000000000000000000
+      Position.Y = 20.000000000000000000
+      Size.Width = 117.000000000000000000
+      Size.Height = 30.000000000000000000
       Size.PlatformDefault = False
       Text = 'Right to Left'
       OnChange = RTLChange
     end
     object lblStatusLine: TDaisyFmxLabel
-      Position.X = 24
-      Position.Y = 68
-      Size.Width = 1280
-      Size.Height = 36
+      HitTest = False
+      Position.X = 24.000000000000000000
+      Position.Y = 68.000000000000000000
+      Size.Width = 1280.000000000000000000
+      Size.Height = 36.000000000000000000
       Size.PlatformDefault = False
-      Text = 'Actions examples - select a component tab; scroll the tab strip if needed.'
+      Text = 
+        'Actions examples - select a component tab; scroll the tab strip ' +
+        'if needed.'
       AutoFit = False
     end
   end
   object pcMain: TDaisyFmxPageControl
-    Position.X = 0
-    Position.Y = 108
-    Size.Width = 1360
-    Size.Height = 732
-    Size.PlatformDefault = False
     Align = Client
+    Size.Width = 1360.000000000000000000
+    Size.Height = 732.000000000000000000
+    Size.PlatformDefault = False
+    TabOrder = 1
     ActivePageIndex = 0
-      object tabButton: TDaisyFmxTabSheet
-        TabOrder = 0
-        Text = 'Button'
-        object tabButtonPages: TDaisyFmxPageControl
-          Position.X = 0
-          Position.Y = 0
-          Size.Width = 1358
-          Size.Height = 650
-          Size.PlatformDefault = False
-          Align = Client
-          ActivePageIndex = 0
-            object tabButtonAura: TDaisyFmxTabSheet
-              TabOrder = 0
-              Text = 'Aura'
-              object lblAuraKinds: TDaisyFmxLabel
-                SizeKind = dzLG
-                Position.X = 16
-                Position.Y = 8
-                Size.Width = 800
-                Size.Height = 28
-                Size.PlatformDefault = False
-                Text = 'Aura styles'
-                AutoFit = False
-              end
-              object btnAuraDefault: TDaisyFmxButton
-                Variant = dvPrimary
-                Aura = akDefault
-                Position.X = 16
-                Position.Y = 40
-                Size.Width = 128
-                Size.Height = 64
-                Size.PlatformDefault = False
-                Text = 'Default'
-              end
-              object btnAuraDual: TDaisyFmxButton
-                Variant = dvPrimary
-                Aura = akDual
-                Position.X = 186
-                Position.Y = 40
-                Size.Width = 128
-                Size.Height = 64
-                Size.PlatformDefault = False
-                Text = 'Dual'
-              end
-              object btnAuraRainbow: TDaisyFmxButton
-                Variant = dvPrimary
-                Aura = akRainbow
-                Position.X = 356
-                Position.Y = 40
-                Size.Width = 128
-                Size.Height = 64
-                Size.PlatformDefault = False
-                Text = 'Rainbow'
-              end
-              object btnAuraHolo: TDaisyFmxButton
-                Variant = dvPrimary
-                Aura = akHolo
-                Position.X = 526
-                Position.Y = 40
-                Size.Width = 128
-                Size.Height = 64
-                Size.PlatformDefault = False
-                Text = 'Holo'
-              end
-              object btnAuraGold: TDaisyFmxButton
-                Variant = dvPrimary
-                Aura = akGold
-                Position.X = 696
-                Position.Y = 40
-                Size.Width = 128
-                Size.Height = 64
-                Size.PlatformDefault = False
-                Text = 'Gold'
-              end
-              object btnAuraSilver: TDaisyFmxButton
-                Variant = dvPrimary
-                Aura = akSilver
-                Position.X = 866
-                Position.Y = 40
-                Size.Width = 128
-                Size.Height = 64
-                Size.PlatformDefault = False
-                Text = 'Silver'
-              end
-              object btnAuraGlow: TDaisyFmxButton
-                Variant = dvPrimary
-                Aura = akGlow
-                Position.X = 1036
-                Position.Y = 40
-                Size.Width = 128
-                Size.Height = 64
-                Size.PlatformDefault = False
-                Text = 'Glow'
-              end
-              object lblAuraSizes: TDaisyFmxLabel
-                SizeKind = dzLG
-                Position.X = 16
-                Position.Y = 124
-                Size.Width = 800
-                Size.Height = 28
-                Size.PlatformDefault = False
-                Text = 'Aura sizes'
-                AutoFit = False
-              end
-              object btnAuraSizeXS: TDaisyFmxButton
-                Variant = dvSecondary
-                Aura = akRainbow
-                AuraSize = azXS
-                Position.X = 16
-                Position.Y = 156
-                Size.Width = 124
-                Size.Height = 60
-                Size.PlatformDefault = False
-                Text = 'XS'
-              end
-              object btnAuraSizeSM: TDaisyFmxButton
-                Variant = dvSecondary
-                Aura = akRainbow
-                AuraSize = azSM
-                Position.X = 186
-                Position.Y = 156
-                Size.Width = 126
-                Size.Height = 62
-                Size.PlatformDefault = False
-                Text = 'SM'
-              end
-              object btnAuraSizeMD: TDaisyFmxButton
-                Variant = dvSecondary
-                Aura = akRainbow
-                AuraSize = azMD
-                Position.X = 356
-                Position.Y = 156
-                Size.Width = 128
-                Size.Height = 64
-                Size.PlatformDefault = False
-                Text = 'MD'
-              end
-              object btnAuraSizeLG: TDaisyFmxButton
-                Variant = dvSecondary
-                Aura = akRainbow
-                AuraSize = azLG
-                Position.X = 526
-                Position.Y = 156
-                Size.Width = 130
-                Size.Height = 66
-                Size.PlatformDefault = False
-                Text = 'LG'
-              end
-              object btnAuraSizeXL: TDaisyFmxButton
-                Variant = dvSecondary
-                Aura = akRainbow
-                AuraSize = azXL
-                Position.X = 696
-                Position.Y = 156
-                Size.Width = 132
-                Size.Height = 68
-                Size.PlatformDefault = False
-                Text = 'XL'
-              end
-              object lblAuraCustom: TDaisyFmxLabel
-                SizeKind = dzLG
-                Position.X = 16
-                Position.Y = 250
-                Size.Width = 800
-                Size.Height = 28
-                Size.PlatformDefault = False
-                Text = 'Custom colour, back colour and timing'
-                AutoFit = False
-              end
-              object btnAuraColour: TDaisyFmxButton
-                Variant = dvNeutral
-                Aura = akDefault
-                AuraColor = claFuchsia
-                Position.X = 16
-                Position.Y = 282
-                Size.Width = 128
-                Size.Height = 64
-                Size.PlatformDefault = False
-                Text = 'Colour'
-              end
-              object btnAuraBack: TDaisyFmxButton
-                Variant = dvNeutral
-                Aura = akDual
-                AuraColor = claAqua
-                AuraBackColor = claNavy
-                Position.X = 186
-                Position.Y = 282
-                Size.Width = 128
-                Size.Height = 64
-                Size.PlatformDefault = False
-                Text = 'Back'
-              end
-              object btnAuraStatic: TDaisyFmxButton
-                Variant = dvNeutral
-                Aura = akHolo
-                AuraAnimated = False
-                Position.X = 356
-                Position.Y = 282
-                Size.Width = 128
-                Size.Height = 64
-                Size.PlatformDefault = False
-                Text = 'Static'
-              end
-              object btnAuraFast: TDaisyFmxButton
-                Variant = dvNeutral
-                Aura = akRainbow
-                AuraDuration = 2000
-                Position.X = 526
-                Position.Y = 282
-                Size.Width = 128
-                Size.Height = 64
-                Size.PlatformDefault = False
-                Text = 'Fast'
-              end
-              object lblAuraCards: TDaisyFmxLabel
-                SizeKind = dzLG
-                Position.X = 16
-                Position.Y = 366
-                Size.Width = 800
-                Size.Height = 28
-                Size.PlatformDefault = False
-                Text = 'Cards with an aura'
-                AutoFit = False
-              end
-              object cardAuraDefault: TDaisyFmxCard
-                Aura = akDefault
-                Position.X = 16
-                Position.Y = 400
-                Size.Width = 292
-                Size.Height = 174
-                Size.PlatformDefault = False
-                Title = 'Default aura'
-                Body = 'A card framed by an animated aura.'
-              end
-              object cardAuraRainbow: TDaisyFmxCard
-                Aura = akRainbow
-                Position.X = 336
-                Position.Y = 400
-                Size.Width = 292
-                Size.Height = 174
-                Size.PlatformDefault = False
-                Title = 'Rainbow aura'
-                Body = 'A card framed by an animated aura.'
-              end
-              object cardAuraHolo: TDaisyFmxCard
-                Aura = akHolo
-                Position.X = 656
-                Position.Y = 400
-                Size.Width = 292
-                Size.Height = 174
-                Size.PlatformDefault = False
-                Title = 'Holo aura'
-                Body = 'A card framed by an animated aura.'
-              end
-              object cardAuraGold: TDaisyFmxCard
-                Aura = akGold
-                Position.X = 976
-                Position.Y = 400
-                Size.Width = 292
-                Size.Height = 174
-                Size.PlatformDefault = False
-                Title = 'Gold aura'
-                Body = 'A card framed by an animated aura.'
-              end
-            end
-            object tabButtonExample1: TDaisyFmxTabSheet
-              TabOrder = 1
-              Text = 'Sizes'
-              object b1_lblSizes: TLabel
-                AutoSize = True
-                StyledSettings = [Family, Other]
-                Position.X = 16.000000000000000000
-                Position.Y = 8.000000000000000000
-                Size.Width = 100.000000000000000000
-                Size.Height = 22.000000000000000000
-                Size.PlatformDefault = False
-                TextSettings.Font.Size = 16.000000000000000000
-                Text = 'Button sizes'
-                TabOrder = 0
-              end
-              object b1_btnXS: TDaisyFmxButton
-                Variant = dvSecondary
-                SizeKind = dzXS
-                Cursor = crHandPoint
-                Position.X = 16.000000000000000000
-                Position.Y = 40.000000000000000000
-                Size.Width = 96.000000000000000000
-                Size.Height = 24.000000000000000000
-                Size.PlatformDefault = False
-                TabOrder = 1
-                Text = 'XS'
-              end
-              object b1_btnSM: TDaisyFmxButton
-                Variant = dvSecondary
-                SizeKind = dzSM
-                Cursor = crHandPoint
-                Position.X = 120.000000000000000000
-                Position.Y = 40.000000000000000000
-                Size.Width = 96.000000000000000000
-                Size.Height = 32.000000000000000000
-                Size.PlatformDefault = False
-                TabOrder = 2
-                Text = 'SM'
-              end
-              object b1_btnMD: TDaisyFmxButton
-                Variant = dvSecondary
-                Cursor = crHandPoint
-                Position.X = 224.000000000000000000
-                Position.Y = 40.000000000000000000
-                Size.Width = 96.000000000000000000
-                Size.Height = 40.000000000000000000
-                Size.PlatformDefault = False
-                TabOrder = 3
-                Text = 'MD'
-              end
-              object b1_btnLG: TDaisyFmxButton
-                Variant = dvSecondary
-                SizeKind = dzLG
-                Cursor = crHandPoint
-                Position.X = 328.000000000000000000
-                Position.Y = 40.000000000000000000
-                Size.Width = 96.000000000000000000
-                Size.Height = 48.000000000000000000
-                Size.PlatformDefault = False
-                TabOrder = 4
-                Text = 'LG'
-              end
-              object b1_btnXL: TDaisyFmxButton
-                Variant = dvSecondary
-                SizeKind = dzXL
-                Cursor = crHandPoint
-                Position.X = 432.000000000000000000
-                Position.Y = 40.000000000000000000
-                Size.Width = 96.000000000000000000
-                Size.Height = 56.000000000000000000
-                Size.PlatformDefault = False
-                TabOrder = 5
-                Text = 'XL'
-              end
-            end
-            object tabButtonExample2: TDaisyFmxTabSheet
-              TabOrder = 2
-              Text = 'Styles'
-              object b1_lblStyles: TLabel
-                AutoSize = True
-                StyledSettings = [Family, Other]
-                Position.X = 16.000000000000000000
-                Position.Y = 8.000000000000000000
-                Size.Width = 100.000000000000000000
-                Size.Height = 22.000000000000000000
-                Size.PlatformDefault = False
-                TextSettings.Font.Size = 16.000000000000000000
-                Text = 'Button styles'
-                TabOrder = 0
-              end
-              object b1_btnOutline: TDaisyFmxButton
-                Variant = dvPrimary
-                Style = dsOutline
-                Cursor = crHandPoint
-                Position.X = 16.000000000000000000
-                Position.Y = 40.000000000000000000
-                Size.Width = 96.000000000000000000
-                Size.Height = 40.000000000000000000
-                Size.PlatformDefault = False
-                TabOrder = 1
-                Text = 'Outline'
-              end
-              object b1_btnDash: TDaisyFmxButton
-                Variant = dvPrimary
-                Style = dsDash
-                Cursor = crHandPoint
-                Position.X = 120.000000000000000000
-                Position.Y = 40.000000000000000000
-                Size.Width = 96.000000000000000000
-                Size.Height = 40.000000000000000000
-                Size.PlatformDefault = False
-                TabOrder = 2
-                Text = 'Dash'
-              end
-              object b1_btnSoft: TDaisyFmxButton
-                Variant = dvPrimary
-                Style = dsSoft
-                Cursor = crHandPoint
-                Position.X = 224.000000000000000000
-                Position.Y = 40.000000000000000000
-                Size.Width = 96.000000000000000000
-                Size.Height = 40.000000000000000000
-                Size.PlatformDefault = False
-                TabOrder = 3
-                Text = 'Soft'
-              end
-              object b1_btnGhost: TDaisyFmxButton
-                Variant = dvPrimary
-                Style = dsGhost
-                Cursor = crHandPoint
-                Position.X = 328.000000000000000000
-                Position.Y = 40.000000000000000000
-                Size.Width = 96.000000000000000000
-                Size.Height = 40.000000000000000000
-                Size.PlatformDefault = False
-                TabOrder = 4
-                Text = 'Ghost'
-              end
-              object b1_btnDisabled: TDaisyFmxButton
-                Variant = dvPrimary
-                Cursor = crHandPoint
-                Enabled = False
-                Position.X = 432.000000000000000000
-                Position.Y = 40.000000000000000000
-                Size.Width = 96.000000000000000000
-                Size.Height = 40.000000000000000000
-                Size.PlatformDefault = False
-                TabOrder = 5
-                Text = 'Disabled'
-              end
-            end
-            object tabButtonExample3: TDaisyFmxTabSheet
-              TabOrder = 3
-              Text = 'Variants'
-              object b1_lblVariants: TLabel
-                AutoSize = True
-                StyledSettings = [Family, Other]
-                Position.X = 16.000000000000000000
-                Position.Y = 8.000000000000000000
-                Size.Width = 120.000000000000000000
-                Size.Height = 22.000000000000000000
-                Size.PlatformDefault = False
-                TextSettings.Font.Size = 16.000000000000000000
-                Text = 'Button variants'
-                TabOrder = 0
-              end
-              object b1_btnDefault: TDaisyFmxButton
-                Cursor = crHandPoint
-                Position.X = 16.000000000000000000
-                Position.Y = 40.000000000000000000
-                Size.Width = 96.000000000000000000
-                Size.Height = 40.000000000000000000
-                Size.PlatformDefault = False
-                TabOrder = 1
-                Text = 'Default'
-              end
-              object b1_btnNeutral: TDaisyFmxButton
-                Variant = dvNeutral
-                Cursor = crHandPoint
-                Position.X = 120.000000000000000000
-                Position.Y = 40.000000000000000000
-                Size.Width = 96.000000000000000000
-                Size.Height = 40.000000000000000000
-                Size.PlatformDefault = False
-                TabOrder = 2
-                Text = 'Neutral'
-              end
-              object b1_btnPrimary: TDaisyFmxButton
-                Variant = dvPrimary
-                Cursor = crHandPoint
-                Position.X = 224.000000000000000000
-                Position.Y = 40.000000000000000000
-                Size.Width = 96.000000000000000000
-                Size.Height = 40.000000000000000000
-                Size.PlatformDefault = False
-                TabOrder = 3
-                Text = 'Primary'
-              end
-              object b1_btnSecondary: TDaisyFmxButton
-                Variant = dvSecondary
-                Cursor = crHandPoint
-                Position.X = 328.000000000000000000
-                Position.Y = 40.000000000000000000
-                Size.Width = 96.000000000000000000
-                Size.Height = 40.000000000000000000
-                Size.PlatformDefault = False
-                TabOrder = 4
-                Text = 'Secondary'
-              end
-              object b1_btnAccent: TDaisyFmxButton
-                Variant = dvAccent
-                Cursor = crHandPoint
-                Position.X = 432.000000000000000000
-                Position.Y = 40.000000000000000000
-                Size.Width = 96.000000000000000000
-                Size.Height = 40.000000000000000000
-                Size.PlatformDefault = False
-                TabOrder = 5
-                Text = 'Accent'
-              end
-              object b1_btnInfo: TDaisyFmxButton
-                Variant = dvInfo
-                Cursor = crHandPoint
-                Position.X = 536.000000000000000000
-                Position.Y = 40.000000000000000000
-                Size.Width = 96.000000000000000000
-                Size.Height = 40.000000000000000000
-                Size.PlatformDefault = False
-                TabOrder = 6
-                Text = 'Info'
-              end
-              object b1_btnSuccess: TDaisyFmxButton
-                Variant = dvSuccess
-                Cursor = crHandPoint
-                Position.X = 640.000000000000000000
-                Position.Y = 40.000000000000000000
-                Size.Width = 96.000000000000000000
-                Size.Height = 40.000000000000000000
-                Size.PlatformDefault = False
-                TabOrder = 7
-                Text = 'Success'
-              end
-              object b1_btnWarning: TDaisyFmxButton
-                Variant = dvWarning
-                Cursor = crHandPoint
-                Position.X = 744.000000000000000000
-                Position.Y = 40.000000000000000000
-                Size.Width = 96.000000000000000000
-                Size.Height = 40.000000000000000000
-                Size.PlatformDefault = False
-                TabOrder = 8
-                Text = 'Warning'
-              end
-              object b1_btnError: TDaisyFmxButton
-                Variant = dvError
-                Cursor = crHandPoint
-                Position.X = 848.000000000000000000
-                Position.Y = 40.000000000000000000
-                Size.Width = 96.000000000000000000
-                Size.Height = 40.000000000000000000
-                Size.PlatformDefault = False
-                TabOrder = 9
-                Text = 'Error'
-              end
-            end
-            object tabButtonCaptions: TDaisyFmxTabSheet
-              TabOrder = 4
-              Text = 'Wrapping and alignment'
-              object lblCaptionAlignment: TDaisyFmxLabel
-                Position.X = 24
-                Position.Y = 16
-                Size.Width = 1100
-                Size.Height = 30
-                Size.PlatformDefault = False
-                Text = 'CaptionAlignment: left / centre / right (mirrored in RTL)'
-                AutoFit = False
-                SizeKind = dzLG
-              end
-              object btnCaptionAlign0: TDaisyFmxButton
-                Position.X = 24
-                Position.Y = 58
-                Size.Width = 300
-                Size.Height = 40
-                Size.PlatformDefault = False
-                Text = 'Left aligned'
-                CaptionAlignment = caLeftAligned
-                Variant = dvPrimary
-              end
-              object btnCaptionWrap0: TDaisyFmxButton
-                Position.X = 24
-                Position.Y = 148
-                Size.Width = 300
-                Size.Height = 100
-                Size.PlatformDefault = False
-                Text = 'Review and approve the selected customer order before continuing'
-                WordWrap = True
-                CaptionAlignment = caLeftAligned
-                Variant = dvPrimary
-                Style = dsSoft
-              end
-              object btnCaptionAlign1: TDaisyFmxButton
-                Position.X = 364
-                Position.Y = 58
-                Size.Width = 300
-                Size.Height = 40
-                Size.PlatformDefault = False
-                Text = 'Centre aligned'
-                CaptionAlignment = caCentreAligned
-                Variant = dvPrimary
-              end
-              object btnCaptionWrap1: TDaisyFmxButton
-                Position.X = 364
-                Position.Y = 148
-                Size.Width = 300
-                Size.Height = 100
-                Size.PlatformDefault = False
-                Text = 'Review and approve the selected customer order before continuing'
-                WordWrap = True
-                CaptionAlignment = caCentreAligned
-                Variant = dvPrimary
-                Style = dsSoft
-              end
-              object btnCaptionAlign2: TDaisyFmxButton
-                Position.X = 704
-                Position.Y = 58
-                Size.Width = 300
-                Size.Height = 40
-                Size.PlatformDefault = False
-                Text = 'Right aligned'
-                CaptionAlignment = caRightAligned
-                Variant = dvPrimary
-              end
-              object btnCaptionWrap2: TDaisyFmxButton
-                Position.X = 704
-                Position.Y = 148
-                Size.Width = 300
-                Size.Height = 100
-                Size.PlatformDefault = False
-                Text = 'Review and approve the selected customer order before continuing'
-                WordWrap = True
-                CaptionAlignment = caRightAligned
-                Variant = dvPrimary
-                Style = dsSoft
-              end
-              object lblCaptionWrapping: TDaisyFmxLabel
-                Position.X = 24
-                Position.Y = 108
-                Size.Width = 1100
-                Size.Height = 30
-                Size.PlatformDefault = False
-                Text = 'WordWrap = True; width controls the lines, height is designer-editable'
-                AutoFit = False
-              end
-              object btnCaptionSVG: TDaisyFmxButton
-                Position.X = 24
-                Position.Y = 276
-                Size.Width = 236
-                Size.Height = 100
-                Size.PlatformDefault = False
-                Text = 'An SVG icon beside a wrapped caption'
-                WordWrap = True
-                Variant = dvSecondary
-                SVG.Strings = (
-                  '<svg viewBox="0 0 24 24"><path d="M10 3h4v7h7v4h-7v7h-4v-7H3v-4h7z"/></svg>')
-              end
-              object btnCaptionBadge: TDaisyFmxBadgeButton
-                Position.X = 284
-                Position.Y = 276
-                Size.Width = 236
-                Size.Height = 100
-                Size.PlatformDefault = False
-                Text = 'Unread messages for the whole team'
-                WordWrap = True
-                BadgeText = '12'
-                Variant = dvPrimary
-              end
-              object btnCaptionDropdown: TDaisyFmxDropdownMenu
-                Position.X = 544
-                Position.Y = 276
-                Size.Width = 236
-                Size.Height = 100
-                Size.PlatformDefault = False
-                Text = 'Select an action for the selected customer order'
-                WordWrap = True
-                Variant = dvAccent
-                Items = <
-                  item
-                    Caption = 'Review order'
-                  end
-                  item
-                    Caption = 'Approve order'
-                  end>
-              end
-              object btnCaptionLoading: TDaisyFmxLoadingButton
-                Position.X = 804
-                Position.Y = 276
-                Size.Width = 236
-                Size.Height = 100
-                Size.PlatformDefault = False
-                Text = 'Preparing your selected documents'
-                WordWrap = True
-                Loading = True
-                Variant = dvPrimary
-              end
-              object lblCaptionOptions: TDaisyFmxLabel
-                Position.X = 24
-                Position.Y = 406
-                Size.Width = 1100
-                Size.Height = 30
-                Size.PlatformDefault = False
-                Text = 'Option captions also wrap: set AutoFit = False and choose the bounds'
-                AutoFit = False
-              end
-              object chkCaptionWrap: TDaisyFmxCheckBox
-                Position.X = 24
-                Position.Y = 454
-                Size.Width = 236
-                Size.Height = 90
-                Size.PlatformDefault = False
-                Text = 'I agree to the sample terms and conditions'
-                AutoFit = False
-                WordWrap = True
-              end
-              object radCaptionWrap: TDaisyFmxRadio
-                Position.X = 284
-                Position.Y = 454
-                Size.Width = 236
-                Size.Height = 90
-                Size.PlatformDefault = False
-                Text = 'Use the recommended configuration for this project'
-                AutoFit = False
-                WordWrap = True
-              end
-              object tglCaptionWrap: TDaisyFmxToggle
-                Position.X = 544
-                Position.Y = 454
-                Size.Width = 236
-                Size.Height = 90
-                Size.PlatformDefault = False
-                Text = 'Notify the team when this operation completes'
-                AutoFit = False
-                WordWrap = True
-              end
-              object themeCaptionWrap: TDaisyFmxThemeController
-                Position.X = 804
-                Position.Y = 454
-                Size.Width = 236
-                Size.Height = 90
-                Size.PlatformDefault = False
-                Text = 'Switch between the Light and Dark themes'
-                AutoFit = False
-                WordWrap = True
-                CheckedTheme = dtDark
-                UncheckedTheme = dtLight
-              end
-            end
-        end
-      end
-      object tabSquarebutton: TDaisyFmxTabSheet
-        TabOrder = 1
-        Text = 'Square button'
-        object b2_lblSquare: TLabel
-          AutoSize = True
-          StyledSettings = [Family]
-          Position.X = 24.0
-          Position.Y = 16.0
-          Size.Width = 120.000000000000000000
-          Size.Height = 22.000000000000000000
-          Size.PlatformDefault = False
-          TextSettings.Font.Size = 16.000000000000000000
-          TextSettings.Font.StyleExt = {00060000000000000004000000}
-          TextSettings.VertAlign = Leading
-          Text = 'Square buttons'
-        end
-        object b2_btnSquareXS: TDaisyFmxSquareButton
-          Variant = dvError
-          SizeKind = dzXS
-          Cursor = crHandPoint
-          Position.X = 24.0
-          Position.Y = 56.0
-          Size.Width = 24.000000000000000000
-          Size.Height = 24.000000000000000000
-          Size.PlatformDefault = False
-          Text = #10084
-        end
-        object b2_btnSquareSM: TDaisyFmxSquareButton
-          Variant = dvNeutral
-          Style = dsOutline
-          SizeKind = dzSM
-          Cursor = crHandPoint
-          Position.X = 72.0
-          Position.Y = 56.0
-          Size.Width = 32.000000000000000000
-          Size.Height = 32.000000000000000000
-          Size.PlatformDefault = False
-          Text = #55357#56589
-        end
-        object b2_btnSquareMD: TDaisyFmxSquareButton
-          Variant = dvPrimary
-          Cursor = crHandPoint
-          Position.X = 128.0
-          Position.Y = 56.0
-          Size.Width = 40.000000000000000000
-          Size.Height = 40.000000000000000000
-          Size.PlatformDefault = False
-          Text = #55357#56596
-        end
-        object b2_btnSquareLG: TDaisyFmxSquareButton
-          Variant = dvSecondary
-          Style = dsSoft
-          SizeKind = dzLG
-          Cursor = crHandPoint
-          Position.X = 192.0
-          Position.Y = 56.0
-          Size.Width = 48.000000000000000000
-          Size.Height = 48.000000000000000000
-          Size.PlatformDefault = False
-          Text = #55357#56960
-        end
-        object b2_btnSquareXL: TDaisyFmxSquareButton
-          Variant = dvAccent
-          Style = dsDash
-          SizeKind = dzXL
-          Cursor = crHandPoint
-          Position.X = 264.0
-          Position.Y = 56.0
-          Size.Width = 56.000000000000000000
-          Size.Height = 56.000000000000000000
-          Size.PlatformDefault = False
-          Text = #9881
-        end
-        object b2_btnSquareGhost: TDaisyFmxSquareButton
-          Style = dsGhost
-          Cursor = crHandPoint
-          Position.X = 344.0
-          Position.Y = 56.0
-          Size.Width = 40.000000000000000000
-          Size.Height = 40.000000000000000000
-          Size.PlatformDefault = False
-          Text = #55357#56397
-        end
-      end
-      object tabCirclebutton: TDaisyFmxTabSheet
-        TabOrder = 2
-        Text = 'Circle button'
-        object b2_lblCircle: TLabel
-          AutoSize = True
-          StyledSettings = [Family]
-          Position.X = 24.0
-          Position.Y = 16.0
-          Size.Width = 120.000000000000000000
-          Size.Height = 22.000000000000000000
-          Size.PlatformDefault = False
-          TextSettings.Font.Size = 16.000000000000000000
-          TextSettings.Font.StyleExt = {00060000000000000004000000}
-          TextSettings.VertAlign = Leading
-          Text = 'Circle buttons'
-        end
-        object b2_btnCircleXS: TDaisyFmxCircleButton
-          Variant = dvWarning
-          SizeKind = dzXS
-          Cursor = crHandPoint
-          Position.X = 24.0
-          Position.Y = 56.0
-          Size.Width = 24.000000000000000000
-          Size.Height = 24.000000000000000000
-          Size.PlatformDefault = False
-          Text = #11088
-        end
-        object b2_btnCircleSM: TDaisyFmxCircleButton
-          Variant = dvNeutral
-          Style = dsOutline
-          SizeKind = dzSM
-          Cursor = crHandPoint
-          Position.X = 72.0
-          Position.Y = 56.0
-          Size.Width = 32.000000000000000000
-          Size.Height = 32.000000000000000000
-          Size.PlatformDefault = False
-          Text = #55357#56832
-        end
-        object b2_btnCircleMD: TDaisyFmxCircleButton
-          Variant = dvError
-          Style = dsSoft
-          Cursor = crHandPoint
-          Position.X = 128.0
-          Position.Y = 56.0
-          Size.Width = 40.000000000000000000
-          Size.Height = 40.000000000000000000
-          Size.PlatformDefault = False
-          Text = #55357#56613
-        end
-        object b2_btnCircleLG: TDaisyFmxCircleButton
-          Variant = dvSuccess
-          SizeKind = dzLG
-          Cursor = crHandPoint
-          Position.X = 192.0
-          Position.Y = 56.0
-          Size.Width = 48.000000000000000000
-          Size.Height = 48.000000000000000000
-          Size.PlatformDefault = False
-          Text = #10003
-        end
-        object b2_btnCircleXL: TDaisyFmxCircleButton
-          Variant = dvPrimary
-          SizeKind = dzXL
-          Cursor = crHandPoint
-          Position.X = 264.0
-          Position.Y = 56.0
-          Size.Width = 56.000000000000000000
-          Size.Height = 56.000000000000000000
-          Size.PlatformDefault = False
-          Text = #55357#56960
-        end
-        object b2_btnCircleGhost: TDaisyFmxCircleButton
-          Variant = dvError
-          Style = dsGhost
-          Cursor = crHandPoint
-          Position.X = 344.0
-          Position.Y = 56.0
-          Size.Width = 40.000000000000000000
-          Size.Height = 40.000000000000000000
-          Size.PlatformDefault = False
-          Text = #10084
-        end
-      end
-      object tabBadgebutton: TDaisyFmxTabSheet
-        TabOrder = 3
-        Text = 'Badge button'
-        object b3_lblButton: TLabel
-          AutoSize = True
-          StyledSettings = [Family]
-          Position.X = 24.000000000000000000
-          Position.Y = 8.000000000000000000
-          Size.Width = 140.000000000000000000
-          Size.Height = 22.000000000000000000
-          Size.PlatformDefault = False
-          TextSettings.Font.Size = 16.000000000000000000
-          TextSettings.Font.StyleExt = {00060000000000000004000000}
-          TextSettings.VertAlign = Leading
-          Text = 'Badge in a button'
-        end
-        object b3_btnInbox: TDaisyFmxBadgeButton
-          Cursor = crHandPoint
-          Position.X = 24.000000000000000000
-          Position.Y = 40.000000000000000000
-          Size.Width = 136.000000000000000000
-          Size.Height = 40.000000000000000000
+    object tabButton: TDaisyFmxTabSheet
+      Position.X = 1.000000000000000000
+      Position.Y = 41.000000000000000000
+      Size.Width = 1358.000000000000000000
+      Size.Height = 690.000000000000000000
+      Size.PlatformDefault = False
+      TabOrder = 0
+      Text = 'Button'
+      object tabButtonPages: TDaisyFmxPageControl
+        Align = Client
+        Size.Width = 1358.000000000000000000
+        Size.Height = 690.000000000000000000
+        Size.PlatformDefault = False
+        ActivePageIndex = 0
+        object tabButtonAura: TDaisyFmxTabSheet
+          Position.X = 1.000000000000000000
+          Position.Y = 41.000000000000000000
+          Size.Width = 1356.000000000000000000
+          Size.Height = 648.000000000000000000
           Size.PlatformDefault = False
           TabOrder = 0
-          Action = b3_actInbox
-          BadgeText = '+99'
+          Text = 'Aura'
+          object lblAuraKinds: TDaisyFmxLabel
+            SizeKind = dzLG
+            HitTest = False
+            Position.X = 16.000000000000000000
+            Position.Y = 8.000000000000000000
+            Size.Width = 800.000000000000000000
+            Size.Height = 28.000000000000000000
+            Size.PlatformDefault = False
+            Text = 'Aura styles'
+            AutoFit = False
+          end
+          object btnAuraDefault: TDaisyFmxButton
+            Variant = dvPrimary
+            Cursor = crHandPoint
+            Position.X = 16.000000000000000000
+            Position.Y = 40.000000000000000000
+            Size.Width = 128.000000000000000000
+            Size.Height = 64.000000000000000000
+            Size.PlatformDefault = False
+            Text = 'Default'
+            Aura = akDefault
+          end
+          object btnAuraDual: TDaisyFmxButton
+            Variant = dvPrimary
+            Cursor = crHandPoint
+            Position.X = 186.000000000000000000
+            Position.Y = 40.000000000000000000
+            Size.Width = 128.000000000000000000
+            Size.Height = 64.000000000000000000
+            Size.PlatformDefault = False
+            Text = 'Dual'
+            Aura = akDual
+          end
+          object btnAuraRainbow: TDaisyFmxButton
+            Variant = dvPrimary
+            Cursor = crHandPoint
+            Position.X = 356.000000000000000000
+            Position.Y = 40.000000000000000000
+            Size.Width = 128.000000000000000000
+            Size.Height = 64.000000000000000000
+            Size.PlatformDefault = False
+            Text = 'Rainbow'
+            Aura = akRainbow
+          end
+          object btnAuraHolo: TDaisyFmxButton
+            Variant = dvPrimary
+            Cursor = crHandPoint
+            Position.X = 526.000000000000000000
+            Position.Y = 40.000000000000000000
+            Size.Width = 128.000000000000000000
+            Size.Height = 64.000000000000000000
+            Size.PlatformDefault = False
+            Text = 'Holo'
+            Aura = akHolo
+          end
+          object btnAuraGold: TDaisyFmxButton
+            Variant = dvPrimary
+            Cursor = crHandPoint
+            Position.X = 696.000000000000000000
+            Position.Y = 40.000000000000000000
+            Size.Width = 128.000000000000000000
+            Size.Height = 64.000000000000000000
+            Size.PlatformDefault = False
+            Text = 'Gold'
+            Aura = akGold
+          end
+          object btnAuraSilver: TDaisyFmxButton
+            Variant = dvPrimary
+            Cursor = crHandPoint
+            Position.X = 866.000000000000000000
+            Position.Y = 40.000000000000000000
+            Size.Width = 128.000000000000000000
+            Size.Height = 64.000000000000000000
+            Size.PlatformDefault = False
+            Text = 'Silver'
+            Aura = akSilver
+          end
+          object btnAuraGlow: TDaisyFmxButton
+            Variant = dvPrimary
+            Cursor = crHandPoint
+            Position.X = 1036.000000000000000000
+            Position.Y = 40.000000000000000000
+            Size.Width = 128.000000000000000000
+            Size.Height = 64.000000000000000000
+            Size.PlatformDefault = False
+            Text = 'Glow'
+            Aura = akGlow
+          end
+          object lblAuraSizes: TDaisyFmxLabel
+            SizeKind = dzLG
+            HitTest = False
+            Position.X = 16.000000000000000000
+            Position.Y = 124.000000000000000000
+            Size.Width = 800.000000000000000000
+            Size.Height = 28.000000000000000000
+            Size.PlatformDefault = False
+            Text = 'Aura sizes'
+            AutoFit = False
+          end
+          object btnAuraSizeXS: TDaisyFmxButton
+            Variant = dvSecondary
+            Cursor = crHandPoint
+            Position.X = 16.000000000000000000
+            Position.Y = 156.000000000000000000
+            Size.Width = 124.000000000000000000
+            Size.Height = 60.000000000000000000
+            Size.PlatformDefault = False
+            Text = 'XS'
+            Aura = akRainbow
+            AuraSize = azXS
+          end
+          object btnAuraSizeSM: TDaisyFmxButton
+            Variant = dvSecondary
+            Cursor = crHandPoint
+            Position.X = 186.000000000000000000
+            Position.Y = 156.000000000000000000
+            Size.Width = 126.000000000000000000
+            Size.Height = 62.000000000000000000
+            Size.PlatformDefault = False
+            Text = 'SM'
+            Aura = akRainbow
+            AuraSize = azSM
+          end
+          object btnAuraSizeMD: TDaisyFmxButton
+            Variant = dvSecondary
+            Cursor = crHandPoint
+            Position.X = 356.000000000000000000
+            Position.Y = 156.000000000000000000
+            Size.Width = 128.000000000000000000
+            Size.Height = 64.000000000000000000
+            Size.PlatformDefault = False
+            Text = 'MD'
+            Aura = akRainbow
+          end
+          object btnAuraSizeLG: TDaisyFmxButton
+            Variant = dvSecondary
+            Cursor = crHandPoint
+            Position.X = 526.000000000000000000
+            Position.Y = 156.000000000000000000
+            Size.Width = 130.000000000000000000
+            Size.Height = 66.000000000000000000
+            Size.PlatformDefault = False
+            Text = 'LG'
+            Aura = akRainbow
+            AuraSize = azLG
+          end
+          object btnAuraSizeXL: TDaisyFmxButton
+            Variant = dvSecondary
+            Cursor = crHandPoint
+            Position.X = 696.000000000000000000
+            Position.Y = 156.000000000000000000
+            Size.Width = 132.000000000000000000
+            Size.Height = 68.000000000000000000
+            Size.PlatformDefault = False
+            Text = 'XL'
+            Aura = akRainbow
+            AuraSize = azXL
+          end
+          object lblAuraCustom: TDaisyFmxLabel
+            SizeKind = dzLG
+            HitTest = False
+            Position.X = 16.000000000000000000
+            Position.Y = 250.000000000000000000
+            Size.Width = 800.000000000000000000
+            Size.Height = 28.000000000000000000
+            Size.PlatformDefault = False
+            Text = 'Custom colour, back colour and timing'
+            AutoFit = False
+          end
+          object btnAuraColour: TDaisyFmxButton
+            Variant = dvNeutral
+            Cursor = crHandPoint
+            Position.X = 16.000000000000000000
+            Position.Y = 282.000000000000000000
+            Size.Width = 128.000000000000000000
+            Size.Height = 64.000000000000000000
+            Size.PlatformDefault = False
+            Text = 'Colour'
+            Aura = akDefault
+            AuraColor = claFuchsia
+          end
+          object btnAuraBack: TDaisyFmxButton
+            Variant = dvNeutral
+            Cursor = crHandPoint
+            Position.X = 186.000000000000000000
+            Position.Y = 282.000000000000000000
+            Size.Width = 128.000000000000000000
+            Size.Height = 64.000000000000000000
+            Size.PlatformDefault = False
+            Text = 'Back'
+            Aura = akDual
+            AuraColor = claAqua
+            AuraBackColor = claNavy
+          end
+          object btnAuraStatic: TDaisyFmxButton
+            Variant = dvNeutral
+            Cursor = crHandPoint
+            Position.X = 356.000000000000000000
+            Position.Y = 282.000000000000000000
+            Size.Width = 128.000000000000000000
+            Size.Height = 64.000000000000000000
+            Size.PlatformDefault = False
+            Text = 'Static'
+            Aura = akHolo
+            AuraAnimated = False
+          end
+          object btnAuraFast: TDaisyFmxButton
+            Variant = dvNeutral
+            Cursor = crHandPoint
+            Position.X = 526.000000000000000000
+            Position.Y = 282.000000000000000000
+            Size.Width = 128.000000000000000000
+            Size.Height = 64.000000000000000000
+            Size.PlatformDefault = False
+            Text = 'Fast'
+            Aura = akRainbow
+            AuraDuration = 2000
+          end
+          object lblAuraCards: TDaisyFmxLabel
+            SizeKind = dzLG
+            HitTest = False
+            Position.X = 16.000000000000000000
+            Position.Y = 366.000000000000000000
+            Size.Width = 800.000000000000000000
+            Size.Height = 28.000000000000000000
+            Size.PlatformDefault = False
+            Text = 'Cards with an aura'
+            AutoFit = False
+          end
+          object cardAuraDefault: TDaisyFmxCard
+            Position.X = 16.000000000000000000
+            Position.Y = 400.000000000000000000
+            Size.Width = 292.000000000000000000
+            Size.Height = 174.000000000000000000
+            Size.PlatformDefault = False
+            Title = 'Default aura'
+            Body = 'A card framed by an animated aura.'
+            Aura = akDefault
+          end
+          object cardAuraRainbow: TDaisyFmxCard
+            Position.X = 336.000000000000000000
+            Position.Y = 400.000000000000000000
+            Size.Width = 292.000000000000000000
+            Size.Height = 174.000000000000000000
+            Size.PlatformDefault = False
+            Title = 'Rainbow aura'
+            Body = 'A card framed by an animated aura.'
+            Aura = akRainbow
+          end
+          object cardAuraHolo: TDaisyFmxCard
+            Position.X = 656.000000000000000000
+            Position.Y = 400.000000000000000000
+            Size.Width = 292.000000000000000000
+            Size.Height = 174.000000000000000000
+            Size.PlatformDefault = False
+            Title = 'Holo aura'
+            Body = 'A card framed by an animated aura.'
+            Aura = akHolo
+          end
+          object cardAuraGold: TDaisyFmxCard
+            Position.X = 976.000000000000000000
+            Position.Y = 400.000000000000000000
+            Size.Width = 292.000000000000000000
+            Size.Height = 174.000000000000000000
+            Size.PlatformDefault = False
+            Title = 'Gold aura'
+            Body = 'A card framed by an animated aura.'
+            Aura = akGold
+          end
         end
-        object b3_btnInboxSecondary: TDaisyFmxBadgeButton
-          Cursor = crHandPoint
-          Position.X = 176.000000000000000000
-          Position.Y = 40.000000000000000000
-          Size.Width = 136.000000000000000000
-          Size.Height = 40.000000000000000000
+        object tabButtonExample1: TDaisyFmxTabSheet
+          Position.X = 1.000000000000000000
+          Position.Y = 41.000000000000000000
+          Size.Width = 1356.000000000000000000
+          Size.Height = 648.000000000000000000
           Size.PlatformDefault = False
           TabOrder = 1
-          OnClick = b3_BadgeButtonClick
-          Text = 'Inbox'
-          BadgeText = '+99'
-          BadgeVariant = dvSecondary
-        end
-        object b3_btnNotify: TDaisyFmxBadgeButton
-          Cursor = crHandPoint
-          Position.X = 328.000000000000000000
-          Position.Y = 40.000000000000000000
-          Size.Width = 200.000000000000000000
-          Size.Height = 40.000000000000000000
-          Size.PlatformDefault = False
-          Variant = dvPrimary
-          TabOrder = 2
-          Action = b3_actNotify
-          BadgeText = '12'
-          BadgeVariant = dvAccent
-        end
-        object b3_btnBadgeIcon: TDaisyFmxBadgeButton
-          Cursor = crHandPoint
-          Position.X = 544.000000000000000000
-          Position.Y = 40.000000000000000000
-          Size.Width = 160.000000000000000000
-          Size.Height = 40.000000000000000000
-          Size.PlatformDefault = False
-          Variant = dvNeutral
-          TabOrder = 3
-          OnClick = b3_BadgeButtonClick
-          Text = 'Messages'
-          BadgeText = 'New'
-          BadgeVariant = dvSuccess
-          BadgeIcon = diSuccess
-        end
-        object b3_btnBadgeSmall: TDaisyFmxBadgeButton
-          Cursor = crHandPoint
-          Position.X = 720.000000000000000000
-          Position.Y = 40.000000000000000000
-          Size.Width = 136.000000000000000000
-          Size.Height = 32.000000000000000000
-          Size.PlatformDefault = False
-          Style = dsOutline
-          SizeKind = dzSM
-          TabOrder = 4
-          OnClick = b3_BadgeButtonClick
-          Text = 'Alerts'
-          BadgeText = '3'
-          BadgeVariant = dvError
-          BadgeStyle = dsSoft
-          BadgeSize = dzXS
-        end
-      end
-      object tabDropdownmenu: TDaisyFmxTabSheet
-        TabOrder = 4
-        Text = 'Dropdown menu'
-        object b2_lblDropdown: TLabel
-          AutoSize = True
-          StyledSettings = [Family]
-          Position.X = 16.000000000000000000
-          Position.Y = 8.000000000000000000
-          Size.Width = 80.000000000000000000
-          Size.Height = 22.000000000000000000
-          Size.PlatformDefault = False
-          TextSettings.Font.Size = 16.000000000000000000
-          TextSettings.Font.StyleExt = {00060000000000000004000000}
-          TextSettings.VertAlign = Leading
-          Text = 'Dropdown'
-        end
-        object b2_lblDropResult: TLabel
-          AutoSize = True
-          Position.X = 16.000000000000000000
-          Position.Y = 330.000000000000000000
-          Size.Width = 260.000000000000000000
-          Size.Height = 16.000000000000000000
-          Size.PlatformDefault = False
-          Text = 'Selected: none'
-        end
-        object b2_ddMenu: TDaisyFmxDropdownMenu
-          Variant = dvPrimary
-          Cursor = crHandPoint
-          Position.X = 16.000000000000000000
-          Position.Y = 160.000000000000000000
-          Size.Width = 120.000000000000000000
-          Size.Height = 40.000000000000000000
-          Size.PlatformDefault = False
-          Text = 'File'
-          Items = <
-            item
-              Caption = 'New'
-              Description = 'Ctrl+N'
-            end
-            item
-              Caption = 'Open...'
-              Description = 'Ctrl+O'
-            end
-            item
-              Caption = '-'
-            end
-            item
-              Caption = 'Save'
-              Description = 'Ctrl+S'
-            end
-            item
-              Caption = 'Save as...'
-              Enabled = False
-            end
-            item
-              Caption = '-'
-            end
-            item
-              Caption = 'Exit'
-            end>
-          OnItemClick = b2_DropdownItemClick
-        end
-        object b2_ddEnd: TDaisyFmxDropdownMenu
-          Variant = dvSecondary
-          Style = dsOutline
-          Cursor = crHandPoint
-          Position.X = 160.000000000000000000
-          Position.Y = 160.000000000000000000
-          Size.Width = 140.000000000000000000
-          Size.Height = 40.000000000000000000
-          Size.PlatformDefault = False
-          Text = 'Bottom end'
-          Items = <
-            item
-              Caption = 'Profile'
-            end
-            item
-              Caption = 'Settings'
-            end
-            item
-              Caption = 'Logout'
-            end>
-          Placement = dpBottomEnd
-          OnItemClick = b2_DropdownItemClick
-        end
-        object b2_ddTop: TDaisyFmxDropdownMenu
-          Variant = dvAccent
-          Style = dsSoft
-          Cursor = crHandPoint
-          Position.X = 324.000000000000000000
-          Position.Y = 160.000000000000000000
-          Size.Width = 120.000000000000000000
-          Size.Height = 40.000000000000000000
-          Size.PlatformDefault = False
-          Text = 'Top'
-          Items = <
-            item
-              Caption = 'Alpha'
-            end
-            item
-              Caption = 'Beta'
-            end
-            item
-              Caption = 'Gamma'
-            end>
-          Placement = dpTopStart
-          OnItemClick = b2_DropdownItemClick
-        end
-        object b2_ddSide: TDaisyFmxDropdownMenu
-          Variant = dvNeutral
-          Cursor = crHandPoint
-          Position.X = 468.000000000000000000
-          Position.Y = 160.000000000000000000
-          Size.Width = 90.000000000000000000
-          Size.Height = 40.000000000000000000
-          Size.PlatformDefault = False
-          Text = 'Right'
-          Items = <
-            item
-              Caption = 'One'
-            end
-            item
-              Caption = 'Two'
-            end>
-          Placement = dpRight
-          OnItemClick = b2_DropdownItemClick
-        end
-      end
-      object tabFloatingactionbutton: TDaisyFmxTabSheet
-        TabOrder = 5
-        Text = 'Floating action button'
-        object b2_lblFab: TLabel
-          AutoSize = True
-          StyledSettings = [Family]
-          Position.X = 16.000000000000000000
-          Position.Y = 8.000000000000000000
-          Size.Width = 220.000000000000000000
-          Size.Height = 22.000000000000000000
-          Size.PlatformDefault = False
-          TextSettings.Font.Size = 16.000000000000000000
-          TextSettings.Font.StyleExt = {00060000000000000004000000}
-          TextSettings.VertAlign = Leading
-          Text = 'Floating action buttons'
-        end
-        object b2_lblFabResult: TLabel
-          AutoSize = True
-          Position.X = 16.000000000000000000
-          Position.Y = 400.000000000000000000
-          Size.Width = 260.000000000000000000
-          Size.Height = 16.000000000000000000
-          Size.PlatformDefault = False
-          Text = 'FAB action: none'
-        end
-        object b2_lblArc: TLabel
-          AutoSize = True
-          StyledSettings = [Family]
-          Position.X = 700.000000000000000000
-          Position.Y = 8.000000000000000000
-          Size.Width = 127.000000000000000000
-          Size.Height = 22.000000000000000000
-          Size.PlatformDefault = False
-          TextSettings.Font.Size = 16.000000000000000000
-          TextSettings.Font.StyleExt = {00060000000000000004000000}
-          TextSettings.VertAlign = Leading
-          Text = 'FAB flower (arc)'
-        end
-        object b2_fabDown: TDaisyFmxFloatingActionButton
-          Variant = dvPrimary
-          Cursor = crHandPoint
-          Position.X = 200.000000000000000000
-          Position.Y = 48.000000000000000000
-          Size.Width = 48.000000000000000000
-          Size.Height = 48.000000000000000000
-          Size.PlatformDefault = False
-          Text = '+'
-          Items = <
-            item
-              Caption = #55357#56589
-              Description = 'Search'
-            end
-            item
-              Caption = #55357#56596
-              Description = 'Notify'
-            end
-            item
-              Caption = #9881
-              Description = 'Settings'
-            end>
-          Direction = fdDown
-          OnItemClick = b2_FabItemClick
-        end
-        object b2_fabRight: TDaisyFmxFloatingActionButton
-          Variant = dvSecondary
-          SizeKind = dzLG
-          Cursor = crHandPoint
-          Position.X = 16.000000000000000000
-          Position.Y = 48.000000000000000000
-          Size.Width = 56.000000000000000000
-          Size.Height = 56.000000000000000000
-          Size.PlatformDefault = False
-          Text = '+'
-          Items = <
-            item
-              Caption = #10084
-            end
-            item
-              Caption = #11088
-            end
-            item
-              Caption = #55357#56832
-            end>
-          Direction = fdRight
-          OnItemClick = b2_FabItemClick
-        end
-        object b2_fabLeft: TDaisyFmxFloatingActionButton
-          Variant = dvAccent
-          SizeKind = dzLG
-          Cursor = crHandPoint
-          Position.X = 560.000000000000000000
-          Position.Y = 48.000000000000000000
-          Size.Width = 56.000000000000000000
-          Size.Height = 56.000000000000000000
-          Size.PlatformDefault = False
-          Text = '+'
-          Items = <
-            item
-              Caption = #55357#56960
-            end
-            item
-              Caption = #55357#56613
-            end
-            item
-              Caption = #55357#56397
-            end>
-          Direction = fdLeft
-          OnItemClick = b2_FabItemClick
-        end
-        object b2_fabUp: TDaisyFmxFloatingActionButton
-          Variant = dvSuccess
-          SizeKind = dzLG
-          Cursor = crHandPoint
-          Position.X = 700.000000000000000000
-          Position.Y = 330.000000000000000000
-          Size.Width = 56.000000000000000000
-          Size.Height = 56.000000000000000000
-          Size.PlatformDefault = False
-          Text = #55357#56960
-          Items = <
-            item
-              Caption = #10003
-              Description = 'Done'
-            end
-            item
-              Caption = #55357#56596
-              Description = 'Remind me'
-            end
-            item
-              Caption = #10084
-              Description = 'Favourite'
-            end>
-          OnItemClick = b2_FabItemClick
-        end
-        object b2_fabArc: TDaisyFmxFloatingActionButton
-          Variant = dvAccent
-          SizeKind = dzLG
-          Cursor = crHandPoint
-          Position.X = 900.000000000000000000
-          Position.Y = 330.000000000000000000
-          Size.Width = 56.000000000000000000
-          Size.Height = 56.000000000000000000
-          Size.PlatformDefault = False
-          Text = '+'
-          Items = <
-            item
-              Caption = #55357#56589
-              Description = 'Search'
-            end
-            item
-              Caption = #55357#56596
-              Description = 'Notify'
-            end
-            item
-              Caption = #10084
-              Description = 'Like'
-            end
-            item
-              Caption = #9881
-              Description = 'Settings'
-            end>
-          Direction = fdArc
-          OnItemClick = b2_FabItemClick
-        end
-      end
-      object tabLoading: TDaisyFmxTabSheet
-        TabOrder = 6
-        Text = 'Loading'
-        object b2_lblLoading: TLabel
-          AutoSize = True
-          StyledSettings = [Family]
-          Position.X = 16.000000000000000000
-          Position.Y = 8.000000000000000000
-          Size.Width = 220.000000000000000000
-          Size.Height = 22.000000000000000000
-          Size.PlatformDefault = False
-          TextSettings.Font.Size = 16.000000000000000000
-          TextSettings.Font.StyleExt = {00060000000000000004000000}
-          TextSettings.VertAlign = Leading
-          Text = 'Loading buttons'
-        end
-        object b2_lblAnimation: TLabel
-          AutoSize = True
-          StyledSettings = [Family]
-          Position.X = 16.000000000000000000
-          Position.Y = 168.000000000000000000
-          Size.Width = 200.000000000000000000
-          Size.Height = 22.000000000000000000
-          Size.PlatformDefault = False
-          TextSettings.Font.Size = 16.000000000000000000
-          TextSettings.VertAlign = Leading
-          Text = 'Animation buttons'
-        end
-        object b2_lblAnimStatus: TLabel
-          AutoSize = True
-          Position.X = 16.000000000000000000
-          Position.Y = 264.000000000000000000
-          Size.Width = 200.000000000000000000
-          Size.Height = 16.000000000000000000
-          Size.PlatformDefault = False
-          Text = 'Animation: idle'
-        end
-        object b2_btnLoadSpinner: TDaisyFmxLoadingButton
-          Variant = dvPrimary
-          Cursor = crHandPoint
-          Position.X = 16.000000000000000000
-          Position.Y = 48.000000000000000000
-          Size.Width = 128.000000000000000000
-          Size.Height = 40.000000000000000000
-          Size.PlatformDefault = False
-          Text = 'Spinner'
-          Loading = True
-        end
-        object b2_btnLoadRing: TDaisyFmxLoadingButton
-          Variant = dvSecondary
-          Cursor = crHandPoint
-          Position.X = 156.000000000000000000
-          Position.Y = 48.000000000000000000
-          Size.Width = 128.000000000000000000
-          Size.Height = 40.000000000000000000
-          Size.PlatformDefault = False
-          Text = 'Ring'
-          Loading = True
-          LoadingKind = dlRing
-        end
-        object b2_btnLoadDots: TDaisyFmxLoadingButton
-          Variant = dvAccent
-          Cursor = crHandPoint
-          Position.X = 296.000000000000000000
-          Position.Y = 48.000000000000000000
-          Size.Width = 128.000000000000000000
-          Size.Height = 40.000000000000000000
-          Size.PlatformDefault = False
-          Text = 'Dots'
-          Loading = True
-          LoadingKind = dlDots
-        end
-        object b2_btnLoadBars: TDaisyFmxLoadingButton
-          Variant = dvNeutral
-          Cursor = crHandPoint
-          Position.X = 436.000000000000000000
-          Position.Y = 48.000000000000000000
-          Size.Width = 128.000000000000000000
-          Size.Height = 40.000000000000000000
-          Size.PlatformDefault = False
-          Text = 'Bars'
-          Loading = True
-          LoadingKind = dlBars
-        end
-        object b2_btnLoadBall: TDaisyFmxLoadingButton
-          Variant = dvInfo
-          Cursor = crHandPoint
-          Position.X = 576.000000000000000000
-          Position.Y = 48.000000000000000000
-          Size.Width = 128.000000000000000000
-          Size.Height = 40.000000000000000000
-          Size.PlatformDefault = False
-          Text = 'Ball'
-          Loading = True
-          LoadingKind = dlBall
-        end
-        object b2_btnLoadRight: TDaisyFmxLoadingButton
-          Variant = dvSuccess
-          Style = dsOutline
-          Cursor = crHandPoint
-          Position.X = 16.000000000000000000
-          Position.Y = 104.000000000000000000
-          Size.Width = 160.000000000000000000
-          Size.Height = 40.000000000000000000
-          Size.PlatformDefault = False
-          Text = 'Indicator right'
-          Loading = True
-          IndicatorPosition = ipRight
-        end
-        object b2_btnLoadReplace: TDaisyFmxLoadingButton
-          Variant = dvWarning
-          Cursor = crHandPoint
-          Position.X = 188.000000000000000000
-          Position.Y = 104.000000000000000000
-          Size.Width = 120.000000000000000000
-          Size.Height = 40.000000000000000000
-          Size.PlatformDefault = False
-          Text = 'Replace'
-          Loading = True
-          IndicatorPosition = ipReplace
-        end
-        object b2_btnLoadCaption: TDaisyFmxLoadingButton
-          Variant = dvError
-          Style = dsSoft
-          Cursor = crHandPoint
-          Position.X = 324.000000000000000000
-          Position.Y = 104.000000000000000000
-          Size.Width = 160.000000000000000000
-          Size.Height = 40.000000000000000000
-          Size.PlatformDefault = False
-          Text = 'Save'
-          Loading = True
-          LoadingText = 'Saving...'
-        end
-        object b2_btnToggleLoading: TDaisyFmxButton
-          Variant = dvNeutral
-          Cursor = crHandPoint
-          Position.X = 496.000000000000000000
-          Position.Y = 104.000000000000000000
-          Size.Width = 208.000000000000000000
-          Size.Height = 40.000000000000000000
-          Size.PlatformDefault = False
-          Action = b2_actToggleLoading
-          Text = 'Toggle loading on all'
-        end
-        object b2_btnAnimDots: TDaisyFmxAnimationButton
-          Variant = dvPrimary
-          Cursor = crHandPoint
-          Position.X = 16.000000000000000000
-          Position.Y = 208.000000000000000000
-          Size.Width = 140.000000000000000000
-          Size.Height = 40.000000000000000000
-          Size.PlatformDefault = False
-          Text = 'Run (dots)'
-          LoadingKind = dlDots
-          OnAnimationFinished = b2_AnimationFinished
-        end
-        object b2_btnAnimBars: TDaisyFmxAnimationButton
-          Variant = dvSecondary
-          Cursor = crHandPoint
-          Position.X = 172.000000000000000000
-          Position.Y = 208.000000000000000000
-          Size.Width = 140.000000000000000000
-          Size.Height = 40.000000000000000000
-          Size.PlatformDefault = False
-          Text = 'Run (bars)'
-          LoadingKind = dlBars
-          Duration = 3000
-          OnAnimationFinished = b2_AnimationFinished
-        end
-        object b2_btnAnimBall: TDaisyFmxAnimationButton
-          Variant = dvAccent
-          Style = dsOutline
-          Cursor = crHandPoint
-          Position.X = 328.000000000000000000
-          Position.Y = 208.000000000000000000
-          Size.Width = 140.000000000000000000
-          Size.Height = 40.000000000000000000
-          Size.PlatformDefault = False
-          Text = 'Run (ball)'
-          LoadingKind = dlBall
-          Duration = 1500
-          OnAnimationFinished = b2_AnimationFinished
-        end
-        object b2_lblLoadingCtl: TLabel
-          AutoSize = True
-          StyledSettings = [Family]
-          Position.X = 16.000000000000000000
-          Position.Y = 300.000000000000000000
-          Size.Width = 200.000000000000000000
-          Size.Height = 22.000000000000000000
-          Size.PlatformDefault = False
-          TextSettings.Font.Size = 16.000000000000000000
-          TextSettings.Font.StyleExt = {00060000000000000004000000}
-          TextSettings.VertAlign = Leading
-          Text = 'Loading indicators'
-        end
-        object b2_lblLoadKinds: TLabel
-          AutoSize = True
-          Position.X = 16.000000000000000000
-          Position.Y = 392.000000000000000000
-          Size.Width = 60.000000000000000000
-          Size.Height = 16.000000000000000000
-          Size.PlatformDefault = False
-          Text = 'Kinds'
-        end
-        object b2_lblLoadSizes: TLabel
-          AutoSize = True
-          Position.X = 400.000000000000000000
-          Position.Y = 392.000000000000000000
-          Size.Width = 60.000000000000000000
-          Size.Height = 16.000000000000000000
-          Size.PlatformDefault = False
           Text = 'Sizes'
+          object b1_lblSizes: TLabel
+            AutoSize = True
+            StyledSettings = [Family, Other]
+            Position.X = 16.000000000000000000
+            Position.Y = 8.000000000000000000
+            Size.Width = 100.000000000000000000
+            Size.Height = 22.000000000000000000
+            Size.PlatformDefault = False
+            TextSettings.Font.Size = 16.000000000000000000
+            TextSettings.FontColor = xFF18181B
+            Text = 'Button sizes'
+            TabOrder = 0
+          end
+          object b1_btnXS: TDaisyFmxButton
+            Variant = dvSecondary
+            SizeKind = dzXS
+            Cursor = crHandPoint
+            Position.X = 16.000000000000000000
+            Position.Y = 40.000000000000000000
+            Size.Width = 96.000000000000000000
+            Size.Height = 24.000000000000000000
+            Size.PlatformDefault = False
+            TabOrder = 1
+            Text = 'XS'
+          end
+          object b1_btnSM: TDaisyFmxButton
+            Variant = dvSecondary
+            SizeKind = dzSM
+            Cursor = crHandPoint
+            Position.X = 120.000000000000000000
+            Position.Y = 40.000000000000000000
+            Size.Width = 96.000000000000000000
+            Size.Height = 32.000000000000000000
+            Size.PlatformDefault = False
+            TabOrder = 2
+            Text = 'SM'
+          end
+          object b1_btnMD: TDaisyFmxButton
+            Variant = dvSecondary
+            Cursor = crHandPoint
+            Position.X = 224.000000000000000000
+            Position.Y = 40.000000000000000000
+            Size.Width = 96.000000000000000000
+            Size.Height = 40.000000000000000000
+            Size.PlatformDefault = False
+            TabOrder = 3
+            Text = 'MD'
+          end
+          object b1_btnLG: TDaisyFmxButton
+            Variant = dvSecondary
+            SizeKind = dzLG
+            Cursor = crHandPoint
+            Position.X = 328.000000000000000000
+            Position.Y = 40.000000000000000000
+            Size.Width = 96.000000000000000000
+            Size.Height = 48.000000000000000000
+            Size.PlatformDefault = False
+            TabOrder = 4
+            Text = 'LG'
+          end
+          object b1_btnXL: TDaisyFmxButton
+            Variant = dvSecondary
+            SizeKind = dzXL
+            Cursor = crHandPoint
+            Position.X = 432.000000000000000000
+            Position.Y = 40.000000000000000000
+            Size.Width = 96.000000000000000000
+            Size.Height = 56.000000000000000000
+            Size.PlatformDefault = False
+            TabOrder = 5
+            Text = 'XL'
+          end
         end
-        object b2_lblLoadVariants: TLabel
-          AutoSize = True
-          Position.X = 700.000000000000000000
-          Position.Y = 392.000000000000000000
-          Size.Width = 60.000000000000000000
-          Size.Height = 16.000000000000000000
+        object tabButtonExample2: TDaisyFmxTabSheet
+          Position.X = 1.000000000000000000
+          Position.Y = 41.000000000000000000
+          Size.Width = 1356.000000000000000000
+          Size.Height = 648.000000000000000000
           Size.PlatformDefault = False
-          Text = 'Variants'
-        end
-        object b2_ldSpinner: TDaisyFmxLoading
-          Variant = dvPrimary
-          SizeKind = dzXL
-          Position.X = 16.000000000000000000
-          Position.Y = 336.000000000000000000
-          Size.Width = 40.000000000000000000
-          Size.Height = 40.000000000000000000
-          Size.PlatformDefault = False
-        end
-        object b2_ldRing: TDaisyFmxLoading
-          Variant = dvPrimary
-          SizeKind = dzXL
-          Position.X = 72.000000000000000000
-          Position.Y = 336.000000000000000000
-          Size.Width = 40.000000000000000000
-          Size.Height = 40.000000000000000000
-          Size.PlatformDefault = False
-          Kind = dlRing
-        end
-        object b2_ldDots: TDaisyFmxLoading
-          Variant = dvPrimary
-          SizeKind = dzXL
-          Position.X = 128.000000000000000000
-          Position.Y = 336.000000000000000000
-          Size.Width = 40.000000000000000000
-          Size.Height = 40.000000000000000000
-          Size.PlatformDefault = False
-          Kind = dlDots
-        end
-        object b2_ldBars: TDaisyFmxLoading
-          Variant = dvPrimary
-          SizeKind = dzXL
-          Position.X = 184.000000000000000000
-          Position.Y = 336.000000000000000000
-          Size.Width = 40.000000000000000000
-          Size.Height = 40.000000000000000000
-          Size.PlatformDefault = False
-          Kind = dlBars
-        end
-        object b2_ldBall: TDaisyFmxLoading
-          Variant = dvPrimary
-          SizeKind = dzXL
-          Position.X = 240.000000000000000000
-          Position.Y = 336.000000000000000000
-          Size.Width = 40.000000000000000000
-          Size.Height = 40.000000000000000000
-          Size.PlatformDefault = False
-          Kind = dlBall
-        end
-        object b2_ldInfinity: TDaisyFmxLoading
-          Variant = dvPrimary
-          SizeKind = dzXL
-          Position.X = 296.000000000000000000
-          Position.Y = 336.000000000000000000
-          Size.Width = 40.000000000000000000
-          Size.Height = 40.000000000000000000
-          Size.PlatformDefault = False
-          Kind = dlInfinity
-        end
-        object b2_ldXs: TDaisyFmxLoading
-          Variant = dvAccent
-          SizeKind = dzXS
-          Position.X = 400.000000000000000000
-          Position.Y = 348.000000000000000000
-          Size.Width = 16.000000000000000000
-          Size.Height = 16.000000000000000000
-          Size.PlatformDefault = False
-        end
-        object b2_ldSm: TDaisyFmxLoading
-          Variant = dvAccent
-          SizeKind = dzSM
-          Position.X = 456.000000000000000000
-          Position.Y = 346.000000000000000000
-          Size.Width = 20.000000000000000000
-          Size.Height = 20.000000000000000000
-          Size.PlatformDefault = False
-        end
-        object b2_ldMd: TDaisyFmxLoading
-          Variant = dvAccent
-          Position.X = 512.000000000000000000
-          Position.Y = 344.000000000000000000
-          Size.Width = 24.000000000000000000
-          Size.Height = 24.000000000000000000
-          Size.PlatformDefault = False
-        end
-        object b2_ldLg: TDaisyFmxLoading
-          Variant = dvAccent
-          SizeKind = dzLG
-          Position.X = 568.000000000000000000
-          Position.Y = 340.000000000000000000
-          Size.Width = 32.000000000000000000
-          Size.Height = 32.000000000000000000
-          Size.PlatformDefault = False
-        end
-        object b2_ldXl: TDaisyFmxLoading
-          Variant = dvAccent
-          SizeKind = dzXL
-          Position.X = 624.000000000000000000
-          Position.Y = 336.000000000000000000
-          Size.Width = 40.000000000000000000
-          Size.Height = 40.000000000000000000
-          Size.PlatformDefault = False
-        end
-        object b2_ldNeutral: TDaisyFmxLoading
-          Variant = dvNeutral
-          SizeKind = dzLG
-          Position.X = 700.000000000000000000
-          Position.Y = 340.000000000000000000
-          Size.Width = 32.000000000000000000
-          Size.Height = 32.000000000000000000
-          Size.PlatformDefault = False
-          Kind = dlBars
-        end
-        object b2_ldPrimary: TDaisyFmxLoading
-          Variant = dvPrimary
-          SizeKind = dzLG
-          Position.X = 736.000000000000000000
-          Position.Y = 340.000000000000000000
-          Size.Width = 32.000000000000000000
-          Size.Height = 32.000000000000000000
-          Size.PlatformDefault = False
-          Kind = dlBars
-        end
-        object b2_ldSecondary: TDaisyFmxLoading
-          Variant = dvSecondary
-          SizeKind = dzLG
-          Position.X = 772.000000000000000000
-          Position.Y = 340.000000000000000000
-          Size.Width = 32.000000000000000000
-          Size.Height = 32.000000000000000000
-          Size.PlatformDefault = False
-          Kind = dlBars
-        end
-        object b2_ldAccent: TDaisyFmxLoading
-          Variant = dvAccent
-          SizeKind = dzLG
-          Position.X = 808.000000000000000000
-          Position.Y = 340.000000000000000000
-          Size.Width = 32.000000000000000000
-          Size.Height = 32.000000000000000000
-          Size.PlatformDefault = False
-          Kind = dlBars
-        end
-        object b2_ldInfo: TDaisyFmxLoading
-          Variant = dvInfo
-          SizeKind = dzLG
-          Position.X = 844.000000000000000000
-          Position.Y = 340.000000000000000000
-          Size.Width = 32.000000000000000000
-          Size.Height = 32.000000000000000000
-          Size.PlatformDefault = False
-          Kind = dlBars
-        end
-        object b2_ldSuccess: TDaisyFmxLoading
-          Variant = dvSuccess
-          SizeKind = dzLG
-          Position.X = 880.000000000000000000
-          Position.Y = 340.000000000000000000
-          Size.Width = 32.000000000000000000
-          Size.Height = 32.000000000000000000
-          Size.PlatformDefault = False
-          Kind = dlBars
-        end
-        object b2_ldWarning: TDaisyFmxLoading
-          Variant = dvWarning
-          SizeKind = dzLG
-          Position.X = 916.000000000000000000
-          Position.Y = 340.000000000000000000
-          Size.Width = 32.000000000000000000
-          Size.Height = 32.000000000000000000
-          Size.PlatformDefault = False
-          Kind = dlBars
-        end
-        object b2_ldError: TDaisyFmxLoading
-          Variant = dvError
-          SizeKind = dzLG
-          Position.X = 952.000000000000000000
-          Position.Y = 340.000000000000000000
-          Size.Width = 32.000000000000000000
-          Size.Height = 32.000000000000000000
-          Size.PlatformDefault = False
-          Kind = dlBars
-        end
-      end
-      object tabSwap: TDaisyFmxTabSheet
-        TabOrder = 7
-        Text = 'Swap'
-        object b1_lblSwap: TLabel
-          AutoSize = True
-          StyledSettings = [Family, Other]
-          Position.X = 16.000000000000000000
-          Position.Y = 8.000000000000000000
-          Size.Width = 60.000000000000000000
-          Size.Height = 22.000000000000000000
-          Size.PlatformDefault = False
-          TextSettings.Font.Size = 16.000000000000000000
-          Text = 'Swap'
-          TabOrder = 0
-        end
-        object b1_lblSwapText: TLabel
-          AutoSize = True
-          Position.X = 16.000000000000000000
-          Position.Y = 48.000000000000000000
-          Size.Width = 120.000000000000000000
-          Size.Height = 16.000000000000000000
-          Size.PlatformDefault = False
-          Text = 'Text, fade (click)'
-          TabOrder = 1
-        end
-        object b1_lblSwapVolume: TLabel
-          AutoSize = True
-          Position.X = 216.000000000000000000
-          Position.Y = 48.000000000000000000
-          Size.Width = 120.000000000000000000
-          Size.Height = 16.000000000000000000
-          Size.PlatformDefault = False
-          Text = 'Volume, fade icon'
           TabOrder = 2
+          Text = 'Styles'
+          object b1_lblStyles: TLabel
+            AutoSize = True
+            StyledSettings = [Family, Other]
+            Position.X = 16.000000000000000000
+            Position.Y = 8.000000000000000000
+            Size.Width = 100.000000000000000000
+            Size.Height = 22.000000000000000000
+            Size.PlatformDefault = False
+            TextSettings.Font.Size = 16.000000000000000000
+            TextSettings.FontColor = xFF18181B
+            Text = 'Button styles'
+            TabOrder = 0
+          end
+          object b1_btnOutline: TDaisyFmxButton
+            Variant = dvPrimary
+            Cursor = crHandPoint
+            Position.X = 16.000000000000000000
+            Position.Y = 40.000000000000000000
+            Size.Width = 96.000000000000000000
+            Size.Height = 40.000000000000000000
+            Size.PlatformDefault = False
+            TabOrder = 1
+            Style = dsOutline
+            Text = 'Outline'
+          end
+          object b1_btnDash: TDaisyFmxButton
+            Variant = dvPrimary
+            Cursor = crHandPoint
+            Position.X = 120.000000000000000000
+            Position.Y = 40.000000000000000000
+            Size.Width = 96.000000000000000000
+            Size.Height = 40.000000000000000000
+            Size.PlatformDefault = False
+            TabOrder = 2
+            Style = dsDash
+            Text = 'Dash'
+          end
+          object b1_btnSoft: TDaisyFmxButton
+            Variant = dvPrimary
+            Cursor = crHandPoint
+            Position.X = 224.000000000000000000
+            Position.Y = 40.000000000000000000
+            Size.Width = 96.000000000000000000
+            Size.Height = 40.000000000000000000
+            Size.PlatformDefault = False
+            TabOrder = 3
+            Style = dsSoft
+            Text = 'Soft'
+          end
+          object b1_btnGhost: TDaisyFmxButton
+            Variant = dvPrimary
+            Cursor = crHandPoint
+            Position.X = 328.000000000000000000
+            Position.Y = 40.000000000000000000
+            Size.Width = 96.000000000000000000
+            Size.Height = 40.000000000000000000
+            Size.PlatformDefault = False
+            TabOrder = 4
+            Style = dsGhost
+            Text = 'Ghost'
+          end
+          object b1_btnDisabled: TDaisyFmxButton
+            Variant = dvPrimary
+            Cursor = crHandPoint
+            Enabled = False
+            Position.X = 432.000000000000000000
+            Position.Y = 40.000000000000000000
+            Size.Width = 96.000000000000000000
+            Size.Height = 40.000000000000000000
+            Size.PlatformDefault = False
+            TabOrder = 5
+            Text = 'Disabled'
+          end
         end
-        object b1_lblSwapRotate: TLabel
-          AutoSize = True
-          Position.X = 416.000000000000000000
-          Position.Y = 48.000000000000000000
-          Size.Width = 120.000000000000000000
-          Size.Height = 16.000000000000000000
+        object tabButtonExample3: TDaisyFmxTabSheet
+          Position.X = 1.000000000000000000
+          Position.Y = 41.000000000000000000
+          Size.Width = 1356.000000000000000000
+          Size.Height = 648.000000000000000000
           Size.PlatformDefault = False
-          Text = 'Sun / moon, rotate'
           TabOrder = 3
+          Text = 'Variants'
+          object b1_lblVariants: TLabel
+            AutoSize = True
+            StyledSettings = [Family, Other]
+            Position.X = 16.000000000000000000
+            Position.Y = 8.000000000000000000
+            Size.Width = 120.000000000000000000
+            Size.Height = 22.000000000000000000
+            Size.PlatformDefault = False
+            TextSettings.Font.Size = 16.000000000000000000
+            TextSettings.FontColor = xFF18181B
+            Text = 'Button variants'
+            TabOrder = 0
+          end
+          object b1_btnDefault: TDaisyFmxButton
+            Cursor = crHandPoint
+            Position.X = 16.000000000000000000
+            Position.Y = 40.000000000000000000
+            Size.Width = 96.000000000000000000
+            Size.Height = 40.000000000000000000
+            Size.PlatformDefault = False
+            TabOrder = 1
+            Text = 'Default'
+          end
+          object b1_btnNeutral: TDaisyFmxButton
+            Variant = dvNeutral
+            Cursor = crHandPoint
+            Position.X = 120.000000000000000000
+            Position.Y = 40.000000000000000000
+            Size.Width = 96.000000000000000000
+            Size.Height = 40.000000000000000000
+            Size.PlatformDefault = False
+            TabOrder = 2
+            Text = 'Neutral'
+          end
+          object b1_btnPrimary: TDaisyFmxButton
+            Variant = dvPrimary
+            Cursor = crHandPoint
+            Position.X = 224.000000000000000000
+            Position.Y = 40.000000000000000000
+            Size.Width = 96.000000000000000000
+            Size.Height = 40.000000000000000000
+            Size.PlatformDefault = False
+            TabOrder = 3
+            Text = 'Primary'
+          end
+          object b1_btnSecondary: TDaisyFmxButton
+            Variant = dvSecondary
+            Cursor = crHandPoint
+            Position.X = 328.000000000000000000
+            Position.Y = 40.000000000000000000
+            Size.Width = 96.000000000000000000
+            Size.Height = 40.000000000000000000
+            Size.PlatformDefault = False
+            TabOrder = 4
+            Text = 'Secondary'
+          end
+          object b1_btnAccent: TDaisyFmxButton
+            Variant = dvAccent
+            Cursor = crHandPoint
+            Position.X = 432.000000000000000000
+            Position.Y = 40.000000000000000000
+            Size.Width = 96.000000000000000000
+            Size.Height = 40.000000000000000000
+            Size.PlatformDefault = False
+            TabOrder = 5
+            Text = 'Accent'
+          end
+          object b1_btnInfo: TDaisyFmxButton
+            Variant = dvInfo
+            Cursor = crHandPoint
+            Position.X = 536.000000000000000000
+            Position.Y = 40.000000000000000000
+            Size.Width = 96.000000000000000000
+            Size.Height = 40.000000000000000000
+            Size.PlatformDefault = False
+            TabOrder = 6
+            Text = 'Info'
+          end
+          object b1_btnSuccess: TDaisyFmxButton
+            Variant = dvSuccess
+            Cursor = crHandPoint
+            Position.X = 640.000000000000000000
+            Position.Y = 40.000000000000000000
+            Size.Width = 96.000000000000000000
+            Size.Height = 40.000000000000000000
+            Size.PlatformDefault = False
+            TabOrder = 7
+            Text = 'Success'
+          end
+          object b1_btnWarning: TDaisyFmxButton
+            Variant = dvWarning
+            Cursor = crHandPoint
+            Position.X = 744.000000000000000000
+            Position.Y = 40.000000000000000000
+            Size.Width = 96.000000000000000000
+            Size.Height = 40.000000000000000000
+            Size.PlatformDefault = False
+            TabOrder = 8
+            Text = 'Warning'
+          end
+          object b1_btnError: TDaisyFmxButton
+            Variant = dvError
+            Cursor = crHandPoint
+            Position.X = 848.000000000000000000
+            Position.Y = 40.000000000000000000
+            Size.Width = 96.000000000000000000
+            Size.Height = 40.000000000000000000
+            Size.PlatformDefault = False
+            TabOrder = 9
+            Text = 'Error'
+          end
         end
-        object b1_lblSwapFlip: TLabel
-          AutoSize = True
-          Position.X = 616.000000000000000000
-          Position.Y = 48.000000000000000000
-          Size.Width = 120.000000000000000000
-          Size.Height = 16.000000000000000000
+        object tabButtonCaptions: TDaisyFmxTabSheet
+          Position.X = 1.000000000000000000
+          Position.Y = 41.000000000000000000
+          Size.Width = 1356.000000000000000000
+          Size.Height = 648.000000000000000000
           Size.PlatformDefault = False
-          Text = 'Sun / moon, flip'
           TabOrder = 4
-        end
-        object b1_lblSwapInd: TLabel
-          AutoSize = True
-          Position.X = 816.000000000000000000
-          Position.Y = 48.000000000000000000
-          Size.Width = 120.000000000000000000
-          Size.Height = 16.000000000000000000
-          Size.PlatformDefault = False
-          Text = 'Indeterminate'
-          TabOrder = 5
-        end
-        object b1_lblSwapResult: TLabel
-          AutoSize = True
-          Position.X = 16.000000000000000000
-          Position.Y = 176.000000000000000000
-          Size.Width = 240.000000000000000000
-          Size.Height = 16.000000000000000000
-          Size.PlatformDefault = False
-          Text = 'Click a swap to toggle it'
-          TabOrder = 6
-        end
-        object b1_swText: TDaisyFmxSwap
-          Cursor = crHandPoint
-          Position.X = 16.000000000000000000
-          Position.Y = 72.000000000000000000
-          Size.Width = 64.000000000000000000
-          Size.Height = 32.000000000000000000
-          Size.PlatformDefault = False
-          TabOrder = 7
-          OnText = 'ON'
-          OffText = 'OFF'
-          OnChange = b1_SwapChange
-        end
-        object b1_swVolume: TDaisyFmxSwap
-          Cursor = crHandPoint
-          Position.X = 216.000000000000000000
-          Position.Y = 72.000000000000000000
-          Size.Width = 48.000000000000000000
-          Size.Height = 48.000000000000000000
-          Size.PlatformDefault = False
-          TabOrder = 8
-          OnIcon =
-            'M3 9h4l5 -4v14l-5 -4h-4z M15.5 8.5a5 5 0 0 1 0 7 M18.5 5.5a9 9 0' +
-            ' 0 1 0 13'
-          OffIcon = 'M3 9h4l5 -4v14l-5 -4h-4z M16 9l5 6 M21 9l-5 6'
-          OnChange = b1_SwapChange
-        end
-        object b1_swRotate: TDaisyFmxSwap
-          Cursor = crHandPoint
-          Position.X = 416.000000000000000000
-          Position.Y = 72.000000000000000000
-          Size.Width = 32.000000000000000000
-          Size.Height = 32.000000000000000000
-          Size.PlatformDefault = False
-          TabOrder = 9
-          Effect = seRotate
-          OnIcon =
-            'M12 8a4 4 0 1 0 0 8a4 4 0 1 0 0 -8z M12 2v2 M12 20v2 M4.93 4.93l' +
-            '1.41 1.41 M17.66 17.66l1.41 1.41 M2 12h2 M20 12h2 M6.34 17.66l-1' +
-            '.41 1.41 M19.07 4.93l-1.41 1.41'
-          OffIcon = 'M12 3a6 6 0 0 0 9 9a9 9 0 1 1 -9 -9z'
-          OnChange = b1_SwapChange
-        end
-        object b1_swFlip: TDaisyFmxSwap
-          Cursor = crHandPoint
-          Position.X = 616.000000000000000000
-          Position.Y = 72.000000000000000000
-          Size.Width = 48.000000000000000000
-          Size.Height = 48.000000000000000000
-          Size.PlatformDefault = False
-          TabOrder = 10
-          Effect = seFlip
-          OnIcon =
-            'M12 8a4 4 0 1 0 0 8a4 4 0 1 0 0 -8z M12 2v2 M12 20v2 M4.93 4.93l' +
-            '1.41 1.41 M17.66 17.66l1.41 1.41 M2 12h2 M20 12h2 M6.34 17.66l-1' +
-            '.41 1.41 M19.07 4.93l-1.41 1.41'
-          OffIcon = 'M12 3a6 6 0 0 0 9 9a9 9 0 1 1 -9 -9z'
-          OnChange = b1_SwapChange
-        end
-        object b1_swInd: TDaisyFmxSwap
-          Cursor = crHandPoint
-          Position.X = 816.000000000000000000
-          Position.Y = 72.000000000000000000
-          Size.Width = 64.000000000000000000
-          Size.Height = 32.000000000000000000
-          Size.PlatformDefault = False
-          TabOrder = 11
-          Indeterminate = True
-          OnText = 'ON'
-          OffText = 'OFF'
-          IndeterminateText = '?'
-          OnChange = b1_SwapChange
-        end
-      end
-      object tabThemecontroller: TDaisyFmxTabSheet
-        TabOrder = 8
-        Text = 'Theme controller'
-              object b1_themeCtl: TDaisyFmxThemeController
-                CheckedTheme = dtDark
-                UncheckedTheme = dtLight
-                Cursor = crHandPoint
-                Position.X = 24
-                Position.Y = 48
-                Size.Width = 129.000000000000000000
-                Size.Height = 30.000000000000000000
-                Size.PlatformDefault = False
-                TabOrder = 3
-                Text = 'Light / Dark'
-                OnChange = ThemeControllerChange
+          Text = 'Wrapping and alignment'
+          object lblCaptionAlignment: TDaisyFmxLabel
+            SizeKind = dzLG
+            HitTest = False
+            Position.X = 24.000000000000000000
+            Position.Y = 16.000000000000000000
+            Size.Width = 1100.000000000000000000
+            Size.Height = 30.000000000000000000
+            Size.PlatformDefault = False
+            Text = 'CaptionAlignment: left / centre / right (mirrored in RTL)'
+            AutoFit = False
+          end
+          object btnCaptionAlign0: TDaisyFmxButton
+            Variant = dvPrimary
+            Cursor = crHandPoint
+            Position.X = 24.000000000000000000
+            Position.Y = 58.000000000000000000
+            Size.Width = 300.000000000000000000
+            Size.Height = 40.000000000000000000
+            Size.PlatformDefault = False
+            Text = 'Left aligned'
+            CaptionAlignment = caLeftAligned
+          end
+          object btnCaptionWrap0: TDaisyFmxButton
+            Variant = dvPrimary
+            Cursor = crHandPoint
+            Position.X = 24.000000000000000000
+            Position.Y = 148.000000000000000000
+            Size.Width = 300.000000000000000000
+            Size.Height = 100.000000000000000000
+            Size.PlatformDefault = False
+            Style = dsSoft
+            Text = 'Review and approve the selected customer order before continuing'
+            WordWrap = True
+            CaptionAlignment = caLeftAligned
+          end
+          object btnCaptionAlign1: TDaisyFmxButton
+            Variant = dvPrimary
+            Cursor = crHandPoint
+            Position.X = 364.000000000000000000
+            Position.Y = 58.000000000000000000
+            Size.Width = 300.000000000000000000
+            Size.Height = 40.000000000000000000
+            Size.PlatformDefault = False
+            Text = 'Centre aligned'
+          end
+          object btnCaptionWrap1: TDaisyFmxButton
+            Variant = dvPrimary
+            Cursor = crHandPoint
+            Position.X = 364.000000000000000000
+            Position.Y = 148.000000000000000000
+            Size.Width = 300.000000000000000000
+            Size.Height = 100.000000000000000000
+            Size.PlatformDefault = False
+            Style = dsSoft
+            Text = 'Review and approve the selected customer order before continuing'
+            WordWrap = True
+          end
+          object btnCaptionAlign2: TDaisyFmxButton
+            Variant = dvPrimary
+            Cursor = crHandPoint
+            Position.X = 704.000000000000000000
+            Position.Y = 58.000000000000000000
+            Size.Width = 300.000000000000000000
+            Size.Height = 40.000000000000000000
+            Size.PlatformDefault = False
+            Text = 'Right aligned'
+            CaptionAlignment = caRightAligned
+          end
+          object btnCaptionWrap2: TDaisyFmxButton
+            Variant = dvPrimary
+            Cursor = crHandPoint
+            Position.X = 704.000000000000000000
+            Position.Y = 148.000000000000000000
+            Size.Width = 300.000000000000000000
+            Size.Height = 100.000000000000000000
+            Size.PlatformDefault = False
+            Style = dsSoft
+            Text = 'Review and approve the selected customer order before continuing'
+            WordWrap = True
+            CaptionAlignment = caRightAligned
+          end
+          object lblCaptionWrapping: TDaisyFmxLabel
+            HitTest = False
+            Position.X = 24.000000000000000000
+            Position.Y = 108.000000000000000000
+            Size.Width = 1100.000000000000000000
+            Size.Height = 30.000000000000000000
+            Size.PlatformDefault = False
+            Text = 
+              'WordWrap = True; width controls the lines, height is designer-ed' +
+              'itable'
+            AutoFit = False
+          end
+          object btnCaptionSVG: TDaisyFmxButton
+            Variant = dvSecondary
+            Cursor = crHandPoint
+            Position.X = 24.000000000000000000
+            Position.Y = 276.000000000000000000
+            Size.Width = 236.000000000000000000
+            Size.Height = 100.000000000000000000
+            Size.PlatformDefault = False
+            Text = 'An SVG icon beside a wrapped caption'
+            WordWrap = True
+            SVG.Strings = (
+              
+                '<svg viewBox="0 0 24 24"><path d="M10 3h4v7h7v4h-7v7h-4v-7H3v-4h' +
+                '7z"/></svg>')
+          end
+          object btnCaptionBadge: TDaisyFmxBadgeButton
+            Variant = dvPrimary
+            Cursor = crHandPoint
+            Position.X = 284.000000000000000000
+            Position.Y = 276.000000000000000000
+            Size.Width = 236.000000000000000000
+            Size.Height = 100.000000000000000000
+            Size.PlatformDefault = False
+            Text = 'Unread messages for the whole team'
+            WordWrap = True
+            BadgeText = '12'
+          end
+          object btnCaptionDropdown: TDaisyFmxDropdownMenu
+            Variant = dvAccent
+            Cursor = crHandPoint
+            Position.X = 544.000000000000000000
+            Position.Y = 276.000000000000000000
+            Size.Width = 236.000000000000000000
+            Size.Height = 100.000000000000000000
+            Size.PlatformDefault = False
+            Text = 'Select an action for the selected customer order'
+            WordWrap = True
+            Items = <
+              item
+                Caption = 'Review order'
               end
-        object lblControllerHelp: TDaisyFmxLabel
-          Position.X = 24
-          Position.Y = 112
-          Size.Width = 1100
-          Size.Height = 36
-          Size.PlatformDefault = False
-          Text = 'This controller and the header switch share Light / Dark themes; the selector offers every theme.'
-          AutoFit = False
+              item
+                Caption = 'Approve order'
+              end>
+          end
+          object btnCaptionLoading: TDaisyFmxLoadingButton
+            Variant = dvPrimary
+            Cursor = crHandPoint
+            Position.X = 804.000000000000000000
+            Position.Y = 276.000000000000000000
+            Size.Width = 236.000000000000000000
+            Size.Height = 100.000000000000000000
+            Size.PlatformDefault = False
+            Text = 'Preparing your selected documents'
+            WordWrap = True
+            Loading = True
+          end
+          object lblCaptionOptions: TDaisyFmxLabel
+            HitTest = False
+            Position.X = 24.000000000000000000
+            Position.Y = 406.000000000000000000
+            Size.Width = 1100.000000000000000000
+            Size.Height = 30.000000000000000000
+            Size.PlatformDefault = False
+            Text = 
+              'Option captions also wrap: set AutoFit = False and choose the bo' +
+              'unds'
+            AutoFit = False
+          end
+          object chkCaptionWrap: TDaisyFmxCheckBox
+            Cursor = crHandPoint
+            Position.X = 24.000000000000000000
+            Position.Y = 454.000000000000000000
+            Size.Width = 236.000000000000000000
+            Size.Height = 90.000000000000000000
+            Size.PlatformDefault = False
+            WordWrap = True
+            Text = 'I agree to the sample terms and conditions'
+            AutoFit = False
+          end
+          object radCaptionWrap: TDaisyFmxRadio
+            Cursor = crHandPoint
+            Position.X = 284.000000000000000000
+            Position.Y = 454.000000000000000000
+            Size.Width = 236.000000000000000000
+            Size.Height = 90.000000000000000000
+            Size.PlatformDefault = False
+            WordWrap = True
+            Text = 'Use the recommended configuration for this project'
+            AutoFit = False
+          end
+          object tglCaptionWrap: TDaisyFmxToggle
+            Cursor = crHandPoint
+            Position.X = 544.000000000000000000
+            Position.Y = 454.000000000000000000
+            Size.Width = 236.000000000000000000
+            Size.Height = 90.000000000000000000
+            Size.PlatformDefault = False
+            Text = 'Notify the team when this operation completes'
+            WordWrap = True
+            AutoFit = False
+          end
+          object themeCaptionWrap: TDaisyFmxThemeController
+            Cursor = crHandPoint
+            Position.X = 804.000000000000000000
+            Position.Y = 454.000000000000000000
+            Size.Width = 236.000000000000000000
+            Size.Height = 90.000000000000000000
+            Size.PlatformDefault = False
+            CheckedTheme = dtDark
+            UncheckedTheme = dtLight
+            Text = 'Switch between the Light and Dark themes'
+            WordWrap = True
+            AutoFit = False
+          end
         end
       end
+    end
+    object tabSquarebutton: TDaisyFmxTabSheet
+      Position.X = 1.000000000000000000
+      Position.Y = 41.000000000000000000
+      Size.Width = 1358.000000000000000000
+      Size.Height = 690.000000000000000000
+      Size.PlatformDefault = False
+      TabOrder = 1
+      Text = 'Square button'
+      object b2_lblSquare: TLabel
+        AutoSize = True
+        StyledSettings = [Family]
+        Position.X = 24.000000000000000000
+        Position.Y = 16.000000000000000000
+        Size.Width = 120.000000000000000000
+        Size.Height = 22.000000000000000000
+        Size.PlatformDefault = False
+        TextSettings.Font.Size = 16.000000000000000000
+        TextSettings.Font.StyleExt = {00060000000000000004000000}
+        TextSettings.FontColor = xFF18181B
+        TextSettings.VertAlign = Leading
+        Text = 'Square buttons'
+      end
+      object b2_btnSquareXS: TDaisyFmxSquareButton
+        Variant = dvError
+        SizeKind = dzXS
+        Cursor = crHandPoint
+        Position.X = 24.000000000000000000
+        Position.Y = 56.000000000000000000
+        Size.Width = 24.000000000000000000
+        Size.Height = 24.000000000000000000
+        Size.PlatformDefault = False
+        Text = #10084
+      end
+      object b2_btnSquareSM: TDaisyFmxSquareButton
+        Variant = dvNeutral
+        SizeKind = dzSM
+        Cursor = crHandPoint
+        Position.X = 72.000000000000000000
+        Position.Y = 56.000000000000000000
+        Size.Width = 32.000000000000000000
+        Size.Height = 32.000000000000000000
+        Size.PlatformDefault = False
+        Style = dsOutline
+        Text = #55357#56589
+      end
+      object b2_btnSquareMD: TDaisyFmxSquareButton
+        Variant = dvPrimary
+        Cursor = crHandPoint
+        Position.X = 128.000000000000000000
+        Position.Y = 56.000000000000000000
+        Size.Width = 40.000000000000000000
+        Size.Height = 40.000000000000000000
+        Size.PlatformDefault = False
+        Text = #55357#56596
+      end
+      object b2_btnSquareLG: TDaisyFmxSquareButton
+        Variant = dvSecondary
+        SizeKind = dzLG
+        Cursor = crHandPoint
+        Position.X = 192.000000000000000000
+        Position.Y = 56.000000000000000000
+        Size.Width = 48.000000000000000000
+        Size.Height = 48.000000000000000000
+        Size.PlatformDefault = False
+        Style = dsSoft
+        Text = #55357#56960
+      end
+      object b2_btnSquareXL: TDaisyFmxSquareButton
+        Variant = dvAccent
+        SizeKind = dzXL
+        Cursor = crHandPoint
+        Position.X = 264.000000000000000000
+        Position.Y = 56.000000000000000000
+        Size.Width = 56.000000000000000000
+        Size.Height = 56.000000000000000000
+        Size.PlatformDefault = False
+        Style = dsDash
+        Text = #9881
+      end
+      object b2_btnSquareGhost: TDaisyFmxSquareButton
+        Cursor = crHandPoint
+        Position.X = 344.000000000000000000
+        Position.Y = 56.000000000000000000
+        Size.Width = 40.000000000000000000
+        Size.Height = 40.000000000000000000
+        Size.PlatformDefault = False
+        Style = dsGhost
+        Text = #55357#56397
+      end
+    end
+    object tabCirclebutton: TDaisyFmxTabSheet
+      Position.X = 1.000000000000000000
+      Position.Y = 41.000000000000000000
+      Size.Width = 1358.000000000000000000
+      Size.Height = 690.000000000000000000
+      Size.PlatformDefault = False
+      TabOrder = 2
+      Text = 'Circle button'
+      object b2_lblCircle: TLabel
+        AutoSize = True
+        StyledSettings = [Family]
+        Position.X = 24.000000000000000000
+        Position.Y = 16.000000000000000000
+        Size.Width = 120.000000000000000000
+        Size.Height = 22.000000000000000000
+        Size.PlatformDefault = False
+        TextSettings.Font.Size = 16.000000000000000000
+        TextSettings.Font.StyleExt = {00060000000000000004000000}
+        TextSettings.FontColor = xFF18181B
+        TextSettings.VertAlign = Leading
+        Text = 'Circle buttons'
+      end
+      object b2_btnCircleXS: TDaisyFmxCircleButton
+        Variant = dvWarning
+        SizeKind = dzXS
+        Cursor = crHandPoint
+        Position.X = 24.000000000000000000
+        Position.Y = 56.000000000000000000
+        Size.Width = 24.000000000000000000
+        Size.Height = 24.000000000000000000
+        Size.PlatformDefault = False
+        Text = #11088
+      end
+      object b2_btnCircleSM: TDaisyFmxCircleButton
+        Variant = dvNeutral
+        SizeKind = dzSM
+        Cursor = crHandPoint
+        Position.X = 72.000000000000000000
+        Position.Y = 56.000000000000000000
+        Size.Width = 32.000000000000000000
+        Size.Height = 32.000000000000000000
+        Size.PlatformDefault = False
+        Style = dsOutline
+        Text = #55357#56832
+      end
+      object b2_btnCircleMD: TDaisyFmxCircleButton
+        Variant = dvError
+        Cursor = crHandPoint
+        Position.X = 128.000000000000000000
+        Position.Y = 56.000000000000000000
+        Size.Width = 40.000000000000000000
+        Size.Height = 40.000000000000000000
+        Size.PlatformDefault = False
+        Style = dsSoft
+        Text = #55357#56613
+      end
+      object b2_btnCircleLG: TDaisyFmxCircleButton
+        Variant = dvSuccess
+        SizeKind = dzLG
+        Cursor = crHandPoint
+        Position.X = 192.000000000000000000
+        Position.Y = 56.000000000000000000
+        Size.Width = 48.000000000000000000
+        Size.Height = 48.000000000000000000
+        Size.PlatformDefault = False
+        Text = #10003
+      end
+      object b2_btnCircleXL: TDaisyFmxCircleButton
+        Variant = dvPrimary
+        SizeKind = dzXL
+        Cursor = crHandPoint
+        Position.X = 264.000000000000000000
+        Position.Y = 56.000000000000000000
+        Size.Width = 56.000000000000000000
+        Size.Height = 56.000000000000000000
+        Size.PlatformDefault = False
+        Text = #55357#56960
+      end
+      object b2_btnCircleGhost: TDaisyFmxCircleButton
+        Variant = dvError
+        Cursor = crHandPoint
+        Position.X = 344.000000000000000000
+        Position.Y = 56.000000000000000000
+        Size.Width = 40.000000000000000000
+        Size.Height = 40.000000000000000000
+        Size.PlatformDefault = False
+        Style = dsGhost
+        Text = #10084
+      end
+    end
+    object tabBadgebutton: TDaisyFmxTabSheet
+      Position.X = 1.000000000000000000
+      Position.Y = 41.000000000000000000
+      Size.Width = 1358.000000000000000000
+      Size.Height = 690.000000000000000000
+      Size.PlatformDefault = False
+      TabOrder = 3
+      Text = 'Badge button'
+      object b3_lblButton: TLabel
+        AutoSize = True
+        StyledSettings = [Family]
+        Position.X = 24.000000000000000000
+        Position.Y = 8.000000000000000000
+        Size.Width = 140.000000000000000000
+        Size.Height = 22.000000000000000000
+        Size.PlatformDefault = False
+        TextSettings.Font.Size = 16.000000000000000000
+        TextSettings.Font.StyleExt = {00060000000000000004000000}
+        TextSettings.FontColor = xFF18181B
+        TextSettings.VertAlign = Leading
+        Text = 'Badge in a button'
+      end
+      object b3_btnInbox: TDaisyFmxBadgeButton
+        Cursor = crHandPoint
+        Position.X = 24.000000000000000000
+        Position.Y = 40.000000000000000000
+        Size.Width = 136.000000000000000000
+        Size.Height = 40.000000000000000000
+        Size.PlatformDefault = False
+        TabOrder = 0
+        Action = b3_actInbox
+        Text = 'Inbox'
+        BadgeText = '+99'
+      end
+      object b3_btnInboxSecondary: TDaisyFmxBadgeButton
+        Cursor = crHandPoint
+        Position.X = 176.000000000000000000
+        Position.Y = 40.000000000000000000
+        Size.Width = 136.000000000000000000
+        Size.Height = 40.000000000000000000
+        Size.PlatformDefault = False
+        TabOrder = 1
+        OnClick = b3_BadgeButtonClick
+        Text = 'Inbox'
+        BadgeText = '+99'
+        BadgeVariant = dvSecondary
+      end
+      object b3_btnNotify: TDaisyFmxBadgeButton
+        Variant = dvPrimary
+        Cursor = crHandPoint
+        Position.X = 328.000000000000000000
+        Position.Y = 40.000000000000000000
+        Size.Width = 200.000000000000000000
+        Size.Height = 40.000000000000000000
+        Size.PlatformDefault = False
+        TabOrder = 2
+        Action = b3_actNotify
+        Text = 'Inbox'
+        BadgeText = '12'
+        BadgeVariant = dvAccent
+      end
+      object b3_btnBadgeIcon: TDaisyFmxBadgeButton
+        Variant = dvNeutral
+        Cursor = crHandPoint
+        Position.X = 544.000000000000000000
+        Position.Y = 40.000000000000000000
+        Size.Width = 160.000000000000000000
+        Size.Height = 40.000000000000000000
+        Size.PlatformDefault = False
+        TabOrder = 3
+        OnClick = b3_BadgeButtonClick
+        Text = 'Messages'
+        BadgeText = 'New'
+        BadgeVariant = dvSuccess
+        BadgeIcon = diSuccess
+      end
+      object b3_btnBadgeSmall: TDaisyFmxBadgeButton
+        SizeKind = dzSM
+        Cursor = crHandPoint
+        Position.X = 720.000000000000000000
+        Position.Y = 40.000000000000000000
+        Size.Width = 136.000000000000000000
+        Size.Height = 32.000000000000000000
+        Size.PlatformDefault = False
+        TabOrder = 4
+        OnClick = b3_BadgeButtonClick
+        Style = dsOutline
+        Text = 'Alerts'
+        BadgeText = '3'
+        BadgeVariant = dvError
+        BadgeStyle = dsSoft
+        BadgeSize = dzXS
+      end
+    end
+    object tabDropdownmenu: TDaisyFmxTabSheet
+      Position.X = 1.000000000000000000
+      Position.Y = 41.000000000000000000
+      Size.Width = 1358.000000000000000000
+      Size.Height = 690.000000000000000000
+      Size.PlatformDefault = False
+      TabOrder = 4
+      Text = 'Dropdown menu'
+      object b2_lblDropdown: TLabel
+        AutoSize = True
+        StyledSettings = [Family]
+        Position.X = 16.000000000000000000
+        Position.Y = 8.000000000000000000
+        Size.Width = 80.000000000000000000
+        Size.Height = 22.000000000000000000
+        Size.PlatformDefault = False
+        TextSettings.Font.Size = 16.000000000000000000
+        TextSettings.Font.StyleExt = {00060000000000000004000000}
+        TextSettings.FontColor = xFF18181B
+        TextSettings.VertAlign = Leading
+        Text = 'Dropdown'
+      end
+      object b2_lblDropResult: TLabel
+        AutoSize = True
+        StyledSettings = [Family, Size, Style]
+        Position.X = 16.000000000000000000
+        Position.Y = 330.000000000000000000
+        Size.Width = 260.000000000000000000
+        Size.Height = 16.000000000000000000
+        Size.PlatformDefault = False
+        TextSettings.FontColor = xFF18181B
+        Text = 'Selected: none'
+      end
+      object b2_ddMenu: TDaisyFmxDropdownMenu
+        Variant = dvPrimary
+        Cursor = crHandPoint
+        Position.X = 16.000000000000000000
+        Position.Y = 160.000000000000000000
+        Size.Width = 120.000000000000000000
+        Size.Height = 40.000000000000000000
+        Size.PlatformDefault = False
+        Text = 'File'
+        Items = <
+          item
+            Caption = 'New'
+            Description = 'Ctrl+N'
+          end
+          item
+            Caption = 'Open...'
+            Description = 'Ctrl+O'
+          end
+          item
+            Caption = '-'
+          end
+          item
+            Caption = 'Save'
+            Description = 'Ctrl+S'
+          end
+          item
+            Caption = 'Save as...'
+            Enabled = False
+          end
+          item
+            Caption = '-'
+          end
+          item
+            Caption = 'Exit'
+          end>
+        OnItemClick = b2_DropdownItemClick
+      end
+      object b2_ddEnd: TDaisyFmxDropdownMenu
+        Variant = dvSecondary
+        Cursor = crHandPoint
+        Position.X = 160.000000000000000000
+        Position.Y = 160.000000000000000000
+        Size.Width = 140.000000000000000000
+        Size.Height = 40.000000000000000000
+        Size.PlatformDefault = False
+        Style = dsOutline
+        Text = 'Bottom end'
+        Items = <
+          item
+            Caption = 'Profile'
+          end
+          item
+            Caption = 'Settings'
+          end
+          item
+            Caption = 'Logout'
+          end>
+        Placement = dpBottomEnd
+        OnItemClick = b2_DropdownItemClick
+      end
+      object b2_ddTop: TDaisyFmxDropdownMenu
+        Variant = dvAccent
+        Cursor = crHandPoint
+        Position.X = 324.000000000000000000
+        Position.Y = 160.000000000000000000
+        Size.Width = 120.000000000000000000
+        Size.Height = 40.000000000000000000
+        Size.PlatformDefault = False
+        Style = dsSoft
+        Text = 'Top'
+        Items = <
+          item
+            Caption = 'Alpha'
+          end
+          item
+            Caption = 'Beta'
+          end
+          item
+            Caption = 'Gamma'
+          end>
+        Placement = dpTopStart
+        OnItemClick = b2_DropdownItemClick
+      end
+      object b2_ddSide: TDaisyFmxDropdownMenu
+        Variant = dvNeutral
+        Cursor = crHandPoint
+        Position.X = 468.000000000000000000
+        Position.Y = 160.000000000000000000
+        Size.Width = 90.000000000000000000
+        Size.Height = 40.000000000000000000
+        Size.PlatformDefault = False
+        Text = 'Right'
+        Items = <
+          item
+            Caption = 'One'
+          end
+          item
+            Caption = 'Two'
+          end>
+        Placement = dpRight
+        OnItemClick = b2_DropdownItemClick
+      end
+    end
+    object tabFloatingactionbutton: TDaisyFmxTabSheet
+      Position.X = 1.000000000000000000
+      Position.Y = 41.000000000000000000
+      Size.Width = 1358.000000000000000000
+      Size.Height = 690.000000000000000000
+      Size.PlatformDefault = False
+      TabOrder = 5
+      Text = 'Floating action button'
+      object b2_lblFab: TLabel
+        AutoSize = True
+        StyledSettings = [Family]
+        Position.X = 16.000000000000000000
+        Position.Y = 8.000000000000000000
+        Size.Width = 220.000000000000000000
+        Size.Height = 22.000000000000000000
+        Size.PlatformDefault = False
+        TextSettings.Font.Size = 16.000000000000000000
+        TextSettings.Font.StyleExt = {00060000000000000004000000}
+        TextSettings.FontColor = xFF18181B
+        TextSettings.VertAlign = Leading
+        Text = 'Floating action buttons'
+      end
+      object b2_lblFabResult: TLabel
+        AutoSize = True
+        StyledSettings = [Family, Size, Style]
+        Position.X = 16.000000000000000000
+        Position.Y = 400.000000000000000000
+        Size.Width = 260.000000000000000000
+        Size.Height = 16.000000000000000000
+        Size.PlatformDefault = False
+        TextSettings.FontColor = xFF18181B
+        Text = 'FAB action: none'
+      end
+      object b2_lblArc: TLabel
+        AutoSize = True
+        StyledSettings = [Family]
+        Position.X = 700.000000000000000000
+        Position.Y = 8.000000000000000000
+        Size.Width = 127.000000000000000000
+        Size.Height = 22.000000000000000000
+        Size.PlatformDefault = False
+        TextSettings.Font.Size = 16.000000000000000000
+        TextSettings.Font.StyleExt = {00060000000000000004000000}
+        TextSettings.FontColor = xFF18181B
+        TextSettings.VertAlign = Leading
+        Text = 'FAB flower (arc)'
+      end
+      object b2_fabDown: TDaisyFmxFloatingActionButton
+        Variant = dvPrimary
+        Cursor = crHandPoint
+        Position.X = 200.000000000000000000
+        Position.Y = 48.000000000000000000
+        Size.Width = 48.000000000000000000
+        Size.Height = 48.000000000000000000
+        Size.PlatformDefault = False
+        Text = '+'
+        Items = <
+          item
+            Caption = #55357#56589
+            Description = 'Search'
+          end
+          item
+            Caption = #55357#56596
+            Description = 'Notify'
+          end
+          item
+            Caption = #9881
+            Description = 'Settings'
+          end>
+        Direction = fdDown
+        OnItemClick = b2_FabItemClick
+      end
+      object b2_fabRight: TDaisyFmxFloatingActionButton
+        Variant = dvSecondary
+        SizeKind = dzLG
+        Cursor = crHandPoint
+        Position.X = 16.000000000000000000
+        Position.Y = 48.000000000000000000
+        Size.Width = 56.000000000000000000
+        Size.Height = 56.000000000000000000
+        Size.PlatformDefault = False
+        Text = '+'
+        Items = <
+          item
+            Caption = #10084
+          end
+          item
+            Caption = #11088
+          end
+          item
+            Caption = #55357#56832
+          end>
+        Direction = fdRight
+        OnItemClick = b2_FabItemClick
+      end
+      object b2_fabLeft: TDaisyFmxFloatingActionButton
+        Variant = dvAccent
+        SizeKind = dzLG
+        Cursor = crHandPoint
+        Position.X = 560.000000000000000000
+        Position.Y = 48.000000000000000000
+        Size.Width = 56.000000000000000000
+        Size.Height = 56.000000000000000000
+        Size.PlatformDefault = False
+        Text = '+'
+        Items = <
+          item
+            Caption = #55357#56960
+          end
+          item
+            Caption = #55357#56613
+          end
+          item
+            Caption = #55357#56397
+          end>
+        Direction = fdLeft
+        OnItemClick = b2_FabItemClick
+      end
+      object b2_fabUp: TDaisyFmxFloatingActionButton
+        Variant = dvSuccess
+        SizeKind = dzLG
+        Cursor = crHandPoint
+        Position.X = 700.000000000000000000
+        Position.Y = 330.000000000000000000
+        Size.Width = 56.000000000000000000
+        Size.Height = 56.000000000000000000
+        Size.PlatformDefault = False
+        Text = #55357#56960
+        Items = <
+          item
+            Caption = #10003
+            Description = 'Done'
+          end
+          item
+            Caption = #55357#56596
+            Description = 'Remind me'
+          end
+          item
+            Caption = #10084
+            Description = 'Favourite'
+          end>
+        OnItemClick = b2_FabItemClick
+      end
+      object b2_fabArc: TDaisyFmxFloatingActionButton
+        Variant = dvAccent
+        SizeKind = dzLG
+        Cursor = crHandPoint
+        Position.X = 900.000000000000000000
+        Position.Y = 330.000000000000000000
+        Size.Width = 56.000000000000000000
+        Size.Height = 56.000000000000000000
+        Size.PlatformDefault = False
+        Text = '+'
+        Items = <
+          item
+            Caption = #55357#56589
+            Description = 'Search'
+          end
+          item
+            Caption = #55357#56596
+            Description = 'Notify'
+          end
+          item
+            Caption = #10084
+            Description = 'Like'
+          end
+          item
+            Caption = #9881
+            Description = 'Settings'
+          end>
+        Direction = fdArc
+        OnItemClick = b2_FabItemClick
+      end
+    end
+    object tabLoading: TDaisyFmxTabSheet
+      Position.X = 1.000000000000000000
+      Position.Y = 41.000000000000000000
+      Size.Width = 1358.000000000000000000
+      Size.Height = 690.000000000000000000
+      Size.PlatformDefault = False
+      TabOrder = 6
+      Text = 'Loading'
+      object b2_lblLoading: TLabel
+        AutoSize = True
+        StyledSettings = [Family]
+        Position.X = 16.000000000000000000
+        Position.Y = 8.000000000000000000
+        Size.Width = 220.000000000000000000
+        Size.Height = 22.000000000000000000
+        Size.PlatformDefault = False
+        TextSettings.Font.Size = 16.000000000000000000
+        TextSettings.Font.StyleExt = {00060000000000000004000000}
+        TextSettings.FontColor = xFF18181B
+        TextSettings.VertAlign = Leading
+        Text = 'Loading buttons'
+      end
+      object b2_lblAnimation: TLabel
+        AutoSize = True
+        StyledSettings = [Family]
+        Position.X = 16.000000000000000000
+        Position.Y = 168.000000000000000000
+        Size.Width = 200.000000000000000000
+        Size.Height = 22.000000000000000000
+        Size.PlatformDefault = False
+        TextSettings.Font.Size = 16.000000000000000000
+        TextSettings.FontColor = xFF18181B
+        TextSettings.VertAlign = Leading
+        Text = 'Animation buttons'
+      end
+      object b2_lblAnimStatus: TLabel
+        AutoSize = True
+        StyledSettings = [Family, Size, Style]
+        Position.X = 16.000000000000000000
+        Position.Y = 264.000000000000000000
+        Size.Width = 200.000000000000000000
+        Size.Height = 16.000000000000000000
+        Size.PlatformDefault = False
+        TextSettings.FontColor = xFF18181B
+        Text = 'Animation: idle'
+      end
+      object b2_btnLoadSpinner: TDaisyFmxLoadingButton
+        Variant = dvPrimary
+        Cursor = crHandPoint
+        Position.X = 16.000000000000000000
+        Position.Y = 48.000000000000000000
+        Size.Width = 128.000000000000000000
+        Size.Height = 40.000000000000000000
+        Size.PlatformDefault = False
+        Text = 'Spinner'
+        Loading = True
+      end
+      object b2_btnLoadRing: TDaisyFmxLoadingButton
+        Variant = dvSecondary
+        Cursor = crHandPoint
+        Position.X = 156.000000000000000000
+        Position.Y = 48.000000000000000000
+        Size.Width = 128.000000000000000000
+        Size.Height = 40.000000000000000000
+        Size.PlatformDefault = False
+        Text = 'Ring'
+        Loading = True
+        LoadingKind = dlRing
+      end
+      object b2_btnLoadDots: TDaisyFmxLoadingButton
+        Variant = dvAccent
+        Cursor = crHandPoint
+        Position.X = 296.000000000000000000
+        Position.Y = 48.000000000000000000
+        Size.Width = 128.000000000000000000
+        Size.Height = 40.000000000000000000
+        Size.PlatformDefault = False
+        Text = 'Dots'
+        Loading = True
+        LoadingKind = dlDots
+      end
+      object b2_btnLoadBars: TDaisyFmxLoadingButton
+        Variant = dvNeutral
+        Cursor = crHandPoint
+        Position.X = 436.000000000000000000
+        Position.Y = 48.000000000000000000
+        Size.Width = 128.000000000000000000
+        Size.Height = 40.000000000000000000
+        Size.PlatformDefault = False
+        Text = 'Bars'
+        Loading = True
+        LoadingKind = dlBars
+      end
+      object b2_btnLoadBall: TDaisyFmxLoadingButton
+        Variant = dvInfo
+        Cursor = crHandPoint
+        Position.X = 576.000000000000000000
+        Position.Y = 48.000000000000000000
+        Size.Width = 128.000000000000000000
+        Size.Height = 40.000000000000000000
+        Size.PlatformDefault = False
+        Text = 'Ball'
+        Loading = True
+        LoadingKind = dlBall
+      end
+      object b2_btnLoadRight: TDaisyFmxLoadingButton
+        Variant = dvSuccess
+        Cursor = crHandPoint
+        Position.X = 16.000000000000000000
+        Position.Y = 104.000000000000000000
+        Size.Width = 160.000000000000000000
+        Size.Height = 40.000000000000000000
+        Size.PlatformDefault = False
+        Style = dsOutline
+        Text = 'Indicator right'
+        Loading = True
+        IndicatorPosition = ipRight
+      end
+      object b2_btnLoadReplace: TDaisyFmxLoadingButton
+        Variant = dvWarning
+        Cursor = crHandPoint
+        Position.X = 188.000000000000000000
+        Position.Y = 104.000000000000000000
+        Size.Width = 120.000000000000000000
+        Size.Height = 40.000000000000000000
+        Size.PlatformDefault = False
+        Text = 'Replace'
+        Loading = True
+        IndicatorPosition = ipReplace
+      end
+      object b2_btnLoadCaption: TDaisyFmxLoadingButton
+        Variant = dvError
+        Cursor = crHandPoint
+        Position.X = 324.000000000000000000
+        Position.Y = 104.000000000000000000
+        Size.Width = 160.000000000000000000
+        Size.Height = 40.000000000000000000
+        Size.PlatformDefault = False
+        Style = dsSoft
+        Text = 'Save'
+        Loading = True
+        LoadingText = 'Saving...'
+      end
+      object b2_btnToggleLoading: TDaisyFmxButton
+        Variant = dvNeutral
+        Cursor = crHandPoint
+        Position.X = 496.000000000000000000
+        Position.Y = 104.000000000000000000
+        Size.Width = 208.000000000000000000
+        Size.Height = 40.000000000000000000
+        Size.PlatformDefault = False
+        Action = b2_actToggleLoading
+        Text = 'Toggle loading on all'
+      end
+      object b2_btnAnimDots: TDaisyFmxAnimationButton
+        Variant = dvPrimary
+        Cursor = crHandPoint
+        Position.X = 16.000000000000000000
+        Position.Y = 208.000000000000000000
+        Size.Width = 140.000000000000000000
+        Size.Height = 40.000000000000000000
+        Size.PlatformDefault = False
+        Text = 'Run (dots)'
+        LoadingKind = dlDots
+        OnAnimationFinished = b2_AnimationFinished
+      end
+      object b2_btnAnimBars: TDaisyFmxAnimationButton
+        Variant = dvSecondary
+        Cursor = crHandPoint
+        Position.X = 172.000000000000000000
+        Position.Y = 208.000000000000000000
+        Size.Width = 140.000000000000000000
+        Size.Height = 40.000000000000000000
+        Size.PlatformDefault = False
+        Text = 'Run (bars)'
+        LoadingKind = dlBars
+        Duration = 3000
+        OnAnimationFinished = b2_AnimationFinished
+      end
+      object b2_btnAnimBall: TDaisyFmxAnimationButton
+        Variant = dvAccent
+        Cursor = crHandPoint
+        Position.X = 328.000000000000000000
+        Position.Y = 208.000000000000000000
+        Size.Width = 140.000000000000000000
+        Size.Height = 40.000000000000000000
+        Size.PlatformDefault = False
+        Style = dsOutline
+        Text = 'Run (ball)'
+        LoadingKind = dlBall
+        Duration = 1500
+        OnAnimationFinished = b2_AnimationFinished
+      end
+      object b2_lblLoadingCtl: TLabel
+        AutoSize = True
+        StyledSettings = [Family]
+        Position.X = 16.000000000000000000
+        Position.Y = 300.000000000000000000
+        Size.Width = 200.000000000000000000
+        Size.Height = 22.000000000000000000
+        Size.PlatformDefault = False
+        TextSettings.Font.Size = 16.000000000000000000
+        TextSettings.Font.StyleExt = {00060000000000000004000000}
+        TextSettings.FontColor = xFF18181B
+        TextSettings.VertAlign = Leading
+        Text = 'Loading indicators'
+      end
+      object b2_lblLoadKinds: TLabel
+        AutoSize = True
+        StyledSettings = [Family, Size, Style]
+        Position.X = 16.000000000000000000
+        Position.Y = 392.000000000000000000
+        Size.Width = 60.000000000000000000
+        Size.Height = 16.000000000000000000
+        Size.PlatformDefault = False
+        TextSettings.FontColor = xFF18181B
+        Text = 'Kinds'
+      end
+      object b2_lblLoadSizes: TLabel
+        AutoSize = True
+        StyledSettings = [Family, Size, Style]
+        Position.X = 400.000000000000000000
+        Position.Y = 392.000000000000000000
+        Size.Width = 60.000000000000000000
+        Size.Height = 16.000000000000000000
+        Size.PlatformDefault = False
+        TextSettings.FontColor = xFF18181B
+        Text = 'Sizes'
+      end
+      object b2_lblLoadVariants: TLabel
+        AutoSize = True
+        StyledSettings = [Family, Size, Style]
+        Position.X = 700.000000000000000000
+        Position.Y = 392.000000000000000000
+        Size.Width = 60.000000000000000000
+        Size.Height = 16.000000000000000000
+        Size.PlatformDefault = False
+        TextSettings.FontColor = xFF18181B
+        Text = 'Variants'
+      end
+      object b2_ldSpinner: TDaisyFmxLoading
+        Variant = dvPrimary
+        SizeKind = dzXL
+        Position.X = 16.000000000000000000
+        Position.Y = 336.000000000000000000
+        Size.Width = 40.000000000000000000
+        Size.Height = 40.000000000000000000
+        Size.PlatformDefault = False
+      end
+      object b2_ldRing: TDaisyFmxLoading
+        Variant = dvPrimary
+        SizeKind = dzXL
+        Position.X = 72.000000000000000000
+        Position.Y = 336.000000000000000000
+        Size.Width = 40.000000000000000000
+        Size.Height = 40.000000000000000000
+        Size.PlatformDefault = False
+        Kind = dlRing
+      end
+      object b2_ldDots: TDaisyFmxLoading
+        Variant = dvPrimary
+        SizeKind = dzXL
+        Position.X = 128.000000000000000000
+        Position.Y = 336.000000000000000000
+        Size.Width = 40.000000000000000000
+        Size.Height = 40.000000000000000000
+        Size.PlatformDefault = False
+        Kind = dlDots
+      end
+      object b2_ldBars: TDaisyFmxLoading
+        Variant = dvPrimary
+        SizeKind = dzXL
+        Position.X = 184.000000000000000000
+        Position.Y = 336.000000000000000000
+        Size.Width = 40.000000000000000000
+        Size.Height = 40.000000000000000000
+        Size.PlatformDefault = False
+        Kind = dlBars
+      end
+      object b2_ldBall: TDaisyFmxLoading
+        Variant = dvPrimary
+        SizeKind = dzXL
+        Position.X = 240.000000000000000000
+        Position.Y = 336.000000000000000000
+        Size.Width = 40.000000000000000000
+        Size.Height = 40.000000000000000000
+        Size.PlatformDefault = False
+        Kind = dlBall
+      end
+      object b2_ldInfinity: TDaisyFmxLoading
+        Variant = dvPrimary
+        SizeKind = dzXL
+        Position.X = 296.000000000000000000
+        Position.Y = 336.000000000000000000
+        Size.Width = 40.000000000000000000
+        Size.Height = 40.000000000000000000
+        Size.PlatformDefault = False
+        Kind = dlInfinity
+      end
+      object b2_ldXs: TDaisyFmxLoading
+        Variant = dvAccent
+        SizeKind = dzXS
+        Position.X = 400.000000000000000000
+        Position.Y = 348.000000000000000000
+        Size.Width = 16.000000000000000000
+        Size.Height = 16.000000000000000000
+        Size.PlatformDefault = False
+      end
+      object b2_ldSm: TDaisyFmxLoading
+        Variant = dvAccent
+        SizeKind = dzSM
+        Position.X = 456.000000000000000000
+        Position.Y = 346.000000000000000000
+        Size.Width = 20.000000000000000000
+        Size.Height = 20.000000000000000000
+        Size.PlatformDefault = False
+      end
+      object b2_ldMd: TDaisyFmxLoading
+        Variant = dvAccent
+        Position.X = 512.000000000000000000
+        Position.Y = 344.000000000000000000
+        Size.Width = 24.000000000000000000
+        Size.Height = 24.000000000000000000
+        Size.PlatformDefault = False
+      end
+      object b2_ldLg: TDaisyFmxLoading
+        Variant = dvAccent
+        SizeKind = dzLG
+        Position.X = 568.000000000000000000
+        Position.Y = 340.000000000000000000
+        Size.Width = 32.000000000000000000
+        Size.Height = 32.000000000000000000
+        Size.PlatformDefault = False
+      end
+      object b2_ldXl: TDaisyFmxLoading
+        Variant = dvAccent
+        SizeKind = dzXL
+        Position.X = 624.000000000000000000
+        Position.Y = 336.000000000000000000
+        Size.Width = 40.000000000000000000
+        Size.Height = 40.000000000000000000
+        Size.PlatformDefault = False
+      end
+      object b2_ldNeutral: TDaisyFmxLoading
+        Variant = dvNeutral
+        SizeKind = dzLG
+        Position.X = 700.000000000000000000
+        Position.Y = 340.000000000000000000
+        Size.Width = 32.000000000000000000
+        Size.Height = 32.000000000000000000
+        Size.PlatformDefault = False
+        Kind = dlBars
+      end
+      object b2_ldPrimary: TDaisyFmxLoading
+        Variant = dvPrimary
+        SizeKind = dzLG
+        Position.X = 736.000000000000000000
+        Position.Y = 340.000000000000000000
+        Size.Width = 32.000000000000000000
+        Size.Height = 32.000000000000000000
+        Size.PlatformDefault = False
+        Kind = dlBars
+      end
+      object b2_ldSecondary: TDaisyFmxLoading
+        Variant = dvSecondary
+        SizeKind = dzLG
+        Position.X = 772.000000000000000000
+        Position.Y = 340.000000000000000000
+        Size.Width = 32.000000000000000000
+        Size.Height = 32.000000000000000000
+        Size.PlatformDefault = False
+        Kind = dlBars
+      end
+      object b2_ldAccent: TDaisyFmxLoading
+        Variant = dvAccent
+        SizeKind = dzLG
+        Position.X = 808.000000000000000000
+        Position.Y = 340.000000000000000000
+        Size.Width = 32.000000000000000000
+        Size.Height = 32.000000000000000000
+        Size.PlatformDefault = False
+        Kind = dlBars
+      end
+      object b2_ldInfo: TDaisyFmxLoading
+        Variant = dvInfo
+        SizeKind = dzLG
+        Position.X = 844.000000000000000000
+        Position.Y = 340.000000000000000000
+        Size.Width = 32.000000000000000000
+        Size.Height = 32.000000000000000000
+        Size.PlatformDefault = False
+        Kind = dlBars
+      end
+      object b2_ldSuccess: TDaisyFmxLoading
+        Variant = dvSuccess
+        SizeKind = dzLG
+        Position.X = 880.000000000000000000
+        Position.Y = 340.000000000000000000
+        Size.Width = 32.000000000000000000
+        Size.Height = 32.000000000000000000
+        Size.PlatformDefault = False
+        Kind = dlBars
+      end
+      object b2_ldWarning: TDaisyFmxLoading
+        Variant = dvWarning
+        SizeKind = dzLG
+        Position.X = 916.000000000000000000
+        Position.Y = 340.000000000000000000
+        Size.Width = 32.000000000000000000
+        Size.Height = 32.000000000000000000
+        Size.PlatformDefault = False
+        Kind = dlBars
+      end
+      object b2_ldError: TDaisyFmxLoading
+        Variant = dvError
+        SizeKind = dzLG
+        Position.X = 952.000000000000000000
+        Position.Y = 340.000000000000000000
+        Size.Width = 32.000000000000000000
+        Size.Height = 32.000000000000000000
+        Size.PlatformDefault = False
+        Kind = dlBars
+      end
+    end
+    object tabSwap: TDaisyFmxTabSheet
+      Position.X = 1.000000000000000000
+      Position.Y = 41.000000000000000000
+      Size.Width = 1358.000000000000000000
+      Size.Height = 690.000000000000000000
+      Size.PlatformDefault = False
+      TabOrder = 7
+      Text = 'Swap'
+      object b1_lblSwap: TLabel
+        AutoSize = True
+        StyledSettings = [Family, Other]
+        Position.X = 16.000000000000000000
+        Position.Y = 8.000000000000000000
+        Size.Width = 60.000000000000000000
+        Size.Height = 22.000000000000000000
+        Size.PlatformDefault = False
+        TextSettings.Font.Size = 16.000000000000000000
+        TextSettings.FontColor = xFF18181B
+        Text = 'Swap'
+        TabOrder = 0
+      end
+      object b1_lblSwapText: TLabel
+        AutoSize = True
+        StyledSettings = [Family, Size, Style]
+        Position.X = 16.000000000000000000
+        Position.Y = 48.000000000000000000
+        Size.Width = 120.000000000000000000
+        Size.Height = 16.000000000000000000
+        Size.PlatformDefault = False
+        TextSettings.FontColor = xFF18181B
+        Text = 'Text, fade (click)'
+        TabOrder = 1
+      end
+      object b1_lblSwapVolume: TLabel
+        AutoSize = True
+        StyledSettings = [Family, Size, Style]
+        Position.X = 216.000000000000000000
+        Position.Y = 48.000000000000000000
+        Size.Width = 120.000000000000000000
+        Size.Height = 16.000000000000000000
+        Size.PlatformDefault = False
+        TextSettings.FontColor = xFF18181B
+        Text = 'Volume, fade icon'
+        TabOrder = 2
+      end
+      object b1_lblSwapRotate: TLabel
+        AutoSize = True
+        StyledSettings = [Family, Size, Style]
+        Position.X = 416.000000000000000000
+        Position.Y = 48.000000000000000000
+        Size.Width = 120.000000000000000000
+        Size.Height = 16.000000000000000000
+        Size.PlatformDefault = False
+        TextSettings.FontColor = xFF18181B
+        Text = 'Sun / moon, rotate'
+        TabOrder = 3
+      end
+      object b1_lblSwapFlip: TLabel
+        AutoSize = True
+        StyledSettings = [Family, Size, Style]
+        Position.X = 616.000000000000000000
+        Position.Y = 48.000000000000000000
+        Size.Width = 120.000000000000000000
+        Size.Height = 16.000000000000000000
+        Size.PlatformDefault = False
+        TextSettings.FontColor = xFF18181B
+        Text = 'Sun / moon, flip'
+        TabOrder = 4
+      end
+      object b1_lblSwapInd: TLabel
+        AutoSize = True
+        StyledSettings = [Family, Size, Style]
+        Position.X = 816.000000000000000000
+        Position.Y = 48.000000000000000000
+        Size.Width = 120.000000000000000000
+        Size.Height = 16.000000000000000000
+        Size.PlatformDefault = False
+        TextSettings.FontColor = xFF18181B
+        Text = 'Indeterminate'
+        TabOrder = 5
+      end
+      object b1_lblSwapResult: TLabel
+        AutoSize = True
+        StyledSettings = [Family, Size, Style]
+        Position.X = 16.000000000000000000
+        Position.Y = 176.000000000000000000
+        Size.Width = 240.000000000000000000
+        Size.Height = 16.000000000000000000
+        Size.PlatformDefault = False
+        TextSettings.FontColor = xFF18181B
+        Text = 'Click a swap to toggle it'
+        TabOrder = 6
+      end
+      object b1_swText: TDaisyFmxSwap
+        Cursor = crHandPoint
+        Position.X = 16.000000000000000000
+        Position.Y = 72.000000000000000000
+        Size.Width = 64.000000000000000000
+        Size.Height = 32.000000000000000000
+        Size.PlatformDefault = False
+        TabOrder = 7
+        OnText = 'ON'
+        OffText = 'OFF'
+        OnChange = b1_SwapChange
+      end
+      object b1_swVolume: TDaisyFmxSwap
+        Cursor = crHandPoint
+        Position.X = 216.000000000000000000
+        Position.Y = 72.000000000000000000
+        Size.Width = 48.000000000000000000
+        Size.Height = 48.000000000000000000
+        Size.PlatformDefault = False
+        TabOrder = 8
+        OnIcon = 
+          'M3 9h4l5 -4v14l-5 -4h-4z M15.5 8.5a5 5 0 0 1 0 7 M18.5 5.5a9 9 0' +
+          ' 0 1 0 13'
+        OffIcon = 'M3 9h4l5 -4v14l-5 -4h-4z M16 9l5 6 M21 9l-5 6'
+        OnChange = b1_SwapChange
+      end
+      object b1_swRotate: TDaisyFmxSwap
+        Cursor = crHandPoint
+        Position.X = 416.000000000000000000
+        Position.Y = 72.000000000000000000
+        Size.Width = 32.000000000000000000
+        Size.Height = 32.000000000000000000
+        Size.PlatformDefault = False
+        TabOrder = 9
+        Effect = seRotate
+        OnIcon = 
+          'M12 8a4 4 0 1 0 0 8a4 4 0 1 0 0 -8z M12 2v2 M12 20v2 M4.93 4.93l' +
+          '1.41 1.41 M17.66 17.66l1.41 1.41 M2 12h2 M20 12h2 M6.34 17.66l-1' +
+          '.41 1.41 M19.07 4.93l-1.41 1.41'
+        OffIcon = 'M12 3a6 6 0 0 0 9 9a9 9 0 1 1 -9 -9z'
+        OnChange = b1_SwapChange
+      end
+      object b1_swFlip: TDaisyFmxSwap
+        Cursor = crHandPoint
+        Position.X = 616.000000000000000000
+        Position.Y = 72.000000000000000000
+        Size.Width = 48.000000000000000000
+        Size.Height = 48.000000000000000000
+        Size.PlatformDefault = False
+        TabOrder = 10
+        Effect = seFlip
+        OnIcon = 
+          'M12 8a4 4 0 1 0 0 8a4 4 0 1 0 0 -8z M12 2v2 M12 20v2 M4.93 4.93l' +
+          '1.41 1.41 M17.66 17.66l1.41 1.41 M2 12h2 M20 12h2 M6.34 17.66l-1' +
+          '.41 1.41 M19.07 4.93l-1.41 1.41'
+        OffIcon = 'M12 3a6 6 0 0 0 9 9a9 9 0 1 1 -9 -9z'
+        OnChange = b1_SwapChange
+      end
+      object b1_swInd: TDaisyFmxSwap
+        Cursor = crHandPoint
+        Position.X = 816.000000000000000000
+        Position.Y = 72.000000000000000000
+        Size.Width = 64.000000000000000000
+        Size.Height = 32.000000000000000000
+        Size.PlatformDefault = False
+        TabOrder = 11
+        Indeterminate = True
+        OnText = 'ON'
+        OffText = 'OFF'
+        IndeterminateText = '?'
+        OnChange = b1_SwapChange
+      end
+    end
+    object tabThemecontroller: TDaisyFmxTabSheet
+      Position.X = 1.000000000000000000
+      Position.Y = 41.000000000000000000
+      Size.Width = 1358.000000000000000000
+      Size.Height = 690.000000000000000000
+      Size.PlatformDefault = False
+      TabOrder = 8
+      Text = 'Theme controller'
+      object b1_themeCtl: TDaisyFmxThemeController
+        Cursor = crHandPoint
+        Position.X = 24.000000000000000000
+        Position.Y = 48.000000000000000000
+        Size.Width = 133.000000000000000000
+        Size.Height = 30.000000000000000000
+        Size.PlatformDefault = False
+        TabOrder = 3
+        CheckedTheme = dtDark
+        UncheckedTheme = dtLight
+        Text = 'Light / Dark'
+        OnChange = ThemeControllerChange
+      end
+      object lblControllerHelp: TDaisyFmxLabel
+        HitTest = False
+        Position.X = 24.000000000000000000
+        Position.Y = 112.000000000000000000
+        Size.Width = 1100.000000000000000000
+        Size.Height = 36.000000000000000000
+        Size.PlatformDefault = False
+        Text = 
+          'This controller and the header switch share Light / Dark themes;' +
+          ' the selector offers every theme.'
+        AutoFit = False
+      end
+    end
   end
   object demoActions: TActionList
-      object b2_actToggleLoading: TAction
-        Text = 'Toggle loading on all'
-        OnExecute = b2_btnToggleLoadingClick
-      end
-      object b3_actInbox: TAction
-        Text = 'Inbox'
-        OnExecute = b3_InboxExecute
-      end
-      object b3_actNotify: TAction
-        Text = 'Notifications'
-        OnExecute = b3_NotifyExecute
-      end
+    Left = 1168
+    Top = 24
+    object b2_actToggleLoading: TAction
+      Text = 'Toggle loading on all'
+      OnExecute = b2_btnToggleLoadingClick
+    end
+    object b3_actInbox: TAction
+      Text = 'Inbox'
+      OnExecute = b3_InboxExecute
+    end
+    object b3_actNotify: TAction
+      Text = 'Notifications'
+      OnExecute = b3_NotifyExecute
+    end
   end
   object Styler: TDaisyFmxFormStyler
+    Left = 1240
+    Top = 24
   end
 end

@@ -272,6 +272,7 @@ type
     demoActions: TActionList;
     b1_actBuyNow: TAction;
     Styler: TDaisyFormStyler;
+    BaseColourSelect: TDaisySelect;
     procedure b2_AccordionToggle(Sender: TObject; AIndex: Integer);
     procedure b5_SVGActiveChange(Sender: TObject);
     procedure ScrollTopClick(Sender: TObject);
@@ -290,6 +291,7 @@ type
     procedure FormCreate(Sender: TObject);
     procedure FormDestroy(Sender: TObject);
     procedure FormShow(Sender: TObject);
+    procedure BaseColourSelectChange(Sender: TObject);
     procedure ThemeSelectChange(Sender: TObject);
     procedure ThemeControllerChange(Sender: TObject);
     procedure TitleBarChange(Sender: TObject);
@@ -468,6 +470,15 @@ end;
 procedure TPaletteDemoForm.ScrollContentClick(Sender: TObject);
 begin
   lblScrollPosition.Caption := 'Clicked: ' + TDaisyButton(Sender).Caption;
+end;
+
+procedure TPaletteDemoForm.BaseColourSelectChange(Sender: TObject);
+begin
+  case BaseColourSelect.ItemIndex of
+    0: Styler.Background := dbBase100;
+    1: Styler.Background := dbBase200;
+    2: Styler.Background := dbBase300;
+  end;
 end;
 
 end.

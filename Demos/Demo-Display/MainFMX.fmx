@@ -25,7 +25,7 @@ object PaletteDemoForm: TPaletteDemoForm
       Hint = ''
       Position.X = 24.000000000000000000
       Position.Y = 16.000000000000000000
-      Size.Width = 300.000000000000000000
+      Size.Width = 240.000000000000000000
       Size.Height = 40.000000000000000000
       Size.PlatformDefault = False
       Items.Strings = (
@@ -61,9 +61,28 @@ object PaletteDemoForm: TPaletteDemoForm
       LabelMode = slmBefore
       OnChange = ThemeSelectChange
     end
+    object BaseColourSelect: TDaisyFmxSelect
+      Cursor = crHandPoint
+      Hint = ''
+      Position.X = 270.000000000000000000
+      Position.Y = 16.000000000000000000
+      Size.Width = 130.000000000000000000
+      Size.Height = 40.000000000000000000
+      Size.PlatformDefault = False
+      Items.Strings = (
+        '100'
+        '200'
+        '300')
+      SVGItems = <>
+      ItemIndex = 1
+      Placeholder = 'Pick one'
+      LabelText = 'Base'
+      LabelMode = slmBefore
+      OnChange = BaseColourSelectChange
+    end
     object chkTitleBar: TDaisyFmxCheckBox
       Cursor = crHandPoint
-      Position.X = 360.000000000000000000
+      Position.X = 432.000000000000000000
       Position.Y = 20.000000000000000000
       Size.Width = 142.000000000000000000
       Size.Height = 30.000000000000000000
@@ -74,7 +93,7 @@ object PaletteDemoForm: TPaletteDemoForm
     end
     object themeCtl: TDaisyFmxThemeController
       Cursor = crHandPoint
-      Position.X = 620.000000000000000000
+      Position.X = 604.000000000000000000
       Position.Y = 20.000000000000000000
       Size.Width = 133.000000000000000000
       Size.Height = 30.000000000000000000
@@ -86,7 +105,7 @@ object PaletteDemoForm: TPaletteDemoForm
     end
     object chkRTL: TDaisyFmxCheckBox
       Cursor = crHandPoint
-      Position.X = 900.000000000000000000
+      Position.X = 780.000000000000000000
       Position.Y = 20.000000000000000000
       Size.Width = 117.000000000000000000
       Size.Height = 30.000000000000000000
@@ -3821,7 +3840,7 @@ object PaletteDemoForm: TPaletteDemoForm
     end
   end
   object demoActions: TActionList
-    Left = 544
+    Left = 1184
     Top = 24
     object b1_actBuyNow: TAction
       Text = 'Buy Now'
@@ -3829,7 +3848,7 @@ object PaletteDemoForm: TPaletteDemoForm
     end
   end
   object Styler: TDaisyFmxFormStyler
-    Left = 808
+    Left = 1256
     Top = 24
   end
 end

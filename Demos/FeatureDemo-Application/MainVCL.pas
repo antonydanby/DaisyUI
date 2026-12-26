@@ -58,9 +58,11 @@ type
     menuNavigation: TDaisyMenu;
     lblNavigationFoot: TDaisyLabel;
     Styler: TDaisyFormStyler;
+    BaseColourSelect: TDaisySelect;
     procedure FormCreate(Sender: TObject);
     procedure FormDestroy(Sender: TObject);
     procedure FormShow(Sender: TObject);
+    procedure BaseColourSelectChange(Sender: TObject);
     procedure ThemeSelectChange(Sender: TObject);
     procedure ThemeControllerChange(Sender: TObject);
     procedure TitleBarChange(Sender: TObject);
@@ -213,6 +215,15 @@ begin
   chatReply.HeaderTime := 'Now';
   edtReply.Text := '';
   lblReplyStatus.Caption := 'Local reply preview updated. No message was sent.';
+end;
+
+procedure TUseCaseForm.BaseColourSelectChange(Sender: TObject);
+begin
+  case BaseColourSelect.ItemIndex of
+    0: Styler.Background := dbBase100;
+    1: Styler.Background := dbBase200;
+    2: Styler.Background := dbBase300;
+  end;
 end;
 
 end.

@@ -29,7 +29,7 @@ object UseCaseForm: TUseCaseForm
     object selTheme: TDaisySelect
       Left = 24
       Top = 18
-      Width = 300
+      Width = 240
       Height = 40
       Hint = ''
       TabOrder = 0
@@ -68,8 +68,27 @@ object UseCaseForm: TUseCaseForm
       AutoFit = False
       OnChange = ThemeSelectChange
     end
+    object BaseColourSelect: TDaisySelect
+      Left = 270
+      Top = 18
+      Width = 130
+      Height = 40
+      Hint = ''
+      TabOrder = 5
+      TabStop = True
+      Items.Strings = (
+        '100'
+        '200'
+        '300')
+      SVGItems = <>
+      ItemIndex = 1
+      Placeholder = 'Pick one'
+      LabelText = 'Base'
+      LabelMode = slmBefore
+      OnChange = BaseColourSelectChange
+    end
     object chkTitleBar: TDaisyCheckBox
-      Left = 360
+      Left = 432
       Top = 20
       Width = 140
       Height = 30
@@ -81,7 +100,7 @@ object UseCaseForm: TUseCaseForm
       OnChange = TitleBarChange
     end
     object themeCtl: TDaisyThemeController
-      Left = 620
+      Left = 604
       Top = 20
       Width = 133
       Height = 30
@@ -94,7 +113,7 @@ object UseCaseForm: TUseCaseForm
       OnChange = ThemeControllerChange
     end
     object chkRTL: TDaisyCheckBox
-      Left = 900
+      Left = 780
       Top = 20
       Width = 116
       Height = 30
@@ -951,5 +970,7 @@ object UseCaseForm: TUseCaseForm
     end
   end
   object Styler: TDaisyFormStyler
+    Left = 1168
+    Top = 24
   end
 end

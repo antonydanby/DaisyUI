@@ -192,6 +192,7 @@ type
     b3_actInbox: TAction;
     b3_actNotify: TAction;
     Styler: TDaisyFormStyler;
+    BaseColourSelect: TDaisySelect;
     procedure b1_SwapChange(Sender: TObject);
     procedure b2_AnimationFinished(Sender: TObject);
     procedure b2_DropdownItemClick(Sender: TObject; AItem: TDaisyItem);
@@ -200,6 +201,7 @@ type
     procedure b3_BadgeButtonClick(Sender: TObject);
     procedure b3_InboxExecute(Sender: TObject);
     procedure b3_NotifyExecute(Sender: TObject);
+    procedure BaseColourSelectChange(Sender: TObject);
     procedure FormCreate(Sender: TObject);
     procedure FormDestroy(Sender: TObject);
     procedure FormShow(Sender: TObject);
@@ -321,6 +323,15 @@ end;
 procedure TPaletteDemoForm.b3_NotifyExecute(Sender: TObject);
 begin
   lblStatusLine.Caption := Format('%s clicked (badge: %s)', [b3_actNotify.Caption, b3_btnNotify.BadgeText]);
+end;
+
+procedure TPaletteDemoForm.BaseColourSelectChange(Sender: TObject);
+begin
+  case BaseColourSelect.ItemIndex of
+    0: Styler.Background := dbBase100;
+    1: Styler.Background := dbBase200;
+    2: Styler.Background := dbBase300;
+  end;
 end;
 
 end.

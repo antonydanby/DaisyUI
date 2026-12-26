@@ -29,7 +29,7 @@ object PaletteDemoForm: TPaletteDemoForm
     object selTheme: TDaisySelect
       Left = 24
       Top = 16
-      Width = 300
+      Width = 240
       Height = 40
       Hint = ''
       TabOrder = 0
@@ -67,8 +67,27 @@ object PaletteDemoForm: TPaletteDemoForm
       LabelMode = slmBefore
       OnChange = ThemeSelectChange
     end
+    object BaseColourSelect: TDaisySelect
+      Left = 270
+      Top = 16
+      Width = 130
+      Height = 40
+      Hint = ''
+      TabOrder = 5
+      TabStop = True
+      Items.Strings = (
+        '100'
+        '200'
+        '300')
+      SVGItems = <>
+      ItemIndex = 1
+      Placeholder = 'Pick one'
+      LabelText = 'Base'
+      LabelMode = slmBefore
+      OnChange = BaseColourSelectChange
+    end
     object chkTitleBar: TDaisyCheckBox
-      Left = 360
+      Left = 432
       Top = 20
       Width = 140
       Height = 30
@@ -80,7 +99,7 @@ object PaletteDemoForm: TPaletteDemoForm
       OnChange = TitleBarChange
     end
     object themeCtl: TDaisyThemeController
-      Left = 620
+      Left = 604
       Top = 20
       Width = 133
       Height = 30
@@ -93,7 +112,7 @@ object PaletteDemoForm: TPaletteDemoForm
       OnChange = ThemeControllerChange
     end
     object chkRTL: TDaisyCheckBox
-      Left = 900
+      Left = 780
       Top = 20
       Width = 116
       Height = 30
@@ -405,11 +424,13 @@ object PaletteDemoForm: TPaletteDemoForm
         TabOrder = 1
         Background = dbBase100
         Title = 'Hello there'
-        Body = 'A hero centres its title, text and actions. Children you drop on it flow below the text.'
+        Body = 
+          'A hero centres its title, text and actions. Children you drop on' +
+          ' it flow below the text.'
         CenterContent = True
         object btnHeroCentered: TDaisyButton
-          Left = 100
-          Top = 200
+          Left = 260
+          Top = 183
           Width = 120
           Height = 36
           Cursor = crHandPoint
@@ -435,6 +456,10 @@ object PaletteDemoForm: TPaletteDemoForm
         Width = 640
         Height = 290
         TabOrder = 3
+        Title = 'Meet the team'
+        Body = 
+          'With Overlay on, the text turns light and stays readable over an' +
+          'y picture.'
         Picture.Data = {
           0A544A504547496D616765F2B10000FFD8FFE000104A46494600010101006000
           600000FFDB0043000604050505040605050507060607090F0A09080809130D0E
@@ -1861,14 +1886,11 @@ object PaletteDemoForm: TPaletteDemoForm
           7F53681D4A7318279E3BD7CBBFB48220F880A42282D6719240EA7068A2B9725F
           F7B7E8FF0041D7F80F23C0F3B18E281F7451457DA9C229E8298DF709A28A00FF
           D9}
-        Background = dbBase200
         Overlay = True
-        Title = 'Meet the team'
-        Body = 'With Overlay on, the text turns light and stays readable over any picture.'
         CenterContent = True
         object btnHeroOverlay: TDaisyButton
-          Left = 100
-          Top = 200
+          Left = 260
+          Top = 183
           Width = 120
           Height = 36
           Cursor = crHandPoint
@@ -1894,6 +1916,10 @@ object PaletteDemoForm: TPaletteDemoForm
         Width = 640
         Height = 290
         TabOrder = 5
+        Title = 'Hi, I am Maria'
+        Body = 
+          'Set Figure to place a rounded picture beside the text. It sits o' +
+          'n the left by default.'
         Figure.Data = {
           0A544A504547496D616765E7330000FFD8FFE000104A46494600010101006000
           600000FFDB0043000604050505040605050507060607090F0A09080809130D0E
@@ -2311,13 +2337,10 @@ object PaletteDemoForm: TPaletteDemoForm
           5895437CC49F5340C78E230E07CBEB4A33B47A1EB8A9ECE14641927BD492C28B
           B40CF43480EA3E1A8C6A7758FF009E3FD457A8591FDD1FF7ABCDBE16C4B26A97
           1B89E60EDFEF0AF56B3B48BCA3CB75F5AD61B12CFFD9}
-        Background = dbBase200
-        Title = 'Hi, I am Maria'
-        Body = 'Set Figure to place a rounded picture beside the text. It sits on the left by default.'
         CenterContent = True
         object btnHeroFigureLeft: TDaisyButton
-          Left = 100
-          Top = 200
+          Left = 298
+          Top = 183
           Width = 120
           Height = 36
           Cursor = crHandPoint
@@ -2343,6 +2366,11 @@ object PaletteDemoForm: TPaletteDemoForm
         Width = 640
         Height = 290
         TabOrder = 7
+        Background = dbBase300
+        Title = 'Hi, I am Daniel'
+        Body = 
+          'Use FigurePlacement to move the figure to the right. Background ' +
+          'lightens or darkens the hero.'
         Figure.Data = {
           0A544A504547496D6167650D360000FFD8FFE000104A46494600010101006000
           600000FFDB0043000604050505040605050507060607090F0A09080809130D0E
@@ -2777,14 +2805,11 @@ object PaletteDemoForm: TPaletteDemoForm
           248959C7519E38FA5585894138661851DE8190F3B338C14E09A6CBB4C4EAC307
           1D4751562E621182CAEDD09EBED4C0A3763AE571D29888A140B182012D8E0F5A
           B3197DB9D9BB3EF8A451E600A7E50187DDA72C6064027F3A407FFFD9}
-        Background = dbBase300
         FigurePlacement = hfpRight
-        Title = 'Hi, I am Daniel'
-        Body = 'Use FigurePlacement to move the figure to the right. Background lightens or darkens the hero.'
         CenterContent = True
         object btnHeroFigureRight: TDaisyButton
-          Left = 100
-          Top = 200
+          Left = 32
+          Top = 193
           Width = 120
           Height = 36
           Cursor = crHandPoint
@@ -3897,7 +3922,7 @@ object PaletteDemoForm: TPaletteDemoForm
     end
   end
   object Styler: TDaisyFormStyler
-    Left = 1280
+    Left = 1288
     Top = 16
   end
 end

@@ -198,6 +198,7 @@ type
     ed_actPrimaryToggle: TAction;
     ed_actSuccessToggle: TAction;
     Styler: TDaisyFmxFormStyler;
+    BaseColourSelect: TDaisyFmxSelect;
     procedure ed_CalendarChange(Sender: TObject);
     procedure ed_CalendarOptionChange(Sender: TObject);
     procedure ed_CalendarTodayClick(Sender: TObject);
@@ -211,6 +212,7 @@ type
     procedure FormCreate(Sender: TObject);
     procedure FormDestroy(Sender: TObject);
     procedure FormShow(Sender: TObject);
+    procedure BaseColourSelectChange(Sender: TObject);
     procedure ThemeSelectChange(Sender: TObject);
     procedure ThemeControllerChange(Sender: TObject);
     procedure TitleBarChange(Sender: TObject);
@@ -347,6 +349,15 @@ procedure TPaletteDemoForm.b2_RatingChange(Sender: TObject);
 begin
   b2_lblRatingValue.Text := 'Rating: ' + FloatToStr(b2_ratDefault.Value) + ' / ' +
     IntToStr(b2_ratDefault.Count);
+end;
+
+procedure TPaletteDemoForm.BaseColourSelectChange(Sender: TObject);
+begin
+  case BaseColourSelect.ItemIndex of
+    0: Styler.Background := dbBase100;
+    1: Styler.Background := dbBase200;
+    2: Styler.Background := dbBase300;
+  end;
 end;
 
 end.

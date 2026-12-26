@@ -53,9 +53,11 @@ type
     btnResolve: TDaisyButton;
     alertService: TDaisyAlert;
     Styler: TDaisyFormStyler;
+    BaseColourSelect: TDaisySelect;
     procedure FormCreate(Sender: TObject);
     procedure FormDestroy(Sender: TObject);
     procedure FormShow(Sender: TObject);
+    procedure BaseColourSelectChange(Sender: TObject);
     procedure ThemeSelectChange(Sender: TObject);
     procedure ThemeControllerChange(Sender: TObject);
     procedure TitleBarChange(Sender: TObject);
@@ -182,6 +184,15 @@ begin
   btnResolve.Enabled := False;
   alertService.Variant := dvSuccess;
   alertService.Caption := listTickets.Items[FTicket].Title + ' resolved locally.';
+end;
+
+procedure TUseCaseForm.BaseColourSelectChange(Sender: TObject);
+begin
+  case BaseColourSelect.ItemIndex of
+    0: Styler.Background := dbBase100;
+    1: Styler.Background := dbBase200;
+    2: Styler.Background := dbBase300;
+  end;
 end;
 
 end.
