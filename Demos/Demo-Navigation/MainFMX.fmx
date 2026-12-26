@@ -391,6 +391,7 @@ object PaletteDemoForm: TPaletteDemoForm
                     '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strok' +
                     'e-width="2" stroke-linecap="round" stroke-linejoin="round">'
                   '<path d="M3 12l9 -9l9 9"/><path d="M5 10v10h14v-10"/></svg>')
+                Items = <>
               end
               item
                 Caption = 'Search'
@@ -399,6 +400,7 @@ object PaletteDemoForm: TPaletteDemoForm
                     '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strok' +
                     'e-width="2" stroke-linecap="round" stroke-linejoin="round">'
                   '<circle cx="11" cy="11" r="7"/><path d="M21 21l-5 -5"/></svg>')
+                Items = <>
               end
               item
                 Caption = 'Inbox'
@@ -409,6 +411,7 @@ object PaletteDemoForm: TPaletteDemoForm
                   
                     '<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9' +
                     ' 6l9 -6"/></svg>')
+                Items = <>
               end
               item
                 Caption = 'Settings'
@@ -419,6 +422,7 @@ object PaletteDemoForm: TPaletteDemoForm
                   
                     '<path d="M4 8h4m4 0h8"/><circle cx="10" cy="8" r="2"/><path d="M' +
                     '4 16h10m4 0h2"/><circle cx="16" cy="16" r="2"/></svg>')
+                Items = <>
               end>
             OnChange = b1_DockChange
           end
@@ -437,6 +441,7 @@ object PaletteDemoForm: TPaletteDemoForm
                     '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strok' +
                     'e-width="2" stroke-linecap="round" stroke-linejoin="round">'
                   '<path d="M3 12l9 -9l9 9"/><path d="M5 10v10h14v-10"/></svg>')
+                Items = <>
               end
               item
                 Caption = 'Search'
@@ -445,6 +450,7 @@ object PaletteDemoForm: TPaletteDemoForm
                     '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strok' +
                     'e-width="2" stroke-linecap="round" stroke-linejoin="round">'
                   '<circle cx="11" cy="11" r="7"/><path d="M21 21l-5 -5"/></svg>')
+                Items = <>
               end
               item
                 Caption = 'Inbox'
@@ -455,6 +461,7 @@ object PaletteDemoForm: TPaletteDemoForm
                   
                     '<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9' +
                     ' 6l9 -6"/></svg>')
+                Items = <>
               end>
             Spacing = dspNormal
             IconSpacing = 16
@@ -476,6 +483,7 @@ object PaletteDemoForm: TPaletteDemoForm
                     '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strok' +
                     'e-width="2" stroke-linecap="round" stroke-linejoin="round">'
                   '<path d="M3 12l9 -9l9 9"/><path d="M5 10v10h14v-10"/></svg>')
+                Items = <>
               end
               item
                 Caption = 'Search'
@@ -484,6 +492,7 @@ object PaletteDemoForm: TPaletteDemoForm
                     '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strok' +
                     'e-width="2" stroke-linecap="round" stroke-linejoin="round">'
                   '<circle cx="11" cy="11" r="7"/><path d="M21 21l-5 -5"/></svg>')
+                Items = <>
               end
               item
                 Caption = 'Profile'
@@ -494,6 +503,7 @@ object PaletteDemoForm: TPaletteDemoForm
                   
                     '<circle cx="12" cy="8" r="4"/><path d="M4 21c0 -4 4 -6 8 -6s8 2 ' +
                     '8 6"/></svg>')
+                Items = <>
               end>
             ShowLabels = False
             OnChange = b1_DockChange
@@ -514,6 +524,7 @@ object PaletteDemoForm: TPaletteDemoForm
                     '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strok' +
                     'e-width="2" stroke-linecap="round" stroke-linejoin="round">'
                   '<path d="M3 12l9 -9l9 9"/><path d="M5 10v10h14v-10"/></svg>')
+                Items = <>
               end
               item
                 Caption = 'Inbox'
@@ -524,6 +535,7 @@ object PaletteDemoForm: TPaletteDemoForm
                   
                     '<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9' +
                     ' 6l9 -6"/></svg>')
+                Items = <>
               end
               item
                 Caption = 'Settings'
@@ -534,6 +546,7 @@ object PaletteDemoForm: TPaletteDemoForm
                   
                     '<path d="M4 8h4m4 0h8"/><circle cx="10" cy="8" r="2"/><path d="M' +
                     '4 16h10m4 0h2"/><circle cx="16" cy="16" r="2"/></svg>')
+                Items = <>
               end>
             DirectionFlow = difRightToLeft
             OnChange = b1_DockChange
@@ -553,6 +566,7 @@ object PaletteDemoForm: TPaletteDemoForm
                     '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strok' +
                     'e-width="2" stroke-linecap="round" stroke-linejoin="round">'
                   '<path d="M3 12l9 -9l9 9"/><path d="M5 10v10h14v-10"/></svg>')
+                Items = <>
               end
               item
                 Caption = 'Search'
@@ -561,6 +575,7 @@ object PaletteDemoForm: TPaletteDemoForm
                     '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strok' +
                     'e-width="2" stroke-linecap="round" stroke-linejoin="round">'
                   '<circle cx="11" cy="11" r="7"/><path d="M21 21l-5 -5"/></svg>')
+                Items = <>
               end
               item
                 Caption = 'Profile'
@@ -571,6 +586,7 @@ object PaletteDemoForm: TPaletteDemoForm
                   
                     '<circle cx="12" cy="8" r="4"/><path d="M4 21c0 -4 4 -6 8 -6s8 2 ' +
                     '8 6"/></svg>')
+                Items = <>
               end>
             Placement = ddpLeft
             DirectionFlow = difTopToBottom
@@ -591,6 +607,7 @@ object PaletteDemoForm: TPaletteDemoForm
                     '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strok' +
                     'e-width="2" stroke-linecap="round" stroke-linejoin="round">'
                   '<path d="M3 12l9 -9l9 9"/><path d="M5 10v10h14v-10"/></svg>')
+                Items = <>
               end
               item
                 Caption = 'Search'
@@ -599,6 +616,7 @@ object PaletteDemoForm: TPaletteDemoForm
                     '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strok' +
                     'e-width="2" stroke-linecap="round" stroke-linejoin="round">'
                   '<circle cx="11" cy="11" r="7"/><path d="M21 21l-5 -5"/></svg>')
+                Items = <>
               end
               item
                 Caption = 'Profile'
@@ -609,6 +627,7 @@ object PaletteDemoForm: TPaletteDemoForm
                   
                     '<circle cx="12" cy="8" r="4"/><path d="M4 21c0 -4 4 -6 8 -6s8 2 ' +
                     '8 6"/></svg>')
+                Items = <>
               end>
             Placement = ddpLeft
             Spacing = dspNormal
@@ -630,6 +649,7 @@ object PaletteDemoForm: TPaletteDemoForm
                     '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strok' +
                     'e-width="2" stroke-linecap="round" stroke-linejoin="round">'
                   '<path d="M3 12l9 -9l9 9"/><path d="M5 10v10h14v-10"/></svg>')
+                Items = <>
               end
               item
                 Caption = 'Search'
@@ -638,6 +658,7 @@ object PaletteDemoForm: TPaletteDemoForm
                     '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strok' +
                     'e-width="2" stroke-linecap="round" stroke-linejoin="round">'
                   '<circle cx="11" cy="11" r="7"/><path d="M21 21l-5 -5"/></svg>')
+                Items = <>
               end
               item
                 Caption = 'Profile'
@@ -648,6 +669,7 @@ object PaletteDemoForm: TPaletteDemoForm
                   
                     '<circle cx="12" cy="8" r="4"/><path d="M4 21c0 -4 4 -6 8 -6s8 2 ' +
                     '8 6"/></svg>')
+                Items = <>
               end>
             Placement = ddpRight
             DirectionFlow = difTopToBottom
@@ -668,6 +690,7 @@ object PaletteDemoForm: TPaletteDemoForm
                     '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strok' +
                     'e-width="2" stroke-linecap="round" stroke-linejoin="round">'
                   '<path d="M3 12l9 -9l9 9"/><path d="M5 10v10h14v-10"/></svg>')
+                Items = <>
               end
               item
                 Caption = 'Search'
@@ -676,6 +699,7 @@ object PaletteDemoForm: TPaletteDemoForm
                     '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strok' +
                     'e-width="2" stroke-linecap="round" stroke-linejoin="round">'
                   '<circle cx="11" cy="11" r="7"/><path d="M21 21l-5 -5"/></svg>')
+                Items = <>
               end
               item
                 Caption = 'Profile'
@@ -686,6 +710,7 @@ object PaletteDemoForm: TPaletteDemoForm
                   
                     '<circle cx="12" cy="8" r="4"/><path d="M4 21c0 -4 4 -6 8 -6s8 2 ' +
                     '8 6"/></svg>')
+                Items = <>
               end>
             Placement = ddpRight
             Spacing = dspNormal
@@ -708,7 +733,7 @@ object PaletteDemoForm: TPaletteDemoForm
             Position.X = 16.000000000000000000
             Position.Y = 8.000000000000000000
             Size.Width = 100.000000000000000000
-            Size.Height = 22.000000000000000000
+            Size.Height = 43.000000000000000000
             Size.PlatformDefault = False
             TextSettings.Font.Size = 16.000000000000000000
             TextSettings.FontColor = xFF18181B
@@ -721,10 +746,12 @@ object PaletteDemoForm: TPaletteDemoForm
             Position.X = 16.000000000000000000
             Position.Y = 36.000000000000000000
             Size.Width = 640.000000000000000000
-            Size.Height = 16.000000000000000000
+            Size.Height = 32.000000000000000000
             Size.PlatformDefault = False
             TextSettings.FontColor = xFF18181B
-            Text = 'An item showing a chevron opens a flyout. An expanded dock shows icons and captions; a collapsed dock shows icons only.'
+            Text = 
+              'An item showing a chevron opens a flyout. An expanded dock shows' +
+              ' icons and captions; a collapsed dock shows icons only.'
             TabOrder = 1
           end
           object sm_lblTop: TLabel
@@ -751,7 +778,9 @@ object PaletteDemoForm: TPaletteDemoForm
                 Caption = 'Home'
                 Icon.SVG.Strings = (
                   '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor"'
-                  ' stroke-width="2" stroke-linecap="round" stroke-linejoin="round">'
+                  
+                    ' stroke-width="2" stroke-linecap="round" stroke-linejoin="round"' +
+                    '>'
                   '<path d="M3 12l9 -9l9 9"/><path d="M5 10v10h14v-10"/>'
                   '</svg>')
                 Items = <
@@ -759,7 +788,9 @@ object PaletteDemoForm: TPaletteDemoForm
                     Caption = 'Overview'
                     Icon.SVG.Strings = (
                       '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor"'
-                      ' stroke-width="2" stroke-linecap="round" stroke-linejoin="round">'
+                      
+                        ' stroke-width="2" stroke-linecap="round" stroke-linejoin="round"' +
+                        '>'
                       '<path d="M3 12l9 -9l9 9"/><path d="M5 10v10h14v-10"/>'
                       '</svg>')
                     Items = <>
@@ -768,8 +799,12 @@ object PaletteDemoForm: TPaletteDemoForm
                     Caption = 'Reports'
                     Icon.SVG.Strings = (
                       '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor"'
-                      ' stroke-width="2" stroke-linecap="round" stroke-linejoin="round">'
-                      '<path d="M14 3v4a1 1 0 0 0 1 1h4"/><path d="M17 21h-10a2 2 0 0 1 -2 -2v-14a2 2 0 0 1 2 -2h7l5 5v11a2 2 0 0 1 -2 2z"/>'
+                      
+                        ' stroke-width="2" stroke-linecap="round" stroke-linejoin="round"' +
+                        '>'
+                      
+                        '<path d="M14 3v4a1 1 0 0 0 1 1h4"/><path d="M17 21h-10a2 2 0 0 1' +
+                        ' -2 -2v-14a2 2 0 0 1 2 -2h7l5 5v11a2 2 0 0 1 -2 2z"/>'
                       '</svg>')
                     Items = <>
                   end
@@ -777,25 +812,35 @@ object PaletteDemoForm: TPaletteDemoForm
                     Caption = 'Starred'
                     Icon.SVG.Strings = (
                       '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor"'
-                      ' stroke-width="2" stroke-linecap="round" stroke-linejoin="round">'
-                      '<path d="M12 17.75l-6.172 3.245l1.179 -6.873l-5 -4.867l6.9 -1l3.086 -6.253l3.086 6.253l6.9 1l-5 4.867l1.179 6.873z"/>'
+                      
+                        ' stroke-width="2" stroke-linecap="round" stroke-linejoin="round"' +
+                        '>'
+                      
+                        '<path d="M12 17.75l-6.172 3.245l1.179 -6.873l-5 -4.867l6.9 -1l3.' +
+                        '086 -6.253l3.086 6.253l6.9 1l-5 4.867l1.179 6.873z"/>'
                       '</svg>')
                     Items = <>
                   end>
-                end
+              end
               item
                 Caption = 'Files'
                 Icon.SVG.Strings = (
                   '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor"'
-                  ' stroke-width="2" stroke-linecap="round" stroke-linejoin="round">'
-                  '<path d="M5 4h4l3 3h7a2 2 0 0 1 2 2v8a2 2 0 0 1 -2 2h-14a2 2 0 0 1 -2 -2v-11a2 2 0 0 1 2 -2"/>'
+                  
+                    ' stroke-width="2" stroke-linecap="round" stroke-linejoin="round"' +
+                    '>'
+                  
+                    '<path d="M5 4h4l3 3h7a2 2 0 0 1 2 2v8a2 2 0 0 1 -2 2h-14a2 2 0 0' +
+                    ' 1 -2 -2v-11a2 2 0 0 1 2 -2"/>'
                   '</svg>')
                 Items = <
                   item
                     Caption = 'New file'
                     Icon.SVG.Strings = (
                       '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor"'
-                      ' stroke-width="2" stroke-linecap="round" stroke-linejoin="round">'
+                      
+                        ' stroke-width="2" stroke-linecap="round" stroke-linejoin="round"' +
+                        '>'
                       '<path d="M12 5v14"/><path d="M5 12h14"/>'
                       '</svg>')
                     Items = <>
@@ -804,15 +849,21 @@ object PaletteDemoForm: TPaletteDemoForm
                     Caption = 'Open folder'
                     Icon.SVG.Strings = (
                       '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor"'
-                      ' stroke-width="2" stroke-linecap="round" stroke-linejoin="round">'
-                      '<path d="M5 4h4l3 3h7a2 2 0 0 1 2 2v8a2 2 0 0 1 -2 2h-14a2 2 0 0 1 -2 -2v-11a2 2 0 0 1 2 -2"/>'
+                      
+                        ' stroke-width="2" stroke-linecap="round" stroke-linejoin="round"' +
+                        '>'
+                      
+                        '<path d="M5 4h4l3 3h7a2 2 0 0 1 2 2v8a2 2 0 0 1 -2 2h-14a2 2 0 0' +
+                        ' 1 -2 -2v-11a2 2 0 0 1 2 -2"/>'
                       '</svg>')
                     Items = <
                       item
                         Caption = 'Recent'
                         Icon.SVG.Strings = (
                           '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor"'
-                          ' stroke-width="2" stroke-linecap="round" stroke-linejoin="round">'
+                          
+                            ' stroke-width="2" stroke-linecap="round" stroke-linejoin="round"' +
+                            '>'
                           '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/>'
                           '</svg>')
                         Items = <>
@@ -821,28 +872,41 @@ object PaletteDemoForm: TPaletteDemoForm
                         Caption = 'Pinned'
                         Icon.SVG.Strings = (
                           '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor"'
-                          ' stroke-width="2" stroke-linecap="round" stroke-linejoin="round">'
-                          '<path d="M12 17.75l-6.172 3.245l1.179 -6.873l-5 -4.867l6.9 -1l3.086 -6.253l3.086 6.253l6.9 1l-5 4.867l1.179 6.873z"/>'
+                          
+                            ' stroke-width="2" stroke-linecap="round" stroke-linejoin="round"' +
+                            '>'
+                          
+                            '<path d="M12 17.75l-6.172 3.245l1.179 -6.873l-5 -4.867l6.9 -1l3.' +
+                            '086 -6.253l3.086 6.253l6.9 1l-5 4.867l1.179 6.873z"/>'
                           '</svg>')
                         Items = <>
                       end>
-                    end
+                  end
                   item
                     Caption = 'Delete'
                     Icon.SVG.Strings = (
                       '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor"'
-                      ' stroke-width="2" stroke-linecap="round" stroke-linejoin="round">'
-                      '<path d="M4 7l16 0"/><path d="M10 11l0 6"/><path d="M14 11l0 6"/><path d="M5 7l1 12a2 2 0 0 0 2 2h8a2 2 0 0 0 2 -2l1 -12"/><path d="M9 7v-3a1 1 0 0 1 1 -1h4a1 1 0 0 1 1 1v3"/>'
+                      
+                        ' stroke-width="2" stroke-linecap="round" stroke-linejoin="round"' +
+                        '>'
+                      
+                        '<path d="M4 7l16 0"/><path d="M10 11l0 6"/><path d="M14 11l0 6"/' +
+                        '><path d="M5 7l1 12a2 2 0 0 0 2 2h8a2 2 0 0 0 2 -2l1 -12"/><path' +
+                        ' d="M9 7v-3a1 1 0 0 1 1 -1h4a1 1 0 0 1 1 1v3"/>'
                       '</svg>')
                     Items = <>
                   end>
-                end
+              end
               item
                 Caption = 'Profile'
                 Icon.SVG.Strings = (
                   '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor"'
-                  ' stroke-width="2" stroke-linecap="round" stroke-linejoin="round">'
-                  '<circle cx="12" cy="8" r="4"/><path d="M4 21c0 -4 4 -6 8 -6s8 2 8 6"/>'
+                  
+                    ' stroke-width="2" stroke-linecap="round" stroke-linejoin="round"' +
+                    '>'
+                  
+                    '<circle cx="12" cy="8" r="4"/><path d="M4 21c0 -4 4 -6 8 -6s8 2 ' +
+                    '8 6"/>'
                   '</svg>')
                 Items = <>
               end>
@@ -875,16 +939,24 @@ object PaletteDemoForm: TPaletteDemoForm
                 Caption = 'Inbox'
                 Icon.SVG.Strings = (
                   '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor"'
-                  ' stroke-width="2" stroke-linecap="round" stroke-linejoin="round">'
-                  '<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6l9 -6"/>'
+                  
+                    ' stroke-width="2" stroke-linecap="round" stroke-linejoin="round"' +
+                    '>'
+                  
+                    '<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9' +
+                    ' 6l9 -6"/>'
                   '</svg>')
                 Items = <
                   item
                     Caption = 'Unread'
                     Icon.SVG.Strings = (
                       '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor"'
-                      ' stroke-width="2" stroke-linecap="round" stroke-linejoin="round">'
-                      '<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6l9 -6"/>'
+                      
+                        ' stroke-width="2" stroke-linecap="round" stroke-linejoin="round"' +
+                        '>'
+                      
+                        '<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9' +
+                        ' 6l9 -6"/>'
                       '</svg>')
                     Items = <>
                   end
@@ -892,8 +964,12 @@ object PaletteDemoForm: TPaletteDemoForm
                     Caption = 'Sent'
                     Icon.SVG.Strings = (
                       '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor"'
-                      ' stroke-width="2" stroke-linecap="round" stroke-linejoin="round">'
-                      '<path d="M14 3v4a1 1 0 0 0 1 1h4"/><path d="M17 21h-10a2 2 0 0 1 -2 -2v-14a2 2 0 0 1 2 -2h7l5 5v11a2 2 0 0 1 -2 2z"/>'
+                      
+                        ' stroke-width="2" stroke-linecap="round" stroke-linejoin="round"' +
+                        '>'
+                      
+                        '<path d="M14 3v4a1 1 0 0 0 1 1h4"/><path d="M17 21h-10a2 2 0 0 1' +
+                        ' -2 -2v-14a2 2 0 0 1 2 -2h7l5 5v11a2 2 0 0 1 -2 2z"/>'
                       '</svg>')
                     Items = <>
                   end
@@ -901,26 +977,38 @@ object PaletteDemoForm: TPaletteDemoForm
                     Caption = 'Archive'
                     Icon.SVG.Strings = (
                       '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor"'
-                      ' stroke-width="2" stroke-linecap="round" stroke-linejoin="round">'
-                      '<path d="M5 4h4l3 3h7a2 2 0 0 1 2 2v8a2 2 0 0 1 -2 2h-14a2 2 0 0 1 -2 -2v-11a2 2 0 0 1 2 -2"/>'
+                      
+                        ' stroke-width="2" stroke-linecap="round" stroke-linejoin="round"' +
+                        '>'
+                      
+                        '<path d="M5 4h4l3 3h7a2 2 0 0 1 2 2v8a2 2 0 0 1 -2 2h-14a2 2 0 0' +
+                        ' 1 -2 -2v-11a2 2 0 0 1 2 -2"/>'
                       '</svg>')
                     Items = <>
                   end>
-                end
+              end
               item
                 Caption = 'Settings'
                 Icon.SVG.Strings = (
                   '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor"'
-                  ' stroke-width="2" stroke-linecap="round" stroke-linejoin="round">'
-                  '<path d="M4 8h4m4 0h8"/><circle cx="10" cy="8" r="2"/><path d="M4 16h10m4 0h2"/><circle cx="16" cy="16" r="2"/>'
+                  
+                    ' stroke-width="2" stroke-linecap="round" stroke-linejoin="round"' +
+                    '>'
+                  
+                    '<path d="M4 8h4m4 0h8"/><circle cx="10" cy="8" r="2"/><path d="M' +
+                    '4 16h10m4 0h2"/><circle cx="16" cy="16" r="2"/>'
                   '</svg>')
                 Items = <
                   item
                     Caption = 'Profile'
                     Icon.SVG.Strings = (
                       '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor"'
-                      ' stroke-width="2" stroke-linecap="round" stroke-linejoin="round">'
-                      '<circle cx="12" cy="8" r="4"/><path d="M4 21c0 -4 4 -6 8 -6s8 2 8 6"/>'
+                      
+                        ' stroke-width="2" stroke-linecap="round" stroke-linejoin="round"' +
+                        '>'
+                      
+                        '<circle cx="12" cy="8" r="4"/><path d="M4 21c0 -4 4 -6 8 -6s8 2 ' +
+                        '8 6"/>'
                       '</svg>')
                     Items = <>
                   end
@@ -928,8 +1016,13 @@ object PaletteDemoForm: TPaletteDemoForm
                     Caption = 'Alerts'
                     Icon.SVG.Strings = (
                       '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor"'
-                      ' stroke-width="2" stroke-linecap="round" stroke-linejoin="round">'
-                      '<path d="M10 5a2 2 0 1 1 4 0a7 7 0 0 1 4 6v3a4 4 0 0 0 2 3h-16a4 4 0 0 0 2 -3v-3a7 7 0 0 1 4 -6"/><path d="M9 17v1a3 3 0 0 0 6 0v-1"/>'
+                      
+                        ' stroke-width="2" stroke-linecap="round" stroke-linejoin="round"' +
+                        '>'
+                      
+                        '<path d="M10 5a2 2 0 1 1 4 0a7 7 0 0 1 4 6v3a4 4 0 0 0 2 3h-16a4' +
+                        ' 4 0 0 0 2 -3v-3a7 7 0 0 1 4 -6"/><path d="M9 17v1a3 3 0 0 0 6 0' +
+                        'v-1"/>'
                       '</svg>')
                     Items = <>
                   end
@@ -937,18 +1030,26 @@ object PaletteDemoForm: TPaletteDemoForm
                     Caption = 'Security'
                     Icon.SVG.Strings = (
                       '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor"'
-                      ' stroke-width="2" stroke-linecap="round" stroke-linejoin="round">'
-                      '<rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11v-4a4 4 0 0 1 8 0v4"/>'
+                      
+                        ' stroke-width="2" stroke-linecap="round" stroke-linejoin="round"' +
+                        '>'
+                      
+                        '<rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11' +
+                        'v-4a4 4 0 0 1 8 0v4"/>'
                       '</svg>')
                     Items = <>
                   end>
-                end
+              end
               item
                 Caption = 'Help'
                 Icon.SVG.Strings = (
                   '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor"'
-                  ' stroke-width="2" stroke-linecap="round" stroke-linejoin="round">'
-                  '<circle cx="12" cy="12" r="9"/><path d="M12 17v.01"/><path d="M12 13.5a1.5 1.5 0 0 1 1 -1.5a2.6 2.6 0 1 0 -3 -4"/>'
+                  
+                    ' stroke-width="2" stroke-linecap="round" stroke-linejoin="round"' +
+                    '>'
+                  
+                    '<circle cx="12" cy="12" r="9"/><path d="M12 17v.01"/><path d="M1' +
+                    '2 13.5a1.5 1.5 0 0 1 1 -1.5a2.6 2.6 0 1 0 -3 -4"/>'
                   '</svg>')
                 Items = <>
               end>
@@ -980,7 +1081,9 @@ object PaletteDemoForm: TPaletteDemoForm
                 Caption = 'Home'
                 Icon.SVG.Strings = (
                   '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor"'
-                  ' stroke-width="2" stroke-linecap="round" stroke-linejoin="round">'
+                  
+                    ' stroke-width="2" stroke-linecap="round" stroke-linejoin="round"' +
+                    '>'
                   '<path d="M3 12l9 -9l9 9"/><path d="M5 10v10h14v-10"/>'
                   '</svg>')
                 Items = <
@@ -988,7 +1091,9 @@ object PaletteDemoForm: TPaletteDemoForm
                     Caption = 'Overview'
                     Icon.SVG.Strings = (
                       '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor"'
-                      ' stroke-width="2" stroke-linecap="round" stroke-linejoin="round">'
+                      
+                        ' stroke-width="2" stroke-linecap="round" stroke-linejoin="round"' +
+                        '>'
                       '<path d="M3 12l9 -9l9 9"/><path d="M5 10v10h14v-10"/>'
                       '</svg>')
                     Items = <>
@@ -997,8 +1102,12 @@ object PaletteDemoForm: TPaletteDemoForm
                     Caption = 'Reports'
                     Icon.SVG.Strings = (
                       '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor"'
-                      ' stroke-width="2" stroke-linecap="round" stroke-linejoin="round">'
-                      '<path d="M14 3v4a1 1 0 0 0 1 1h4"/><path d="M17 21h-10a2 2 0 0 1 -2 -2v-14a2 2 0 0 1 2 -2h7l5 5v11a2 2 0 0 1 -2 2z"/>'
+                      
+                        ' stroke-width="2" stroke-linecap="round" stroke-linejoin="round"' +
+                        '>'
+                      
+                        '<path d="M14 3v4a1 1 0 0 0 1 1h4"/><path d="M17 21h-10a2 2 0 0 1' +
+                        ' -2 -2v-14a2 2 0 0 1 2 -2h7l5 5v11a2 2 0 0 1 -2 2z"/>'
                       '</svg>')
                     Items = <>
                   end
@@ -1006,25 +1115,35 @@ object PaletteDemoForm: TPaletteDemoForm
                     Caption = 'Starred'
                     Icon.SVG.Strings = (
                       '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor"'
-                      ' stroke-width="2" stroke-linecap="round" stroke-linejoin="round">'
-                      '<path d="M12 17.75l-6.172 3.245l1.179 -6.873l-5 -4.867l6.9 -1l3.086 -6.253l3.086 6.253l6.9 1l-5 4.867l1.179 6.873z"/>'
+                      
+                        ' stroke-width="2" stroke-linecap="round" stroke-linejoin="round"' +
+                        '>'
+                      
+                        '<path d="M12 17.75l-6.172 3.245l1.179 -6.873l-5 -4.867l6.9 -1l3.' +
+                        '086 -6.253l3.086 6.253l6.9 1l-5 4.867l1.179 6.873z"/>'
                       '</svg>')
                     Items = <>
                   end>
-                end
+              end
               item
                 Caption = 'Files'
                 Icon.SVG.Strings = (
                   '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor"'
-                  ' stroke-width="2" stroke-linecap="round" stroke-linejoin="round">'
-                  '<path d="M5 4h4l3 3h7a2 2 0 0 1 2 2v8a2 2 0 0 1 -2 2h-14a2 2 0 0 1 -2 -2v-11a2 2 0 0 1 2 -2"/>'
+                  
+                    ' stroke-width="2" stroke-linecap="round" stroke-linejoin="round"' +
+                    '>'
+                  
+                    '<path d="M5 4h4l3 3h7a2 2 0 0 1 2 2v8a2 2 0 0 1 -2 2h-14a2 2 0 0' +
+                    ' 1 -2 -2v-11a2 2 0 0 1 2 -2"/>'
                   '</svg>')
                 Items = <
                   item
                     Caption = 'New file'
                     Icon.SVG.Strings = (
                       '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor"'
-                      ' stroke-width="2" stroke-linecap="round" stroke-linejoin="round">'
+                      
+                        ' stroke-width="2" stroke-linecap="round" stroke-linejoin="round"' +
+                        '>'
                       '<path d="M12 5v14"/><path d="M5 12h14"/>'
                       '</svg>')
                     Items = <>
@@ -1033,15 +1152,21 @@ object PaletteDemoForm: TPaletteDemoForm
                     Caption = 'Open folder'
                     Icon.SVG.Strings = (
                       '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor"'
-                      ' stroke-width="2" stroke-linecap="round" stroke-linejoin="round">'
-                      '<path d="M5 4h4l3 3h7a2 2 0 0 1 2 2v8a2 2 0 0 1 -2 2h-14a2 2 0 0 1 -2 -2v-11a2 2 0 0 1 2 -2"/>'
+                      
+                        ' stroke-width="2" stroke-linecap="round" stroke-linejoin="round"' +
+                        '>'
+                      
+                        '<path d="M5 4h4l3 3h7a2 2 0 0 1 2 2v8a2 2 0 0 1 -2 2h-14a2 2 0 0' +
+                        ' 1 -2 -2v-11a2 2 0 0 1 2 -2"/>'
                       '</svg>')
                     Items = <
                       item
                         Caption = 'Recent'
                         Icon.SVG.Strings = (
                           '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor"'
-                          ' stroke-width="2" stroke-linecap="round" stroke-linejoin="round">'
+                          
+                            ' stroke-width="2" stroke-linecap="round" stroke-linejoin="round"' +
+                            '>'
                           '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/>'
                           '</svg>')
                         Items = <>
@@ -1050,28 +1175,41 @@ object PaletteDemoForm: TPaletteDemoForm
                         Caption = 'Pinned'
                         Icon.SVG.Strings = (
                           '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor"'
-                          ' stroke-width="2" stroke-linecap="round" stroke-linejoin="round">'
-                          '<path d="M12 17.75l-6.172 3.245l1.179 -6.873l-5 -4.867l6.9 -1l3.086 -6.253l3.086 6.253l6.9 1l-5 4.867l1.179 6.873z"/>'
+                          
+                            ' stroke-width="2" stroke-linecap="round" stroke-linejoin="round"' +
+                            '>'
+                          
+                            '<path d="M12 17.75l-6.172 3.245l1.179 -6.873l-5 -4.867l6.9 -1l3.' +
+                            '086 -6.253l3.086 6.253l6.9 1l-5 4.867l1.179 6.873z"/>'
                           '</svg>')
                         Items = <>
                       end>
-                    end
+                  end
                   item
                     Caption = 'Delete'
                     Icon.SVG.Strings = (
                       '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor"'
-                      ' stroke-width="2" stroke-linecap="round" stroke-linejoin="round">'
-                      '<path d="M4 7l16 0"/><path d="M10 11l0 6"/><path d="M14 11l0 6"/><path d="M5 7l1 12a2 2 0 0 0 2 2h8a2 2 0 0 0 2 -2l1 -12"/><path d="M9 7v-3a1 1 0 0 1 1 -1h4a1 1 0 0 1 1 1v3"/>'
+                      
+                        ' stroke-width="2" stroke-linecap="round" stroke-linejoin="round"' +
+                        '>'
+                      
+                        '<path d="M4 7l16 0"/><path d="M10 11l0 6"/><path d="M14 11l0 6"/' +
+                        '><path d="M5 7l1 12a2 2 0 0 0 2 2h8a2 2 0 0 0 2 -2l1 -12"/><path' +
+                        ' d="M9 7v-3a1 1 0 0 1 1 -1h4a1 1 0 0 1 1 1v3"/>'
                       '</svg>')
                     Items = <>
                   end>
-                end
+              end
               item
                 Caption = 'Profile'
                 Icon.SVG.Strings = (
                   '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor"'
-                  ' stroke-width="2" stroke-linecap="round" stroke-linejoin="round">'
-                  '<circle cx="12" cy="8" r="4"/><path d="M4 21c0 -4 4 -6 8 -6s8 2 8 6"/>'
+                  
+                    ' stroke-width="2" stroke-linecap="round" stroke-linejoin="round"' +
+                    '>'
+                  
+                    '<circle cx="12" cy="8" r="4"/><path d="M4 21c0 -4 4 -6 8 -6s8 2 ' +
+                    '8 6"/>'
                   '</svg>')
                 Items = <>
               end>
@@ -1098,7 +1236,9 @@ object PaletteDemoForm: TPaletteDemoForm
             Size.Height = 16.000000000000000000
             Size.PlatformDefault = False
             TextSettings.FontColor = xFF18181B
-            Text = 'Use the < > button on a left or right dock to collapse it: its flyout follows.'
+            Text = 
+              'Use the < > button on a left or right dock to collapse it: its f' +
+              'lyout follows.'
             TabOrder = 9
           end
           object sm_lblLeftExp: TLabel
@@ -1125,7 +1265,9 @@ object PaletteDemoForm: TPaletteDemoForm
                 Caption = 'Home'
                 Icon.SVG.Strings = (
                   '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor"'
-                  ' stroke-width="2" stroke-linecap="round" stroke-linejoin="round">'
+                  
+                    ' stroke-width="2" stroke-linecap="round" stroke-linejoin="round"' +
+                    '>'
                   '<path d="M3 12l9 -9l9 9"/><path d="M5 10v10h14v-10"/>'
                   '</svg>')
                 Items = <
@@ -1133,7 +1275,9 @@ object PaletteDemoForm: TPaletteDemoForm
                     Caption = 'Overview'
                     Icon.SVG.Strings = (
                       '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor"'
-                      ' stroke-width="2" stroke-linecap="round" stroke-linejoin="round">'
+                      
+                        ' stroke-width="2" stroke-linecap="round" stroke-linejoin="round"' +
+                        '>'
                       '<path d="M3 12l9 -9l9 9"/><path d="M5 10v10h14v-10"/>'
                       '</svg>')
                     Items = <>
@@ -1142,8 +1286,12 @@ object PaletteDemoForm: TPaletteDemoForm
                     Caption = 'Reports'
                     Icon.SVG.Strings = (
                       '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor"'
-                      ' stroke-width="2" stroke-linecap="round" stroke-linejoin="round">'
-                      '<path d="M14 3v4a1 1 0 0 0 1 1h4"/><path d="M17 21h-10a2 2 0 0 1 -2 -2v-14a2 2 0 0 1 2 -2h7l5 5v11a2 2 0 0 1 -2 2z"/>'
+                      
+                        ' stroke-width="2" stroke-linecap="round" stroke-linejoin="round"' +
+                        '>'
+                      
+                        '<path d="M14 3v4a1 1 0 0 0 1 1h4"/><path d="M17 21h-10a2 2 0 0 1' +
+                        ' -2 -2v-14a2 2 0 0 1 2 -2h7l5 5v11a2 2 0 0 1 -2 2z"/>'
                       '</svg>')
                     Items = <>
                   end
@@ -1151,25 +1299,35 @@ object PaletteDemoForm: TPaletteDemoForm
                     Caption = 'Starred'
                     Icon.SVG.Strings = (
                       '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor"'
-                      ' stroke-width="2" stroke-linecap="round" stroke-linejoin="round">'
-                      '<path d="M12 17.75l-6.172 3.245l1.179 -6.873l-5 -4.867l6.9 -1l3.086 -6.253l3.086 6.253l6.9 1l-5 4.867l1.179 6.873z"/>'
+                      
+                        ' stroke-width="2" stroke-linecap="round" stroke-linejoin="round"' +
+                        '>'
+                      
+                        '<path d="M12 17.75l-6.172 3.245l1.179 -6.873l-5 -4.867l6.9 -1l3.' +
+                        '086 -6.253l3.086 6.253l6.9 1l-5 4.867l1.179 6.873z"/>'
                       '</svg>')
                     Items = <>
                   end>
-                end
+              end
               item
                 Caption = 'Files'
                 Icon.SVG.Strings = (
                   '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor"'
-                  ' stroke-width="2" stroke-linecap="round" stroke-linejoin="round">'
-                  '<path d="M5 4h4l3 3h7a2 2 0 0 1 2 2v8a2 2 0 0 1 -2 2h-14a2 2 0 0 1 -2 -2v-11a2 2 0 0 1 2 -2"/>'
+                  
+                    ' stroke-width="2" stroke-linecap="round" stroke-linejoin="round"' +
+                    '>'
+                  
+                    '<path d="M5 4h4l3 3h7a2 2 0 0 1 2 2v8a2 2 0 0 1 -2 2h-14a2 2 0 0' +
+                    ' 1 -2 -2v-11a2 2 0 0 1 2 -2"/>'
                   '</svg>')
                 Items = <
                   item
                     Caption = 'New file'
                     Icon.SVG.Strings = (
                       '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor"'
-                      ' stroke-width="2" stroke-linecap="round" stroke-linejoin="round">'
+                      
+                        ' stroke-width="2" stroke-linecap="round" stroke-linejoin="round"' +
+                        '>'
                       '<path d="M12 5v14"/><path d="M5 12h14"/>'
                       '</svg>')
                     Items = <>
@@ -1178,15 +1336,21 @@ object PaletteDemoForm: TPaletteDemoForm
                     Caption = 'Open folder'
                     Icon.SVG.Strings = (
                       '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor"'
-                      ' stroke-width="2" stroke-linecap="round" stroke-linejoin="round">'
-                      '<path d="M5 4h4l3 3h7a2 2 0 0 1 2 2v8a2 2 0 0 1 -2 2h-14a2 2 0 0 1 -2 -2v-11a2 2 0 0 1 2 -2"/>'
+                      
+                        ' stroke-width="2" stroke-linecap="round" stroke-linejoin="round"' +
+                        '>'
+                      
+                        '<path d="M5 4h4l3 3h7a2 2 0 0 1 2 2v8a2 2 0 0 1 -2 2h-14a2 2 0 0' +
+                        ' 1 -2 -2v-11a2 2 0 0 1 2 -2"/>'
                       '</svg>')
                     Items = <
                       item
                         Caption = 'Recent'
                         Icon.SVG.Strings = (
                           '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor"'
-                          ' stroke-width="2" stroke-linecap="round" stroke-linejoin="round">'
+                          
+                            ' stroke-width="2" stroke-linecap="round" stroke-linejoin="round"' +
+                            '>'
                           '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/>'
                           '</svg>')
                         Items = <>
@@ -1195,28 +1359,41 @@ object PaletteDemoForm: TPaletteDemoForm
                         Caption = 'Pinned'
                         Icon.SVG.Strings = (
                           '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor"'
-                          ' stroke-width="2" stroke-linecap="round" stroke-linejoin="round">'
-                          '<path d="M12 17.75l-6.172 3.245l1.179 -6.873l-5 -4.867l6.9 -1l3.086 -6.253l3.086 6.253l6.9 1l-5 4.867l1.179 6.873z"/>'
+                          
+                            ' stroke-width="2" stroke-linecap="round" stroke-linejoin="round"' +
+                            '>'
+                          
+                            '<path d="M12 17.75l-6.172 3.245l1.179 -6.873l-5 -4.867l6.9 -1l3.' +
+                            '086 -6.253l3.086 6.253l6.9 1l-5 4.867l1.179 6.873z"/>'
                           '</svg>')
                         Items = <>
                       end>
-                    end
+                  end
                   item
                     Caption = 'Delete'
                     Icon.SVG.Strings = (
                       '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor"'
-                      ' stroke-width="2" stroke-linecap="round" stroke-linejoin="round">'
-                      '<path d="M4 7l16 0"/><path d="M10 11l0 6"/><path d="M14 11l0 6"/><path d="M5 7l1 12a2 2 0 0 0 2 2h8a2 2 0 0 0 2 -2l1 -12"/><path d="M9 7v-3a1 1 0 0 1 1 -1h4a1 1 0 0 1 1 1v3"/>'
+                      
+                        ' stroke-width="2" stroke-linecap="round" stroke-linejoin="round"' +
+                        '>'
+                      
+                        '<path d="M4 7l16 0"/><path d="M10 11l0 6"/><path d="M14 11l0 6"/' +
+                        '><path d="M5 7l1 12a2 2 0 0 0 2 2h8a2 2 0 0 0 2 -2l1 -12"/><path' +
+                        ' d="M9 7v-3a1 1 0 0 1 1 -1h4a1 1 0 0 1 1 1v3"/>'
                       '</svg>')
                     Items = <>
                   end>
-                end
+              end
               item
                 Caption = 'Profile'
                 Icon.SVG.Strings = (
                   '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor"'
-                  ' stroke-width="2" stroke-linecap="round" stroke-linejoin="round">'
-                  '<circle cx="12" cy="8" r="4"/><path d="M4 21c0 -4 4 -6 8 -6s8 2 8 6"/>'
+                  
+                    ' stroke-width="2" stroke-linecap="round" stroke-linejoin="round"' +
+                    '>'
+                  
+                    '<circle cx="12" cy="8" r="4"/><path d="M4 21c0 -4 4 -6 8 -6s8 2 ' +
+                    '8 6"/>'
                   '</svg>')
                 Items = <>
               end>
@@ -1230,7 +1407,7 @@ object PaletteDemoForm: TPaletteDemoForm
             StyledSettings = [Family, Size, Style]
             Position.X = 660.000000000000000000
             Position.Y = 72.000000000000000000
-            Size.Width = 130.000000000000000000
+            Size.Width = 173.000000000000000000
             Size.Height = 16.000000000000000000
             Size.PlatformDefault = False
             TextSettings.FontColor = xFF18181B
@@ -1240,7 +1417,7 @@ object PaletteDemoForm: TPaletteDemoForm
           object sm_dockLeftCol: TDaisyFmxDock
             Position.X = 660.000000000000000000
             Position.Y = 96.000000000000000000
-            Size.Width = 64.000000000000000000
+            Size.Width = 44.000000000000000000
             Size.Height = 340.000000000000000000
             Size.PlatformDefault = False
             TabOrder = 13
@@ -1249,7 +1426,9 @@ object PaletteDemoForm: TPaletteDemoForm
                 Caption = 'Home'
                 Icon.SVG.Strings = (
                   '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor"'
-                  ' stroke-width="2" stroke-linecap="round" stroke-linejoin="round">'
+                  
+                    ' stroke-width="2" stroke-linecap="round" stroke-linejoin="round"' +
+                    '>'
                   '<path d="M3 12l9 -9l9 9"/><path d="M5 10v10h14v-10"/>'
                   '</svg>')
                 Items = <
@@ -1257,7 +1436,9 @@ object PaletteDemoForm: TPaletteDemoForm
                     Caption = 'Overview'
                     Icon.SVG.Strings = (
                       '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor"'
-                      ' stroke-width="2" stroke-linecap="round" stroke-linejoin="round">'
+                      
+                        ' stroke-width="2" stroke-linecap="round" stroke-linejoin="round"' +
+                        '>'
                       '<path d="M3 12l9 -9l9 9"/><path d="M5 10v10h14v-10"/>'
                       '</svg>')
                     Items = <>
@@ -1266,8 +1447,12 @@ object PaletteDemoForm: TPaletteDemoForm
                     Caption = 'Reports'
                     Icon.SVG.Strings = (
                       '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor"'
-                      ' stroke-width="2" stroke-linecap="round" stroke-linejoin="round">'
-                      '<path d="M14 3v4a1 1 0 0 0 1 1h4"/><path d="M17 21h-10a2 2 0 0 1 -2 -2v-14a2 2 0 0 1 2 -2h7l5 5v11a2 2 0 0 1 -2 2z"/>'
+                      
+                        ' stroke-width="2" stroke-linecap="round" stroke-linejoin="round"' +
+                        '>'
+                      
+                        '<path d="M14 3v4a1 1 0 0 0 1 1h4"/><path d="M17 21h-10a2 2 0 0 1' +
+                        ' -2 -2v-14a2 2 0 0 1 2 -2h7l5 5v11a2 2 0 0 1 -2 2z"/>'
                       '</svg>')
                     Items = <>
                   end
@@ -1275,25 +1460,35 @@ object PaletteDemoForm: TPaletteDemoForm
                     Caption = 'Starred'
                     Icon.SVG.Strings = (
                       '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor"'
-                      ' stroke-width="2" stroke-linecap="round" stroke-linejoin="round">'
-                      '<path d="M12 17.75l-6.172 3.245l1.179 -6.873l-5 -4.867l6.9 -1l3.086 -6.253l3.086 6.253l6.9 1l-5 4.867l1.179 6.873z"/>'
+                      
+                        ' stroke-width="2" stroke-linecap="round" stroke-linejoin="round"' +
+                        '>'
+                      
+                        '<path d="M12 17.75l-6.172 3.245l1.179 -6.873l-5 -4.867l6.9 -1l3.' +
+                        '086 -6.253l3.086 6.253l6.9 1l-5 4.867l1.179 6.873z"/>'
                       '</svg>')
                     Items = <>
                   end>
-                end
+              end
               item
                 Caption = 'Files'
                 Icon.SVG.Strings = (
                   '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor"'
-                  ' stroke-width="2" stroke-linecap="round" stroke-linejoin="round">'
-                  '<path d="M5 4h4l3 3h7a2 2 0 0 1 2 2v8a2 2 0 0 1 -2 2h-14a2 2 0 0 1 -2 -2v-11a2 2 0 0 1 2 -2"/>'
+                  
+                    ' stroke-width="2" stroke-linecap="round" stroke-linejoin="round"' +
+                    '>'
+                  
+                    '<path d="M5 4h4l3 3h7a2 2 0 0 1 2 2v8a2 2 0 0 1 -2 2h-14a2 2 0 0' +
+                    ' 1 -2 -2v-11a2 2 0 0 1 2 -2"/>'
                   '</svg>')
                 Items = <
                   item
                     Caption = 'New file'
                     Icon.SVG.Strings = (
                       '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor"'
-                      ' stroke-width="2" stroke-linecap="round" stroke-linejoin="round">'
+                      
+                        ' stroke-width="2" stroke-linecap="round" stroke-linejoin="round"' +
+                        '>'
                       '<path d="M12 5v14"/><path d="M5 12h14"/>'
                       '</svg>')
                     Items = <>
@@ -1302,15 +1497,21 @@ object PaletteDemoForm: TPaletteDemoForm
                     Caption = 'Open folder'
                     Icon.SVG.Strings = (
                       '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor"'
-                      ' stroke-width="2" stroke-linecap="round" stroke-linejoin="round">'
-                      '<path d="M5 4h4l3 3h7a2 2 0 0 1 2 2v8a2 2 0 0 1 -2 2h-14a2 2 0 0 1 -2 -2v-11a2 2 0 0 1 2 -2"/>'
+                      
+                        ' stroke-width="2" stroke-linecap="round" stroke-linejoin="round"' +
+                        '>'
+                      
+                        '<path d="M5 4h4l3 3h7a2 2 0 0 1 2 2v8a2 2 0 0 1 -2 2h-14a2 2 0 0' +
+                        ' 1 -2 -2v-11a2 2 0 0 1 2 -2"/>'
                       '</svg>')
                     Items = <
                       item
                         Caption = 'Recent'
                         Icon.SVG.Strings = (
                           '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor"'
-                          ' stroke-width="2" stroke-linecap="round" stroke-linejoin="round">'
+                          
+                            ' stroke-width="2" stroke-linecap="round" stroke-linejoin="round"' +
+                            '>'
                           '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/>'
                           '</svg>')
                         Items = <>
@@ -1319,28 +1520,41 @@ object PaletteDemoForm: TPaletteDemoForm
                         Caption = 'Pinned'
                         Icon.SVG.Strings = (
                           '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor"'
-                          ' stroke-width="2" stroke-linecap="round" stroke-linejoin="round">'
-                          '<path d="M12 17.75l-6.172 3.245l1.179 -6.873l-5 -4.867l6.9 -1l3.086 -6.253l3.086 6.253l6.9 1l-5 4.867l1.179 6.873z"/>'
+                          
+                            ' stroke-width="2" stroke-linecap="round" stroke-linejoin="round"' +
+                            '>'
+                          
+                            '<path d="M12 17.75l-6.172 3.245l1.179 -6.873l-5 -4.867l6.9 -1l3.' +
+                            '086 -6.253l3.086 6.253l6.9 1l-5 4.867l1.179 6.873z"/>'
                           '</svg>')
                         Items = <>
                       end>
-                    end
+                  end
                   item
                     Caption = 'Delete'
                     Icon.SVG.Strings = (
                       '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor"'
-                      ' stroke-width="2" stroke-linecap="round" stroke-linejoin="round">'
-                      '<path d="M4 7l16 0"/><path d="M10 11l0 6"/><path d="M14 11l0 6"/><path d="M5 7l1 12a2 2 0 0 0 2 2h8a2 2 0 0 0 2 -2l1 -12"/><path d="M9 7v-3a1 1 0 0 1 1 -1h4a1 1 0 0 1 1 1v3"/>'
+                      
+                        ' stroke-width="2" stroke-linecap="round" stroke-linejoin="round"' +
+                        '>'
+                      
+                        '<path d="M4 7l16 0"/><path d="M10 11l0 6"/><path d="M14 11l0 6"/' +
+                        '><path d="M5 7l1 12a2 2 0 0 0 2 2h8a2 2 0 0 0 2 -2l1 -12"/><path' +
+                        ' d="M9 7v-3a1 1 0 0 1 1 -1h4a1 1 0 0 1 1 1v3"/>'
                       '</svg>')
                     Items = <>
                   end>
-                end
+              end
               item
                 Caption = 'Profile'
                 Icon.SVG.Strings = (
                   '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor"'
-                  ' stroke-width="2" stroke-linecap="round" stroke-linejoin="round">'
-                  '<circle cx="12" cy="8" r="4"/><path d="M4 21c0 -4 4 -6 8 -6s8 2 8 6"/>'
+                  
+                    ' stroke-width="2" stroke-linecap="round" stroke-linejoin="round"' +
+                    '>'
+                  
+                    '<circle cx="12" cy="8" r="4"/><path d="M4 21c0 -4 4 -6 8 -6s8 2 ' +
+                    '8 6"/>'
                   '</svg>')
                 Items = <>
               end>
@@ -1353,7 +1567,7 @@ object PaletteDemoForm: TPaletteDemoForm
           object sm_lblRightExp: TLabel
             AutoSize = True
             StyledSettings = [Family, Size, Style]
-            Position.X = 800.000000000000000000
+            Position.X = 828.000000000000000000
             Position.Y = 72.000000000000000000
             Size.Width = 130.000000000000000000
             Size.Height = 16.000000000000000000
@@ -1363,7 +1577,7 @@ object PaletteDemoForm: TPaletteDemoForm
             TabOrder = 14
           end
           object sm_dockRightExp: TDaisyFmxDock
-            Position.X = 800.000000000000000000
+            Position.X = 828.000000000000000000
             Position.Y = 96.000000000000000000
             Size.Width = 64.000000000000000000
             Size.Height = 340.000000000000000000
@@ -1374,16 +1588,24 @@ object PaletteDemoForm: TPaletteDemoForm
                 Caption = 'Inbox'
                 Icon.SVG.Strings = (
                   '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor"'
-                  ' stroke-width="2" stroke-linecap="round" stroke-linejoin="round">'
-                  '<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6l9 -6"/>'
+                  
+                    ' stroke-width="2" stroke-linecap="round" stroke-linejoin="round"' +
+                    '>'
+                  
+                    '<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9' +
+                    ' 6l9 -6"/>'
                   '</svg>')
                 Items = <
                   item
                     Caption = 'Unread'
                     Icon.SVG.Strings = (
                       '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor"'
-                      ' stroke-width="2" stroke-linecap="round" stroke-linejoin="round">'
-                      '<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6l9 -6"/>'
+                      
+                        ' stroke-width="2" stroke-linecap="round" stroke-linejoin="round"' +
+                        '>'
+                      
+                        '<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9' +
+                        ' 6l9 -6"/>'
                       '</svg>')
                     Items = <>
                   end
@@ -1391,8 +1613,12 @@ object PaletteDemoForm: TPaletteDemoForm
                     Caption = 'Sent'
                     Icon.SVG.Strings = (
                       '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor"'
-                      ' stroke-width="2" stroke-linecap="round" stroke-linejoin="round">'
-                      '<path d="M14 3v4a1 1 0 0 0 1 1h4"/><path d="M17 21h-10a2 2 0 0 1 -2 -2v-14a2 2 0 0 1 2 -2h7l5 5v11a2 2 0 0 1 -2 2z"/>'
+                      
+                        ' stroke-width="2" stroke-linecap="round" stroke-linejoin="round"' +
+                        '>'
+                      
+                        '<path d="M14 3v4a1 1 0 0 0 1 1h4"/><path d="M17 21h-10a2 2 0 0 1' +
+                        ' -2 -2v-14a2 2 0 0 1 2 -2h7l5 5v11a2 2 0 0 1 -2 2z"/>'
                       '</svg>')
                     Items = <>
                   end
@@ -1400,26 +1626,38 @@ object PaletteDemoForm: TPaletteDemoForm
                     Caption = 'Archive'
                     Icon.SVG.Strings = (
                       '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor"'
-                      ' stroke-width="2" stroke-linecap="round" stroke-linejoin="round">'
-                      '<path d="M5 4h4l3 3h7a2 2 0 0 1 2 2v8a2 2 0 0 1 -2 2h-14a2 2 0 0 1 -2 -2v-11a2 2 0 0 1 2 -2"/>'
+                      
+                        ' stroke-width="2" stroke-linecap="round" stroke-linejoin="round"' +
+                        '>'
+                      
+                        '<path d="M5 4h4l3 3h7a2 2 0 0 1 2 2v8a2 2 0 0 1 -2 2h-14a2 2 0 0' +
+                        ' 1 -2 -2v-11a2 2 0 0 1 2 -2"/>'
                       '</svg>')
                     Items = <>
                   end>
-                end
+              end
               item
                 Caption = 'Settings'
                 Icon.SVG.Strings = (
                   '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor"'
-                  ' stroke-width="2" stroke-linecap="round" stroke-linejoin="round">'
-                  '<path d="M4 8h4m4 0h8"/><circle cx="10" cy="8" r="2"/><path d="M4 16h10m4 0h2"/><circle cx="16" cy="16" r="2"/>'
+                  
+                    ' stroke-width="2" stroke-linecap="round" stroke-linejoin="round"' +
+                    '>'
+                  
+                    '<path d="M4 8h4m4 0h8"/><circle cx="10" cy="8" r="2"/><path d="M' +
+                    '4 16h10m4 0h2"/><circle cx="16" cy="16" r="2"/>'
                   '</svg>')
                 Items = <
                   item
                     Caption = 'Profile'
                     Icon.SVG.Strings = (
                       '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor"'
-                      ' stroke-width="2" stroke-linecap="round" stroke-linejoin="round">'
-                      '<circle cx="12" cy="8" r="4"/><path d="M4 21c0 -4 4 -6 8 -6s8 2 8 6"/>'
+                      
+                        ' stroke-width="2" stroke-linecap="round" stroke-linejoin="round"' +
+                        '>'
+                      
+                        '<circle cx="12" cy="8" r="4"/><path d="M4 21c0 -4 4 -6 8 -6s8 2 ' +
+                        '8 6"/>'
                       '</svg>')
                     Items = <>
                   end
@@ -1427,8 +1665,13 @@ object PaletteDemoForm: TPaletteDemoForm
                     Caption = 'Alerts'
                     Icon.SVG.Strings = (
                       '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor"'
-                      ' stroke-width="2" stroke-linecap="round" stroke-linejoin="round">'
-                      '<path d="M10 5a2 2 0 1 1 4 0a7 7 0 0 1 4 6v3a4 4 0 0 0 2 3h-16a4 4 0 0 0 2 -3v-3a7 7 0 0 1 4 -6"/><path d="M9 17v1a3 3 0 0 0 6 0v-1"/>'
+                      
+                        ' stroke-width="2" stroke-linecap="round" stroke-linejoin="round"' +
+                        '>'
+                      
+                        '<path d="M10 5a2 2 0 1 1 4 0a7 7 0 0 1 4 6v3a4 4 0 0 0 2 3h-16a4' +
+                        ' 4 0 0 0 2 -3v-3a7 7 0 0 1 4 -6"/><path d="M9 17v1a3 3 0 0 0 6 0' +
+                        'v-1"/>'
                       '</svg>')
                     Items = <>
                   end
@@ -1436,18 +1679,26 @@ object PaletteDemoForm: TPaletteDemoForm
                     Caption = 'Security'
                     Icon.SVG.Strings = (
                       '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor"'
-                      ' stroke-width="2" stroke-linecap="round" stroke-linejoin="round">'
-                      '<rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11v-4a4 4 0 0 1 8 0v4"/>'
+                      
+                        ' stroke-width="2" stroke-linecap="round" stroke-linejoin="round"' +
+                        '>'
+                      
+                        '<rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11' +
+                        'v-4a4 4 0 0 1 8 0v4"/>'
                       '</svg>')
                     Items = <>
                   end>
-                end
+              end
               item
                 Caption = 'Help'
                 Icon.SVG.Strings = (
                   '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor"'
-                  ' stroke-width="2" stroke-linecap="round" stroke-linejoin="round">'
-                  '<circle cx="12" cy="12" r="9"/><path d="M12 17v.01"/><path d="M12 13.5a1.5 1.5 0 0 1 1 -1.5a2.6 2.6 0 1 0 -3 -4"/>'
+                  
+                    ' stroke-width="2" stroke-linecap="round" stroke-linejoin="round"' +
+                    '>'
+                  
+                    '<circle cx="12" cy="12" r="9"/><path d="M12 17v.01"/><path d="M1' +
+                    '2 13.5a1.5 1.5 0 0 1 1 -1.5a2.6 2.6 0 1 0 -3 -4"/>'
                   '</svg>')
                 Items = <>
               end>
@@ -1458,9 +1709,9 @@ object PaletteDemoForm: TPaletteDemoForm
           object sm_lblRightCol: TLabel
             AutoSize = True
             StyledSettings = [Family, Size, Style]
-            Position.X = 940.000000000000000000
+            Position.X = 968.000000000000000000
             Position.Y = 72.000000000000000000
-            Size.Width = 130.000000000000000000
+            Size.Width = 173.000000000000000000
             Size.Height = 16.000000000000000000
             Size.PlatformDefault = False
             TextSettings.FontColor = xFF18181B
@@ -1468,9 +1719,9 @@ object PaletteDemoForm: TPaletteDemoForm
             TabOrder = 16
           end
           object sm_dockRightCol: TDaisyFmxDock
-            Position.X = 940.000000000000000000
+            Position.X = 968.000000000000000000
             Position.Y = 96.000000000000000000
-            Size.Width = 64.000000000000000000
+            Size.Width = 44.000000000000000000
             Size.Height = 340.000000000000000000
             Size.PlatformDefault = False
             TabOrder = 17
@@ -1479,16 +1730,24 @@ object PaletteDemoForm: TPaletteDemoForm
                 Caption = 'Inbox'
                 Icon.SVG.Strings = (
                   '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor"'
-                  ' stroke-width="2" stroke-linecap="round" stroke-linejoin="round">'
-                  '<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6l9 -6"/>'
+                  
+                    ' stroke-width="2" stroke-linecap="round" stroke-linejoin="round"' +
+                    '>'
+                  
+                    '<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9' +
+                    ' 6l9 -6"/>'
                   '</svg>')
                 Items = <
                   item
                     Caption = 'Unread'
                     Icon.SVG.Strings = (
                       '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor"'
-                      ' stroke-width="2" stroke-linecap="round" stroke-linejoin="round">'
-                      '<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6l9 -6"/>'
+                      
+                        ' stroke-width="2" stroke-linecap="round" stroke-linejoin="round"' +
+                        '>'
+                      
+                        '<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9' +
+                        ' 6l9 -6"/>'
                       '</svg>')
                     Items = <>
                   end
@@ -1496,8 +1755,12 @@ object PaletteDemoForm: TPaletteDemoForm
                     Caption = 'Sent'
                     Icon.SVG.Strings = (
                       '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor"'
-                      ' stroke-width="2" stroke-linecap="round" stroke-linejoin="round">'
-                      '<path d="M14 3v4a1 1 0 0 0 1 1h4"/><path d="M17 21h-10a2 2 0 0 1 -2 -2v-14a2 2 0 0 1 2 -2h7l5 5v11a2 2 0 0 1 -2 2z"/>'
+                      
+                        ' stroke-width="2" stroke-linecap="round" stroke-linejoin="round"' +
+                        '>'
+                      
+                        '<path d="M14 3v4a1 1 0 0 0 1 1h4"/><path d="M17 21h-10a2 2 0 0 1' +
+                        ' -2 -2v-14a2 2 0 0 1 2 -2h7l5 5v11a2 2 0 0 1 -2 2z"/>'
                       '</svg>')
                     Items = <>
                   end
@@ -1505,26 +1768,38 @@ object PaletteDemoForm: TPaletteDemoForm
                     Caption = 'Archive'
                     Icon.SVG.Strings = (
                       '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor"'
-                      ' stroke-width="2" stroke-linecap="round" stroke-linejoin="round">'
-                      '<path d="M5 4h4l3 3h7a2 2 0 0 1 2 2v8a2 2 0 0 1 -2 2h-14a2 2 0 0 1 -2 -2v-11a2 2 0 0 1 2 -2"/>'
+                      
+                        ' stroke-width="2" stroke-linecap="round" stroke-linejoin="round"' +
+                        '>'
+                      
+                        '<path d="M5 4h4l3 3h7a2 2 0 0 1 2 2v8a2 2 0 0 1 -2 2h-14a2 2 0 0' +
+                        ' 1 -2 -2v-11a2 2 0 0 1 2 -2"/>'
                       '</svg>')
                     Items = <>
                   end>
-                end
+              end
               item
                 Caption = 'Settings'
                 Icon.SVG.Strings = (
                   '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor"'
-                  ' stroke-width="2" stroke-linecap="round" stroke-linejoin="round">'
-                  '<path d="M4 8h4m4 0h8"/><circle cx="10" cy="8" r="2"/><path d="M4 16h10m4 0h2"/><circle cx="16" cy="16" r="2"/>'
+                  
+                    ' stroke-width="2" stroke-linecap="round" stroke-linejoin="round"' +
+                    '>'
+                  
+                    '<path d="M4 8h4m4 0h8"/><circle cx="10" cy="8" r="2"/><path d="M' +
+                    '4 16h10m4 0h2"/><circle cx="16" cy="16" r="2"/>'
                   '</svg>')
                 Items = <
                   item
                     Caption = 'Profile'
                     Icon.SVG.Strings = (
                       '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor"'
-                      ' stroke-width="2" stroke-linecap="round" stroke-linejoin="round">'
-                      '<circle cx="12" cy="8" r="4"/><path d="M4 21c0 -4 4 -6 8 -6s8 2 8 6"/>'
+                      
+                        ' stroke-width="2" stroke-linecap="round" stroke-linejoin="round"' +
+                        '>'
+                      
+                        '<circle cx="12" cy="8" r="4"/><path d="M4 21c0 -4 4 -6 8 -6s8 2 ' +
+                        '8 6"/>'
                       '</svg>')
                     Items = <>
                   end
@@ -1532,8 +1807,13 @@ object PaletteDemoForm: TPaletteDemoForm
                     Caption = 'Alerts'
                     Icon.SVG.Strings = (
                       '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor"'
-                      ' stroke-width="2" stroke-linecap="round" stroke-linejoin="round">'
-                      '<path d="M10 5a2 2 0 1 1 4 0a7 7 0 0 1 4 6v3a4 4 0 0 0 2 3h-16a4 4 0 0 0 2 -3v-3a7 7 0 0 1 4 -6"/><path d="M9 17v1a3 3 0 0 0 6 0v-1"/>'
+                      
+                        ' stroke-width="2" stroke-linecap="round" stroke-linejoin="round"' +
+                        '>'
+                      
+                        '<path d="M10 5a2 2 0 1 1 4 0a7 7 0 0 1 4 6v3a4 4 0 0 0 2 3h-16a4' +
+                        ' 4 0 0 0 2 -3v-3a7 7 0 0 1 4 -6"/><path d="M9 17v1a3 3 0 0 0 6 0' +
+                        'v-1"/>'
                       '</svg>')
                     Items = <>
                   end
@@ -1541,18 +1821,26 @@ object PaletteDemoForm: TPaletteDemoForm
                     Caption = 'Security'
                     Icon.SVG.Strings = (
                       '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor"'
-                      ' stroke-width="2" stroke-linecap="round" stroke-linejoin="round">'
-                      '<rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11v-4a4 4 0 0 1 8 0v4"/>'
+                      
+                        ' stroke-width="2" stroke-linecap="round" stroke-linejoin="round"' +
+                        '>'
+                      
+                        '<rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11' +
+                        'v-4a4 4 0 0 1 8 0v4"/>'
                       '</svg>')
                     Items = <>
                   end>
-                end
+              end
               item
                 Caption = 'Help'
                 Icon.SVG.Strings = (
                   '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor"'
-                  ' stroke-width="2" stroke-linecap="round" stroke-linejoin="round">'
-                  '<circle cx="12" cy="12" r="9"/><path d="M12 17v.01"/><path d="M12 13.5a1.5 1.5 0 0 1 1 -1.5a2.6 2.6 0 1 0 -3 -4"/>'
+                  
+                    ' stroke-width="2" stroke-linecap="round" stroke-linejoin="round"' +
+                    '>'
+                  
+                    '<circle cx="12" cy="12" r="9"/><path d="M12 17v.01"/><path d="M1' +
+                    '2 13.5a1.5 1.5 0 0 1 1 -1.5a2.6 2.6 0 1 0 -3 -4"/>'
                   '</svg>')
                 Items = <>
               end>
@@ -2693,14 +2981,17 @@ object PaletteDemoForm: TPaletteDemoForm
                 OnClick = sb_ToggleClick
                 Text = 'Icons only'
                 SVG.Strings = (
-                  '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg>')
+                  
+                    '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strok' +
+                    'e-width="2" stroke-linecap="round" stroke-linejoin="round"><path' +
+                    ' d="M4 6h16M4 12h16M4 18h16"/></svg>')
               end
               object sb_lblTitle: TDaisyFmxLabel
                 SizeKind = dzLG
                 HitTest = False
                 Position.X = 16.000000000000000000
                 Position.Y = 76.000000000000000000
-                Size.Width = 120.000000000000000000
+                Size.Width = 108.000000000000000000
                 Size.Height = 23.941406250000000000
                 Size.PlatformDefault = False
                 TabOrder = 1
@@ -2710,22 +3001,26 @@ object PaletteDemoForm: TPaletteDemoForm
                 HitTest = False
                 Position.X = 16.000000000000000000
                 Position.Y = 108.000000000000000000
-                Size.Width = 400.000000000000000000
+                Size.Width = 420.000000000000000000
                 Size.Height = 18.621093750000000000
                 Size.PlatformDefault = False
                 TabOrder = 2
-                Text = 'Projects and Team are expanded. Collapse the sidebar to icons only.'
+                Text = 
+                  'Projects and Team are expanded. Collapse the sidebar to icons on' +
+                  'ly.'
                 Muted = True
               end
               object sb_lblText2: TDaisyFmxLabel
                 HitTest = False
                 Position.X = 16.000000000000000000
                 Position.Y = 132.000000000000000000
-                Size.Width = 400.000000000000000000
+                Size.Width = 460.000000000000000000
                 Size.Height = 18.621093750000000000
                 Size.PlatformDefault = False
                 TabOrder = 3
-                Text = 'Their sub-menus then open as a flyout, and are expanded again on return.'
+                Text = 
+                  'Their sub-menus then open as a flyout, and are expanded again on' +
+                  ' return.'
                 Muted = True
               end
             end
@@ -2749,14 +3044,21 @@ object PaletteDemoForm: TPaletteDemoForm
                   item
                     Caption = 'Dashboard'
                     Icon.SVG.Strings = (
-                      '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12l9 -9l9 9"/><path d="M5 10v10h14v-10"/></svg>')
+                      
+                        '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strok' +
+                        'e-width="2" stroke-linecap="round" stroke-linejoin="round"><path' +
+                        ' d="M3 12l9 -9l9 9"/><path d="M5 10v10h14v-10"/></svg>')
                     Active = True
                     Items = <>
                   end
                   item
                     Caption = 'Projects'
                     Icon.SVG.Strings = (
-                      '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h4l3 3h7a2 2 0 0 1 2 2v8a2 2 0 0 1 -2 2h-14a2 2 0 0 1 -2 -2v-11a2 2 0 0 1 2 -2"/></svg>')
+                      
+                        '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strok' +
+                        'e-width="2" stroke-linecap="round" stroke-linejoin="round"><path' +
+                        ' d="M5 4h4l3 3h7a2 2 0 0 1 2 2v8a2 2 0 0 1 -2 2h-14a2 2 0 0 1 -2' +
+                        ' -2v-11a2 2 0 0 1 2 -2"/></svg>')
                     Items = <
                       item
                         Caption = 'Active'
@@ -2770,7 +3072,11 @@ object PaletteDemoForm: TPaletteDemoForm
                   item
                     Caption = 'Team'
                     Icon.SVG.Strings = (
-                      '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c0 -4 4 -6 8 -6s8 2 8 6"/></svg>')
+                      
+                        '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strok' +
+                        'e-width="2" stroke-linecap="round" stroke-linejoin="round"><circ' +
+                        'le cx="12" cy="8" r="4"/><path d="M4 21c0 -4 4 -6 8 -6s8 2 8 6"/' +
+                        '></svg>')
                     Items = <
                       item
                         Caption = 'Members'
@@ -2788,14 +3094,23 @@ object PaletteDemoForm: TPaletteDemoForm
                   item
                     Caption = 'Messages'
                     Icon.SVG.Strings = (
-                      '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6l9 -6"/></svg>')
+                      
+                        '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strok' +
+                        'e-width="2" stroke-linecap="round" stroke-linejoin="round"><rect' +
+                        ' x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6l9 ' +
+                        '-6"/></svg>')
                     Badge = '3'
                     Items = <>
                   end
                   item
                     Caption = 'Settings'
                     Icon.SVG.Strings = (
-                      '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M5.6 18.4l2.1 -2.1M16.3 7.7l2.1 -2.1"/></svg>')
+                      
+                        '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strok' +
+                        'e-width="2" stroke-linecap="round" stroke-linejoin="round"><circ' +
+                        'le cx="12" cy="12" r="3"/><path d="M12 3v3M12 18v3M3 12h3M18 12h' +
+                        '3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M5.6 18.4l2.1 -2.1M16.3 7.7l2' +
+                        '.1 -2.1"/></svg>')
                     Items = <>
                   end>
                 OnItemClick = ed_MenuItemClick
@@ -2842,7 +3157,10 @@ object PaletteDemoForm: TPaletteDemoForm
                 OnClick = di_ToggleClick
                 Text = 'Icons only'
                 SVG.Strings = (
-                  '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg>')
+                  
+                    '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strok' +
+                    'e-width="2" stroke-linecap="round" stroke-linejoin="round"><path' +
+                    ' d="M4 6h16M4 12h16M4 18h16"/></svg>')
               end
               object di_btnFlyout: TDaisyFmxButton
                 Cursor = crHandPoint
@@ -2851,18 +3169,21 @@ object PaletteDemoForm: TPaletteDemoForm
                 Size.Width = 170.000000000000000000
                 Size.Height = 40.000000000000000000
                 Size.PlatformDefault = False
-                TabOrder = 4
+                TabOrder = 5
                 OnClick = di_FlyoutClick
                 Text = 'Flyout: text'
                 SVG.Strings = (
-                  '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg>')
+                  
+                    '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strok' +
+                    'e-width="2" stroke-linecap="round" stroke-linejoin="round"><path' +
+                    ' d="M4 6h16M4 12h16M4 18h16"/></svg>')
               end
               object di_lblTitle: TDaisyFmxLabel
                 SizeKind = dzLG
                 HitTest = False
                 Position.X = 16.000000000000000000
                 Position.Y = 76.000000000000000000
-                Size.Width = 120.000000000000000000
+                Size.Width = 105.000000000000000000
                 Size.Height = 23.941406250000000000
                 Size.PlatformDefault = False
                 TabOrder = 1
@@ -2872,10 +3193,10 @@ object PaletteDemoForm: TPaletteDemoForm
                 HitTest = False
                 Position.X = 16.000000000000000000
                 Position.Y = 108.000000000000000000
-                Size.Width = 600.000000000000000000
+                Size.Width = 390.000000000000000000
                 Size.Height = 18.621093750000000000
                 Size.PlatformDefault = False
-                TabOrder = 2
+                TabOrder = 3
                 Text = 'Collapse the drawer to icons only, then hover Projects or Team.'
                 Muted = True
               end
@@ -2883,11 +3204,13 @@ object PaletteDemoForm: TPaletteDemoForm
                 HitTest = False
                 Position.X = 16.000000000000000000
                 Position.Y = 132.000000000000000000
-                Size.Width = 600.000000000000000000
+                Size.Width = 489.000000000000000000
                 Size.Height = 18.621093750000000000
                 Size.PlatformDefault = False
                 TabOrder = 2
-                Text = 'The second button makes the flyout icons only too; the captions become hints.'
+                Text = 
+                  'The second button makes the flyout icons only too; the captions ' +
+                  'become hints.'
                 Muted = True
               end
             end
@@ -2911,63 +3234,102 @@ object PaletteDemoForm: TPaletteDemoForm
                   item
                     Caption = 'Dashboard'
                     Icon.SVG.Strings = (
-                      '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12l9 -9l9 9"/><path d="M5 10v10h14v-10"/></svg>')
+                      
+                        '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strok' +
+                        'e-width="2" stroke-linecap="round" stroke-linejoin="round"><path' +
+                        ' d="M3 12l9 -9l9 9"/><path d="M5 10v10h14v-10"/></svg>')
                     Active = True
                     Items = <>
                   end
                   item
                     Caption = 'Projects'
                     Icon.SVG.Strings = (
-                      '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h4l3 3h7a2 2 0 0 1 2 2v8a2 2 0 0 1 -2 2h-14a2 2 0 0 1 -2 -2v-11a2 2 0 0 1 2 -2"/></svg>')
+                      
+                        '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strok' +
+                        'e-width="2" stroke-linecap="round" stroke-linejoin="round"><path' +
+                        ' d="M5 4h4l3 3h7a2 2 0 0 1 2 2v8a2 2 0 0 1 -2 2h-14a2 2 0 0 1 -2' +
+                        ' -2v-11a2 2 0 0 1 2 -2"/></svg>')
                     Items = <
                       item
                         Caption = 'Active'
                         Icon.SVG.Strings = (
-                          '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M9 12l2 2l4 -4"/></svg>')
+                          
+                            '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strok' +
+                            'e-width="2" stroke-linecap="round" stroke-linejoin="round"><circ' +
+                            'le cx="12" cy="12" r="9"/><path d="M9 12l2 2l4 -4"/></svg>')
                         Items = <>
                       end
                       item
                         Caption = 'Archived'
                         Icon.SVG.Strings = (
-                          '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="4" rx="1"/><path d="M5 8v11h14v-11"/><path d="M10 12h4"/></svg>')
+                          
+                            '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strok' +
+                            'e-width="2" stroke-linecap="round" stroke-linejoin="round"><rect' +
+                            ' x="3" y="4" width="18" height="4" rx="1"/><path d="M5 8v11h14v-' +
+                            '11"/><path d="M10 12h4"/></svg>')
                         Items = <>
                       end>
                   end
                   item
                     Caption = 'Team'
                     Icon.SVG.Strings = (
-                      '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c0 -4 4 -6 8 -6s8 2 8 6"/></svg>')
+                      
+                        '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strok' +
+                        'e-width="2" stroke-linecap="round" stroke-linejoin="round"><circ' +
+                        'le cx="12" cy="8" r="4"/><path d="M4 21c0 -4 4 -6 8 -6s8 2 8 6"/' +
+                        '></svg>')
                     Items = <
                       item
                         Caption = 'Members'
                         Icon.SVG.Strings = (
-                          '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3"/><path d="M3 20c0 -3.5 3 -5 6 -5s6 1.5 6 5"/><path d="M16 5a3 3 0 0 1 0 6"/><path d="M18 15c2 .5 3 2 3 5"/></svg>')
+                          
+                            '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strok' +
+                            'e-width="2" stroke-linecap="round" stroke-linejoin="round"><circ' +
+                            'le cx="9" cy="8" r="3"/><path d="M3 20c0 -3.5 3 -5 6 -5s6 1.5 6 ' +
+                            '5"/><path d="M16 5a3 3 0 0 1 0 6"/><path d="M18 15c2 .5 3 2 3 5"' +
+                            '/></svg>')
                         Items = <>
                       end
                       item
                         Caption = 'Roles'
                         Icon.SVG.Strings = (
-                          '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 3v6c0 5 -3.5 8 -8 9c-4.5 -1 -8 -4 -8 -9v-6z"/></svg>')
+                          
+                            '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strok' +
+                            'e-width="2" stroke-linecap="round" stroke-linejoin="round"><path' +
+                            ' d="M12 3l8 3v6c0 5 -3.5 8 -8 9c-4.5 -1 -8 -4 -8 -9v-6z"/></svg>')
                         Items = <>
                       end
                       item
                         Caption = 'Invites'
                         Icon.SVG.Strings = (
-                          '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="4"/><path d="M3 21c0 -4 3 -6 6 -6"/><path d="M17 14v6M14 17h6"/></svg>')
+                          
+                            '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strok' +
+                            'e-width="2" stroke-linecap="round" stroke-linejoin="round"><circ' +
+                            'le cx="9" cy="8" r="4"/><path d="M3 21c0 -4 3 -6 6 -6"/><path d=' +
+                            '"M17 14v6M14 17h6"/></svg>')
                         Items = <>
                       end>
                   end
                   item
                     Caption = 'Messages'
                     Icon.SVG.Strings = (
-                      '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6l9 -6"/></svg>')
+                      
+                        '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strok' +
+                        'e-width="2" stroke-linecap="round" stroke-linejoin="round"><rect' +
+                        ' x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6l9 ' +
+                        '-6"/></svg>')
                     Badge = '3'
                     Items = <>
                   end
                   item
                     Caption = 'Settings'
                     Icon.SVG.Strings = (
-                      '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M5.6 18.4l2.1 -2.1M16.3 7.7l2.1 -2.1"/></svg>')
+                      
+                        '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strok' +
+                        'e-width="2" stroke-linecap="round" stroke-linejoin="round"><circ' +
+                        'le cx="12" cy="12" r="3"/><path d="M12 3v3M12 18v3M3 12h3M18 12h' +
+                        '3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M5.6 18.4l2.1 -2.1M16.3 7.7l2' +
+                        '.1 -2.1"/></svg>')
                     Items = <>
                   end>
                 OnItemClick = ed_MenuItemClick
