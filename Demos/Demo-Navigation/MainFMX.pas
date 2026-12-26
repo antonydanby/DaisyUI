@@ -108,6 +108,15 @@ type
     tabMenuExample2: TDaisyFmxTabSheet;
     ed_mnBadge: TDaisyFmxMenu;
     ed_mnCollapsible: TDaisyFmxMenu;
+    tabMenuExample3: TDaisyFmxTabSheet;
+    sb_pnlSidebar: TDaisyFmxPanel;
+    sb_pnlPage: TDaisyFmxPanel;
+    sb_btnToggle: TDaisyFmxButton;
+    sb_lblTitle: TDaisyFmxLabel;
+    sb_lblText: TDaisyFmxLabel;
+    sb_lblText2: TDaisyFmxLabel;
+    sb_drwSidebar: TDaisyFmxDrawer;
+    sb_mnSidebar: TDaisyFmxMenu;
     tabPagecontrol: TDaisyFmxTabSheet;
     pageStyle0: TDaisyFmxPageControl;
     pageStyle0Sheet0: TDaisyFmxTabSheet;
@@ -179,6 +188,8 @@ type
     procedure b4_PinnedToggleClick(Sender: TObject);
     procedure b4_RailChange(Sender: TObject);
     procedure b4_RailToggleClick(Sender: TObject);
+    procedure sb_Change(Sender: TObject);
+    procedure sb_ToggleClick(Sender: TObject);
     procedure ed_MenuActionExecute(Sender: TObject);
     procedure ed_MenuItemClick(Sender: TObject; AItem: TDaisyMenuItem);
     procedure FormCreate(Sender: TObject);
@@ -329,6 +340,21 @@ end;
 procedure TPaletteDemoForm.b4_RailToggleClick(Sender: TObject);
 begin
   b4_drwRail.Toggle;
+end;
+
+procedure TPaletteDemoForm.sb_Change(Sender: TObject);
+begin
+  // the expanded sub-menus move to flyouts while only the icons show
+  sb_mnSidebar.IconsOnly := not sb_drwSidebar.Open;
+  if sb_drwSidebar.Open then
+    sb_btnToggle.Text := 'Icons only'
+  else
+    sb_btnToggle.Text := 'Expand';
+end;
+
+procedure TPaletteDemoForm.sb_ToggleClick(Sender: TObject);
+begin
+  sb_drwSidebar.Toggle;
 end;
 
 procedure TPaletteDemoForm.ed_MenuActionExecute(Sender: TObject);

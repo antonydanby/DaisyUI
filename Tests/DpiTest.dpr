@@ -4,7 +4,8 @@ program DpiTest;
 
 uses
   System.SysUtils, System.Classes, System.Types, System.IOUtils, System.Math, Winapi.Windows,
-  Vcl.Forms, Vcl.Controls, Vcl.Graphics, System.UITypes, Daisy.Theme, Daisy.Heroes, Daisy.VCL.Button, Daisy.VCL.Hero;
+  Vcl.Forms, Vcl.Controls, Vcl.Graphics, System.UITypes, Daisy.Theme, Daisy.Heroes, Daisy.VCL.Button,
+  Daisy.VCL.Hero, Daisy.Menus, Daisy.VCL.Menu;
 
 var
   Failures: Integer;
@@ -204,6 +205,67 @@ begin
     LForm.Free;
   end;
 end;
+
+// An icons-only menu lists its top-level rows only, and scales with the DPI like any other
+procedure CheckSidebarMenuScaling;
+const
+  PPIs: array[0..3] of Integer = (96, 120, 144, 192);
+var
+  LForm: TForm;
+  LExpanded, LCollapsed: TDaisyMenu;
+  LParent: TDaisyMenuItem;
+  I, J, LBase: Integer;
+begin
+  LForm := TForm.CreateNew(nil);
+  try
+    LForm.PixelsPerInch := 96;
+    LForm.Scaled := False;
+    LForm.SetBounds(0, 0, 400, 600);
+    LExpanded := TDaisyMenu.Create(LForm);
+    LCollapsed := TDaisyMenu.Create(LForm);
+    LExpanded.Parent := LForm;
+    LCollapsed.Parent := LForm;
+    LCollapsed.Left := 200;
+    for J := 0 to 2 do
+    begin
+      LParent := LExpanded.Items.Add;
+      LParent.Caption := 'Parent ' + IntToStr(J);
+      LParent.Items.Add.Caption := 'Child A';
+      LParent.Items.Add.Caption := 'Child B';
+    end;
+    LCollapsed.Items.Assign(LExpanded.Items);
+    for J := 0 to LCollapsed.Items.Count - 1 do
+      LCollapsed.Items[J].Expanded := False;
+    LExpanded.IconsOnly := True;
+    LCollapsed.IconsOnly := True;
+    LForm.Show;
+    Application.ProcessMessages;
+    LBase := LExpanded.Height;
+    for I := Low(PPIs) to High(PPIs) do
+    begin
+      if PPIs[I] <> 96 then
+      begin
+        LExpanded.ScaleForPPI(PPIs[I]);
+        LCollapsed.ScaleForPPI(PPIs[I]);
+      end;
+      Application.ProcessMessages;
+      // The menu measures its rows when a property changes, so nudge both after the DPI change
+      LExpanded.IconsOnly := False;
+      LExpanded.IconsOnly := True;
+      LCollapsed.IconsOnly := False;
+      LCollapsed.IconsOnly := True;
+      Check(LExpanded.Height = LCollapsed.Height,
+        Format('Icons-only menu at %d DPI lists expanded children (%d, expected %d)', [PPIs[I],
+        LExpanded.Height, LCollapsed.Height]));
+      Check(Abs(LExpanded.Height - Round(LBase * PPIs[I] / 96)) <= 8,
+        Format('Icons-only menu at %d DPI is %d high, expected about %d', [PPIs[I], LExpanded.Height,
+        Round(LBase * PPIs[I] / 96)]));
+    end;
+  finally
+    LForm.Free;
+  end;
+end;
+
 var
   LRoot: string;
 begin
@@ -217,6 +279,7 @@ begin
     CheckProjectsAreDpiAware(TPath.Combine(LRoot, 'Demos'));
     CheckControlScaling;
     CheckHeroScaling;
+    CheckSidebarMenuScaling;
     CheckWireframeLegibility;
   except
     on E: Exception do

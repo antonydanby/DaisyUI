@@ -294,7 +294,7 @@ begin
       end;
   end
   else
-    DaisyFlattenMenu(FItems, FRows);
+    DaisyFlattenMenu(FItems, FRows, FIconsOnly);
 
   SetLength(FRects, FRows.Count);
   LIndent := ScaleValue(16);

@@ -202,8 +202,11 @@ const
 function DaisyMenuIconPixels(ASize: TDaisyMenuIconSize): Integer;
 // Row height used by every menu at a given size (logical pixels)
 function DaisyMenuRowHeight(ASize: TDaisySize): Integer;
-// The visible items of AItems as a flat list; collapsed branches are skipped
-procedure DaisyFlattenMenu(AItems: TDaisyMenuItems; ARows: TList<TDaisyMenuRow>);
+// The visible items of AItems as a flat list; collapsed branches are skipped. With AFlyout the
+// children of an item are never listed (they open in a popup), whatever its Expanded says;
+// Expanded itself is left alone so it is back when the menu stops being a flyout.
+procedure DaisyFlattenMenu(AItems: TDaisyMenuItems; ARows: TList<TDaisyMenuRow>;
+  AFlyout: Boolean = False);
 
 implementation
 
@@ -229,7 +232,8 @@ begin
   end;
 end;
 
-procedure DaisyFlattenMenu(AItems: TDaisyMenuItems; ARows: TList<TDaisyMenuRow>);
+procedure DaisyFlattenMenu(AItems: TDaisyMenuItems; ARows: TList<TDaisyMenuRow>;
+  AFlyout: Boolean);
 
   procedure Walk(AList: TDaisyMenuItems; ALevel: Integer);
   var
@@ -243,7 +247,7 @@ procedure DaisyFlattenMenu(AItems: TDaisyMenuItems; ARows: TList<TDaisyMenuRow>)
       LRow.Item := AList[I];
       LRow.Level := ALevel;
       ARows.Add(LRow);
-      if AList[I].HasChildren and (AList[I].Title or AList[I].Expanded) then
+      if AList[I].HasChildren and (AList[I].Title or (AList[I].Expanded and not AFlyout)) then
         Walk(AList[I].Items, ALevel + 1);
     end;
   end;

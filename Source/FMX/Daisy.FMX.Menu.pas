@@ -282,7 +282,7 @@ begin
       end;
   end
   else
-    DaisyFlattenMenu(FItems, FRows);
+    DaisyFlattenMenu(FItems, FRows, FIconsOnly);
 
   SetLength(FRects, FRows.Count);
   if FOrientation = moHorizontal then
