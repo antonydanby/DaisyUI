@@ -178,6 +178,9 @@ type
 
   TDaisyMenuChevron = (mcNone, mcRight, mcDown, mcUp);
 
+  // Which side of its anchor a popup opens on; pdAuto lets the popup choose (below or beside)
+  TDaisyPopupSide = (pdAuto, pdBelow, pdAbove, pdLeft, pdRight);
+
   // How one menu row is drawn; shared by the menu, menu bar and popup menu
   TDaisyMenuRowStyle = record
     Hot: Boolean;

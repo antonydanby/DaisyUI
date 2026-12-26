@@ -241,443 +241,1329 @@ object PaletteDemoForm: TPaletteDemoForm
       Size.PlatformDefault = False
       TabOrder = 1
       Text = 'Dock'
-      object b1_lblDock: TLabel
-        AutoSize = True
-        StyledSettings = [Family, Other]
-        Position.X = 16.000000000000000000
-        Position.Y = 8.000000000000000000
-        Size.Width = 40.000000000000000000
-        Size.Height = 22.000000000000000000
+      object tabDockPages: TDaisyFmxPageControl
+        Align = Client
+        Size.Width = 1358.000000000000000000
+        Size.Height = 690.000000000000000000
         Size.PlatformDefault = False
-        TextSettings.Font.Size = 16.000000000000000000
-        TextSettings.FontColor = xFF18181B
-        Text = 'Dock'
-        TabOrder = 0
-      end
-      object b1_lblDockEven: TLabel
-        AutoSize = True
-        StyledSettings = [Family, Size, Style]
-        Position.X = 16.000000000000000000
-        Position.Y = 40.000000000000000000
-        Size.Width = 140.000000000000000000
-        Size.Height = 16.000000000000000000
-        Size.PlatformDefault = False
-        TextSettings.FontColor = xFF18181B
-        Text = 'Bottom, evenly spaced'
-        TabOrder = 1
-      end
-      object b1_lblDockNormal: TLabel
-        AutoSize = True
-        StyledSettings = [Family, Size, Style]
-        Position.X = 16.000000000000000000
-        Position.Y = 144.000000000000000000
-        Size.Width = 260.000000000000000000
-        Size.Height = 16.000000000000000000
-        Size.PlatformDefault = False
-        TextSettings.FontColor = xFF18181B
-        Text = 'Bottom, normal spacing (IconSpacing 16)'
-        TabOrder = 2
-      end
-      object b1_lblDockSmall: TLabel
-        AutoSize = True
-        StyledSettings = [Family, Size, Style]
-        Position.X = 16.000000000000000000
-        Position.Y = 248.000000000000000000
-        Size.Width = 220.000000000000000000
-        Size.Height = 16.000000000000000000
-        Size.PlatformDefault = False
-        TextSettings.FontColor = xFF18181B
-        Text = 'Small (SM) with labels hidden'
-        TabOrder = 3
-      end
-      object b1_lblDockLarge: TLabel
-        AutoSize = True
-        StyledSettings = [Family, Size, Style]
-        Position.X = 16.000000000000000000
-        Position.Y = 340.000000000000000000
-        Size.Width = 240.000000000000000000
-        Size.Height = 16.000000000000000000
-        Size.PlatformDefault = False
-        TextSettings.FontColor = xFF18181B
-        Text = 'Large (LG), right to left'
-        TabOrder = 4
-      end
-      object b1_lblDockLeft: TLabel
-        AutoSize = True
-        StyledSettings = [Family, Size, Style]
-        Position.X = 520.000000000000000000
-        Position.Y = 40.000000000000000000
-        Size.Width = 70.000000000000000000
-        Size.Height = 16.000000000000000000
-        Size.PlatformDefault = False
-        TextSettings.FontColor = xFF18181B
-        Text = 'Left (even)'
-        TabOrder = 5
-      end
-      object b1_lblDockLeftNormal: TLabel
-        AutoSize = True
-        StyledSettings = [Family, Size, Style]
-        Position.X = 620.000000000000000000
-        Position.Y = 40.000000000000000000
-        Size.Width = 85.000000000000000000
-        Size.Height = 16.000000000000000000
-        Size.PlatformDefault = False
-        TextSettings.FontColor = xFF18181B
-        Text = 'Left, bottom-up'
-        TabOrder = 6
-      end
-      object b1_lblDockRight: TLabel
-        AutoSize = True
-        StyledSettings = [Family, Size, Style]
-        Position.X = 720.000000000000000000
-        Position.Y = 40.000000000000000000
-        Size.Width = 80.000000000000000000
-        Size.Height = 16.000000000000000000
-        Size.PlatformDefault = False
-        TextSettings.FontColor = xFF18181B
-        Text = 'Right (even)'
-        TabOrder = 7
-      end
-      object b1_lblDockRightNormal: TLabel
-        AutoSize = True
-        StyledSettings = [Family, Size, Style]
-        Position.X = 820.000000000000000000
-        Position.Y = 40.000000000000000000
-        Size.Width = 90.000000000000000000
-        Size.Height = 16.000000000000000000
-        Size.PlatformDefault = False
-        TextSettings.FontColor = xFF18181B
-        Text = 'Right (gap 12)'
-        TabOrder = 8
-      end
-      object b1_lblDockResult: TLabel
-        AutoSize = True
-        StyledSettings = [Family, Size, Style]
-        Position.X = 16.000000000000000000
-        Position.Y = 444.000000000000000000
-        Size.Width = 100.000000000000000000
-        Size.Height = 16.000000000000000000
-        Size.PlatformDefault = False
-        TextSettings.FontColor = xFF18181B
-        Text = 'Click a dock item'
-        TabOrder = 9
-      end
-      object b1_dockBottomEven: TDaisyFmxDock
-        Position.X = 16.000000000000000000
-        Position.Y = 64.000000000000000000
-        Size.Width = 440.000000000000000000
-        Size.Height = 64.000000000000000000
-        Size.PlatformDefault = False
-        TabOrder = 10
-        Items = <
-          item
-            Caption = 'Home'
-            Icon.SVG.Strings = (
-              
-                '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strok' +
-                'e-width="2" stroke-linecap="round" stroke-linejoin="round">'
-              '<path d="M3 12l9 -9l9 9"/><path d="M5 10v10h14v-10"/></svg>')
+        ActivePageIndex = 0
+        object tabDockMain: TDaisyFmxTabSheet
+          Position.X = 1.000000000000000000
+          Position.Y = 41.000000000000000000
+          Size.Width = 1356.000000000000000000
+          Size.Height = 648.000000000000000000
+          Size.PlatformDefault = False
+          TabOrder = 0
+          Text = 'Main'
+          object b1_lblDock: TLabel
+            AutoSize = True
+            StyledSettings = [Family, Other]
+            Position.X = 16.000000000000000000
+            Position.Y = 8.000000000000000000
+            Size.Width = 40.000000000000000000
+            Size.Height = 22.000000000000000000
+            Size.PlatformDefault = False
+            TextSettings.Font.Size = 16.000000000000000000
+            TextSettings.FontColor = xFF18181B
+            Text = 'Dock'
+            TabOrder = 0
           end
-          item
-            Caption = 'Search'
-            Icon.SVG.Strings = (
-              
-                '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strok' +
-                'e-width="2" stroke-linecap="round" stroke-linejoin="round">'
-              '<circle cx="11" cy="11" r="7"/><path d="M21 21l-5 -5"/></svg>')
+          object b1_lblDockEven: TLabel
+            AutoSize = True
+            StyledSettings = [Family, Size, Style]
+            Position.X = 16.000000000000000000
+            Position.Y = 40.000000000000000000
+            Size.Width = 140.000000000000000000
+            Size.Height = 16.000000000000000000
+            Size.PlatformDefault = False
+            TextSettings.FontColor = xFF18181B
+            Text = 'Bottom, evenly spaced'
+            TabOrder = 1
           end
-          item
-            Caption = 'Inbox'
-            Icon.SVG.Strings = (
-              
-                '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strok' +
-                'e-width="2" stroke-linecap="round" stroke-linejoin="round">'
-              
-                '<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9' +
-                ' 6l9 -6"/></svg>')
+          object b1_lblDockNormal: TLabel
+            AutoSize = True
+            StyledSettings = [Family, Size, Style]
+            Position.X = 16.000000000000000000
+            Position.Y = 144.000000000000000000
+            Size.Width = 260.000000000000000000
+            Size.Height = 16.000000000000000000
+            Size.PlatformDefault = False
+            TextSettings.FontColor = xFF18181B
+            Text = 'Bottom, normal spacing (IconSpacing 16)'
+            TabOrder = 2
           end
-          item
-            Caption = 'Settings'
-            Icon.SVG.Strings = (
-              
-                '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strok' +
-                'e-width="2" stroke-linecap="round" stroke-linejoin="round">'
-              
-                '<path d="M4 8h4m4 0h8"/><circle cx="10" cy="8" r="2"/><path d="M' +
-                '4 16h10m4 0h2"/><circle cx="16" cy="16" r="2"/></svg>')
-          end>
-        OnChange = b1_DockChange
-      end
-      object b1_dockBottomNormal: TDaisyFmxDock
-        Position.X = 16.000000000000000000
-        Position.Y = 168.000000000000000000
-        Size.Width = 440.000000000000000000
-        Size.Height = 64.000000000000000000
-        Size.PlatformDefault = False
-        TabOrder = 11
-        Items = <
-          item
-            Caption = 'Home'
-            Icon.SVG.Strings = (
-              
-                '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strok' +
-                'e-width="2" stroke-linecap="round" stroke-linejoin="round">'
-              '<path d="M3 12l9 -9l9 9"/><path d="M5 10v10h14v-10"/></svg>')
+          object b1_lblDockSmall: TLabel
+            AutoSize = True
+            StyledSettings = [Family, Size, Style]
+            Position.X = 16.000000000000000000
+            Position.Y = 248.000000000000000000
+            Size.Width = 220.000000000000000000
+            Size.Height = 16.000000000000000000
+            Size.PlatformDefault = False
+            TextSettings.FontColor = xFF18181B
+            Text = 'Small (SM) with labels hidden'
+            TabOrder = 3
           end
-          item
-            Caption = 'Search'
-            Icon.SVG.Strings = (
-              
-                '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strok' +
-                'e-width="2" stroke-linecap="round" stroke-linejoin="round">'
-              '<circle cx="11" cy="11" r="7"/><path d="M21 21l-5 -5"/></svg>')
+          object b1_lblDockLarge: TLabel
+            AutoSize = True
+            StyledSettings = [Family, Size, Style]
+            Position.X = 16.000000000000000000
+            Position.Y = 340.000000000000000000
+            Size.Width = 240.000000000000000000
+            Size.Height = 16.000000000000000000
+            Size.PlatformDefault = False
+            TextSettings.FontColor = xFF18181B
+            Text = 'Large (LG), right to left'
+            TabOrder = 4
           end
-          item
-            Caption = 'Inbox'
-            Icon.SVG.Strings = (
-              
-                '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strok' +
-                'e-width="2" stroke-linecap="round" stroke-linejoin="round">'
-              
-                '<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9' +
-                ' 6l9 -6"/></svg>')
-          end>
-        Spacing = dspNormal
-        IconSpacing = 16
-        OnChange = b1_DockChange
-      end
-      object b1_dockSmall: TDaisyFmxDock
-        SizeKind = dzSM
-        Position.X = 16.000000000000000000
-        Position.Y = 272.000000000000000000
-        Size.Width = 300.000000000000000000
-        Size.Height = 52.000000000000000000
-        Size.PlatformDefault = False
-        TabOrder = 12
-        Items = <
-          item
-            Caption = 'Home'
-            Icon.SVG.Strings = (
-              
-                '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strok' +
-                'e-width="2" stroke-linecap="round" stroke-linejoin="round">'
-              '<path d="M3 12l9 -9l9 9"/><path d="M5 10v10h14v-10"/></svg>')
+          object b1_lblDockLeft: TLabel
+            AutoSize = True
+            StyledSettings = [Family, Size, Style]
+            Position.X = 520.000000000000000000
+            Position.Y = 40.000000000000000000
+            Size.Width = 70.000000000000000000
+            Size.Height = 16.000000000000000000
+            Size.PlatformDefault = False
+            TextSettings.FontColor = xFF18181B
+            Text = 'Left (even)'
+            TabOrder = 5
           end
-          item
-            Caption = 'Search'
-            Icon.SVG.Strings = (
-              
-                '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strok' +
-                'e-width="2" stroke-linecap="round" stroke-linejoin="round">'
-              '<circle cx="11" cy="11" r="7"/><path d="M21 21l-5 -5"/></svg>')
+          object b1_lblDockLeftNormal: TLabel
+            AutoSize = True
+            StyledSettings = [Family, Size, Style]
+            Position.X = 620.000000000000000000
+            Position.Y = 40.000000000000000000
+            Size.Width = 85.000000000000000000
+            Size.Height = 16.000000000000000000
+            Size.PlatformDefault = False
+            TextSettings.FontColor = xFF18181B
+            Text = 'Left, bottom-up'
+            TabOrder = 6
           end
-          item
-            Caption = 'Profile'
-            Icon.SVG.Strings = (
-              
-                '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strok' +
-                'e-width="2" stroke-linecap="round" stroke-linejoin="round">'
-              
-                '<circle cx="12" cy="8" r="4"/><path d="M4 21c0 -4 4 -6 8 -6s8 2 ' +
-                '8 6"/></svg>')
-          end>
-        ShowLabels = False
-        OnChange = b1_DockChange
-      end
-      object b1_dockLarge: TDaisyFmxDock
-        SizeKind = dzLG
-        Position.X = 16.000000000000000000
-        Position.Y = 364.000000000000000000
-        Size.Width = 440.000000000000000000
-        Size.Height = 72.000000000000000000
-        Size.PlatformDefault = False
-        TabOrder = 13
-        Items = <
-          item
-            Caption = 'Home'
-            Icon.SVG.Strings = (
-              
-                '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strok' +
-                'e-width="2" stroke-linecap="round" stroke-linejoin="round">'
-              '<path d="M3 12l9 -9l9 9"/><path d="M5 10v10h14v-10"/></svg>')
+          object b1_lblDockRight: TLabel
+            AutoSize = True
+            StyledSettings = [Family, Size, Style]
+            Position.X = 720.000000000000000000
+            Position.Y = 40.000000000000000000
+            Size.Width = 80.000000000000000000
+            Size.Height = 16.000000000000000000
+            Size.PlatformDefault = False
+            TextSettings.FontColor = xFF18181B
+            Text = 'Right (even)'
+            TabOrder = 7
           end
-          item
-            Caption = 'Inbox'
-            Icon.SVG.Strings = (
-              
-                '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strok' +
-                'e-width="2" stroke-linecap="round" stroke-linejoin="round">'
-              
-                '<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9' +
-                ' 6l9 -6"/></svg>')
+          object b1_lblDockRightNormal: TLabel
+            AutoSize = True
+            StyledSettings = [Family, Size, Style]
+            Position.X = 820.000000000000000000
+            Position.Y = 40.000000000000000000
+            Size.Width = 90.000000000000000000
+            Size.Height = 16.000000000000000000
+            Size.PlatformDefault = False
+            TextSettings.FontColor = xFF18181B
+            Text = 'Right (gap 12)'
+            TabOrder = 8
           end
-          item
-            Caption = 'Settings'
-            Icon.SVG.Strings = (
-              
-                '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strok' +
-                'e-width="2" stroke-linecap="round" stroke-linejoin="round">'
-              
-                '<path d="M4 8h4m4 0h8"/><circle cx="10" cy="8" r="2"/><path d="M' +
-                '4 16h10m4 0h2"/><circle cx="16" cy="16" r="2"/></svg>')
-          end>
-        DirectionFlow = difRightToLeft
-        OnChange = b1_DockChange
-      end
-      object b1_dockLeft: TDaisyFmxDock
-        Position.X = 520.000000000000000000
-        Position.Y = 64.000000000000000000
-        Size.Width = 64.000000000000000000
-        Size.Height = 300.000000000000000000
-        Size.PlatformDefault = False
-        TabOrder = 14
-        Items = <
-          item
-            Caption = 'Home'
-            Icon.SVG.Strings = (
-              
-                '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strok' +
-                'e-width="2" stroke-linecap="round" stroke-linejoin="round">'
-              '<path d="M3 12l9 -9l9 9"/><path d="M5 10v10h14v-10"/></svg>')
+          object b1_lblDockResult: TLabel
+            AutoSize = True
+            StyledSettings = [Family, Size, Style]
+            Position.X = 16.000000000000000000
+            Position.Y = 444.000000000000000000
+            Size.Width = 100.000000000000000000
+            Size.Height = 16.000000000000000000
+            Size.PlatformDefault = False
+            TextSettings.FontColor = xFF18181B
+            Text = 'Click a dock item'
+            TabOrder = 9
           end
-          item
-            Caption = 'Search'
-            Icon.SVG.Strings = (
-              
-                '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strok' +
-                'e-width="2" stroke-linecap="round" stroke-linejoin="round">'
-              '<circle cx="11" cy="11" r="7"/><path d="M21 21l-5 -5"/></svg>')
+          object b1_dockBottomEven: TDaisyFmxDock
+            Position.X = 16.000000000000000000
+            Position.Y = 64.000000000000000000
+            Size.Width = 440.000000000000000000
+            Size.Height = 64.000000000000000000
+            Size.PlatformDefault = False
+            TabOrder = 10
+            Items = <
+              item
+                Caption = 'Home'
+                Icon.SVG.Strings = (
+                  
+                    '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strok' +
+                    'e-width="2" stroke-linecap="round" stroke-linejoin="round">'
+                  '<path d="M3 12l9 -9l9 9"/><path d="M5 10v10h14v-10"/></svg>')
+              end
+              item
+                Caption = 'Search'
+                Icon.SVG.Strings = (
+                  
+                    '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strok' +
+                    'e-width="2" stroke-linecap="round" stroke-linejoin="round">'
+                  '<circle cx="11" cy="11" r="7"/><path d="M21 21l-5 -5"/></svg>')
+              end
+              item
+                Caption = 'Inbox'
+                Icon.SVG.Strings = (
+                  
+                    '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strok' +
+                    'e-width="2" stroke-linecap="round" stroke-linejoin="round">'
+                  
+                    '<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9' +
+                    ' 6l9 -6"/></svg>')
+              end
+              item
+                Caption = 'Settings'
+                Icon.SVG.Strings = (
+                  
+                    '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strok' +
+                    'e-width="2" stroke-linecap="round" stroke-linejoin="round">'
+                  
+                    '<path d="M4 8h4m4 0h8"/><circle cx="10" cy="8" r="2"/><path d="M' +
+                    '4 16h10m4 0h2"/><circle cx="16" cy="16" r="2"/></svg>')
+              end>
+            OnChange = b1_DockChange
           end
-          item
-            Caption = 'Profile'
-            Icon.SVG.Strings = (
-              
-                '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strok' +
-                'e-width="2" stroke-linecap="round" stroke-linejoin="round">'
-              
-                '<circle cx="12" cy="8" r="4"/><path d="M4 21c0 -4 4 -6 8 -6s8 2 ' +
-                '8 6"/></svg>')
-          end>
-        Placement = ddpLeft
-        DirectionFlow = difTopToBottom
-        OnChange = b1_DockChange
-      end
-      object b1_dockLeftNormal: TDaisyFmxDock
-        Position.X = 620.000000000000000000
-        Position.Y = 64.000000000000000000
-        Size.Width = 64.000000000000000000
-        Size.Height = 300.000000000000000000
-        Size.PlatformDefault = False
-        TabOrder = 15
-        Items = <
-          item
-            Caption = 'Home'
-            Icon.SVG.Strings = (
-              
-                '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strok' +
-                'e-width="2" stroke-linecap="round" stroke-linejoin="round">'
-              '<path d="M3 12l9 -9l9 9"/><path d="M5 10v10h14v-10"/></svg>')
+          object b1_dockBottomNormal: TDaisyFmxDock
+            Position.X = 16.000000000000000000
+            Position.Y = 168.000000000000000000
+            Size.Width = 440.000000000000000000
+            Size.Height = 64.000000000000000000
+            Size.PlatformDefault = False
+            TabOrder = 11
+            Items = <
+              item
+                Caption = 'Home'
+                Icon.SVG.Strings = (
+                  
+                    '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strok' +
+                    'e-width="2" stroke-linecap="round" stroke-linejoin="round">'
+                  '<path d="M3 12l9 -9l9 9"/><path d="M5 10v10h14v-10"/></svg>')
+              end
+              item
+                Caption = 'Search'
+                Icon.SVG.Strings = (
+                  
+                    '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strok' +
+                    'e-width="2" stroke-linecap="round" stroke-linejoin="round">'
+                  '<circle cx="11" cy="11" r="7"/><path d="M21 21l-5 -5"/></svg>')
+              end
+              item
+                Caption = 'Inbox'
+                Icon.SVG.Strings = (
+                  
+                    '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strok' +
+                    'e-width="2" stroke-linecap="round" stroke-linejoin="round">'
+                  
+                    '<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9' +
+                    ' 6l9 -6"/></svg>')
+              end>
+            Spacing = dspNormal
+            IconSpacing = 16
+            OnChange = b1_DockChange
           end
-          item
-            Caption = 'Search'
-            Icon.SVG.Strings = (
-              
-                '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strok' +
-                'e-width="2" stroke-linecap="round" stroke-linejoin="round">'
-              '<circle cx="11" cy="11" r="7"/><path d="M21 21l-5 -5"/></svg>')
+          object b1_dockSmall: TDaisyFmxDock
+            SizeKind = dzSM
+            Position.X = 16.000000000000000000
+            Position.Y = 272.000000000000000000
+            Size.Width = 300.000000000000000000
+            Size.Height = 52.000000000000000000
+            Size.PlatformDefault = False
+            TabOrder = 12
+            Items = <
+              item
+                Caption = 'Home'
+                Icon.SVG.Strings = (
+                  
+                    '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strok' +
+                    'e-width="2" stroke-linecap="round" stroke-linejoin="round">'
+                  '<path d="M3 12l9 -9l9 9"/><path d="M5 10v10h14v-10"/></svg>')
+              end
+              item
+                Caption = 'Search'
+                Icon.SVG.Strings = (
+                  
+                    '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strok' +
+                    'e-width="2" stroke-linecap="round" stroke-linejoin="round">'
+                  '<circle cx="11" cy="11" r="7"/><path d="M21 21l-5 -5"/></svg>')
+              end
+              item
+                Caption = 'Profile'
+                Icon.SVG.Strings = (
+                  
+                    '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strok' +
+                    'e-width="2" stroke-linecap="round" stroke-linejoin="round">'
+                  
+                    '<circle cx="12" cy="8" r="4"/><path d="M4 21c0 -4 4 -6 8 -6s8 2 ' +
+                    '8 6"/></svg>')
+              end>
+            ShowLabels = False
+            OnChange = b1_DockChange
           end
-          item
-            Caption = 'Profile'
-            Icon.SVG.Strings = (
-              
-                '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strok' +
-                'e-width="2" stroke-linecap="round" stroke-linejoin="round">'
-              
-                '<circle cx="12" cy="8" r="4"/><path d="M4 21c0 -4 4 -6 8 -6s8 2 ' +
-                '8 6"/></svg>')
-          end>
-        Placement = ddpLeft
-        Spacing = dspNormal
-        DirectionFlow = difBottomToTop
-        OnChange = b1_DockChange
-      end
-      object b1_dockRight: TDaisyFmxDock
-        Position.X = 720.000000000000000000
-        Position.Y = 64.000000000000000000
-        Size.Width = 64.000000000000000000
-        Size.Height = 300.000000000000000000
-        Size.PlatformDefault = False
-        TabOrder = 16
-        Items = <
-          item
-            Caption = 'Home'
-            Icon.SVG.Strings = (
-              
-                '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strok' +
-                'e-width="2" stroke-linecap="round" stroke-linejoin="round">'
-              '<path d="M3 12l9 -9l9 9"/><path d="M5 10v10h14v-10"/></svg>')
+          object b1_dockLarge: TDaisyFmxDock
+            SizeKind = dzLG
+            Position.X = 16.000000000000000000
+            Position.Y = 364.000000000000000000
+            Size.Width = 440.000000000000000000
+            Size.Height = 72.000000000000000000
+            Size.PlatformDefault = False
+            TabOrder = 13
+            Items = <
+              item
+                Caption = 'Home'
+                Icon.SVG.Strings = (
+                  
+                    '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strok' +
+                    'e-width="2" stroke-linecap="round" stroke-linejoin="round">'
+                  '<path d="M3 12l9 -9l9 9"/><path d="M5 10v10h14v-10"/></svg>')
+              end
+              item
+                Caption = 'Inbox'
+                Icon.SVG.Strings = (
+                  
+                    '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strok' +
+                    'e-width="2" stroke-linecap="round" stroke-linejoin="round">'
+                  
+                    '<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9' +
+                    ' 6l9 -6"/></svg>')
+              end
+              item
+                Caption = 'Settings'
+                Icon.SVG.Strings = (
+                  
+                    '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strok' +
+                    'e-width="2" stroke-linecap="round" stroke-linejoin="round">'
+                  
+                    '<path d="M4 8h4m4 0h8"/><circle cx="10" cy="8" r="2"/><path d="M' +
+                    '4 16h10m4 0h2"/><circle cx="16" cy="16" r="2"/></svg>')
+              end>
+            DirectionFlow = difRightToLeft
+            OnChange = b1_DockChange
           end
-          item
-            Caption = 'Search'
-            Icon.SVG.Strings = (
-              
-                '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strok' +
-                'e-width="2" stroke-linecap="round" stroke-linejoin="round">'
-              '<circle cx="11" cy="11" r="7"/><path d="M21 21l-5 -5"/></svg>')
+          object b1_dockLeft: TDaisyFmxDock
+            Position.X = 520.000000000000000000
+            Position.Y = 64.000000000000000000
+            Size.Width = 64.000000000000000000
+            Size.Height = 300.000000000000000000
+            Size.PlatformDefault = False
+            TabOrder = 14
+            Items = <
+              item
+                Caption = 'Home'
+                Icon.SVG.Strings = (
+                  
+                    '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strok' +
+                    'e-width="2" stroke-linecap="round" stroke-linejoin="round">'
+                  '<path d="M3 12l9 -9l9 9"/><path d="M5 10v10h14v-10"/></svg>')
+              end
+              item
+                Caption = 'Search'
+                Icon.SVG.Strings = (
+                  
+                    '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strok' +
+                    'e-width="2" stroke-linecap="round" stroke-linejoin="round">'
+                  '<circle cx="11" cy="11" r="7"/><path d="M21 21l-5 -5"/></svg>')
+              end
+              item
+                Caption = 'Profile'
+                Icon.SVG.Strings = (
+                  
+                    '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strok' +
+                    'e-width="2" stroke-linecap="round" stroke-linejoin="round">'
+                  
+                    '<circle cx="12" cy="8" r="4"/><path d="M4 21c0 -4 4 -6 8 -6s8 2 ' +
+                    '8 6"/></svg>')
+              end>
+            Placement = ddpLeft
+            DirectionFlow = difTopToBottom
+            OnChange = b1_DockChange
           end
-          item
-            Caption = 'Profile'
-            Icon.SVG.Strings = (
-              
-                '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strok' +
-                'e-width="2" stroke-linecap="round" stroke-linejoin="round">'
-              
-                '<circle cx="12" cy="8" r="4"/><path d="M4 21c0 -4 4 -6 8 -6s8 2 ' +
-                '8 6"/></svg>')
-          end>
-        Placement = ddpRight
-        DirectionFlow = difTopToBottom
-        OnChange = b1_DockChange
-      end
-      object b1_dockRightNormal: TDaisyFmxDock
-        Position.X = 820.000000000000000000
-        Position.Y = 64.000000000000000000
-        Size.Width = 64.000000000000000000
-        Size.Height = 300.000000000000000000
-        Size.PlatformDefault = False
-        TabOrder = 17
-        Items = <
-          item
-            Caption = 'Home'
-            Icon.SVG.Strings = (
-              
-                '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strok' +
-                'e-width="2" stroke-linecap="round" stroke-linejoin="round">'
-              '<path d="M3 12l9 -9l9 9"/><path d="M5 10v10h14v-10"/></svg>')
+          object b1_dockLeftNormal: TDaisyFmxDock
+            Position.X = 620.000000000000000000
+            Position.Y = 64.000000000000000000
+            Size.Width = 64.000000000000000000
+            Size.Height = 300.000000000000000000
+            Size.PlatformDefault = False
+            TabOrder = 15
+            Items = <
+              item
+                Caption = 'Home'
+                Icon.SVG.Strings = (
+                  
+                    '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strok' +
+                    'e-width="2" stroke-linecap="round" stroke-linejoin="round">'
+                  '<path d="M3 12l9 -9l9 9"/><path d="M5 10v10h14v-10"/></svg>')
+              end
+              item
+                Caption = 'Search'
+                Icon.SVG.Strings = (
+                  
+                    '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strok' +
+                    'e-width="2" stroke-linecap="round" stroke-linejoin="round">'
+                  '<circle cx="11" cy="11" r="7"/><path d="M21 21l-5 -5"/></svg>')
+              end
+              item
+                Caption = 'Profile'
+                Icon.SVG.Strings = (
+                  
+                    '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strok' +
+                    'e-width="2" stroke-linecap="round" stroke-linejoin="round">'
+                  
+                    '<circle cx="12" cy="8" r="4"/><path d="M4 21c0 -4 4 -6 8 -6s8 2 ' +
+                    '8 6"/></svg>')
+              end>
+            Placement = ddpLeft
+            Spacing = dspNormal
+            DirectionFlow = difBottomToTop
+            OnChange = b1_DockChange
           end
-          item
-            Caption = 'Search'
-            Icon.SVG.Strings = (
-              
-                '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strok' +
-                'e-width="2" stroke-linecap="round" stroke-linejoin="round">'
-              '<circle cx="11" cy="11" r="7"/><path d="M21 21l-5 -5"/></svg>')
+          object b1_dockRight: TDaisyFmxDock
+            Position.X = 720.000000000000000000
+            Position.Y = 64.000000000000000000
+            Size.Width = 64.000000000000000000
+            Size.Height = 300.000000000000000000
+            Size.PlatformDefault = False
+            TabOrder = 16
+            Items = <
+              item
+                Caption = 'Home'
+                Icon.SVG.Strings = (
+                  
+                    '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strok' +
+                    'e-width="2" stroke-linecap="round" stroke-linejoin="round">'
+                  '<path d="M3 12l9 -9l9 9"/><path d="M5 10v10h14v-10"/></svg>')
+              end
+              item
+                Caption = 'Search'
+                Icon.SVG.Strings = (
+                  
+                    '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strok' +
+                    'e-width="2" stroke-linecap="round" stroke-linejoin="round">'
+                  '<circle cx="11" cy="11" r="7"/><path d="M21 21l-5 -5"/></svg>')
+              end
+              item
+                Caption = 'Profile'
+                Icon.SVG.Strings = (
+                  
+                    '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strok' +
+                    'e-width="2" stroke-linecap="round" stroke-linejoin="round">'
+                  
+                    '<circle cx="12" cy="8" r="4"/><path d="M4 21c0 -4 4 -6 8 -6s8 2 ' +
+                    '8 6"/></svg>')
+              end>
+            Placement = ddpRight
+            DirectionFlow = difTopToBottom
+            OnChange = b1_DockChange
           end
-          item
-            Caption = 'Profile'
-            Icon.SVG.Strings = (
-              
-                '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strok' +
-                'e-width="2" stroke-linecap="round" stroke-linejoin="round">'
-              
-                '<circle cx="12" cy="8" r="4"/><path d="M4 21c0 -4 4 -6 8 -6s8 2 ' +
-                '8 6"/></svg>')
-          end>
-        Placement = ddpRight
-        Spacing = dspNormal
-        IconSpacing = 12
-        DirectionFlow = difTopToBottom
-        OnChange = b1_DockChange
+          object b1_dockRightNormal: TDaisyFmxDock
+            Position.X = 820.000000000000000000
+            Position.Y = 64.000000000000000000
+            Size.Width = 64.000000000000000000
+            Size.Height = 300.000000000000000000
+            Size.PlatformDefault = False
+            TabOrder = 17
+            Items = <
+              item
+                Caption = 'Home'
+                Icon.SVG.Strings = (
+                  
+                    '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strok' +
+                    'e-width="2" stroke-linecap="round" stroke-linejoin="round">'
+                  '<path d="M3 12l9 -9l9 9"/><path d="M5 10v10h14v-10"/></svg>')
+              end
+              item
+                Caption = 'Search'
+                Icon.SVG.Strings = (
+                  
+                    '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strok' +
+                    'e-width="2" stroke-linecap="round" stroke-linejoin="round">'
+                  '<circle cx="11" cy="11" r="7"/><path d="M21 21l-5 -5"/></svg>')
+              end
+              item
+                Caption = 'Profile'
+                Icon.SVG.Strings = (
+                  
+                    '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strok' +
+                    'e-width="2" stroke-linecap="round" stroke-linejoin="round">'
+                  
+                    '<circle cx="12" cy="8" r="4"/><path d="M4 21c0 -4 4 -6 8 -6s8 2 ' +
+                    '8 6"/></svg>')
+              end>
+            Placement = ddpRight
+            Spacing = dspNormal
+            IconSpacing = 12
+            DirectionFlow = difTopToBottom
+            OnChange = b1_DockChange
+          end
+        end
+        object tabDockSubMenus: TDaisyFmxTabSheet
+          Position.X = 1.000000000000000000
+          Position.Y = 41.000000000000000000
+          Size.Width = 1356.000000000000000000
+          Size.Height = 648.000000000000000000
+          Size.PlatformDefault = False
+          TabOrder = 1
+          Text = 'Sub-menus'
+          object sm_lblTitle: TLabel
+            AutoSize = True
+            StyledSettings = [Family, Other]
+            Position.X = 16.000000000000000000
+            Position.Y = 8.000000000000000000
+            Size.Width = 100.000000000000000000
+            Size.Height = 22.000000000000000000
+            Size.PlatformDefault = False
+            TextSettings.Font.Size = 16.000000000000000000
+            TextSettings.FontColor = xFF18181B
+            Text = 'Dock sub-menus'
+            TabOrder = 0
+          end
+          object sm_lblHint: TLabel
+            AutoSize = True
+            StyledSettings = [Family, Size, Style]
+            Position.X = 16.000000000000000000
+            Position.Y = 36.000000000000000000
+            Size.Width = 640.000000000000000000
+            Size.Height = 16.000000000000000000
+            Size.PlatformDefault = False
+            TextSettings.FontColor = xFF18181B
+            Text = 'An item showing a chevron opens a flyout. An expanded dock shows icons and captions; a collapsed dock shows icons only.'
+            TabOrder = 1
+          end
+          object sm_lblTop: TLabel
+            AutoSize = True
+            StyledSettings = [Family, Size, Style]
+            Position.X = 16.000000000000000000
+            Position.Y = 72.000000000000000000
+            Size.Width = 260.000000000000000000
+            Size.Height = 16.000000000000000000
+            Size.PlatformDefault = False
+            TextSettings.FontColor = xFF18181B
+            Text = 'Top, normal spacing: flyout opens below'
+            TabOrder = 2
+          end
+          object sm_dockTop: TDaisyFmxDock
+            Position.X = 16.000000000000000000
+            Position.Y = 96.000000000000000000
+            Size.Width = 440.000000000000000000
+            Size.Height = 64.000000000000000000
+            Size.PlatformDefault = False
+            TabOrder = 3
+            Items = <
+              item
+                Caption = 'Home'
+                Icon.SVG.Strings = (
+                  '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor"'
+                  ' stroke-width="2" stroke-linecap="round" stroke-linejoin="round">'
+                  '<path d="M3 12l9 -9l9 9"/><path d="M5 10v10h14v-10"/>'
+                  '</svg>')
+                Items = <
+                  item
+                    Caption = 'Overview'
+                    Icon.SVG.Strings = (
+                      '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor"'
+                      ' stroke-width="2" stroke-linecap="round" stroke-linejoin="round">'
+                      '<path d="M3 12l9 -9l9 9"/><path d="M5 10v10h14v-10"/>'
+                      '</svg>')
+                    Items = <>
+                  end
+                  item
+                    Caption = 'Reports'
+                    Icon.SVG.Strings = (
+                      '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor"'
+                      ' stroke-width="2" stroke-linecap="round" stroke-linejoin="round">'
+                      '<path d="M14 3v4a1 1 0 0 0 1 1h4"/><path d="M17 21h-10a2 2 0 0 1 -2 -2v-14a2 2 0 0 1 2 -2h7l5 5v11a2 2 0 0 1 -2 2z"/>'
+                      '</svg>')
+                    Items = <>
+                  end
+                  item
+                    Caption = 'Starred'
+                    Icon.SVG.Strings = (
+                      '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor"'
+                      ' stroke-width="2" stroke-linecap="round" stroke-linejoin="round">'
+                      '<path d="M12 17.75l-6.172 3.245l1.179 -6.873l-5 -4.867l6.9 -1l3.086 -6.253l3.086 6.253l6.9 1l-5 4.867l1.179 6.873z"/>'
+                      '</svg>')
+                    Items = <>
+                  end>
+                end
+              item
+                Caption = 'Files'
+                Icon.SVG.Strings = (
+                  '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor"'
+                  ' stroke-width="2" stroke-linecap="round" stroke-linejoin="round">'
+                  '<path d="M5 4h4l3 3h7a2 2 0 0 1 2 2v8a2 2 0 0 1 -2 2h-14a2 2 0 0 1 -2 -2v-11a2 2 0 0 1 2 -2"/>'
+                  '</svg>')
+                Items = <
+                  item
+                    Caption = 'New file'
+                    Icon.SVG.Strings = (
+                      '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor"'
+                      ' stroke-width="2" stroke-linecap="round" stroke-linejoin="round">'
+                      '<path d="M12 5v14"/><path d="M5 12h14"/>'
+                      '</svg>')
+                    Items = <>
+                  end
+                  item
+                    Caption = 'Open folder'
+                    Icon.SVG.Strings = (
+                      '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor"'
+                      ' stroke-width="2" stroke-linecap="round" stroke-linejoin="round">'
+                      '<path d="M5 4h4l3 3h7a2 2 0 0 1 2 2v8a2 2 0 0 1 -2 2h-14a2 2 0 0 1 -2 -2v-11a2 2 0 0 1 2 -2"/>'
+                      '</svg>')
+                    Items = <
+                      item
+                        Caption = 'Recent'
+                        Icon.SVG.Strings = (
+                          '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor"'
+                          ' stroke-width="2" stroke-linecap="round" stroke-linejoin="round">'
+                          '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/>'
+                          '</svg>')
+                        Items = <>
+                      end
+                      item
+                        Caption = 'Pinned'
+                        Icon.SVG.Strings = (
+                          '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor"'
+                          ' stroke-width="2" stroke-linecap="round" stroke-linejoin="round">'
+                          '<path d="M12 17.75l-6.172 3.245l1.179 -6.873l-5 -4.867l6.9 -1l3.086 -6.253l3.086 6.253l6.9 1l-5 4.867l1.179 6.873z"/>'
+                          '</svg>')
+                        Items = <>
+                      end>
+                    end
+                  item
+                    Caption = 'Delete'
+                    Icon.SVG.Strings = (
+                      '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor"'
+                      ' stroke-width="2" stroke-linecap="round" stroke-linejoin="round">'
+                      '<path d="M4 7l16 0"/><path d="M10 11l0 6"/><path d="M14 11l0 6"/><path d="M5 7l1 12a2 2 0 0 0 2 2h8a2 2 0 0 0 2 -2l1 -12"/><path d="M9 7v-3a1 1 0 0 1 1 -1h4a1 1 0 0 1 1 1v3"/>'
+                      '</svg>')
+                    Items = <>
+                  end>
+                end
+              item
+                Caption = 'Profile'
+                Icon.SVG.Strings = (
+                  '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor"'
+                  ' stroke-width="2" stroke-linecap="round" stroke-linejoin="round">'
+                  '<circle cx="12" cy="8" r="4"/><path d="M4 21c0 -4 4 -6 8 -6s8 2 8 6"/>'
+                  '</svg>')
+                Items = <>
+              end>
+            Placement = ddpTop
+            Spacing = dspNormal
+            IconSpacing = 16
+            OnSubItemClick = sm_SubItemClick
+          end
+          object sm_lblTopRtl: TLabel
+            AutoSize = True
+            StyledSettings = [Family, Size, Style]
+            Position.X = 16.000000000000000000
+            Position.Y = 184.000000000000000000
+            Size.Width = 300.000000000000000000
+            Size.Height = 16.000000000000000000
+            Size.PlatformDefault = False
+            TextSettings.FontColor = xFF18181B
+            Text = 'Top, even spacing, right to left: flyout opens below'
+            TabOrder = 4
+          end
+          object sm_dockTopRtl: TDaisyFmxDock
+            Position.X = 16.000000000000000000
+            Position.Y = 208.000000000000000000
+            Size.Width = 440.000000000000000000
+            Size.Height = 64.000000000000000000
+            Size.PlatformDefault = False
+            TabOrder = 5
+            Items = <
+              item
+                Caption = 'Inbox'
+                Icon.SVG.Strings = (
+                  '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor"'
+                  ' stroke-width="2" stroke-linecap="round" stroke-linejoin="round">'
+                  '<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6l9 -6"/>'
+                  '</svg>')
+                Items = <
+                  item
+                    Caption = 'Unread'
+                    Icon.SVG.Strings = (
+                      '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor"'
+                      ' stroke-width="2" stroke-linecap="round" stroke-linejoin="round">'
+                      '<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6l9 -6"/>'
+                      '</svg>')
+                    Items = <>
+                  end
+                  item
+                    Caption = 'Sent'
+                    Icon.SVG.Strings = (
+                      '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor"'
+                      ' stroke-width="2" stroke-linecap="round" stroke-linejoin="round">'
+                      '<path d="M14 3v4a1 1 0 0 0 1 1h4"/><path d="M17 21h-10a2 2 0 0 1 -2 -2v-14a2 2 0 0 1 2 -2h7l5 5v11a2 2 0 0 1 -2 2z"/>'
+                      '</svg>')
+                    Items = <>
+                  end
+                  item
+                    Caption = 'Archive'
+                    Icon.SVG.Strings = (
+                      '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor"'
+                      ' stroke-width="2" stroke-linecap="round" stroke-linejoin="round">'
+                      '<path d="M5 4h4l3 3h7a2 2 0 0 1 2 2v8a2 2 0 0 1 -2 2h-14a2 2 0 0 1 -2 -2v-11a2 2 0 0 1 2 -2"/>'
+                      '</svg>')
+                    Items = <>
+                  end>
+                end
+              item
+                Caption = 'Settings'
+                Icon.SVG.Strings = (
+                  '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor"'
+                  ' stroke-width="2" stroke-linecap="round" stroke-linejoin="round">'
+                  '<path d="M4 8h4m4 0h8"/><circle cx="10" cy="8" r="2"/><path d="M4 16h10m4 0h2"/><circle cx="16" cy="16" r="2"/>'
+                  '</svg>')
+                Items = <
+                  item
+                    Caption = 'Profile'
+                    Icon.SVG.Strings = (
+                      '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor"'
+                      ' stroke-width="2" stroke-linecap="round" stroke-linejoin="round">'
+                      '<circle cx="12" cy="8" r="4"/><path d="M4 21c0 -4 4 -6 8 -6s8 2 8 6"/>'
+                      '</svg>')
+                    Items = <>
+                  end
+                  item
+                    Caption = 'Alerts'
+                    Icon.SVG.Strings = (
+                      '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor"'
+                      ' stroke-width="2" stroke-linecap="round" stroke-linejoin="round">'
+                      '<path d="M10 5a2 2 0 1 1 4 0a7 7 0 0 1 4 6v3a4 4 0 0 0 2 3h-16a4 4 0 0 0 2 -3v-3a7 7 0 0 1 4 -6"/><path d="M9 17v1a3 3 0 0 0 6 0v-1"/>'
+                      '</svg>')
+                    Items = <>
+                  end
+                  item
+                    Caption = 'Security'
+                    Icon.SVG.Strings = (
+                      '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor"'
+                      ' stroke-width="2" stroke-linecap="round" stroke-linejoin="round">'
+                      '<rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11v-4a4 4 0 0 1 8 0v4"/>'
+                      '</svg>')
+                    Items = <>
+                  end>
+                end
+              item
+                Caption = 'Help'
+                Icon.SVG.Strings = (
+                  '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor"'
+                  ' stroke-width="2" stroke-linecap="round" stroke-linejoin="round">'
+                  '<circle cx="12" cy="12" r="9"/><path d="M12 17v.01"/><path d="M12 13.5a1.5 1.5 0 0 1 1 -1.5a2.6 2.6 0 1 0 -3 -4"/>'
+                  '</svg>')
+                Items = <>
+              end>
+            Placement = ddpTop
+            DirectionFlow = difRightToLeft
+            OnSubItemClick = sm_SubItemClick
+          end
+          object sm_lblBottom: TLabel
+            AutoSize = True
+            StyledSettings = [Family, Size, Style]
+            Position.X = 16.000000000000000000
+            Position.Y = 490.000000000000000000
+            Size.Width = 280.000000000000000000
+            Size.Height = 16.000000000000000000
+            Size.PlatformDefault = False
+            TextSettings.FontColor = xFF18181B
+            Text = 'Bottom, even spacing: flyout opens above'
+            TabOrder = 6
+          end
+          object sm_dockBottom: TDaisyFmxDock
+            Position.X = 16.000000000000000000
+            Position.Y = 514.000000000000000000
+            Size.Width = 440.000000000000000000
+            Size.Height = 64.000000000000000000
+            Size.PlatformDefault = False
+            TabOrder = 7
+            Items = <
+              item
+                Caption = 'Home'
+                Icon.SVG.Strings = (
+                  '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor"'
+                  ' stroke-width="2" stroke-linecap="round" stroke-linejoin="round">'
+                  '<path d="M3 12l9 -9l9 9"/><path d="M5 10v10h14v-10"/>'
+                  '</svg>')
+                Items = <
+                  item
+                    Caption = 'Overview'
+                    Icon.SVG.Strings = (
+                      '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor"'
+                      ' stroke-width="2" stroke-linecap="round" stroke-linejoin="round">'
+                      '<path d="M3 12l9 -9l9 9"/><path d="M5 10v10h14v-10"/>'
+                      '</svg>')
+                    Items = <>
+                  end
+                  item
+                    Caption = 'Reports'
+                    Icon.SVG.Strings = (
+                      '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor"'
+                      ' stroke-width="2" stroke-linecap="round" stroke-linejoin="round">'
+                      '<path d="M14 3v4a1 1 0 0 0 1 1h4"/><path d="M17 21h-10a2 2 0 0 1 -2 -2v-14a2 2 0 0 1 2 -2h7l5 5v11a2 2 0 0 1 -2 2z"/>'
+                      '</svg>')
+                    Items = <>
+                  end
+                  item
+                    Caption = 'Starred'
+                    Icon.SVG.Strings = (
+                      '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor"'
+                      ' stroke-width="2" stroke-linecap="round" stroke-linejoin="round">'
+                      '<path d="M12 17.75l-6.172 3.245l1.179 -6.873l-5 -4.867l6.9 -1l3.086 -6.253l3.086 6.253l6.9 1l-5 4.867l1.179 6.873z"/>'
+                      '</svg>')
+                    Items = <>
+                  end>
+                end
+              item
+                Caption = 'Files'
+                Icon.SVG.Strings = (
+                  '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor"'
+                  ' stroke-width="2" stroke-linecap="round" stroke-linejoin="round">'
+                  '<path d="M5 4h4l3 3h7a2 2 0 0 1 2 2v8a2 2 0 0 1 -2 2h-14a2 2 0 0 1 -2 -2v-11a2 2 0 0 1 2 -2"/>'
+                  '</svg>')
+                Items = <
+                  item
+                    Caption = 'New file'
+                    Icon.SVG.Strings = (
+                      '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor"'
+                      ' stroke-width="2" stroke-linecap="round" stroke-linejoin="round">'
+                      '<path d="M12 5v14"/><path d="M5 12h14"/>'
+                      '</svg>')
+                    Items = <>
+                  end
+                  item
+                    Caption = 'Open folder'
+                    Icon.SVG.Strings = (
+                      '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor"'
+                      ' stroke-width="2" stroke-linecap="round" stroke-linejoin="round">'
+                      '<path d="M5 4h4l3 3h7a2 2 0 0 1 2 2v8a2 2 0 0 1 -2 2h-14a2 2 0 0 1 -2 -2v-11a2 2 0 0 1 2 -2"/>'
+                      '</svg>')
+                    Items = <
+                      item
+                        Caption = 'Recent'
+                        Icon.SVG.Strings = (
+                          '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor"'
+                          ' stroke-width="2" stroke-linecap="round" stroke-linejoin="round">'
+                          '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/>'
+                          '</svg>')
+                        Items = <>
+                      end
+                      item
+                        Caption = 'Pinned'
+                        Icon.SVG.Strings = (
+                          '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor"'
+                          ' stroke-width="2" stroke-linecap="round" stroke-linejoin="round">'
+                          '<path d="M12 17.75l-6.172 3.245l1.179 -6.873l-5 -4.867l6.9 -1l3.086 -6.253l3.086 6.253l6.9 1l-5 4.867l1.179 6.873z"/>'
+                          '</svg>')
+                        Items = <>
+                      end>
+                    end
+                  item
+                    Caption = 'Delete'
+                    Icon.SVG.Strings = (
+                      '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor"'
+                      ' stroke-width="2" stroke-linecap="round" stroke-linejoin="round">'
+                      '<path d="M4 7l16 0"/><path d="M10 11l0 6"/><path d="M14 11l0 6"/><path d="M5 7l1 12a2 2 0 0 0 2 2h8a2 2 0 0 0 2 -2l1 -12"/><path d="M9 7v-3a1 1 0 0 1 1 -1h4a1 1 0 0 1 1 1v3"/>'
+                      '</svg>')
+                    Items = <>
+                  end>
+                end
+              item
+                Caption = 'Profile'
+                Icon.SVG.Strings = (
+                  '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor"'
+                  ' stroke-width="2" stroke-linecap="round" stroke-linejoin="round">'
+                  '<circle cx="12" cy="8" r="4"/><path d="M4 21c0 -4 4 -6 8 -6s8 2 8 6"/>'
+                  '</svg>')
+                Items = <>
+              end>
+            OnSubItemClick = sm_SubItemClick
+          end
+          object sm_lblResult: TLabel
+            AutoSize = True
+            StyledSettings = [Family, Size, Style]
+            Position.X = 16.000000000000000000
+            Position.Y = 320.000000000000000000
+            Size.Width = 300.000000000000000000
+            Size.Height = 16.000000000000000000
+            Size.PlatformDefault = False
+            TextSettings.FontColor = xFF18181B
+            Text = 'Choose a sub-menu item'
+            TabOrder = 8
+          end
+          object sm_lblCollapse: TLabel
+            AutoSize = True
+            StyledSettings = [Family, Size, Style]
+            Position.X = 16.000000000000000000
+            Position.Y = 344.000000000000000000
+            Size.Width = 480.000000000000000000
+            Size.Height = 16.000000000000000000
+            Size.PlatformDefault = False
+            TextSettings.FontColor = xFF18181B
+            Text = 'Use the < > button on a left or right dock to collapse it: its flyout follows.'
+            TabOrder = 9
+          end
+          object sm_lblLeftExp: TLabel
+            AutoSize = True
+            StyledSettings = [Family, Size, Style]
+            Position.X = 520.000000000000000000
+            Position.Y = 72.000000000000000000
+            Size.Width = 130.000000000000000000
+            Size.Height = 16.000000000000000000
+            Size.PlatformDefault = False
+            TextSettings.FontColor = xFF18181B
+            Text = 'Left, top to bottom'
+            TabOrder = 10
+          end
+          object sm_dockLeftExp: TDaisyFmxDock
+            Position.X = 520.000000000000000000
+            Position.Y = 96.000000000000000000
+            Size.Width = 64.000000000000000000
+            Size.Height = 340.000000000000000000
+            Size.PlatformDefault = False
+            TabOrder = 11
+            Items = <
+              item
+                Caption = 'Home'
+                Icon.SVG.Strings = (
+                  '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor"'
+                  ' stroke-width="2" stroke-linecap="round" stroke-linejoin="round">'
+                  '<path d="M3 12l9 -9l9 9"/><path d="M5 10v10h14v-10"/>'
+                  '</svg>')
+                Items = <
+                  item
+                    Caption = 'Overview'
+                    Icon.SVG.Strings = (
+                      '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor"'
+                      ' stroke-width="2" stroke-linecap="round" stroke-linejoin="round">'
+                      '<path d="M3 12l9 -9l9 9"/><path d="M5 10v10h14v-10"/>'
+                      '</svg>')
+                    Items = <>
+                  end
+                  item
+                    Caption = 'Reports'
+                    Icon.SVG.Strings = (
+                      '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor"'
+                      ' stroke-width="2" stroke-linecap="round" stroke-linejoin="round">'
+                      '<path d="M14 3v4a1 1 0 0 0 1 1h4"/><path d="M17 21h-10a2 2 0 0 1 -2 -2v-14a2 2 0 0 1 2 -2h7l5 5v11a2 2 0 0 1 -2 2z"/>'
+                      '</svg>')
+                    Items = <>
+                  end
+                  item
+                    Caption = 'Starred'
+                    Icon.SVG.Strings = (
+                      '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor"'
+                      ' stroke-width="2" stroke-linecap="round" stroke-linejoin="round">'
+                      '<path d="M12 17.75l-6.172 3.245l1.179 -6.873l-5 -4.867l6.9 -1l3.086 -6.253l3.086 6.253l6.9 1l-5 4.867l1.179 6.873z"/>'
+                      '</svg>')
+                    Items = <>
+                  end>
+                end
+              item
+                Caption = 'Files'
+                Icon.SVG.Strings = (
+                  '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor"'
+                  ' stroke-width="2" stroke-linecap="round" stroke-linejoin="round">'
+                  '<path d="M5 4h4l3 3h7a2 2 0 0 1 2 2v8a2 2 0 0 1 -2 2h-14a2 2 0 0 1 -2 -2v-11a2 2 0 0 1 2 -2"/>'
+                  '</svg>')
+                Items = <
+                  item
+                    Caption = 'New file'
+                    Icon.SVG.Strings = (
+                      '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor"'
+                      ' stroke-width="2" stroke-linecap="round" stroke-linejoin="round">'
+                      '<path d="M12 5v14"/><path d="M5 12h14"/>'
+                      '</svg>')
+                    Items = <>
+                  end
+                  item
+                    Caption = 'Open folder'
+                    Icon.SVG.Strings = (
+                      '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor"'
+                      ' stroke-width="2" stroke-linecap="round" stroke-linejoin="round">'
+                      '<path d="M5 4h4l3 3h7a2 2 0 0 1 2 2v8a2 2 0 0 1 -2 2h-14a2 2 0 0 1 -2 -2v-11a2 2 0 0 1 2 -2"/>'
+                      '</svg>')
+                    Items = <
+                      item
+                        Caption = 'Recent'
+                        Icon.SVG.Strings = (
+                          '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor"'
+                          ' stroke-width="2" stroke-linecap="round" stroke-linejoin="round">'
+                          '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/>'
+                          '</svg>')
+                        Items = <>
+                      end
+                      item
+                        Caption = 'Pinned'
+                        Icon.SVG.Strings = (
+                          '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor"'
+                          ' stroke-width="2" stroke-linecap="round" stroke-linejoin="round">'
+                          '<path d="M12 17.75l-6.172 3.245l1.179 -6.873l-5 -4.867l6.9 -1l3.086 -6.253l3.086 6.253l6.9 1l-5 4.867l1.179 6.873z"/>'
+                          '</svg>')
+                        Items = <>
+                      end>
+                    end
+                  item
+                    Caption = 'Delete'
+                    Icon.SVG.Strings = (
+                      '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor"'
+                      ' stroke-width="2" stroke-linecap="round" stroke-linejoin="round">'
+                      '<path d="M4 7l16 0"/><path d="M10 11l0 6"/><path d="M14 11l0 6"/><path d="M5 7l1 12a2 2 0 0 0 2 2h8a2 2 0 0 0 2 -2l1 -12"/><path d="M9 7v-3a1 1 0 0 1 1 -1h4a1 1 0 0 1 1 1v3"/>'
+                      '</svg>')
+                    Items = <>
+                  end>
+                end
+              item
+                Caption = 'Profile'
+                Icon.SVG.Strings = (
+                  '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor"'
+                  ' stroke-width="2" stroke-linecap="round" stroke-linejoin="round">'
+                  '<circle cx="12" cy="8" r="4"/><path d="M4 21c0 -4 4 -6 8 -6s8 2 8 6"/>'
+                  '</svg>')
+                Items = <>
+              end>
+            Placement = ddpLeft
+            Spacing = dspNormal
+            DirectionFlow = difTopToBottom
+            OnSubItemClick = sm_SubItemClick
+          end
+          object sm_lblLeftCol: TLabel
+            AutoSize = True
+            StyledSettings = [Family, Size, Style]
+            Position.X = 660.000000000000000000
+            Position.Y = 72.000000000000000000
+            Size.Width = 130.000000000000000000
+            Size.Height = 16.000000000000000000
+            Size.PlatformDefault = False
+            TextSettings.FontColor = xFF18181B
+            Text = 'Left, collapsed, bottom to top'
+            TabOrder = 12
+          end
+          object sm_dockLeftCol: TDaisyFmxDock
+            Position.X = 660.000000000000000000
+            Position.Y = 96.000000000000000000
+            Size.Width = 64.000000000000000000
+            Size.Height = 340.000000000000000000
+            Size.PlatformDefault = False
+            TabOrder = 13
+            Items = <
+              item
+                Caption = 'Home'
+                Icon.SVG.Strings = (
+                  '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor"'
+                  ' stroke-width="2" stroke-linecap="round" stroke-linejoin="round">'
+                  '<path d="M3 12l9 -9l9 9"/><path d="M5 10v10h14v-10"/>'
+                  '</svg>')
+                Items = <
+                  item
+                    Caption = 'Overview'
+                    Icon.SVG.Strings = (
+                      '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor"'
+                      ' stroke-width="2" stroke-linecap="round" stroke-linejoin="round">'
+                      '<path d="M3 12l9 -9l9 9"/><path d="M5 10v10h14v-10"/>'
+                      '</svg>')
+                    Items = <>
+                  end
+                  item
+                    Caption = 'Reports'
+                    Icon.SVG.Strings = (
+                      '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor"'
+                      ' stroke-width="2" stroke-linecap="round" stroke-linejoin="round">'
+                      '<path d="M14 3v4a1 1 0 0 0 1 1h4"/><path d="M17 21h-10a2 2 0 0 1 -2 -2v-14a2 2 0 0 1 2 -2h7l5 5v11a2 2 0 0 1 -2 2z"/>'
+                      '</svg>')
+                    Items = <>
+                  end
+                  item
+                    Caption = 'Starred'
+                    Icon.SVG.Strings = (
+                      '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor"'
+                      ' stroke-width="2" stroke-linecap="round" stroke-linejoin="round">'
+                      '<path d="M12 17.75l-6.172 3.245l1.179 -6.873l-5 -4.867l6.9 -1l3.086 -6.253l3.086 6.253l6.9 1l-5 4.867l1.179 6.873z"/>'
+                      '</svg>')
+                    Items = <>
+                  end>
+                end
+              item
+                Caption = 'Files'
+                Icon.SVG.Strings = (
+                  '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor"'
+                  ' stroke-width="2" stroke-linecap="round" stroke-linejoin="round">'
+                  '<path d="M5 4h4l3 3h7a2 2 0 0 1 2 2v8a2 2 0 0 1 -2 2h-14a2 2 0 0 1 -2 -2v-11a2 2 0 0 1 2 -2"/>'
+                  '</svg>')
+                Items = <
+                  item
+                    Caption = 'New file'
+                    Icon.SVG.Strings = (
+                      '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor"'
+                      ' stroke-width="2" stroke-linecap="round" stroke-linejoin="round">'
+                      '<path d="M12 5v14"/><path d="M5 12h14"/>'
+                      '</svg>')
+                    Items = <>
+                  end
+                  item
+                    Caption = 'Open folder'
+                    Icon.SVG.Strings = (
+                      '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor"'
+                      ' stroke-width="2" stroke-linecap="round" stroke-linejoin="round">'
+                      '<path d="M5 4h4l3 3h7a2 2 0 0 1 2 2v8a2 2 0 0 1 -2 2h-14a2 2 0 0 1 -2 -2v-11a2 2 0 0 1 2 -2"/>'
+                      '</svg>')
+                    Items = <
+                      item
+                        Caption = 'Recent'
+                        Icon.SVG.Strings = (
+                          '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor"'
+                          ' stroke-width="2" stroke-linecap="round" stroke-linejoin="round">'
+                          '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/>'
+                          '</svg>')
+                        Items = <>
+                      end
+                      item
+                        Caption = 'Pinned'
+                        Icon.SVG.Strings = (
+                          '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor"'
+                          ' stroke-width="2" stroke-linecap="round" stroke-linejoin="round">'
+                          '<path d="M12 17.75l-6.172 3.245l1.179 -6.873l-5 -4.867l6.9 -1l3.086 -6.253l3.086 6.253l6.9 1l-5 4.867l1.179 6.873z"/>'
+                          '</svg>')
+                        Items = <>
+                      end>
+                    end
+                  item
+                    Caption = 'Delete'
+                    Icon.SVG.Strings = (
+                      '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor"'
+                      ' stroke-width="2" stroke-linecap="round" stroke-linejoin="round">'
+                      '<path d="M4 7l16 0"/><path d="M10 11l0 6"/><path d="M14 11l0 6"/><path d="M5 7l1 12a2 2 0 0 0 2 2h8a2 2 0 0 0 2 -2l1 -12"/><path d="M9 7v-3a1 1 0 0 1 1 -1h4a1 1 0 0 1 1 1v3"/>'
+                      '</svg>')
+                    Items = <>
+                  end>
+                end
+              item
+                Caption = 'Profile'
+                Icon.SVG.Strings = (
+                  '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor"'
+                  ' stroke-width="2" stroke-linecap="round" stroke-linejoin="round">'
+                  '<circle cx="12" cy="8" r="4"/><path d="M4 21c0 -4 4 -6 8 -6s8 2 8 6"/>'
+                  '</svg>')
+                Items = <>
+              end>
+            Placement = ddpLeft
+            Spacing = dspNormal
+            DirectionFlow = difBottomToTop
+            VisibleState = vsCollapsed
+            OnSubItemClick = sm_SubItemClick
+          end
+          object sm_lblRightExp: TLabel
+            AutoSize = True
+            StyledSettings = [Family, Size, Style]
+            Position.X = 800.000000000000000000
+            Position.Y = 72.000000000000000000
+            Size.Width = 130.000000000000000000
+            Size.Height = 16.000000000000000000
+            Size.PlatformDefault = False
+            TextSettings.FontColor = xFF18181B
+            Text = 'Right, even spacing'
+            TabOrder = 14
+          end
+          object sm_dockRightExp: TDaisyFmxDock
+            Position.X = 800.000000000000000000
+            Position.Y = 96.000000000000000000
+            Size.Width = 64.000000000000000000
+            Size.Height = 340.000000000000000000
+            Size.PlatformDefault = False
+            TabOrder = 15
+            Items = <
+              item
+                Caption = 'Inbox'
+                Icon.SVG.Strings = (
+                  '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor"'
+                  ' stroke-width="2" stroke-linecap="round" stroke-linejoin="round">'
+                  '<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6l9 -6"/>'
+                  '</svg>')
+                Items = <
+                  item
+                    Caption = 'Unread'
+                    Icon.SVG.Strings = (
+                      '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor"'
+                      ' stroke-width="2" stroke-linecap="round" stroke-linejoin="round">'
+                      '<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6l9 -6"/>'
+                      '</svg>')
+                    Items = <>
+                  end
+                  item
+                    Caption = 'Sent'
+                    Icon.SVG.Strings = (
+                      '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor"'
+                      ' stroke-width="2" stroke-linecap="round" stroke-linejoin="round">'
+                      '<path d="M14 3v4a1 1 0 0 0 1 1h4"/><path d="M17 21h-10a2 2 0 0 1 -2 -2v-14a2 2 0 0 1 2 -2h7l5 5v11a2 2 0 0 1 -2 2z"/>'
+                      '</svg>')
+                    Items = <>
+                  end
+                  item
+                    Caption = 'Archive'
+                    Icon.SVG.Strings = (
+                      '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor"'
+                      ' stroke-width="2" stroke-linecap="round" stroke-linejoin="round">'
+                      '<path d="M5 4h4l3 3h7a2 2 0 0 1 2 2v8a2 2 0 0 1 -2 2h-14a2 2 0 0 1 -2 -2v-11a2 2 0 0 1 2 -2"/>'
+                      '</svg>')
+                    Items = <>
+                  end>
+                end
+              item
+                Caption = 'Settings'
+                Icon.SVG.Strings = (
+                  '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor"'
+                  ' stroke-width="2" stroke-linecap="round" stroke-linejoin="round">'
+                  '<path d="M4 8h4m4 0h8"/><circle cx="10" cy="8" r="2"/><path d="M4 16h10m4 0h2"/><circle cx="16" cy="16" r="2"/>'
+                  '</svg>')
+                Items = <
+                  item
+                    Caption = 'Profile'
+                    Icon.SVG.Strings = (
+                      '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor"'
+                      ' stroke-width="2" stroke-linecap="round" stroke-linejoin="round">'
+                      '<circle cx="12" cy="8" r="4"/><path d="M4 21c0 -4 4 -6 8 -6s8 2 8 6"/>'
+                      '</svg>')
+                    Items = <>
+                  end
+                  item
+                    Caption = 'Alerts'
+                    Icon.SVG.Strings = (
+                      '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor"'
+                      ' stroke-width="2" stroke-linecap="round" stroke-linejoin="round">'
+                      '<path d="M10 5a2 2 0 1 1 4 0a7 7 0 0 1 4 6v3a4 4 0 0 0 2 3h-16a4 4 0 0 0 2 -3v-3a7 7 0 0 1 4 -6"/><path d="M9 17v1a3 3 0 0 0 6 0v-1"/>'
+                      '</svg>')
+                    Items = <>
+                  end
+                  item
+                    Caption = 'Security'
+                    Icon.SVG.Strings = (
+                      '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor"'
+                      ' stroke-width="2" stroke-linecap="round" stroke-linejoin="round">'
+                      '<rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11v-4a4 4 0 0 1 8 0v4"/>'
+                      '</svg>')
+                    Items = <>
+                  end>
+                end
+              item
+                Caption = 'Help'
+                Icon.SVG.Strings = (
+                  '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor"'
+                  ' stroke-width="2" stroke-linecap="round" stroke-linejoin="round">'
+                  '<circle cx="12" cy="12" r="9"/><path d="M12 17v.01"/><path d="M12 13.5a1.5 1.5 0 0 1 1 -1.5a2.6 2.6 0 1 0 -3 -4"/>'
+                  '</svg>')
+                Items = <>
+              end>
+            Placement = ddpRight
+            DirectionFlow = difTopToBottom
+            OnSubItemClick = sm_SubItemClick
+          end
+          object sm_lblRightCol: TLabel
+            AutoSize = True
+            StyledSettings = [Family, Size, Style]
+            Position.X = 940.000000000000000000
+            Position.Y = 72.000000000000000000
+            Size.Width = 130.000000000000000000
+            Size.Height = 16.000000000000000000
+            Size.PlatformDefault = False
+            TextSettings.FontColor = xFF18181B
+            Text = 'Right, collapsed, bottom to top'
+            TabOrder = 16
+          end
+          object sm_dockRightCol: TDaisyFmxDock
+            Position.X = 940.000000000000000000
+            Position.Y = 96.000000000000000000
+            Size.Width = 64.000000000000000000
+            Size.Height = 340.000000000000000000
+            Size.PlatformDefault = False
+            TabOrder = 17
+            Items = <
+              item
+                Caption = 'Inbox'
+                Icon.SVG.Strings = (
+                  '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor"'
+                  ' stroke-width="2" stroke-linecap="round" stroke-linejoin="round">'
+                  '<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6l9 -6"/>'
+                  '</svg>')
+                Items = <
+                  item
+                    Caption = 'Unread'
+                    Icon.SVG.Strings = (
+                      '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor"'
+                      ' stroke-width="2" stroke-linecap="round" stroke-linejoin="round">'
+                      '<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6l9 -6"/>'
+                      '</svg>')
+                    Items = <>
+                  end
+                  item
+                    Caption = 'Sent'
+                    Icon.SVG.Strings = (
+                      '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor"'
+                      ' stroke-width="2" stroke-linecap="round" stroke-linejoin="round">'
+                      '<path d="M14 3v4a1 1 0 0 0 1 1h4"/><path d="M17 21h-10a2 2 0 0 1 -2 -2v-14a2 2 0 0 1 2 -2h7l5 5v11a2 2 0 0 1 -2 2z"/>'
+                      '</svg>')
+                    Items = <>
+                  end
+                  item
+                    Caption = 'Archive'
+                    Icon.SVG.Strings = (
+                      '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor"'
+                      ' stroke-width="2" stroke-linecap="round" stroke-linejoin="round">'
+                      '<path d="M5 4h4l3 3h7a2 2 0 0 1 2 2v8a2 2 0 0 1 -2 2h-14a2 2 0 0 1 -2 -2v-11a2 2 0 0 1 2 -2"/>'
+                      '</svg>')
+                    Items = <>
+                  end>
+                end
+              item
+                Caption = 'Settings'
+                Icon.SVG.Strings = (
+                  '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor"'
+                  ' stroke-width="2" stroke-linecap="round" stroke-linejoin="round">'
+                  '<path d="M4 8h4m4 0h8"/><circle cx="10" cy="8" r="2"/><path d="M4 16h10m4 0h2"/><circle cx="16" cy="16" r="2"/>'
+                  '</svg>')
+                Items = <
+                  item
+                    Caption = 'Profile'
+                    Icon.SVG.Strings = (
+                      '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor"'
+                      ' stroke-width="2" stroke-linecap="round" stroke-linejoin="round">'
+                      '<circle cx="12" cy="8" r="4"/><path d="M4 21c0 -4 4 -6 8 -6s8 2 8 6"/>'
+                      '</svg>')
+                    Items = <>
+                  end
+                  item
+                    Caption = 'Alerts'
+                    Icon.SVG.Strings = (
+                      '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor"'
+                      ' stroke-width="2" stroke-linecap="round" stroke-linejoin="round">'
+                      '<path d="M10 5a2 2 0 1 1 4 0a7 7 0 0 1 4 6v3a4 4 0 0 0 2 3h-16a4 4 0 0 0 2 -3v-3a7 7 0 0 1 4 -6"/><path d="M9 17v1a3 3 0 0 0 6 0v-1"/>'
+                      '</svg>')
+                    Items = <>
+                  end
+                  item
+                    Caption = 'Security'
+                    Icon.SVG.Strings = (
+                      '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor"'
+                      ' stroke-width="2" stroke-linecap="round" stroke-linejoin="round">'
+                      '<rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11v-4a4 4 0 0 1 8 0v4"/>'
+                      '</svg>')
+                    Items = <>
+                  end>
+                end
+              item
+                Caption = 'Help'
+                Icon.SVG.Strings = (
+                  '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor"'
+                  ' stroke-width="2" stroke-linecap="round" stroke-linejoin="round">'
+                  '<circle cx="12" cy="12" r="9"/><path d="M12 17v.01"/><path d="M12 13.5a1.5 1.5 0 0 1 1 -1.5a2.6 2.6 0 1 0 -3 -4"/>'
+                  '</svg>')
+                Items = <>
+              end>
+            Placement = ddpRight
+            Spacing = dspNormal
+            IconSpacing = 8
+            DirectionFlow = difBottomToTop
+            VisibleState = vsCollapsed
+            OnSubItemClick = sm_SubItemClick
+          end
+        end
       end
     end
     object tabDrawer: TDaisyFmxTabSheet

@@ -68,7 +68,7 @@ type
     procedure CloseChild;
     procedure HandleMove(const AScreen: TPoint);
     procedure HandleUp(const AScreen: TPoint);
-    procedure Place(const AAnchor: TRect; ABelow: Boolean; AGap: Integer);
+    procedure Place(const AAnchor: TRect; ABelow: Boolean; AGap: Integer; ASide: TDaisyPopupSide);
   protected
     procedure CreateParams(var Params: TCreateParams); override;
     function DefaultCornerRadius: Integer; override;
@@ -87,7 +87,8 @@ type
     // AIconsOnly shows just the icons (titles are left out) and sub menus follow it; the caption
     // is the hint
     procedure Popup(AItems: TDaisyMenuItems; AIconPx: Integer; const AAnchor: TRect;
-      ABelow: Boolean; AGap: Integer = 2; AIconsOnly: Boolean = False);
+      ABelow: Boolean; AGap: Integer = 2; AIconsOnly: Boolean = False;
+      ASide: TDaisyPopupSide = pdAuto);
     // Closes this popup and every sub menu
     procedure CloseAll;
     function IsOpen: Boolean;
@@ -552,7 +553,8 @@ begin
     LRoot.FOnClosed(LRoot);
 end;
 
-procedure TDaisyMenuPopup.Place(const AAnchor: TRect; ABelow: Boolean; AGap: Integer);
+procedure TDaisyMenuPopup.Place(const AAnchor: TRect; ABelow: Boolean; AGap: Integer;
+  ASide: TDaisyPopupSide);
 var
   LWork: TRect;
   LX, LY, LWidth, LHeight: Integer;
@@ -560,19 +562,39 @@ begin
   LWidth := ClientWidth;
   LHeight := ClientHeight;
   LWork := Screen.MonitorFromPoint(AAnchor.TopLeft).WorkareaRect;
-  if ABelow then
+  if (ASide = pdAuto) and ABelow then
+    ASide := pdBelow;
+  if ASide in [pdLeft, pdRight] then
+  begin
+    // an explicit side is physical, whatever the reading direction
+    if ASide = pdRight then
+      LX := AAnchor.Right + ScaleValue(AGap)
+    else
+      LX := AAnchor.Left - LWidth - ScaleValue(AGap);
+    if (LX + LWidth > LWork.Right) and (ASide = pdRight) then
+      LX := AAnchor.Left - LWidth - ScaleValue(AGap)
+    else if (LX < LWork.Left) and (ASide = pdLeft) then
+      LX := AAnchor.Right + ScaleValue(AGap);
+    LX := Max(LWork.Left, Min(LX, LWork.Right - LWidth));
+    LY := AAnchor.Top - Pad;
+    if LY + LHeight > LWork.Bottom then
+      LY := Max(LWork.Top, LWork.Bottom - LHeight);
+  end
+  else if ASide in [pdBelow, pdAbove] then
   begin
     if IsRTL then
       LX := AAnchor.Right - LWidth
     else
       LX := AAnchor.Left;
-    LY := AAnchor.Bottom + ScaleValue(AGap);
-    if LX + LWidth > LWork.Right then
-      LX := Max(LWork.Left, LWork.Right - LWidth);
-    if LX < LWork.Left then
-      LX := LWork.Left;
-    if LY + LHeight > LWork.Bottom then
-      LY := Max(LWork.Top, AAnchor.Top - LHeight - ScaleValue(AGap)); // flip above
+    if ASide = pdBelow then
+      LY := AAnchor.Bottom + ScaleValue(AGap)
+    else
+      LY := AAnchor.Top - LHeight - ScaleValue(AGap);
+    if (ASide = pdBelow) and (LY + LHeight > LWork.Bottom) then
+      LY := Max(LWork.Top, AAnchor.Top - LHeight - ScaleValue(AGap)) // flip above
+    else if (ASide = pdAbove) and (LY < LWork.Top) then
+      LY := AAnchor.Bottom + ScaleValue(AGap); // flip below
+    LX := Max(LWork.Left, Min(LX, LWork.Right - LWidth));
   end
   else
   begin
@@ -599,7 +621,7 @@ begin
 end;
 
 procedure TDaisyMenuPopup.Popup(AItems: TDaisyMenuItems; AIconPx: Integer; const AAnchor: TRect;
-  ABelow: Boolean; AGap: Integer; AIconsOnly: Boolean);
+  ABelow: Boolean; AGap: Integer; AIconsOnly: Boolean; ASide: TDaisyPopupSide);
 var
   I, LWidth, LY, LHeight: Integer;
   LStyle: TDaisyMenuRowStyle;
@@ -645,7 +667,7 @@ begin
   HandleNeeded;
   Width := LWidth;
   Height := LY + Pad;
-  Place(AAnchor, ABelow, AGap);
+  Place(AAnchor, ABelow, AGap, ASide);
   Invalidate;
   if FParentPopup = nil then
     MouseCapture := True;

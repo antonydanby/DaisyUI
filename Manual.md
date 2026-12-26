@@ -442,6 +442,7 @@ A bar of icon buttons with labels (daisyUI "Dock"). It sits at the bottom by def
 - `ShowExpandCollapse`: left and right docks show a `<` / `>` button that steps `VisibleState` between `vsExpanded` (the full `SizeKind` width), `vsCollapsed` (a narrow strip of icons without labels) and `vsFullyCollapsed` (a 16 pixel strip with only the expand button).
 - `OnChange`: raised when `ItemIndex` changes. `OnItemClick`: raised with the clicked index. `OnVisibleStateChange`: raised when `VisibleState` changes.
 - In a right-to-left layout the items run right to left and left and right docks swap sides.
+- Sub-menus: every dock item has its own `Items` (a list of `TDaisyMenuItem`, the same as `TDaisyMenu`). Sub-items can always be added. Only visible sub-items count; an item with at least one shows a small chevron on its inner edge, and clicking it opens a flyout instead of selecting it. The flyout opens away from the dock: to the left for `ddpRight`, to the right for `ddpLeft`, below for `ddpTop` and above for `ddpBottom`. It shows icons and captions when the dock is `vsExpanded` and icons only otherwise (only left and right docks can be collapsed). Choosing a flyout item selects its parent dock item and raises `OnSubItemClick(Sender, Item)`. `CloseUp` closes an open flyout.
 
 ### TDaisyDrawer, TDaisyFmxDrawer
 

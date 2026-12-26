@@ -61,7 +61,8 @@ type
     procedure CloseChild;
     procedure HandleMove(const AAbs: TPointF);
     procedure HandleUp(const AAbs: TPointF);
-    procedure Place(const AAnchor: TRectF; ABelow: Boolean; AGap: Single; AForm: TCommonCustomForm);
+    procedure Place(const AAnchor: TRectF; ABelow: Boolean; AGap: Single; AForm: TCommonCustomForm;
+      ASide: TDaisyPopupSide);
   protected
     function DefaultCornerRadius: Integer; override;
     function DefaultContentPadding: Integer; override;
@@ -79,7 +80,8 @@ type
     // AIconsOnly shows just the icons (titles are left out) and sub menus follow it; the caption
     // is the hint
     procedure Popup(AForm: TCommonCustomForm; AItems: TDaisyMenuItems; AIconPx: Integer;
-      const AAnchor: TRectF; ABelow: Boolean; AGap: Single = 2; AIconsOnly: Boolean = False);
+      const AAnchor: TRectF; ABelow: Boolean; AGap: Single = 2; AIconsOnly: Boolean = False;
+      ASide: TDaisyPopupSide = pdAuto);
     // Closes this popup and every sub menu
     procedure CloseAll;
     function IsOpen: Boolean;
@@ -446,23 +448,43 @@ begin
 end;
 
 procedure TDaisyFmxMenuPopup.Place(const AAnchor: TRectF; ABelow: Boolean; AGap: Single;
-  AForm: TCommonCustomForm);
+  AForm: TCommonCustomForm; ASide: TDaisyPopupSide);
 var
   LX, LY: Single;
 begin
-  if ABelow then
+  if (ASide = pdAuto) and ABelow then
+    ASide := pdBelow;
+  if ASide in [pdLeft, pdRight] then
+  begin
+    // an explicit side is physical, whatever the reading direction
+    if ASide = pdRight then
+      LX := AAnchor.Right + AGap
+    else
+      LX := AAnchor.Left - Width - AGap;
+    if (ASide = pdRight) and (LX + Width > AForm.ClientWidth) then
+      LX := AAnchor.Left - Width - AGap
+    else if (ASide = pdLeft) and (LX < 0) then
+      LX := AAnchor.Right + AGap;
+    LX := Max(0, Min(LX, AForm.ClientWidth - Width));
+    LY := AAnchor.Top - 6;
+    if LY + Height > AForm.ClientHeight then
+      LY := Max(0, AForm.ClientHeight - Height);
+  end
+  else if ASide in [pdBelow, pdAbove] then
   begin
     if IsRTL then
       LX := AAnchor.Right - Width
     else
       LX := AAnchor.Left;
-    LY := AAnchor.Bottom + AGap;
-    if LX + Width > AForm.ClientWidth then
-      LX := Max(0, AForm.ClientWidth - Width);
-    if LX < 0 then
-      LX := 0;
-    if LY + Height > AForm.ClientHeight then
-      LY := Max(0, AAnchor.Top - Height - AGap); // flip above
+    if ASide = pdBelow then
+      LY := AAnchor.Bottom + AGap
+    else
+      LY := AAnchor.Top - Height - AGap;
+    if (ASide = pdBelow) and (LY + Height > AForm.ClientHeight) then
+      LY := Max(0, AAnchor.Top - Height - AGap) // flip above
+    else if (ASide = pdAbove) and (LY < 0) then
+      LY := AAnchor.Bottom + AGap; // flip below
+    LX := Max(0, Min(LX, AForm.ClientWidth - Width));
   end
   else
   begin
@@ -487,7 +509,7 @@ end;
 
 procedure TDaisyFmxMenuPopup.Popup(AForm: TCommonCustomForm; AItems: TDaisyMenuItems;
   AIconPx: Integer; const AAnchor: TRectF; ABelow: Boolean; AGap: Single;
-  AIconsOnly: Boolean);
+  AIconsOnly: Boolean; ASide: TDaisyPopupSide);
 const
   CPad = CMenuPopupPad;
 var
@@ -536,7 +558,7 @@ begin
     AForm.AddObject(Self);
   Width := LWidth;
   Height := LY + CPad;
-  Place(AAnchor, ABelow, AGap, AForm);
+  Place(AAnchor, ABelow, AGap, AForm, ASide);
   Visible := True;
   BringToFront;
   if FParentPopup = nil then

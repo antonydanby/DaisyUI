@@ -32,6 +32,27 @@ type
     b1_crumbsSlash: TDaisyBreadcrumbs;
     b1_crumbsScroll: TDaisyBreadcrumbs;
     tabDock: TDaisyTabSheet;
+    tabDockPages: TDaisyPageControl;
+    tabDockMain: TDaisyTabSheet;
+    tabDockSubMenus: TDaisyTabSheet;
+    sm_lblTitle: TLabel;
+    sm_lblHint: TLabel;
+    sm_lblTop: TLabel;
+    sm_lblTopRtl: TLabel;
+    sm_lblBottom: TLabel;
+    sm_lblResult: TLabel;
+    sm_lblCollapse: TLabel;
+    sm_lblLeftExp: TLabel;
+    sm_lblLeftCol: TLabel;
+    sm_lblRightExp: TLabel;
+    sm_lblRightCol: TLabel;
+    sm_dockTop: TDaisyDock;
+    sm_dockTopRtl: TDaisyDock;
+    sm_dockBottom: TDaisyDock;
+    sm_dockLeftExp: TDaisyDock;
+    sm_dockLeftCol: TDaisyDock;
+    sm_dockRightExp: TDaisyDock;
+    sm_dockRightCol: TDaisyDock;
     b1_lblDock: TLabel;
     b1_lblDockEven: TLabel;
     b1_lblDockNormal: TLabel;
@@ -190,6 +211,7 @@ type
     Styler: TDaisyFormStyler;
     procedure b1_CrumbClick(Sender: TObject; AIndex: Integer);
     procedure b1_DockChange(Sender: TObject);
+    procedure sm_SubItemClick(Sender: TObject; AItem: TDaisyMenuItem);
     procedure b1_PageChange(Sender: TObject);
     procedure b4_DrawerChange(Sender: TObject);
     procedure b4_DrawerEndClick(Sender: TObject);
@@ -302,6 +324,11 @@ var
 begin
   LDock := Sender as TDaisyDock;
   b1_lblDockResult.Caption := LDock.Items[LDock.ItemIndex].Caption + ' selected in ' + LDock.Name;
+end;
+
+procedure TPaletteDemoForm.sm_SubItemClick(Sender: TObject; AItem: TDaisyMenuItem);
+begin
+  sm_lblResult.Caption := AItem.Caption + ' chosen in ' + (Sender as TComponent).Name;
 end;
 
 procedure TPaletteDemoForm.b1_PageChange(Sender: TObject);

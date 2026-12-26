@@ -15,7 +15,7 @@ interface
 
 uses
   System.SysUtils, System.Classes, System.Types, System.Math, System.Generics.Collections,
-  Daisy.Theme, Daisy.Widgets;
+  Daisy.Theme, Daisy.Widgets, Daisy.Menus;
 
 type
   // Edge of the parent the dock sits on; left and right docks lay their items out vertically
@@ -78,7 +78,21 @@ type
 
   TDaisyBreadcrumbItem = class(TDaisyNavItem);
 
-  TDaisyDockItem = class(TDaisyNavItem);
+  // Items is the sub-menu: it can always be filled in, and opens as a flyout when the item is clicked
+  TDaisyDockItem = class(TDaisyNavItem)
+  strict private
+    FItems: TDaisyMenuItems;
+    procedure SetItems(const Value: TDaisyMenuItems);
+    procedure SubItemsChanged(Sender: TObject);
+  public
+    constructor Create(Collection: TCollection); override;
+    destructor Destroy; override;
+    procedure Assign(Source: TPersistent); override;
+    // True when at least one visible sub-menu item exists
+    function HasSubMenu: Boolean;
+  published
+    property Items: TDaisyMenuItems read FItems write SetItems;
+  end;
 
   TDaisyStepItem = class(TDaisyNavItem)
   strict private
@@ -316,6 +330,49 @@ end;
 procedure TDaisyBreadcrumbItems.SetItem(Index: Integer; const Value: TDaisyBreadcrumbItem);
 begin
   inherited SetItem(Index, Value);
+end;
+
+{ TDaisyDockItem }
+
+constructor TDaisyDockItem.Create(Collection: TCollection);
+begin
+  inherited Create(Collection);
+  FItems := TDaisyMenuItems.Create(Self);
+  FItems.OnChange := SubItemsChanged;
+end;
+
+destructor TDaisyDockItem.Destroy;
+begin
+  FItems.OnChange := nil;
+  FItems.Free;
+  inherited Destroy;
+end;
+
+procedure TDaisyDockItem.Assign(Source: TPersistent);
+begin
+  inherited Assign(Source);
+  if Source is TDaisyDockItem then
+    FItems.Assign(TDaisyDockItem(Source).FItems);
+end;
+
+procedure TDaisyDockItem.SetItems(const Value: TDaisyMenuItems);
+begin
+  FItems.Assign(Value);
+end;
+
+procedure TDaisyDockItem.SubItemsChanged(Sender: TObject);
+begin
+  Changed(False);
+end;
+
+function TDaisyDockItem.HasSubMenu: Boolean;
+var
+  I: Integer;
+begin
+  Result := False;
+  for I := 0 to FItems.Count - 1 do
+    if FItems[I].Visible then
+      Exit(True);
 end;
 
 constructor TDaisyDockItems.Create(AOwner: TPersistent);
