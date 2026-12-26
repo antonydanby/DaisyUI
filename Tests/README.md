@@ -96,7 +96,7 @@ the unit search path; define `NAVIGATION_FMX` for FMX.
 
 `SurfaceBackgroundTest.dpr` checks selected backgrounds, painted borders,
 streaming and legacy property aliases for Dock, PageControl, TabSheet, Panel,
-Card, Chart, Countdown, List, ScrollBox and FieldSet. Compile with `Source\Common` and the
+Card, Chart, Countdown, List, ScrollBox and FieldSet, and the default, styler swap rule and streaming of Background on\r\nthe form controls (Select, TextInput, TextArea, DatePicker, CheckBox, Radio, Toggle, ThemeController). Compile with `Source\Common` and the
 appropriate framework source directory; define `SURFACE_FMX` for FMX.
 
 ## Schedule demo scrolling

@@ -130,6 +130,7 @@ type
     property SelLength: Integer read GetSelLength write SetSelLength;
     property SelText: string read GetSelText;
   published
+    property Background default dbBase200;
     property Style;
     property Text: string read GetModelText write SetModelText;
     // Shown in a dimmed colour while the field is empty
@@ -208,6 +209,7 @@ end;
 constructor TDaisyFmxCustomTextEdit.Create(AOwner: TComponent);
 begin
   inherited Create(AOwner);
+  Background := dbBase200;
   FModel := TDaisyTextModel.Create;
   FMeasureFn := function(const AText: string): Single
     begin
@@ -1190,12 +1192,12 @@ begin
       if Variant = dvDefault then
         LFill := Theme.Base200
       else
-        LFill := DaisyMix(Theme.Base100, LTint, 0.1);
+        LFill := DaisyMix(BaseSurface, LTint, 0.1);
   else
-    LFill := Theme.Base100;
+    LFill := BaseSurface;
   end;
   if (Style = dsGhost) and LActive then
-    LFill := Theme.Base100;
+    LFill := BaseSurface;
   LText := Theme.BaseContent;
   if not Enabled then
   begin
@@ -1215,7 +1217,7 @@ begin
     FillRound(RectF(FDivX, FField.Top + FField.Height / 4, FDivX + 1, FField.Bottom - FField.Height / 4),
       0, DaisyWithAlpha(Theme.BaseContent, 0.2));
   if LFloatUp then
-    FillRound(FChip, 0, Theme.Base100);
+    FillRound(FChip, 0, BaseSurface);
 
   // selection
   if FModel.HasSelection then

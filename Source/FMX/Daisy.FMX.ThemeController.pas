@@ -73,6 +73,7 @@ type
     destructor Destroy; override;
     procedure Click; override;
   published
+    property Background default dbBase200;
     property Kind: TDaisyThemeControllerKind read FKind write SetKind default tkToggle;
     // False applies UncheckedTheme, True applies CheckedTheme
     property Checked: Boolean read FChecked write SetChecked default False;
@@ -101,6 +102,7 @@ const
 constructor TDaisyFmxThemeController.Create(AOwner: TComponent);
 begin
   inherited Create(AOwner);
+  Background := dbBase200;
   CaptionAlignment := caLeftAligned;
   FKind := tkToggle;
   FCheckedTheme := dtDim;
@@ -432,15 +434,15 @@ begin
   LTrack := RectF(AX, AY, AX + LW, AY + LH);
   LTint := Tint;
   if Variant = dvDefault then
-    LOn := Theme.Base100
+    LOn := BaseSurface
   else
     LOn := DaisyVariantPalette(Theme, Variant).Content;
-  LOffFill := DaisyMix(Theme.Base100, Theme.BaseContent, 0.5);
-  LTrackFill := DaisyMix(Theme.Base100, LTint, FPos);
+  LOffFill := DaisyMix(BaseSurface, Theme.BaseContent, 0.5);
+  LTrackFill := DaisyMix(BaseSurface, LTint, FPos);
   LBorder := DaisyMix(LOffFill, LTint, FPos);
   if IsFocused and ShowFocusCue then
     if FPos >= 0.5 then
-      LBorder := DaisyMix(LBorder, Theme.Base100, 0.6)
+      LBorder := DaisyMix(LBorder, BaseSurface, 0.6)
     else
       LBorder := DaisyMix(LBorder, Theme.BaseContent, 0.6);
   LKnob := DaisyMix(LOffFill, LOn, FPos);
@@ -456,7 +458,7 @@ begin
 
   if AIcons then
   begin
-    LIconColor := DaisyWithAlpha(DaisyMix(Theme.BaseContent, Theme.Base100, FPos), LFade);
+    LIconColor := DaisyWithAlpha(DaisyMix(Theme.BaseContent, BaseSurface, FPos), LFade);
     LBox := RectF(LTrack.Left + LInset + LDia * 0.2, LKnobY + LDia * 0.2,
       LTrack.Left + LInset + LDia * 0.8, LKnobY + LDia * 0.8);
     DrawIconPath(CDaisyIconSun, LBox, LIconColor);
@@ -478,11 +480,11 @@ begin
   LBox := RectF(AX, AY, AX + LSide, AY + LSide);
   LTint := Tint;
   LFade := IfThen(Enabled, 1.0, 0.3);
-  LFill := DaisyMix(Theme.Base100, LTint, FPos);
-  LBorder := DaisyMix(DaisyMix(Theme.Base100, Theme.BaseContent, 0.5), LTint, FPos);
+  LFill := DaisyMix(BaseSurface, LTint, FPos);
+  LBorder := DaisyMix(DaisyMix(BaseSurface, Theme.BaseContent, 0.5), LTint, FPos);
   if IsFocused and ShowFocusCue then
     if FPos >= 0.5 then
-      LBorder := DaisyMix(LBorder, Theme.Base100, 0.6)
+      LBorder := DaisyMix(LBorder, BaseSurface, 0.6)
     else
       LBorder := DaisyMix(LBorder, Theme.BaseContent, 0.6);
   FillRound(LBox, Theme.RadiusSelector, DaisyWithAlpha(LFill, LFade));
@@ -492,7 +494,7 @@ begin
   begin
     LBox.Inflate(-LSide * 0.12, -LSide * 0.12);
     if Variant = dvDefault then
-      LFill := Theme.Base100
+      LFill := BaseSurface
     else
       LFill := DaisyVariantPalette(Theme, Variant).Content;
     DrawIconPath(CCheckPath, LBox, DaisyWithAlpha(LFill, FPos * LFade));
@@ -519,8 +521,8 @@ begin
     if LSelected then
       LBorder := LTint
     else
-      LBorder := DaisyMix(Theme.Base100, Theme.BaseContent, 0.5);
-    FillRound(LCircle, LSide / 2, DaisyWithAlpha(Theme.Base100, LFade));
+      LBorder := DaisyMix(BaseSurface, Theme.BaseContent, 0.5);
+    FillRound(LCircle, LSide / 2, DaisyWithAlpha(BaseSurface, LFade));
     StrokeRound(LCircle, LSide / 2, DaisyWithAlpha(LBorder, LFade),
       System.Math.Max(1, Theme.BorderWidth), False);
     if LSelected then

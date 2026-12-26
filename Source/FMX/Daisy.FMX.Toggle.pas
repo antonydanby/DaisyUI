@@ -59,6 +59,7 @@ type
     procedure Click; override;
     procedure Toggle;
   published
+    property Background default dbBase200;
     property Action;
     property Checked: Boolean read FChecked write SetChecked default False;
     // Knob in the middle; the next click makes it checked
@@ -88,6 +89,7 @@ const
 constructor TDaisyFmxToggle.Create(AOwner: TComponent);
 begin
   inherited Create(AOwner);
+  Background := dbBase200;
   CaptionAlignment := caLeftAligned;
   FAutoFit := True;
   CanFocus := True;
@@ -329,7 +331,7 @@ begin
   if Variant = dvDefault then
   begin
     LTint := Theme.BaseContent;
-    LOn := Theme.Base100;
+    LOn := BaseSurface;
   end
   else
   begin
@@ -337,12 +339,12 @@ begin
     LTint := LPalette.Fill;
     LOn := LPalette.Content;
   end;
-  LOffFill := DaisyMix(Theme.Base100, Theme.BaseContent, 0.5);
-  LTrackFill := DaisyMix(Theme.Base100, LTint, FPos);
+  LOffFill := DaisyMix(BaseSurface, Theme.BaseContent, 0.5);
+  LTrackFill := DaisyMix(BaseSurface, LTint, FPos);
   LBorder := DaisyMix(LOffFill, LTint, FPos);
   if IsFocused and ShowFocusCue then
     if FPos >= 0.5 then
-      LBorder := DaisyMix(LBorder, Theme.Base100, 0.6)
+      LBorder := DaisyMix(LBorder, BaseSurface, 0.6)
     else
       LBorder := DaisyMix(LBorder, Theme.BaseContent, 0.6);
   LKnob := DaisyMix(LOffFill, LOn, FPos);

@@ -48,6 +48,7 @@ type
     constructor Create(AOwner: TComponent); override;
     procedure Click; override;
   published
+    property Background default dbBase200;
     property Action;
     property WordWrap;
     property CaptionAlignment default caLeftAligned;
@@ -72,6 +73,7 @@ const
 constructor TDaisyFmxRadio.Create(AOwner: TComponent);
 begin
   inherited Create(AOwner);
+  Background := dbBase200;
   CaptionAlignment := caLeftAligned;
   FAutoFit := True;
   CanFocus := True;
@@ -288,14 +290,14 @@ begin
   if FChecked then
     LBorder := LTint
   else
-    LBorder := DaisyMix(Theme.Base100, Theme.BaseContent, 0.35);
+    LBorder := DaisyMix(BaseSurface, Theme.BaseContent, 0.35);
   if IsFocused and ShowFocusCue then
     if FChecked then
-      LBorder := DaisyMix(LBorder, Theme.Base100, 0.6)
+      LBorder := DaisyMix(LBorder, BaseSurface, 0.6)
     else
       LBorder := DaisyMix(LBorder, Theme.BaseContent, 0.6);
 
-  FillRound(LBox, LSize / 2, DaisyWithAlpha(Theme.Base100, LFade));
+  FillRound(LBox, LSize / 2, DaisyWithAlpha(BaseSurface, LFade));
   StrokeRound(LBox, LSize / 2, DaisyWithAlpha(LBorder, LFade), Max(1, Theme.BorderWidth), False);
   if FChecked then
   begin

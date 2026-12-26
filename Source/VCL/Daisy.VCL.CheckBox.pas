@@ -48,6 +48,7 @@ type
     procedure Click; override;
     procedure Toggle;
   published
+    property Background default dbBase200;
     property Action;
     property WordWrap;
     property CaptionAlignment default caLeftAligned;
@@ -73,6 +74,7 @@ const
 constructor TDaisyCheckBox.Create(AOwner: TComponent);
 begin
   inherited Create(AOwner);
+  Background := dbBase200;
   CaptionAlignment := caLeftAligned;
   FAutoFit := True;
   TabStop := True;
@@ -254,7 +256,7 @@ begin
   if Variant = dvDefault then
   begin
     LTint := Theme.BaseContent;
-    LOn := Theme.Base100;
+    LOn := BaseSurface;
   end
   else
   begin
@@ -273,12 +275,12 @@ begin
   end
   else
   begin
-    LFillColor := Theme.Base100;
-    LBorder := DaisyMix(Theme.Base100, Theme.BaseContent, 0.35);
+    LFillColor := BaseSurface;
+    LBorder := DaisyMix(BaseSurface, Theme.BaseContent, 0.35);
   end;
   if Focused and ShowFocusCue then
     if LOn2 then
-      LBorder := DaisyMix(LBorder, Theme.Base100, 0.6)
+      LBorder := DaisyMix(LBorder, BaseSurface, 0.6)
     else
       LBorder := DaisyMix(LBorder, Theme.BaseContent, 0.6);
 

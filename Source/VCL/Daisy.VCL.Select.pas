@@ -150,6 +150,7 @@ type
     property Text: string read GetText;
     property ItemCount: Integer read GetItemCount;
   published
+    property Background default dbBase200;
     property Style;
     property Items: TStrings read FItems write SetItems;
     // One SVG document per choice; Items at the same indexes supply optional captions
@@ -542,6 +543,7 @@ end;
 constructor TDaisySelect.Create(AOwner: TComponent);
 begin
   inherited Create(AOwner);
+  Background := dbBase200;
   FItems := TStringList.Create;
   TStringList(FItems).OnChange := ItemsChanged;
   FSVGItems := TDaisySelectSVGItems.Create(Self);
@@ -981,9 +983,9 @@ begin
       if Variant = dvDefault then
         LFill := Theme.Base200
       else
-        LFill := DaisyMix(Theme.Base100, LTint, 0.1);
+        LFill := DaisyMix(BaseSurface, LTint, 0.1);
   else
-    LFill := Theme.Base100;
+    LFill := BaseSurface;
   end;
   if Hot and (Style = dsGhost) then
     LFill := DaisyWithAlpha(Theme.BaseContent, 0.06);
@@ -1056,7 +1058,7 @@ begin
         LField.Left + LPad + MeasureTextWidth(FLabelText, LSmall, False) + ScaleValue(4),
         LField.Top + ScaleValue(8));
       FillRoundRect(LGraphics, RectF(LChip.Left, LChip.Top, LChip.Right, LChip.Bottom), 0,
-        Theme.Base100);
+        BaseSurface);
     end;
   finally
     LGraphics.Free; // flush before any GDI text

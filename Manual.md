@@ -105,6 +105,8 @@ Every theme has three base surface colours: **Base-100**, **Base-200** and **Bas
 
 `Background` is published on the containers and surfaces: `TDaisyPanel`, `TDaisyPageControl`, `TDaisyTabSheet`, `TDaisyAccordion`, `TDaisyDrawer` and the other surface controls (and their `TDaisyFmx` equivalents). Set it per control to choose that control's surface.
 
+The form controls `TDaisySelect`, `TDaisyTextInput`, `TDaisyTextArea`, `TDaisyDatePicker`, `TDaisyCheckBox`, `TDaisyRadio`, `TDaisyToggle` and `TDaisyThemeController` (and their `TDaisyFmx` equivalents) also publish `Background`, default `dbBase200`. It colours the field, box or switch surface that was previously always Base-100; set `dbBase100` to get the old look on a Base-200 form.
+
 **Getting a lighter or darker version of any theme.** Set `Background` on the form's `TDaisyFormStyler` (or `TDaisyFmxFormStyler`). Base-200 always remains the form's base, but its value is swapped with another surface, so every control that follows the theme shifts with it:
 
 | Styler `Background` | Base-100 becomes | Base-200 becomes | Base-300 becomes |
