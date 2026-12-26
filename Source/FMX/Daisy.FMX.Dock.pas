@@ -79,7 +79,6 @@ type
     procedure PopupClosed(Sender: TObject);
     procedure PopupItemClick(Sender: TObject; AItem: TDaisyMenuItem);
     procedure PopupOutsideMove(Sender: TObject; const APoint: TPointF);
-    procedure DrawFlyoutMark(const ARect: TRectF; AColor: TAlphaColor);
     procedure MoveSelection(ADelta: Integer);
   protected
     procedure DefineProperties(Filer: TFiler); override;
@@ -868,53 +867,6 @@ begin
   end;
 end;
 
-// A small chevron on the edge facing the flyout marks an item that has a sub-menu
-procedure TDaisyFmxDock.DrawFlyoutMark(const ARect: TRectF; AColor: TAlphaColor);
-var
-  LX, LY: Single;
-  LDir: Integer;
-begin
-  Canvas.Stroke.Kind := TBrushKind.Solid;
-  Canvas.Stroke.Color := AColor;
-  Canvas.Stroke.Thickness := 1.25;
-  Canvas.Stroke.Cap := TStrokeCap.Round;
-  Canvas.Stroke.Join := TStrokeJoin.Round;
-  Canvas.Stroke.Dash := TStrokeDash.Solid;
-  if IsVertical then
-  begin
-    // the logical inner edge: right when the outer edge is on the left
-    if OuterOnLeft then
-    begin
-      LX := ARect.Right - 6;
-      LDir := 1;
-    end
-    else
-    begin
-      LX := ARect.Left + 6;
-      LDir := -1;
-    end;
-    LY := (ARect.Top + ARect.Bottom) / 2;
-    Canvas.DrawLine(PointF(LX - LDir * 2.5, LY - 3), PointF(LX + LDir * 2.5, LY), AbsoluteOpacity);
-    Canvas.DrawLine(PointF(LX + LDir * 2.5, LY), PointF(LX - LDir * 2.5, LY + 3), AbsoluteOpacity);
-  end
-  else
-  begin
-    LX := (ARect.Left + ARect.Right) / 2;
-    if FPlacement = ddpTop then
-    begin
-      LY := ARect.Bottom - 6;
-      LDir := 1;
-    end
-    else
-    begin
-      LY := ARect.Top + 6;
-      LDir := -1;
-    end;
-    Canvas.DrawLine(PointF(LX - 3, LY - LDir * 2.5), PointF(LX, LY + LDir * 2.5), AbsoluteOpacity);
-    Canvas.DrawLine(PointF(LX, LY + LDir * 2.5), PointF(LX + 3, LY - LDir * 2.5), AbsoluteOpacity);
-  end;
-end;
-
 procedure TDaisyFmxDock.DrawItems(const AColors: TDaisyColors);
 var
   LRect, LIconBox, LLabelRect, LBar: TRectF;
@@ -984,8 +936,6 @@ begin
       (LRect.Left + LRect.Right + LIconSize) / 2, LTop + LIconSize);
     if not FItems[I].Icon.IsEmpty then
       DrawGlyph(FItems[I].Icon, LIconBox, LText);
-    if FItems[I].HasSubMenu then
-      DrawFlyoutMark(LRect, LText);
     if LHasLabel then
     begin
       LLabelRect := RectF(LRect.Left + 2, LIconBox.Bottom + 2, LRect.Right - 2,

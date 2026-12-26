@@ -78,7 +78,6 @@ type
     procedure PopupClosed(Sender: TObject);
     procedure PopupItemClick(Sender: TObject; AItem: TDaisyMenuItem);
     procedure PopupOutsideMove(Sender: TObject; const APoint: TPoint);
-    procedure DrawFlyoutMark(const ARect: TRect; AColor: TAlphaColor);
     procedure MoveSelection(ADelta: Integer);
     procedure WMGetDlgCode(var Message: TWMGetDlgCode); message WM_GETDLGCODE;
   protected
@@ -858,63 +857,6 @@ begin
   end;
 end;
 
-// A small chevron on the edge facing the flyout marks an item that has a sub-menu
-procedure TDaisyDock.DrawFlyoutMark(const ARect: TRect; AColor: TAlphaColor);
-var
-  LGraphics: TGPGraphics;
-  LPen: TGPPen;
-  LX, LY, LHalf, LDepth: Single;
-  LDir: Integer;
-begin
-  LHalf := ScaleValue(3);
-  LDepth := ScaleValue(2) + 0.5;
-  LGraphics := NewGraphics;
-  try
-    LPen := TGPPen.Create(AColor, Max(1, ScaleValue(1)) * 1.25);
-    try
-      LPen.SetLineCap(LineCapRound, LineCapRound, DashCapRound);
-      LPen.SetLineJoin(LineJoinRound);
-      if IsVertical then
-      begin
-        // the logical inner edge: right when the outer edge is on the left
-        if OuterOnLeft then
-        begin
-          LX := ARect.Right - ScaleValue(6);
-          LDir := 1;
-        end
-        else
-        begin
-          LX := ARect.Left + ScaleValue(6);
-          LDir := -1;
-        end;
-        LY := (ARect.Top + ARect.Bottom) / 2;
-        LGraphics.DrawLine(LPen, LX - LDir * LDepth, LY - LHalf, LX + LDir * LDepth, LY);
-        LGraphics.DrawLine(LPen, LX + LDir * LDepth, LY, LX - LDir * LDepth, LY + LHalf);
-      end
-      else
-      begin
-        LX := (ARect.Left + ARect.Right) / 2;
-        if FPlacement = ddpTop then
-        begin
-          LY := ARect.Bottom - ScaleValue(6);
-          LDir := 1;
-        end
-        else
-        begin
-          LY := ARect.Top + ScaleValue(6);
-          LDir := -1;
-        end;
-        LGraphics.DrawLine(LPen, LX - LHalf, LY - LDir * LDepth, LX, LY + LDir * LDepth);
-        LGraphics.DrawLine(LPen, LX, LY + LDir * LDepth, LX + LHalf, LY - LDir * LDepth);
-      end;
-    finally
-      LPen.Free;
-    end;
-  finally
-    LGraphics.Free;
-  end;
-end;
-
 procedure TDaisyDock.DrawItems(const AColors: TDaisyColors);
 var
   LGraphics: TGPGraphics;
@@ -998,8 +940,6 @@ begin
       (LRect.Left + LRect.Right + LIconSize) div 2, LTop + LIconSize);
     if not FItems[I].Icon.IsEmpty then
       DrawGlyph(FItems[I].Icon, LIconBox, LText);
-    if FItems[I].HasSubMenu then
-      DrawFlyoutMark(LRect, LText);
     if LHasLabel then
     begin
       LLabelRect := Rect(LRect.Left + ScaleValue(2), LIconBox.Bottom + ScaleValue(2),
