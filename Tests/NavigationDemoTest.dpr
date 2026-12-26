@@ -6,27 +6,30 @@ uses
   System.SysUtils, System.Classes, System.Types, System.UITypes,
 {$IFDEF NAVIGATION_FMX}
   FMX.Forms, FMX.Types, FMX.Graphics, Daisy.FMX.MainMenu, Daisy.FMX.Menu,
-  Daisy.FMX.MenuPopup,
+  Daisy.FMX.MenuPopup, Daisy.FMX.Dock,
   MainFMX in '..\Demos\Demo-Navigation\MainFMX.pas',
 {$ELSE}
   Vcl.Forms, Vcl.Graphics, Daisy.VCL.MainMenu, Daisy.VCL.Menu,
-  Daisy.VCL.MenuPopup,
+  Daisy.VCL.MenuPopup, Daisy.VCL.Dock,
   MainVCL in '..\Demos\Demo-Navigation\MainVCL.pas',
 {$ENDIF}
-  Daisy.Theme, Daisy.Menus;
+  Daisy.Theme, Daisy.Menus, Daisy.Navigation;
 
 type
 {$IFDEF NAVIGATION_FMX}
   TMenuAccess = class(TDaisyFmxMainMenu);
   TTestPopup = TDaisyFmxMenuPopup;
   TSidebarMenu = TDaisyFmxMenu;
+  TTestDock = TDaisyFmxDock;
 {$ELSE}
   TMenuAccess = class(TDaisyMainMenu);
   TTestPopup = TDaisyMenuPopup;
   TSidebarMenu = TDaisyMenu;
+  TTestDock = TDaisyDock;
 {$ENDIF}
   TPopupAccess = class(TTestPopup);
   TSidebarAccess = class(TSidebarMenu);
+  TDockAccess = class(TTestDock);
 
 procedure Pump;
 var
@@ -341,6 +344,117 @@ begin
   Application.ProcessMessages;
 end;
 
+// Clicks the dock at (X, Y), and returns the flyout's width and where it sits, both as the dock
+// and the flyout rectangle in one coordinate space (0 width when no flyout opened)
+function OpenDockFlyout(ADock: TTestDock; X, Y: Integer; out ADockRect, APopRect: TRectF): Integer;
+var
+  I: Integer;
+  LPopup: TTestPopup;
+{$IFNDEF NAVIGATION_FMX}
+  LOrigin: TPoint;
+{$ENDIF}
+begin
+  Result := 0;
+  APopRect := TRectF.Empty;
+  TDockAccess(ADock).MouseUp(TMouseButton.mbLeft, [], X, Y);
+  Pump;
+{$IFDEF NAVIGATION_FMX}
+  ADockRect := ADock.AbsoluteRect;
+{$ELSE}
+  LOrigin := ADock.ClientToScreen(Point(0, 0));
+  ADockRect := RectF(LOrigin.X, LOrigin.Y, LOrigin.X + ADock.Width, LOrigin.Y + ADock.Height);
+{$ENDIF}
+  for I := 0 to ADock.ComponentCount - 1 do
+    if ADock.Components[I] is TTestPopup then
+    begin
+      LPopup := TTestPopup(ADock.Components[I]);
+      if LPopup.IsOpen then
+      begin
+{$IFDEF NAVIGATION_FMX}
+        APopRect := RectF(LPopup.Position.X, LPopup.Position.Y, LPopup.Position.X + LPopup.Width,
+          LPopup.Position.Y + LPopup.Height);
+{$ELSE}
+        APopRect := RectF(LPopup.Left, LPopup.Top, LPopup.Left + LPopup.Width,
+          LPopup.Top + LPopup.Height);
+{$ENDIF}
+        Result := Round(LPopup.Width);
+      end;
+    end;
+end;
+
+procedure CloseDockFlyout(ADock: TTestDock);
+begin
+  ADock.CloseUp;
+  TThread.Sleep(350); // the dock ignores a click right after the flyout closes
+  Pump;
+end;
+
+procedure TestDockSubMenus;
+var
+  F: TPaletteDemoForm;
+  LDock, LPop: TRectF;
+  LText, LIcons: Integer;
+  LPopup: TTestPopup;
+  I: Integer;
+begin
+  F := TPaletteDemoForm.Create(nil);
+  try
+    F.Show;
+    F.pcMain.ActivePage := F.tabDock;
+    F.tabDockPages.ActivePage := F.tabDockSubMenus;
+    Pump;
+
+    LText := OpenDockFlyout(F.sm_dockLeftExp, 32, 40, LDock, LPop);
+    Check(LText > 0, 'A left dock did not open its flyout');
+    Check(LPop.Left >= LDock.Right - 1, 'A left dock must open its flyout to the right');
+    CloseDockFlyout(F.sm_dockLeftExp);
+
+    Check(OpenDockFlyout(F.sm_dockRightExp, 32, 40, LDock, LPop) > 0,
+      'A right dock did not open its flyout');
+    Check(LPop.Right <= LDock.Left + 1, 'A right dock must open its flyout to the left');
+    CloseDockFlyout(F.sm_dockRightExp);
+
+    Check(OpenDockFlyout(F.sm_dockTop, 40, 32, LDock, LPop) > 0,
+      'A top dock did not open its flyout');
+    Check(LPop.Top >= LDock.Bottom - 1, 'A top dock must open its flyout under the dock');
+    CloseDockFlyout(F.sm_dockTop);
+
+    Check(OpenDockFlyout(F.sm_dockBottom, 70, 32, LDock, LPop) > 0,
+      'A bottom dock did not open its flyout');
+    Check(LPop.Bottom <= LDock.Top + 1, 'A bottom dock must open its flyout above the dock');
+    CloseDockFlyout(F.sm_dockBottom);
+
+    // a collapsed dock gets an icons-only flyout, and an expanded one icons and captions
+    LIcons := OpenDockFlyout(F.sm_dockLeftCol, 24, Round(F.sm_dockLeftCol.Height) - 40, LDock, LPop);
+    Check(LIcons > 0, 'A collapsed dock did not open its flyout');
+    Check(LIcons < LText, 'A collapsed dock must open an icons-only flyout');
+    CloseDockFlyout(F.sm_dockLeftCol);
+    F.sm_dockLeftCol.VisibleState := vsExpanded;
+    Pump;
+    Check(OpenDockFlyout(F.sm_dockLeftCol, 32, Round(F.sm_dockLeftCol.Height) - 40, LDock,
+      LPop) = LText, 'Expanding a dock must give its flyout icons and captions again');
+    CloseDockFlyout(F.sm_dockLeftCol);
+
+    // choosing a flyout item selects the dock item it belongs to and reports it
+    OpenDockFlyout(F.sm_dockLeftExp, 32, 100, LDock, LPop);
+    LPopup := nil;
+    for I := 0 to F.sm_dockLeftExp.ComponentCount - 1 do
+      if F.sm_dockLeftExp.Components[I] is TTestPopup then
+        LPopup := TTestPopup(F.sm_dockLeftExp.Components[I]);
+    Check(LPopup <> nil, 'The second dock item did not open its flyout');
+    LPopup.OnItemClick(LPopup, F.sm_dockLeftExp.Items[1].Items[0]);
+    Check(F.sm_dockLeftExp.ItemIndex = 1, 'A flyout item must select its dock item');
+    CloseDockFlyout(F.sm_dockLeftExp);
+
+    // an item may hold sub-items that are all hidden; it then behaves as a plain item
+    F.sm_dockLeftExp.Items[2].Items.Add.Visible := False;
+    Check(not F.sm_dockLeftExp.Items[2].HasSubMenu, 'Hidden sub-items must not make a sub-menu');
+  finally
+    F.Free;
+  end;
+  Application.ProcessMessages;
+end;
+
 begin
   try
     Application.Initialize;
@@ -348,7 +462,8 @@ begin
     TestPinnedDrawer;
     TestSidebarIconsOnly;
     TestDrawerIconsFlyout;
-    Writeln('Navigation demo appearance, drawer, sidebar and icon flyout checks passed.');
+    TestDockSubMenus;
+    Writeln('Navigation demo appearance, drawer, sidebar, icon flyout and dock sub-menu checks passed.');
   except
     on E: Exception do
     begin

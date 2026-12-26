@@ -31,6 +31,27 @@ type
     b1_crumbsSlash: TDaisyFmxBreadcrumbs;
     b1_crumbsScroll: TDaisyFmxBreadcrumbs;
     tabDock: TDaisyFmxTabSheet;
+    tabDockPages: TDaisyFmxPageControl;
+    tabDockMain: TDaisyFmxTabSheet;
+    tabDockSubMenus: TDaisyFmxTabSheet;
+    sm_lblTitle: TLabel;
+    sm_lblHint: TLabel;
+    sm_lblTop: TLabel;
+    sm_lblTopRtl: TLabel;
+    sm_lblBottom: TLabel;
+    sm_lblResult: TLabel;
+    sm_lblCollapse: TLabel;
+    sm_lblLeftExp: TLabel;
+    sm_lblLeftCol: TLabel;
+    sm_lblRightExp: TLabel;
+    sm_lblRightCol: TLabel;
+    sm_dockTop: TDaisyFmxDock;
+    sm_dockTopRtl: TDaisyFmxDock;
+    sm_dockBottom: TDaisyFmxDock;
+    sm_dockLeftExp: TDaisyFmxDock;
+    sm_dockLeftCol: TDaisyFmxDock;
+    sm_dockRightExp: TDaisyFmxDock;
+    sm_dockRightCol: TDaisyFmxDock;
     b1_lblDock: TLabel;
     b1_lblDockEven: TLabel;
     b1_lblDockNormal: TLabel;
@@ -189,6 +210,7 @@ type
     Styler: TDaisyFmxFormStyler;
     procedure b1_CrumbClick(Sender: TObject; AIndex: Integer);
     procedure b1_DockChange(Sender: TObject);
+    procedure sm_SubItemClick(Sender: TObject; AItem: TDaisyMenuItem);
     procedure b1_PageChange(Sender: TObject);
     procedure b4_DrawerChange(Sender: TObject);
     procedure b4_DrawerEndClick(Sender: TObject);
@@ -299,6 +321,11 @@ var
 begin
   LDock := Sender as TDaisyFmxDock;
   b1_lblDockResult.Text := LDock.Items[LDock.ItemIndex].Caption + ' selected in ' + LDock.Name;
+end;
+
+procedure TPaletteDemoForm.sm_SubItemClick(Sender: TObject; AItem: TDaisyMenuItem);
+begin
+  sm_lblResult.Text := AItem.Caption + ' chosen in ' + (Sender as TComponent).Name;
 end;
 
 procedure TPaletteDemoForm.b1_PageChange(Sender: TObject);

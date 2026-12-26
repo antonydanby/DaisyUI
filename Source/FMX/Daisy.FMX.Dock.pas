@@ -12,8 +12,9 @@ unit Daisy.FMX.Dock;
 interface
 
 uses
-  System.SysUtils, System.Classes, System.Types, System.UITypes, System.Math,
-  FMX.Types, FMX.Controls, FMX.Graphics, Daisy.Theme, Daisy.Navigation, Daisy.FMX.Control;
+  System.SysUtils, System.Classes, System.Types, System.UITypes, System.Math, System.Diagnostics,
+  FMX.Types, FMX.Controls, FMX.Graphics, FMX.Forms, Daisy.Theme, Daisy.Menus, Daisy.Navigation,
+  Daisy.FMX.Control, Daisy.FMX.MenuPopup;
 
 type
   TDaisyFmxDock = class(TDaisyControl)
@@ -35,6 +36,11 @@ type
       FOnChange: TNotifyEvent;
       FOnVisibleStateChange: TNotifyEvent;
       FOnItemClick: TDaisyItemClickEvent;
+      FOnSubItemClick: TDaisyMenuItemEvent;
+      FPopup: TDaisyFmxMenuPopup;
+      FOpenIndex: Integer;
+      FFlyoutIndex: Integer;
+      FClosedTick: UInt64;
     procedure SetItems(const Value: TDaisyDockItems);
     procedure SetPlacement(const Value: TDaisyDockPlacement);
     procedure SetSpacing(const Value: TDaisyDockSpacing);
@@ -66,6 +72,13 @@ type
     procedure DrawToggle(const AColors: TDaisyColors; AItem: Integer);
     procedure UpdateThickness;
     procedure ActivateItem(AIndex: Integer);
+    function NowMs: UInt64;
+    function FlyoutSide: TDaisyPopupSide;
+    function FlyoutIconsOnly: Boolean;
+    procedure OpenFlyout(AIndex: Integer);
+    procedure PopupClosed(Sender: TObject);
+    procedure PopupItemClick(Sender: TObject; AItem: TDaisyMenuItem);
+    procedure PopupOutsideMove(Sender: TObject; const APoint: TPointF);
     procedure MoveSelection(ADelta: Integer);
   protected
     procedure DefineProperties(Filer: TFiler); override;
@@ -86,6 +99,8 @@ type
   public
     constructor Create(AOwner: TComponent); override;
     destructor Destroy; override;
+    // Closes the sub-menu flyout if one is open
+    procedure CloseUp;
   published
     property Background;
     property Items: TDaisyDockItems read FItems write SetItems;
@@ -116,6 +131,8 @@ type
     property OnVisibleStateChange: TNotifyEvent read FOnVisibleStateChange
       write FOnVisibleStateChange;
     property OnItemClick: TDaisyItemClickEvent read FOnItemClick write FOnItemClick;
+    // An item of a sub-menu flyout was chosen. The dock item it belongs to becomes the ItemIndex
+    property OnSubItemClick: TDaisyMenuItemEvent read FOnSubItemClick write FOnSubItemClick;
   end;
 
 implementation
@@ -161,6 +178,8 @@ begin
   FShowLabels := True;
   FAutoThickness := True;
   FItemIndex := 0;
+  FOpenIndex := -1;
+  FFlyoutIndex := -1;
   FItems := TDaisyDockItems.Create(Self);
   FItems.OnChange := ItemsChanged;
   LNames[0] := 'Home';
@@ -334,6 +353,7 @@ procedure TDaisyFmxDock.SetPlacement(const Value: TDaisyDockPlacement);
 begin
   if FPlacement = Value then
     Exit;
+  CloseUp;
   // only a left / right dock can be collapsed
   if (FVisibleState <> vsExpanded) and not (Value in [ddpLeft, ddpRight]) then
     SetVisibleState(vsExpanded);
@@ -412,6 +432,7 @@ var
 begin
   if FVisibleState = Value then
     Exit;
+  CloseUp;
   if csLoading in ComponentState then
   begin
     FVisibleState := Value;
@@ -614,10 +635,103 @@ begin
   inherited;
 end;
 
+function TDaisyFmxDock.NowMs: UInt64;
+begin
+  Result := TStopwatch.GetTimeStamp div (TStopwatch.Frequency div 1000);
+end;
+
+function TDaisyFmxDock.FlyoutSide: TDaisyPopupSide;
+begin
+  // the flyout opens on the side facing into the screen
+  case FPlacement of
+    ddpRight: Result := pdLeft;
+    ddpLeft: Result := pdRight;
+    ddpTop: Result := pdBelow;
+  else
+    Result := pdAbove;
+  end;
+end;
+
+// A collapsed dock only has room for icons, so its flyout is icons only as well
+function TDaisyFmxDock.FlyoutIconsOnly: Boolean;
+begin
+  Result := EffectiveState <> vsExpanded;
+end;
+
+procedure TDaisyFmxDock.OpenFlyout(AIndex: Integer);
+var
+  LForm: TCommonCustomForm;
+begin
+  if (csDesigning in ComponentState) or (Root = nil) or not (Root.GetObject is TCommonCustomForm) or
+    not ItemEnabled(AIndex) or not FItems[AIndex].HasSubMenu then
+    Exit;
+  LForm := TCommonCustomForm(Root.GetObject);
+  if FPopup = nil then
+  begin
+    FPopup := TDaisyFmxMenuPopup.Create(Self);
+    FPopup.OnClosed := PopupClosed;
+    FPopup.OnItemClick := PopupItemClick;
+    FPopup.OnOutsideMove := PopupOutsideMove;
+  end;
+  if FPopup.IsOpen then
+    FPopup.CloseAll;
+  FOpenIndex := AIndex;
+  FFlyoutIndex := AIndex;
+  FPopup.ThemeKind := ThemeKind;
+  FPopup.SizeKind := SizeKind;
+  FPopup.BiDiMode := BiDiMode;
+  FPopup.Popup(LForm, FItems[AIndex].Items, DaisyMenuIconPixels(mis24),
+    LocalToAbsoluteRect(ItemRect(AIndex)), False, 2, FlyoutIconsOnly, FlyoutSide);
+  Repaint;
+end;
+
+procedure TDaisyFmxDock.CloseUp;
+begin
+  if (FPopup <> nil) and FPopup.IsOpen then
+    FPopup.CloseAll;
+end;
+
+procedure TDaisyFmxDock.PopupClosed(Sender: TObject);
+begin
+  FOpenIndex := -1;
+  FClosedTick := NowMs;
+  Repaint;
+end;
+
+procedure TDaisyFmxDock.PopupItemClick(Sender: TObject; AItem: TDaisyMenuItem);
+begin
+  if (FFlyoutIndex >= 0) and (FFlyoutIndex < FItems.Count) then
+    SetItemIndex(FFlyoutIndex);
+  if Assigned(FOnSubItemClick) then
+    FOnSubItemClick(Self, AItem);
+end;
+
+procedure TDaisyFmxDock.PopupOutsideMove(Sender: TObject; const APoint: TPointF);
+var
+  LIndex: Integer;
+begin
+  LIndex := TrackedItemAt(AbsoluteToLocal(APoint));
+  if (LIndex >= 0) and (LIndex <> FOpenIndex) then
+    OpenFlyout(LIndex);
+end;
+
 procedure TDaisyFmxDock.ActivateItem(AIndex: Integer);
 begin
   if not ItemEnabled(AIndex) then
     Exit;
+  if FItems[AIndex].HasSubMenu then
+  begin
+    // a click that closed the flyout must not open it again
+    if NowMs - FClosedTick > 300 then
+      // opened after the mouse-up has been fully processed so the capture sticks
+      TThread.ForceQueue(nil,
+        procedure
+        begin
+          if not (csDestroying in ComponentState) then
+            OpenFlyout(AIndex);
+        end);
+    Exit;
+  end;
   SetItemIndex(AIndex);
   FItems[AIndex].Click;
   if Assigned(FOnItemClick) then
