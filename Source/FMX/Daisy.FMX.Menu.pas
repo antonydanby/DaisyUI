@@ -26,6 +26,7 @@ type
     FOrientation: TDaisyMenuOrientation;
     FIconSize: TDaisyMenuIconSize;
     FIconsOnly: Boolean;
+    FFlyoutIconsOnly: Boolean;
     FBordered: Boolean;
     FAutoFit: Boolean;
     FAutoActive: Boolean;
@@ -42,6 +43,7 @@ type
     procedure SetOrientation(const Value: TDaisyMenuOrientation);
     procedure SetIconSize(const Value: TDaisyMenuIconSize);
     procedure SetIconsOnly(const Value: Boolean);
+    procedure SetFlyoutIconsOnly(const Value: Boolean);
     procedure SetBordered(const Value: Boolean);
     procedure SetAutoFit(const Value: Boolean);
     procedure ItemsChanged(Sender: TObject);
@@ -84,6 +86,9 @@ type
     // Icons are drawn at 16, 24 or 32 pixels
     property IconSize: TDaisyMenuIconSize read FIconSize write SetIconSize default mis16;
     property IconsOnly: Boolean read FIconsOnly write SetIconsOnly default False;
+    // The flyout shows just the icons of the sub items; their captions become hints
+    property FlyoutIconsOnly: Boolean read FFlyoutIconsOnly write SetFlyoutIconsOnly
+      default False;
     // Draws a border around the menu
     property Bordered: Boolean read FBordered write SetBordered default True;
     // The size follows the items
@@ -209,6 +214,15 @@ begin
   end;
 end;
 
+procedure TDaisyFmxMenu.SetFlyoutIconsOnly(const Value: Boolean);
+begin
+  if FFlyoutIconsOnly <> Value then
+  begin
+    FFlyoutIconsOnly := Value;
+    CloseUp;
+  end;
+end;
+
 procedure TDaisyFmxMenu.SetBordered(const Value: Boolean);
 begin
   if FBordered <> Value then
@@ -282,7 +296,7 @@ begin
       end;
   end
   else
-    DaisyFlattenMenu(FItems, FRows);
+    DaisyFlattenMenu(FItems, FRows, FIconsOnly);
 
   SetLength(FRects, FRows.Count);
   if FOrientation = moHorizontal then
@@ -442,7 +456,8 @@ begin
   FPopup.SizeKind := SizeKind;
   FPopup.BiDiMode := BiDiMode;
   LRect := LocalToAbsoluteRect(RowRect(AIndex));
-  FPopup.Popup(LForm, FRows[AIndex].Item.Items, IconPx, LRect, FOrientation = moHorizontal, CGap);
+  FPopup.Popup(LForm, FRows[AIndex].Item.Items, IconPx, LRect, FOrientation = moHorizontal, CGap,
+    FFlyoutIconsOnly);
   Repaint;
 end;
 

@@ -1771,6 +1771,315 @@ object PaletteDemoForm: TPaletteDemoForm
             OnItemClick = ed_MenuItemClick
           end
         end
+        object tabMenuExample3: TDaisyTabSheet
+          Left = 1
+          Top = 41
+          Width = 1356
+          Height = 648
+          TabOrder = 2
+          Caption = 'Sidebar icons'
+          object sb_pnlSidebar: TDaisyPanel
+            Left = 24
+            Top = 12
+            Width = 700
+            Height = 460
+            CornerRadius = 0
+            ShadowSize = 0
+            TabOrder = 0
+            Style = dsOutline
+            object sb_pnlPage: TDaisyPanel
+              Left = 0
+              Top = 0
+              Width = 700
+              Height = 460
+              CornerRadius = 0
+              ShadowSize = 0
+              Align = alClient
+              TabOrder = 0
+              Style = dsGhost
+              object sb_btnToggle: TDaisyButton
+                Left = 16
+                Top = 16
+                Width = 130
+                Height = 40
+                Cursor = crHandPoint
+                TabOrder = 0
+                TabStop = True
+                OnClick = sb_ToggleClick
+                Caption = 'Icons only'
+                SVG.Strings = (
+                  '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg>')
+              end
+              object sb_lblTitle: TDaisyLabel
+                Left = 16
+                Top = 76
+                Width = 120
+                Height = 25
+                SizeKind = dzLG
+                TabOrder = 1
+                Caption = 'Sidebar icons'
+              end
+              object sb_lblText: TDaisyLabel
+                Left = 16
+                Top = 108
+                Width = 400
+                Height = 19
+                TabOrder = 2
+                Caption = 'Projects and Team are expanded. Collapse the sidebar to icons only.'
+                Muted = True
+              end
+              object sb_lblText2: TDaisyLabel
+                Left = 16
+                Top = 132
+                Width = 400
+                Height = 19
+                TabOrder = 3
+                Caption = 'Their sub-menus then open as a flyout, and are expanded again on return.'
+                Muted = True
+              end
+            end
+            object sb_drwSidebar: TDaisyDrawer
+              Left = 0
+              Top = 0
+              Width = 220
+              Height = 460
+              TabOrder = 1
+              Mode = ddmInline
+              Open = True
+              SideWidth = 220
+              RailWidth = 64
+              OnChange = sb_Change
+              object sb_mnSidebar: TDaisyMenu
+                Left = 0
+                Top = 0
+                Width = 220
+                Height = 460
+                Align = alClient
+                TabOrder = 0
+                Items = <
+                  item
+                    Caption = 'Dashboard'
+                    Icon.SVG.Strings = (
+                      '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12l9 -9l9 9"/><path d="M5 10v10h14v-10"/></svg>')
+                    Active = True
+                    Items = <>
+                  end
+                  item
+                    Caption = 'Projects'
+                    Icon.SVG.Strings = (
+                      '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h4l3 3h7a2 2 0 0 1 2 2v8a2 2 0 0 1 -2 2h-14a2 2 0 0 1 -2 -2v-11a2 2 0 0 1 2 -2"/></svg>')
+                    Items = <
+                      item
+                        Caption = 'Active'
+                        Items = <>
+                      end
+                      item
+                        Caption = 'Archived'
+                        Items = <>
+                      end>
+                  end
+                  item
+                    Caption = 'Team'
+                    Icon.SVG.Strings = (
+                      '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c0 -4 4 -6 8 -6s8 2 8 6"/></svg>')
+                    Items = <
+                      item
+                        Caption = 'Members'
+                        Items = <>
+                      end
+                      item
+                        Caption = 'Roles'
+                        Items = <>
+                      end
+                      item
+                        Caption = 'Invites'
+                        Items = <>
+                      end>
+                  end
+                  item
+                    Caption = 'Messages'
+                    Icon.SVG.Strings = (
+                      '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6l9 -6"/></svg>')
+                    Badge = '3'
+                    Items = <>
+                  end
+                  item
+                    Caption = 'Settings'
+                    Icon.SVG.Strings = (
+                      '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M5.6 18.4l2.1 -2.1M16.3 7.7l2.1 -2.1"/></svg>')
+                    Items = <>
+                  end>
+                OnItemClick = ed_MenuItemClick
+              end
+            end
+          end
+        end
+        object tabMenuExample4: TDaisyTabSheet
+          Left = 1
+          Top = 41
+          Width = 1356
+          Height = 648
+          TabOrder = 3
+          Caption = 'Drawer icons'
+          object di_pnlSidebar: TDaisyPanel
+            Left = 24
+            Top = 12
+            Width = 700
+            Height = 460
+            CornerRadius = 0
+            ShadowSize = 0
+            TabOrder = 0
+            Style = dsOutline
+            object di_pnlPage: TDaisyPanel
+              Left = 0
+              Top = 0
+              Width = 700
+              Height = 460
+              CornerRadius = 0
+              ShadowSize = 0
+              Align = alClient
+              TabOrder = 0
+              Style = dsGhost
+              object di_btnToggle: TDaisyButton
+                Left = 16
+                Top = 16
+                Width = 130
+                Height = 40
+                Cursor = crHandPoint
+                TabOrder = 0
+                TabStop = True
+                OnClick = di_ToggleClick
+                Caption = 'Icons only'
+                SVG.Strings = (
+                  '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg>')
+              end
+              object di_btnFlyout: TDaisyButton
+                Left = 160
+                Top = 16
+                Width = 170
+                Height = 40
+                Cursor = crHandPoint
+                TabOrder = 4
+                TabStop = True
+                OnClick = di_FlyoutClick
+                Caption = 'Flyout: text'
+                SVG.Strings = (
+                  '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg>')
+              end
+              object di_lblTitle: TDaisyLabel
+                Left = 16
+                Top = 76
+                Width = 120
+                Height = 25
+                SizeKind = dzLG
+                TabOrder = 1
+                Caption = 'Drawer icons'
+              end
+              object di_lblText: TDaisyLabel
+                Left = 16
+                Top = 108
+                Width = 600
+                Height = 19
+                TabOrder = 2
+                Caption = 'Collapse the drawer to icons only, then hover Projects or Team.'
+                Muted = True
+              end
+              object di_lblText2: TDaisyLabel
+                Left = 16
+                Top = 132
+                Width = 600
+                Height = 19
+                TabOrder = 2
+                Caption = 'The second button makes the flyout icons only too; the captions become hints.'
+                Muted = True
+              end
+            end
+            object di_drwSidebar: TDaisyDrawer
+              Left = 0
+              Top = 0
+              Width = 220
+              Height = 460
+              TabOrder = 1
+              Mode = ddmInline
+              Open = True
+              SideWidth = 220
+              RailWidth = 64
+              OnChange = di_Change
+              object di_mnSidebar: TDaisyMenu
+                Left = 0
+                Top = 0
+                Width = 220
+                Height = 460
+                Align = alClient
+                TabOrder = 0
+                Items = <
+                  item
+                    Caption = 'Dashboard'
+                    Icon.SVG.Strings = (
+                      '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12l9 -9l9 9"/><path d="M5 10v10h14v-10"/></svg>')
+                    Active = True
+                    Items = <>
+                  end
+                  item
+                    Caption = 'Projects'
+                    Icon.SVG.Strings = (
+                      '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h4l3 3h7a2 2 0 0 1 2 2v8a2 2 0 0 1 -2 2h-14a2 2 0 0 1 -2 -2v-11a2 2 0 0 1 2 -2"/></svg>')
+                    Items = <
+                      item
+                        Caption = 'Active'
+                        Icon.SVG.Strings = (
+                          '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M9 12l2 2l4 -4"/></svg>')
+                        Items = <>
+                      end
+                      item
+                        Caption = 'Archived'
+                        Icon.SVG.Strings = (
+                          '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="4" rx="1"/><path d="M5 8v11h14v-11"/><path d="M10 12h4"/></svg>')
+                        Items = <>
+                      end>
+                  end
+                  item
+                    Caption = 'Team'
+                    Icon.SVG.Strings = (
+                      '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c0 -4 4 -6 8 -6s8 2 8 6"/></svg>')
+                    Items = <
+                      item
+                        Caption = 'Members'
+                        Icon.SVG.Strings = (
+                          '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3"/><path d="M3 20c0 -3.5 3 -5 6 -5s6 1.5 6 5"/><path d="M16 5a3 3 0 0 1 0 6"/><path d="M18 15c2 .5 3 2 3 5"/></svg>')
+                        Items = <>
+                      end
+                      item
+                        Caption = 'Roles'
+                        Icon.SVG.Strings = (
+                          '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 3v6c0 5 -3.5 8 -8 9c-4.5 -1 -8 -4 -8 -9v-6z"/></svg>')
+                        Items = <>
+                      end
+                      item
+                        Caption = 'Invites'
+                        Icon.SVG.Strings = (
+                          '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="4"/><path d="M3 21c0 -4 3 -6 6 -6"/><path d="M17 14v6M14 17h6"/></svg>')
+                        Items = <>
+                      end>
+                  end
+                  item
+                    Caption = 'Messages'
+                    Icon.SVG.Strings = (
+                      '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6l9 -6"/></svg>')
+                    Badge = '3'
+                    Items = <>
+                  end
+                  item
+                    Caption = 'Settings'
+                    Icon.SVG.Strings = (
+                      '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M5.6 18.4l2.1 -2.1M16.3 7.7l2.1 -2.1"/></svg>')
+                    Items = <>
+                  end>
+                OnItemClick = ed_MenuItemClick
+              end
+            end
+          end
+        end
       end
     end
     object tabPagecontrol: TDaisyTabSheet

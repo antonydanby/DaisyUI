@@ -1,4 +1,4 @@
-﻿unit MainVCL;
+unit MainVCL;
 
 interface
 
@@ -109,6 +109,25 @@ type
     tabMenuExample2: TDaisyTabSheet;
     ed_mnBadge: TDaisyMenu;
     ed_mnCollapsible: TDaisyMenu;
+    tabMenuExample3: TDaisyTabSheet;
+    sb_pnlSidebar: TDaisyPanel;
+    sb_pnlPage: TDaisyPanel;
+    sb_btnToggle: TDaisyButton;
+    sb_lblTitle: TDaisyLabel;
+    sb_lblText: TDaisyLabel;
+    sb_lblText2: TDaisyLabel;
+    sb_drwSidebar: TDaisyDrawer;
+    sb_mnSidebar: TDaisyMenu;
+    tabMenuExample4: TDaisyTabSheet;
+    di_pnlSidebar: TDaisyPanel;
+    di_pnlPage: TDaisyPanel;
+    di_btnToggle: TDaisyButton;
+    di_btnFlyout: TDaisyButton;
+    di_lblTitle: TDaisyLabel;
+    di_lblText: TDaisyLabel;
+    di_lblText2: TDaisyLabel;
+    di_drwSidebar: TDaisyDrawer;
+    di_mnSidebar: TDaisyMenu;
     tabPagecontrol: TDaisyTabSheet;
     pageStyle0: TDaisyPageControl;
     pageStyle0Sheet0: TDaisyTabSheet;
@@ -180,6 +199,11 @@ type
     procedure b4_PinnedToggleClick(Sender: TObject);
     procedure b4_RailChange(Sender: TObject);
     procedure b4_RailToggleClick(Sender: TObject);
+    procedure sb_Change(Sender: TObject);
+    procedure sb_ToggleClick(Sender: TObject);
+    procedure di_Change(Sender: TObject);
+    procedure di_ToggleClick(Sender: TObject);
+    procedure di_FlyoutClick(Sender: TObject);
     procedure ed_MenuActionExecute(Sender: TObject);
     procedure ed_MenuItemClick(Sender: TObject; AItem: TDaisyMenuItem);
     procedure FormCreate(Sender: TObject);
@@ -332,6 +356,44 @@ end;
 procedure TPaletteDemoForm.b4_RailToggleClick(Sender: TObject);
 begin
   b4_drwRail.Toggle;
+end;
+
+procedure TPaletteDemoForm.sb_Change(Sender: TObject);
+begin
+  // the expanded sub-menus move to flyouts while only the icons show
+  sb_mnSidebar.IconsOnly := not sb_drwSidebar.Open;
+  if sb_drwSidebar.Open then
+    sb_btnToggle.Caption := 'Icons only'
+  else
+    sb_btnToggle.Caption := 'Expand';
+end;
+
+procedure TPaletteDemoForm.sb_ToggleClick(Sender: TObject);
+begin
+  sb_drwSidebar.Toggle;
+end;
+
+procedure TPaletteDemoForm.di_Change(Sender: TObject);
+begin
+  di_mnSidebar.IconsOnly := not di_drwSidebar.Open;
+  if di_drwSidebar.Open then
+    di_btnToggle.Caption := 'Icons only'
+  else
+    di_btnToggle.Caption := 'Expand';
+end;
+
+procedure TPaletteDemoForm.di_ToggleClick(Sender: TObject);
+begin
+  di_drwSidebar.Toggle;
+end;
+
+procedure TPaletteDemoForm.di_FlyoutClick(Sender: TObject);
+begin
+  di_mnSidebar.FlyoutIconsOnly := not di_mnSidebar.FlyoutIconsOnly;
+  if di_mnSidebar.FlyoutIconsOnly then
+    di_btnFlyout.Caption := 'Flyout: icons'
+  else
+    di_btnFlyout.Caption := 'Flyout: text';
 end;
 
 procedure TPaletteDemoForm.ed_MenuActionExecute(Sender: TObject);

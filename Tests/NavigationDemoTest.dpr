@@ -5,11 +5,11 @@ program NavigationDemoTest;
 uses
   System.SysUtils, System.Classes, System.Types, System.UITypes,
 {$IFDEF NAVIGATION_FMX}
-  FMX.Forms, FMX.Types, FMX.Graphics, Daisy.FMX.MainMenu,
+  FMX.Forms, FMX.Types, FMX.Graphics, Daisy.FMX.MainMenu, Daisy.FMX.Menu,
   Daisy.FMX.MenuPopup,
   MainFMX in '..\Demos\Demo-Navigation\MainFMX.pas',
 {$ELSE}
-  Vcl.Forms, Vcl.Graphics, Daisy.VCL.MainMenu,
+  Vcl.Forms, Vcl.Graphics, Daisy.VCL.MainMenu, Daisy.VCL.Menu,
   Daisy.VCL.MenuPopup,
   MainVCL in '..\Demos\Demo-Navigation\MainVCL.pas',
 {$ENDIF}
@@ -19,11 +19,14 @@ type
 {$IFDEF NAVIGATION_FMX}
   TMenuAccess = class(TDaisyFmxMainMenu);
   TTestPopup = TDaisyFmxMenuPopup;
+  TSidebarMenu = TDaisyFmxMenu;
 {$ELSE}
   TMenuAccess = class(TDaisyMainMenu);
   TTestPopup = TDaisyMenuPopup;
+  TSidebarMenu = TDaisyMenu;
 {$ENDIF}
   TPopupAccess = class(TTestPopup);
+  TSidebarAccess = class(TSidebarMenu);
 
 procedure Pump;
 var
@@ -237,12 +240,115 @@ begin
   Application.ProcessMessages;
 end;
 
+procedure TestSidebarIconsOnly;
+var
+  F: TPaletteDemoForm;
+  Expanded, Collapsed: TSidebarMenu;
+  I: Integer;
+begin
+  F := TPaletteDemoForm.Create(nil);
+  Expanded := TSidebarMenu.Create(nil);
+  Collapsed := TSidebarMenu.Create(nil);
+  try
+    F.Show;
+    F.pcMain.ActivePage := F.tabMenu;
+    F.tabMenuPages.ActivePage := F.tabMenuExample3;
+    F.sb_drwSidebar.Animated := False;
+    Pump;
+    Expanded.Items.Assign(F.sb_mnSidebar.Items);
+    Collapsed.Items.Assign(F.sb_mnSidebar.Items);
+    for I := 0 to Collapsed.Items.Count - 1 do
+      Collapsed.Items[I].Expanded := False;
+    Check(Expanded.Items[1].Expanded and Expanded.Items[2].Expanded,
+      'The sidebar demo must start with Projects and Team expanded');
+    Check(Expanded.Height > Collapsed.Height, 'Expanded items must show their children in place');
+
+    Expanded.IconsOnly := True;
+    Collapsed.IconsOnly := True;
+    Check(Expanded.Height = Collapsed.Height,
+      'An icons-only menu must show top-level rows only, whatever is Expanded');
+    Check(Expanded.Items[1].Expanded and Expanded.Items[2].Expanded,
+      'Icons-only must not change the Expanded state');
+
+    Expanded.IconsOnly := False;
+    Check(Expanded.Height > Collapsed.Height, 'Leaving icons-only must restore the expanded rows');
+
+    F.sb_ToggleClick(F.sb_btnToggle);
+    Pump;
+    Check(F.sb_mnSidebar.IconsOnly, 'Collapsing the sidebar must switch the menu to icons only');
+    Check(F.sb_mnSidebar.Items[1].Expanded, 'The sidebar demo must keep its Expanded state');
+    F.sb_ToggleClick(F.sb_btnToggle);
+    Pump;
+    Check(not F.sb_mnSidebar.IconsOnly, 'Expanding the sidebar must show the captions again');
+  finally
+    Collapsed.Free;
+    Expanded.Free;
+    F.Free;
+  end;
+  Application.ProcessMessages;
+end;
+
+// Opens the flyout of the second row and returns its width (0 when none opened)
+function FlyoutWidth(AMenu: TSidebarMenu): Integer;
+var
+  I: Integer;
+  LY: Single;
+begin
+  Result := 0;
+  LY := 60;
+{$IFDEF NAVIGATION_FMX}
+  TSidebarAccess(AMenu).MouseUp(TMouseButton.mbLeft, [], 20, LY);
+{$ELSE}
+  TSidebarAccess(AMenu).MouseDown(TMouseButton.mbLeft, [], 20, Round(LY));
+{$ENDIF}
+  Pump;
+  for I := 0 to AMenu.ComponentCount - 1 do
+    if AMenu.Components[I] is TTestPopup then
+      Result := Round(TTestPopup(AMenu.Components[I]).Width);
+  AMenu.CloseUp;
+  TThread.Sleep(350); // the menu ignores a click right after it closes
+  Pump;
+end;
+
+procedure TestDrawerIconsFlyout;
+var
+  F: TPaletteDemoForm;
+  TextWidth, IconWidth: Integer;
+begin
+  F := TPaletteDemoForm.Create(nil);
+  try
+    F.Show;
+    F.pcMain.ActivePage := F.tabMenu;
+    F.tabMenuPages.ActivePage := F.tabMenuExample4;
+    F.di_drwSidebar.Animated := False;
+    Pump;
+    F.di_ToggleClick(F.di_btnToggle);
+    Pump;
+    Check(F.di_mnSidebar.IconsOnly, 'Collapsing the drawer must switch the menu to icons only');
+    TextWidth := FlyoutWidth(F.di_mnSidebar);
+    Check(TextWidth > 0, 'The icons-only menu did not open its flyout');
+    F.di_FlyoutClick(F.di_btnFlyout);
+    Check(F.di_mnSidebar.FlyoutIconsOnly, 'The flyout button must turn on icons-only flyouts');
+    IconWidth := FlyoutWidth(F.di_mnSidebar);
+    Check(IconWidth > 0, 'The icons-only flyout did not open');
+    Check(IconWidth < TextWidth, 'An icons-only flyout must be narrower than a text one');
+    F.di_FlyoutClick(F.di_btnFlyout);
+    Check(FlyoutWidth(F.di_mnSidebar) = TextWidth,
+      'Turning icons-only flyouts off must restore the text flyout');
+  finally
+    F.Free;
+  end;
+  Application.ProcessMessages;
+end;
+
 begin
   try
     Application.Initialize;
     TestMenuAppearance;
     TestPinnedDrawer;
-    Writeln('Navigation demo appearance and drawer checks passed.');
+    TestSidebarIconsOnly;
+    TestDrawerIconsFlyout;
+    Writeln('Navigation demo appearance, drawer, sidebar and icon flyout checks passed.');
   except
     on E: Exception do
     begin

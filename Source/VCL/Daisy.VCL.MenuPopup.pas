@@ -17,7 +17,7 @@ uses
   Winapi.Windows, Winapi.Messages, Winapi.GDIPAPI, Winapi.GDIPOBJ,
   System.SysUtils, System.Classes, System.Types, System.UITypes, System.Math,
   System.Generics.Collections, Vcl.Controls, Vcl.Graphics, Vcl.Forms,
-  Daisy.Theme, Daisy.Widgets, Daisy.Menus, Daisy.VCL.Control, Daisy.VCL.Layered;
+  Daisy.Theme, Daisy.Widgets, Daisy.Menus, Daisy.Tooltips, Daisy.VCL.Control, Daisy.VCL.Layered;
 
 type
   TDaisyScreenPointEvent = procedure(Sender: TObject; const APoint: TPoint) of object;
@@ -43,6 +43,7 @@ type
     FRects: TArray<TRect>;
     FIconPx: Integer;
     FReserve: Boolean;
+    FIconsOnly: Boolean;
     FHot: Integer;
     FParentPopup: TDaisyMenuPopup;
     FChild: TDaisyMenuPopup;
@@ -73,6 +74,8 @@ type
     function DefaultCornerRadius: Integer; override;
     function DefaultStyleColors(AState: TDaisyState): TDaisyColors; override;
     procedure Paint; override;
+    procedure DescribeHint(var ATarget: TRect; var APlacement: TDaisyHintPlacement;
+      var ACursorRect: TRect); override;
     procedure DrawContent(const AColors: TDaisyColors; const ARect: TRect); override;
     procedure MouseDown(Button: TMouseButton; Shift: TShiftState; X, Y: Integer); override;
     procedure MouseUp(Button: TMouseButton; Shift: TShiftState; X, Y: Integer); override;
@@ -81,8 +84,10 @@ type
     constructor Create(AOwner: TComponent); override;
     destructor Destroy; override;
     // AAnchor is in screen coordinates. ABelow: show under it (else beside it, as a sub menu)
+    // AIconsOnly shows just the icons (titles are left out) and sub menus follow it; the caption
+    // is the hint
     procedure Popup(AItems: TDaisyMenuItems; AIconPx: Integer; const AAnchor: TRect;
-      ABelow: Boolean; AGap: Integer = 2);
+      ABelow: Boolean; AGap: Integer = 2; AIconsOnly: Boolean = False);
     // Closes this popup and every sub menu
     procedure CloseAll;
     function IsOpen: Boolean;
@@ -482,6 +487,12 @@ begin
   if FHot >= 0 then
   begin
     LItem := FShown[FHot];
+    if FIconsOnly then
+    begin
+      Hint := LItem.Caption;
+      ShowHint := True;
+      Application.CancelHint;
+    end;
     if (FChild <> nil) and (FChildSource <> LItem) then
       CloseChild;
     if LItem.HasChildren and LItem.Enabled and not LItem.Title and (FChildSource <> LItem) then
@@ -505,7 +516,7 @@ begin
   FChildSource := FShown[AIndex];
   FChild.BiDiMode := BiDiMode;
   LAnchor := LogicalToScreenRect(FRects[AIndex]);
-  FChild.Popup(FChildSource.Items, FIconPx, LAnchor, False, 0);
+  FChild.Popup(FChildSource.Items, FIconPx, LAnchor, False, 0, FIconsOnly);
 end;
 
 procedure TDaisyMenuPopup.CloseChild;
@@ -588,17 +599,18 @@ begin
 end;
 
 procedure TDaisyMenuPopup.Popup(AItems: TDaisyMenuItems; AIconPx: Integer; const AAnchor: TRect;
-  ABelow: Boolean; AGap: Integer);
+  ABelow: Boolean; AGap: Integer; AIconsOnly: Boolean);
 var
   I, LWidth, LY, LHeight: Integer;
   LStyle: TDaisyMenuRowStyle;
 begin
   FItems := AItems;
   FIconPx := AIconPx;
+  FIconsOnly := AIconsOnly;
   FReserve := MenuNeedsIconSlot(AItems);
   FShown.Clear;
   for I := 0 to AItems.Count - 1 do
-    if AItems[I].Visible then
+    if AItems[I].Visible and not (AIconsOnly and AItems[I].Title) then
       FShown.Add(AItems[I]);
   if FShown.Count = 0 then
     Exit;
@@ -609,13 +621,17 @@ begin
   LStyle := Default(TDaisyMenuRowStyle);
   LStyle.IconPx := AIconPx;
   LStyle.ReserveIcon := FReserve;
-  LStyle.ShowExtras := True;
-  LWidth := ScaleValue(160);
+  LStyle.IconsOnly := AIconsOnly;
+  LStyle.ShowExtras := not AIconsOnly;
+  if AIconsOnly then
+    LWidth := 0
+  else
+    LWidth := ScaleValue(160);
   LY := Pad;
   SetLength(FRects, FShown.Count);
   for I := 0 to FShown.Count - 1 do
   begin
-    if FShown[I].HasChildren and not FShown[I].Title then
+    if FShown[I].HasChildren and not FShown[I].Title and not AIconsOnly then
       LStyle.Chevron := mcRight
     else
       LStyle.Chevron := mcNone;
@@ -703,6 +719,22 @@ begin
     FOnOutsideMove(Self, LPoint);
 end;
 
+procedure TDaisyMenuPopup.DescribeHint(var ATarget: TRect; var APlacement: TDaisyHintPlacement;
+  var ACursorRect: TRect);
+begin
+  inherited;
+  // Icon-only: the tooltip names the item under the mouse, beside it
+  if FIconsOnly and (FHot >= 0) and (FHot <= High(FRects)) then
+  begin
+    ATarget := FRects[FHot];
+    ACursorRect := MirrorRect(ATarget);
+    if IsRTL then
+      APlacement := dhpLeft
+    else
+      APlacement := dhpRight;
+  end;
+end;
+
 procedure TDaisyMenuPopup.DrawContent(const AColors: TDaisyColors; const ARect: TRect);
 var
   I: Integer;
@@ -711,14 +743,15 @@ begin
   LStyle := Default(TDaisyMenuRowStyle);
   LStyle.IconPx := FIconPx;
   LStyle.ReserveIcon := FReserve;
-  LStyle.ShowExtras := True;
+  LStyle.IconsOnly := FIconsOnly;
+  LStyle.ShowExtras := not FIconsOnly;
   // keep a hot row's corners concentric with the popup's, but never squarer than a small round
   LStyle.LimitRadius := True;
   LStyle.MaxRadius := Max(PopupRadius - Pad, Min(ScaleValue(Theme.RadiusField), ScaleValue(4)));
   for I := 0 to FShown.Count - 1 do
   begin
     LStyle.Hot := I = FHot;
-    if FShown[I].HasChildren and not FShown[I].Title then
+    if FShown[I].HasChildren and not FShown[I].Title and not FIconsOnly then
       LStyle.Chevron := mcRight
     else
       LStyle.Chevron := mcNone;

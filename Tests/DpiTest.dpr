@@ -4,7 +4,8 @@ program DpiTest;
 
 uses
   System.SysUtils, System.Classes, System.Types, System.IOUtils, System.Math, Winapi.Windows,
-  Vcl.Forms, Vcl.Controls, Vcl.Graphics, System.UITypes, Daisy.Theme, Daisy.Heroes, Daisy.VCL.Button, Daisy.VCL.Hero;
+  Vcl.Forms, Vcl.Controls, Vcl.Graphics, System.UITypes, Daisy.Theme, Daisy.Heroes, Daisy.VCL.Button,
+  Daisy.VCL.Hero, Daisy.Menus, Daisy.VCL.Menu, Daisy.VCL.MenuPopup;
 
 var
   Failures: Integer;
@@ -204,6 +205,101 @@ begin
     LForm.Free;
   end;
 end;
+
+// An icons-only flyout is narrower than a text one and is sized from the control's own PPI. A
+// parentless popup takes its PPI from the monitor, so 125% can only be checked on such a display.
+procedure CheckIconFlyoutScaling;
+var
+  LForm: TForm;
+  LPopup: TDaisyMenuPopup;
+  LItems: TDaisyMenu;
+  LTextW, LIconW, LExpected: Integer;
+begin
+  LForm := TForm.CreateNew(nil);
+  try
+    LForm.SetBounds(0, 0, 400, 300);
+    LItems := TDaisyMenu.Create(LForm);
+    LItems.Parent := LForm;
+    LItems.Items.Add.Caption := 'Active';
+    LItems.Items.Add.Caption := 'Archived';
+    LPopup := TDaisyMenuPopup.Create(LForm);
+    LForm.Show;
+    Application.ProcessMessages;
+    LPopup.Popup(LItems.Items, 16, Rect(100, 100, 140, 140), False, 0, False);
+    LTextW := LPopup.Width;
+    LPopup.CloseAll;
+    LPopup.Popup(LItems.Items, 16, Rect(100, 100, 140, 140), False, 0, True);
+    LIconW := LPopup.Width;
+    LExpected := MulDiv(36, LPopup.CurrentPPI, 96) + 2 * MulDiv(6, LPopup.CurrentPPI, 96);
+    LPopup.CloseAll;
+    Check(LIconW < LTextW, Format('Icons-only flyout is not narrower (%d vs %d)', [LIconW, LTextW]));
+    Check(LIconW = LExpected, Format('Icons-only flyout is %d wide at %d DPI, expected %d', [LIconW,
+      LPopup.CurrentPPI, LExpected]));
+  finally
+    LForm.Free;
+  end;
+end;
+
+// An icons-only menu lists its top-level rows only, and scales with the DPI like any other
+procedure CheckSidebarMenuScaling;
+const
+  PPIs: array[0..3] of Integer = (96, 120, 144, 192);
+var
+  LForm: TForm;
+  LExpanded, LCollapsed: TDaisyMenu;
+  LParent: TDaisyMenuItem;
+  I, J, LBase: Integer;
+begin
+  LForm := TForm.CreateNew(nil);
+  try
+    LForm.PixelsPerInch := 96;
+    LForm.Scaled := False;
+    LForm.SetBounds(0, 0, 400, 600);
+    LExpanded := TDaisyMenu.Create(LForm);
+    LCollapsed := TDaisyMenu.Create(LForm);
+    LExpanded.Parent := LForm;
+    LCollapsed.Parent := LForm;
+    LCollapsed.Left := 200;
+    for J := 0 to 2 do
+    begin
+      LParent := LExpanded.Items.Add;
+      LParent.Caption := 'Parent ' + IntToStr(J);
+      LParent.Items.Add.Caption := 'Child A';
+      LParent.Items.Add.Caption := 'Child B';
+    end;
+    LCollapsed.Items.Assign(LExpanded.Items);
+    for J := 0 to LCollapsed.Items.Count - 1 do
+      LCollapsed.Items[J].Expanded := False;
+    LExpanded.IconsOnly := True;
+    LCollapsed.IconsOnly := True;
+    LForm.Show;
+    Application.ProcessMessages;
+    LBase := LExpanded.Height;
+    for I := Low(PPIs) to High(PPIs) do
+    begin
+      if PPIs[I] <> 96 then
+      begin
+        LExpanded.ScaleForPPI(PPIs[I]);
+        LCollapsed.ScaleForPPI(PPIs[I]);
+      end;
+      Application.ProcessMessages;
+      // The menu measures its rows when a property changes, so nudge both after the DPI change
+      LExpanded.IconsOnly := False;
+      LExpanded.IconsOnly := True;
+      LCollapsed.IconsOnly := False;
+      LCollapsed.IconsOnly := True;
+      Check(LExpanded.Height = LCollapsed.Height,
+        Format('Icons-only menu at %d DPI lists expanded children (%d, expected %d)', [PPIs[I],
+        LExpanded.Height, LCollapsed.Height]));
+      Check(Abs(LExpanded.Height - Round(LBase * PPIs[I] / 96)) <= 8,
+        Format('Icons-only menu at %d DPI is %d high, expected about %d', [PPIs[I], LExpanded.Height,
+        Round(LBase * PPIs[I] / 96)]));
+    end;
+  finally
+    LForm.Free;
+  end;
+end;
+
 var
   LRoot: string;
 begin
@@ -217,6 +313,8 @@ begin
     CheckProjectsAreDpiAware(TPath.Combine(LRoot, 'Demos'));
     CheckControlScaling;
     CheckHeroScaling;
+    CheckSidebarMenuScaling;
+    CheckIconFlyoutScaling;
     CheckWireframeLegibility;
   except
     on E: Exception do
