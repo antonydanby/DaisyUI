@@ -1,4 +1,4 @@
-﻿unit MainFMX;
+unit MainFMX;
 
 interface
 
@@ -117,6 +117,16 @@ type
     sb_lblText2: TDaisyFmxLabel;
     sb_drwSidebar: TDaisyFmxDrawer;
     sb_mnSidebar: TDaisyFmxMenu;
+    tabMenuExample4: TDaisyFmxTabSheet;
+    di_pnlSidebar: TDaisyFmxPanel;
+    di_pnlPage: TDaisyFmxPanel;
+    di_btnToggle: TDaisyFmxButton;
+    di_btnFlyout: TDaisyFmxButton;
+    di_lblTitle: TDaisyFmxLabel;
+    di_lblText: TDaisyFmxLabel;
+    di_lblText2: TDaisyFmxLabel;
+    di_drwSidebar: TDaisyFmxDrawer;
+    di_mnSidebar: TDaisyFmxMenu;
     tabPagecontrol: TDaisyFmxTabSheet;
     pageStyle0: TDaisyFmxPageControl;
     pageStyle0Sheet0: TDaisyFmxTabSheet;
@@ -190,6 +200,9 @@ type
     procedure b4_RailToggleClick(Sender: TObject);
     procedure sb_Change(Sender: TObject);
     procedure sb_ToggleClick(Sender: TObject);
+    procedure di_Change(Sender: TObject);
+    procedure di_ToggleClick(Sender: TObject);
+    procedure di_FlyoutClick(Sender: TObject);
     procedure ed_MenuActionExecute(Sender: TObject);
     procedure ed_MenuItemClick(Sender: TObject; AItem: TDaisyMenuItem);
     procedure FormCreate(Sender: TObject);
@@ -355,6 +368,29 @@ end;
 procedure TPaletteDemoForm.sb_ToggleClick(Sender: TObject);
 begin
   sb_drwSidebar.Toggle;
+end;
+
+procedure TPaletteDemoForm.di_Change(Sender: TObject);
+begin
+  di_mnSidebar.IconsOnly := not di_drwSidebar.Open;
+  if di_drwSidebar.Open then
+    di_btnToggle.Text := 'Icons only'
+  else
+    di_btnToggle.Text := 'Expand';
+end;
+
+procedure TPaletteDemoForm.di_ToggleClick(Sender: TObject);
+begin
+  di_drwSidebar.Toggle;
+end;
+
+procedure TPaletteDemoForm.di_FlyoutClick(Sender: TObject);
+begin
+  di_mnSidebar.FlyoutIconsOnly := not di_mnSidebar.FlyoutIconsOnly;
+  if di_mnSidebar.FlyoutIconsOnly then
+    di_btnFlyout.Text := 'Flyout: icons'
+  else
+    di_btnFlyout.Text := 'Flyout: text';
 end;
 
 procedure TPaletteDemoForm.ed_MenuActionExecute(Sender: TObject);

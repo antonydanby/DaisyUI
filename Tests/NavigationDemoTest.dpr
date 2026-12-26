@@ -26,6 +26,7 @@ type
   TSidebarMenu = TDaisyMenu;
 {$ENDIF}
   TPopupAccess = class(TTestPopup);
+  TSidebarAccess = class(TSidebarMenu);
 
 procedure Pump;
 var
@@ -287,13 +288,67 @@ begin
   Application.ProcessMessages;
 end;
 
+// Opens the flyout of the second row and returns its width (0 when none opened)
+function FlyoutWidth(AMenu: TSidebarMenu): Integer;
+var
+  I: Integer;
+  LY: Single;
+begin
+  Result := 0;
+  LY := 60;
+{$IFDEF NAVIGATION_FMX}
+  TSidebarAccess(AMenu).MouseUp(TMouseButton.mbLeft, [], 20, LY);
+{$ELSE}
+  TSidebarAccess(AMenu).MouseDown(TMouseButton.mbLeft, [], 20, Round(LY));
+{$ENDIF}
+  Pump;
+  for I := 0 to AMenu.ComponentCount - 1 do
+    if AMenu.Components[I] is TTestPopup then
+      Result := Round(TTestPopup(AMenu.Components[I]).Width);
+  AMenu.CloseUp;
+  TThread.Sleep(350); // the menu ignores a click right after it closes
+  Pump;
+end;
+
+procedure TestDrawerIconsFlyout;
+var
+  F: TPaletteDemoForm;
+  TextWidth, IconWidth: Integer;
+begin
+  F := TPaletteDemoForm.Create(nil);
+  try
+    F.Show;
+    F.pcMain.ActivePage := F.tabMenu;
+    F.tabMenuPages.ActivePage := F.tabMenuExample4;
+    F.di_drwSidebar.Animated := False;
+    Pump;
+    F.di_ToggleClick(F.di_btnToggle);
+    Pump;
+    Check(F.di_mnSidebar.IconsOnly, 'Collapsing the drawer must switch the menu to icons only');
+    TextWidth := FlyoutWidth(F.di_mnSidebar);
+    Check(TextWidth > 0, 'The icons-only menu did not open its flyout');
+    F.di_FlyoutClick(F.di_btnFlyout);
+    Check(F.di_mnSidebar.FlyoutIconsOnly, 'The flyout button must turn on icons-only flyouts');
+    IconWidth := FlyoutWidth(F.di_mnSidebar);
+    Check(IconWidth > 0, 'The icons-only flyout did not open');
+    Check(IconWidth < TextWidth, 'An icons-only flyout must be narrower than a text one');
+    F.di_FlyoutClick(F.di_btnFlyout);
+    Check(FlyoutWidth(F.di_mnSidebar) = TextWidth,
+      'Turning icons-only flyouts off must restore the text flyout');
+  finally
+    F.Free;
+  end;
+  Application.ProcessMessages;
+end;
+
 begin
   try
     Application.Initialize;
     TestMenuAppearance;
     TestPinnedDrawer;
     TestSidebarIconsOnly;
-    Writeln('Navigation demo appearance, drawer and sidebar checks passed.');
+    TestDrawerIconsFlyout;
+    Writeln('Navigation demo appearance, drawer, sidebar and icon flyout checks passed.');
   except
     on E: Exception do
     begin

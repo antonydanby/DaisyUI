@@ -654,6 +654,7 @@ A menu that can be vertical or horizontal, with icons, separators, titles and ne
 - `Items`: the entries.
 - `Orientation`: vertical or horizontal.
 - `IconSize`, `IconsOnly`: icon display.
+- `FlyoutIconsOnly`: sub-menu flyouts show just the icons of their items (the caption becomes the tooltip). Give the sub-items icons.
 - `Background`: Base-100 (default), Base-200 or Base-300.
 - `Bordered`: draws a border without changing the background.
 - `AutoFit`: sizes to its items.

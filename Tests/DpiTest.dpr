@@ -5,7 +5,7 @@ program DpiTest;
 uses
   System.SysUtils, System.Classes, System.Types, System.IOUtils, System.Math, Winapi.Windows,
   Vcl.Forms, Vcl.Controls, Vcl.Graphics, System.UITypes, Daisy.Theme, Daisy.Heroes, Daisy.VCL.Button,
-  Daisy.VCL.Hero, Daisy.Menus, Daisy.VCL.Menu;
+  Daisy.VCL.Hero, Daisy.Menus, Daisy.VCL.Menu, Daisy.VCL.MenuPopup;
 
 var
   Failures: Integer;
@@ -206,6 +206,40 @@ begin
   end;
 end;
 
+// An icons-only flyout is narrower than a text one and is sized from the control's own PPI. A
+// parentless popup takes its PPI from the monitor, so 125% can only be checked on such a display.
+procedure CheckIconFlyoutScaling;
+var
+  LForm: TForm;
+  LPopup: TDaisyMenuPopup;
+  LItems: TDaisyMenu;
+  LTextW, LIconW, LExpected: Integer;
+begin
+  LForm := TForm.CreateNew(nil);
+  try
+    LForm.SetBounds(0, 0, 400, 300);
+    LItems := TDaisyMenu.Create(LForm);
+    LItems.Parent := LForm;
+    LItems.Items.Add.Caption := 'Active';
+    LItems.Items.Add.Caption := 'Archived';
+    LPopup := TDaisyMenuPopup.Create(LForm);
+    LForm.Show;
+    Application.ProcessMessages;
+    LPopup.Popup(LItems.Items, 16, Rect(100, 100, 140, 140), False, 0, False);
+    LTextW := LPopup.Width;
+    LPopup.CloseAll;
+    LPopup.Popup(LItems.Items, 16, Rect(100, 100, 140, 140), False, 0, True);
+    LIconW := LPopup.Width;
+    LExpected := MulDiv(36, LPopup.CurrentPPI, 96) + 2 * MulDiv(6, LPopup.CurrentPPI, 96);
+    LPopup.CloseAll;
+    Check(LIconW < LTextW, Format('Icons-only flyout is not narrower (%d vs %d)', [LIconW, LTextW]));
+    Check(LIconW = LExpected, Format('Icons-only flyout is %d wide at %d DPI, expected %d', [LIconW,
+      LPopup.CurrentPPI, LExpected]));
+  finally
+    LForm.Free;
+  end;
+end;
+
 // An icons-only menu lists its top-level rows only, and scales with the DPI like any other
 procedure CheckSidebarMenuScaling;
 const
@@ -280,6 +314,7 @@ begin
     CheckControlScaling;
     CheckHeroScaling;
     CheckSidebarMenuScaling;
+    CheckIconFlyoutScaling;
     CheckWireframeLegibility;
   except
     on E: Exception do
