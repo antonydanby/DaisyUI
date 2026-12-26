@@ -135,6 +135,7 @@ type
     property Text: string read GetText;
     property ItemCount: Integer read GetItemCount;
   published
+    property Background default dbBase200;
     property Style;
     property Items: TStrings read FItems write SetItems;
     // One SVG document per choice; Items at the same indexes supply optional captions
@@ -444,6 +445,7 @@ end;
 constructor TDaisyFmxSelect.Create(AOwner: TComponent);
 begin
   inherited Create(AOwner);
+  Background := dbBase200;
   FItems := TStringList.Create;
   TStringList(FItems).OnChange := ItemsChanged;
   FSVGItems := TDaisySelectSVGItems.Create(Self);
@@ -860,9 +862,9 @@ begin
       if Variant = dvDefault then
         LFill := Theme.Base200
       else
-        LFill := DaisyMix(Theme.Base100, LTint, 0.1);
+        LFill := DaisyMix(BaseSurface, LTint, 0.1);
   else
-    LFill := Theme.Base100;
+    LFill := BaseSurface;
   end;
   if Hot and (Style = dsGhost) then
     LFill := DaisyWithAlpha(Theme.BaseContent, 0.06);
@@ -920,7 +922,7 @@ begin
   begin
     LChip := RectF(LField.Left + LPad - 4, LField.Top - 8,
       LField.Left + LPad + MeasureTextWidth(FLabelText, LSmall, False) + 4, LField.Top + 8);
-    FillRound(LChip, 0, Theme.Base100);
+    FillRound(LChip, 0, BaseSurface);
     DrawText(FLabelText, LChip, LDim, LSmall, False, TTextAlign.Center, TTextAlign.Center, False);
   end
   else if LLabelW > 0 then

@@ -168,6 +168,8 @@ type
       AWidth: Single; ADashed: Boolean; ACorners: TDaisyCorners = DaisyAllCorners);
     function DefaultCornerRadius: Integer; virtual;
     function DefaultShadowSize: Integer; virtual;
+    // The theme colour picked by Background; fields, boxes and switches paint their surface with it
+    function BaseSurface: TAlphaColor;
     function DefaultContentPadding: Integer; virtual;
     function DefaultStyleColors(AState: TDaisyState): TDaisyColors; virtual;
     procedure SizeChanged; virtual;
@@ -496,6 +498,11 @@ begin
 end;
 
 { Tooltips }
+
+function TDaisyControl.BaseSurface: TAlphaColor;
+begin
+  Result := DaisyBaseColor(Theme, FBaseBackground);
+end;
 
 procedure TDaisyControl.SetBaseBackground(const Value: TDaisyBackground);
 begin

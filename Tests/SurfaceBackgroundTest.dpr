@@ -8,12 +8,16 @@ uses
   FMX.Forms, FMX.Types, FMX.Graphics, Daisy.FMX.Control, Daisy.FMX.Dock,
   Daisy.FMX.PageControl, Daisy.FMX.Panel, Daisy.FMX.Card, Daisy.FMX.Chart,
   Daisy.FMX.Countdown, Daisy.FMX.List, Daisy.FMX.ScrollBox, Daisy.FMX.FieldSet,
-  Daisy.FMX.Accordion, Daisy.FMX.Drawer,
+  Daisy.FMX.Accordion, Daisy.FMX.Drawer, Daisy.FMX.Select, Daisy.FMX.TextInput,
+  Daisy.FMX.CheckBox, Daisy.FMX.ThemeController, Daisy.FMX.DatePicker, Daisy.FMX.Radio,
+  Daisy.FMX.TextArea, Daisy.FMX.Toggle,
 {$ELSE}
   Vcl.Forms, Vcl.Controls, Vcl.Graphics, Daisy.VCL.Control, Daisy.VCL.Dock,
   Daisy.VCL.PageControl, Daisy.VCL.Panel, Daisy.VCL.Card, Daisy.VCL.Chart,
   Daisy.VCL.Countdown, Daisy.VCL.List, Daisy.VCL.ScrollBox, Daisy.VCL.FieldSet,
-  Daisy.VCL.Accordion, Daisy.VCL.Drawer,
+  Daisy.VCL.Accordion, Daisy.VCL.Drawer, Daisy.VCL.Select, Daisy.VCL.TextInput,
+  Daisy.VCL.CheckBox, Daisy.VCL.ThemeController, Daisy.VCL.DatePicker, Daisy.VCL.Radio,
+  Daisy.VCL.TextArea, Daisy.VCL.Toggle,
 {$ENDIF}
   Daisy.Theme, Daisy.Widgets;
 
@@ -32,6 +36,14 @@ type
   TTestFieldSet = TDaisyFmxFieldSet;
   TTestAccordion = TDaisyFmxAccordion;
   TTestDrawer = TDaisyFmxDrawer;
+  TTestSelect = TDaisyFmxSelect;
+  TTestTextInput = TDaisyFmxTextInput;
+  TTestCheckBox = TDaisyFmxCheckBox;
+  TTestThemeController = TDaisyFmxThemeController;
+  TTestDatePicker = TDaisyFmxDatePicker;
+  TTestRadio = TDaisyFmxRadio;
+  TTestTextArea = TDaisyFmxTextArea;
+  TTestToggle = TDaisyFmxToggle;
 {$ELSE}
   TTestDock = TDaisyDock;
   TTestSheet = TDaisyTabSheet;
@@ -45,6 +57,14 @@ type
   TTestFieldSet = TDaisyFieldSet;
   TTestAccordion = TDaisyAccordion;
   TTestDrawer = TDaisyDrawer;
+  TTestSelect = TDaisySelect;
+  TTestTextInput = TDaisyTextInput;
+  TTestCheckBox = TDaisyCheckBox;
+  TTestThemeController = TDaisyThemeController;
+  TTestDatePicker = TDaisyDatePicker;
+  TTestRadio = TDaisyRadio;
+  TTestTextArea = TDaisyTextArea;
+  TTestToggle = TDaisyToggle;
 {$ENDIF}
 
 procedure Check(ACondition: Boolean; const AMessage: string);
@@ -594,9 +614,81 @@ begin
   end;
 end;
 
+// Form-control surfaces follow Background; a form styler's Background swaps the theme's bases,
+// so a control keeps its role and takes the swapped colour.
+procedure TestFieldBackground(AClass: TComponentClass);
+const
+  Perm: array[TDaisyBackground, TDaisyBackground] of TDaisyBackground = (
+    (dbBase200, dbBase100, dbBase300),
+    (dbBase100, dbBase200, dbBase300),
+    (dbBase100, dbBase300, dbBase200));
 var
-  F: TForm;
+  C, LCopy: TDaisyControl;
+  LStream: TMemoryStream;
+  LOrigin: TDaisyTheme;
+  LStyler, LBackground: TDaisyBackground;
 begin
+  C := TDaisyControl(AClass.Create(nil));
+  try
+    Check(GetPropInfo(C.ClassInfo, 'Background') <> nil, C.ClassName + ': missing Background');
+    Check(GetOrdProp(C, 'Background') = Ord(dbBase200), C.ClassName + ': wrong default background');
+    C.ThemeKind := dtInherit;
+    LOrigin := DaisyGetTheme(dtLight, dbBase200);
+    try
+      for LStyler := Low(TDaisyBackground) to High(TDaisyBackground) do
+      begin
+        DaisyThemes.Apply(dtLight, LStyler);
+        for LBackground := Low(TDaisyBackground) to High(TDaisyBackground) do
+        begin
+          SetOrdProp(C, 'Background', Ord(LBackground));
+          Check(TControlProbe(C).BaseSurface =
+            DaisyBaseColor(LOrigin, Perm[LStyler, LBackground]),
+            C.ClassName + ': form styler background rule broken');
+        end;
+      end;
+    finally
+      DaisyThemes.Apply(dtLight, dbBase200);
+    end;
+    SetOrdProp(C, 'Background', Ord(dbBase300));
+    LStream := TMemoryStream.Create;
+    LCopy := TDaisyControl(AClass.Create(nil));
+    try
+      LStream.WriteComponent(C);
+      LStream.Position := 0;
+      LStream.ReadComponent(LCopy);
+      Check(GetOrdProp(LCopy, 'Background') = Ord(dbBase300), C.ClassName + ': background did not stream');
+    finally
+      LCopy.Free;
+      LStream.Free;
+    end;
+  finally
+    C.Free;
+  end;
+end;
+
+procedure TestFieldPixel(AForm: TForm);
+var
+  T: TTestTextInput;
+  LBackground: TDaisyBackground;
+begin
+  T := TTestTextInput.Create(AForm);
+  try
+    T.Parent := AForm;
+    T.ThemeKind := dtLight;
+    T.SetBounds(0, 0, 220, 48);
+    for LBackground := Low(TDaisyBackground) to High(TDaisyBackground) do
+    begin
+      T.Background := LBackground;
+      Check(ControlPixel(T, 200, Round(T.Height / 2)) = ExpectedPixel(DaisyBaseColor(T.Theme, LBackground)),
+        'Text input did not paint the selected background');
+    end;
+  finally
+    T.Free;
+  end;
+end;
+
+var
+  F: TForm;begin
   try
     Application.Initialize;
     F := TForm.CreateNew(nil);
@@ -622,6 +714,16 @@ begin
       TestFieldSetStyles;
       Writeln('Accordion'); TestBackgroundOnly(F, TTestAccordion);
       Writeln('Drawer'); TestBackgroundOnly(F, TTestDrawer);
+      Writeln('Form controls');
+      TestFieldBackground(TTestSelect);
+      TestFieldBackground(TTestTextInput);
+      TestFieldBackground(TTestTextArea);
+      TestFieldBackground(TTestDatePicker);
+      TestFieldBackground(TTestCheckBox);
+      TestFieldBackground(TTestRadio);
+      TestFieldBackground(TTestToggle);
+      TestFieldBackground(TTestThemeController);
+      TestFieldPixel(F);
     finally
       F.Free;
     end;
