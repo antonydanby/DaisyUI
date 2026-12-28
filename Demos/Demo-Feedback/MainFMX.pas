@@ -107,7 +107,6 @@ type
     b4_radFilled: TDaisyFmxRadialProgress;
     b4_radThick: TDaisyFmxRadialProgress;
     b4_radText: TDaisyFmxRadialProgress;
-    b4_radLive: TDaisyFmxRadialProgress;
     btnRadialAdd: TDaisyFmxButton;
     btnRadialReset: TDaisyFmxButton;
     tabToast: TDaisyFmxTabSheet;
@@ -164,6 +163,12 @@ type
     b4_actProgReset: TAction;
     Styler: TDaisyFmxFormStyler;
     BaseColourSelect: TDaisyFmxSelect;
+    b4_radLive: TDaisyFmxRadialProgress;
+    progress_XXL_02: TDaisyFmxRadialProgress;
+    load_XXL_01: TDaisyFmxLoading;
+    load_XXL_02: TDaisyFmxLoading;
+    load_XXL_03: TDaisyFmxLoading;
+    load_XXL_04: TDaisyFmxLoading;
     procedure b2_AnimationFinished(Sender: TObject);
     procedure b2_ToastClearClick(Sender: TObject);
     procedure b2_ToastDurationChange(Sender: TObject);

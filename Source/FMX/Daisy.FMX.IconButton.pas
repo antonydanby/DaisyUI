@@ -43,6 +43,8 @@ end;
 
 procedure TDaisyFmxIconButton.SizeChanged;
 begin
+  if IsUserSized then
+    Exit;
   SetBounds(Position.X, Position.Y, DaisyFieldHeight(SizeKind), DaisyFieldHeight(SizeKind));
 end;
 

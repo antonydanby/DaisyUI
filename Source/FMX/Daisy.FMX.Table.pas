@@ -382,16 +382,16 @@ end;
 
 function TDaisyFmxTable.PadX: Single;
 const
-  C: array[TDaisySize] of Integer = (8, 12, 16, 20, 24);
+  C: array[dzXS..dzXL] of Integer = (8, 12, 16, 20, 24);
 begin
-  Result := C[SizeKind];
+  Result := C[DaisyMetricSize(SizeKind)];
 end;
 
 function TDaisyFmxTable.PadY: Single;
 const
-  C: array[TDaisySize] of Integer = (4, 8, 12, 16, 20);
+  C: array[dzXS..dzXL] of Integer = (4, 8, 12, 16, 20);
 begin
-  Result := C[SizeKind];
+  Result := C[DaisyMetricSize(SizeKind)];
 end;
 
 function TDaisyFmxTable.LineHeight: Single;
@@ -745,6 +745,8 @@ procedure TDaisyFmxTable.UpdateSize;
 var
   LHeight: Single;
 begin
+  if IsUserSized then
+    Exit;
   if (not FAutoHeight) or FUpdating or (csLoading in ComponentState) then
     Exit;
   LHeight := ContentHeight + 2 * Inset;

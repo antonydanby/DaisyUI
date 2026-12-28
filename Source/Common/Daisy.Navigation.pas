@@ -517,23 +517,23 @@ end;
 
 function DaisyDockThickness(ASize: TDaisySize): Integer;
 const
-  C: array[TDaisySize] of Integer = (44, 52, 64, 72, 80);
+  C: array[dzXS..dzXL] of Integer = (44, 52, 64, 72, 80);
 begin
-  Result := C[ASize];
+  Result := C[DaisyMetricSize(ASize)];
 end;
 
 function DaisyDockIconSize(ASize: TDaisySize): Integer;
 const
-  C: array[TDaisySize] of Integer = (16, 18, 20, 24, 28);
+  C: array[dzXS..dzXL] of Integer = (16, 18, 20, 24, 28);
 begin
-  Result := C[ASize];
+  Result := C[DaisyMetricSize(ASize)];
 end;
 
 function DaisyDockFontSize(ASize: TDaisySize): Integer;
 const
-  C: array[TDaisySize] of Integer = (9, 10, 11, 12, 14);
+  C: array[dzXS..dzXL] of Integer = (9, 10, 11, 12, 14);
 begin
-  Result := C[ASize];
+  Result := C[DaisyMetricSize(ASize)];
 end;
 
 function DaisyDockCollapsedThickness(ASize: TDaisySize): Integer;
@@ -543,16 +543,16 @@ end;
 
 function DaisyStepCircle(ASize: TDaisySize): Integer;
 const
-  C: array[TDaisySize] of Integer = (20, 26, 32, 40, 48);
+  C: array[dzXS..dzXL] of Integer = (20, 26, 32, 40, 48);
 begin
-  Result := C[ASize];
+  Result := C[DaisyMetricSize(ASize)];
 end;
 
 function DaisyStepLine(ASize: TDaisySize): Integer;
 const
-  C: array[TDaisySize] of Integer = (4, 6, 8, 10, 12);
+  C: array[dzXS..dzXL] of Integer = (4, 6, 8, 10, 12);
 begin
-  Result := C[ASize];
+  Result := C[DaisyMetricSize(ASize)];
 end;
 
 end.

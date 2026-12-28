@@ -288,6 +288,8 @@ var
   LHeader: TRect;
   LHeight: Integer;
 begin
+  if IsUserSized then
+    Exit;
   if (not FAutoHeight) or FUpdating or (csLoading in ComponentState) then
     Exit;
   BuildLayout(LBodyH, LHeader);

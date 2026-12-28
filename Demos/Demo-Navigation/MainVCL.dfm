@@ -779,11 +779,11 @@ object PaletteDemoForm: TPaletteDemoForm
           object sm_lblHint: TLabel
             Left = 16
             Top = 36
-            Width = 655
+            Width = 634
             Height = 15
             Caption = 
-              'An item with sub-items opens a flyout. An expanded dock shows' +
-              ' icons and captions; a collapsed dock shows icons only.'
+              'An item with sub-items opens a flyout. An expanded dock shows ic' +
+              'ons and captions; a collapsed dock shows icons only.'
             Font.Charset = DEFAULT_CHARSET
             Font.Color = 1775640
             Font.Height = -12

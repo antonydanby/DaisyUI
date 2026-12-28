@@ -222,6 +222,8 @@ procedure TDaisyAccordion.UpdateHeight;
 var
   LHeight: Integer;
 begin
+  if IsUserSized then
+    Exit;
   if FUpdating or (csLoading in ComponentState) or not HandleAllocated then
     Exit;
   LHeight := TotalHeight;

@@ -56,7 +56,7 @@ type
 implementation
 
 const
-  CDotSizes: array[TDaisySize] of Integer = (2, 4, 8, 12, 16);
+  CDotSizes: array[dzXS..dzXL] of Integer = (2, 4, 8, 12, 16);
 
 { TDaisyFmxStatus }
 
@@ -146,9 +146,9 @@ end;
 function TDaisyFmxStatus.BaseUnit: Single;
 begin
   if FIcon.IsEmpty then
-    Result := CDotSizes[SizeKind]
+    Result := CDotSizes[DaisyMetricSize(SizeKind)]
   else
-    Result := Max(12, 2 * CDotSizes[SizeKind]);
+    Result := Max(12, 2 * CDotSizes[DaisyMetricSize(SizeKind)]);
 end;
 
 function TDaisyFmxStatus.CellSize: Single;
@@ -163,6 +163,8 @@ procedure TDaisyFmxStatus.UpdateSize;
 var
   LSide: Single;
 begin
+  if IsUserSized then
+    Exit;
   if (not FAutoFit) or FUpdating or (csLoading in ComponentState) then
     Exit;
   LSide := CellSize;

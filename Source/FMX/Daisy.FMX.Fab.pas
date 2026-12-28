@@ -145,7 +145,7 @@ end;
 
 procedure TDaisyFmxFloatingActionButton.SizeChanged;
 begin
-  if FOpen then
+  if FOpen or IsUserSized then
     Exit;
   SetBounds(Position.X, Position.Y, Diameter + 2 * ResolvedShadowSize, Diameter + 2 * ResolvedShadowSize);
 end;

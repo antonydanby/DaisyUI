@@ -197,6 +197,8 @@ procedure TDaisyFmxAccordion.UpdateHeight;
 var
   LHeight: Single;
 begin
+  if IsUserSized then
+    Exit;
   if FUpdating or (csLoading in ComponentState) then
     Exit;
   LHeight := Ceil(TotalHeight);

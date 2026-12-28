@@ -446,6 +446,39 @@ begin
   end;
 end;
 
+procedure TestUserDefinedSize(Form: TForm);
+var
+  B: TButton;
+  L: TLoading;
+begin
+  B := TButton.Create(Form);
+  L := TLoading.Create(Form);
+  try
+    B.Parent := Form;
+    L.Parent := Form;
+    B.SizeKind := dzUserDefined;
+    B.SetBounds(20, 20, 300, 100);
+    B.BiDiMode := bdRightToLeft;
+    B.Aura := akDefault;
+    B.SizeKind := dzUserDefined;
+    Check((Round(B.Width) = 300) and (Round(B.Height) = 100), 'A user defined button snapped back to a size');
+    InkBounds(B, 'Metrics still work');
+    B.SizeKind := dzLG;
+    Check(Round(B.Height) < 100, 'A named size no longer snaps a button back');
+
+    L.SizeKind := dzUserDefined;
+    L.SetBounds(20, 140, 120, 120);
+    L.AutoFit := False;
+    L.AutoFit := True;
+    Check((Round(L.Width) = 120) and (Round(L.Height) = 120), 'A user defined loading control snapped back to a size');
+    L.SizeKind := dzXL;
+    Check(Round(L.Width) < 120, 'A named size no longer snaps a loading control back');
+  finally
+    L.Free;
+    B.Free;
+  end;
+end;
+
 procedure TestButtonAction(Form: TForm);
 var
   Button: TButton;
@@ -1282,6 +1315,7 @@ begin
 {$IFNDEF ALERT_ONLY}
       TestButton(Form);
       TestAuraButtonRtl(Form);
+      TestUserDefinedSize(Form);
       TestPastelButtonColors(Form);
       TestPastelLoadingContrast(Form);
       TestPastelDropdownHighlight(Form);

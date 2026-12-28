@@ -70,6 +70,7 @@ type
     function ToggleReserve: Integer;
     procedure DrawItems(const AColors: TDaisyColors);
     procedure DrawToggle(const AColors: TDaisyColors; AItem: Integer);
+    function ThicknessFollowsSize: Boolean;
     procedure UpdateThickness;
     procedure ActivateItem(AIndex: Integer);
     function FlyoutSide: TDaisyPopupSide;
@@ -423,14 +424,14 @@ begin
     Exit;
   end;
   // remember a width that does not follow SizeKind so that expanding can restore it
-  if (FVisibleState = vsExpanded) and IsVertical and not FAutoThickness and
+  if (FVisibleState = vsExpanded) and IsVertical and not ThicknessFollowsSize and
     (Width > ScaleValue(CToggleSize)) then
     FExpandedSize := Width;
   LRight := Left + Width;
   FVisibleState := Value;
   if IsVertical then
   begin
-    if (Value = vsExpanded) and (not FAutoThickness) and (FExpandedSize > 0) and
+    if (Value = vsExpanded) and (not ThicknessFollowsSize) and (FExpandedSize > 0) and
       not (Align in [alTop, alBottom, alClient]) then
     begin
       FUpdating := True;
@@ -489,6 +490,12 @@ begin
   Invalidate;
 end;
 
+// A user defined size, like AutoThickness = False, keeps the width the user gave an expanded dock
+function TDaisyDock.ThicknessFollowsSize: Boolean;
+begin
+  Result := FAutoThickness and not IsUserSized;
+end;
+
 procedure TDaisyDock.UpdateThickness;
 var
   LThickness: Integer;
@@ -499,7 +506,7 @@ begin
     vsFullyCollapsed: LThickness := ScaleValue(CToggleSize);
     vsCollapsed: LThickness := ScaleValue(DaisyDockCollapsedThickness(SizeKind));
   else
-    if FAutoThickness then
+    if ThicknessFollowsSize then
       LThickness := Thickness
     else
       Exit;

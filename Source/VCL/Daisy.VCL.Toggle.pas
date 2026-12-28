@@ -82,7 +82,7 @@ type
 implementation
 
 const
-  CTrackHeights: array[TDaisySize] of Integer = (16, 20, 24, 28, 32);
+  CTrackHeights: array[dzXS..dzXL] of Integer = (16, 20, 24, 28, 32);
   CSlideSeconds = 0.16;
   CCheckPath = 'M5 12l5 5l10 -10';
   CCrossPath = 'M6 6l12 12M18 6l-12 12';
@@ -287,7 +287,7 @@ end;
 
 function TDaisyToggle.TrackHeight: Integer;
 begin
-  Result := ScaleValue(CTrackHeights[SizeKind]);
+  Result := ScaleValue(CTrackHeights[DaisyMetricSize(SizeKind)]);
 end;
 
 function TDaisyToggle.TrackWidth: Integer;
@@ -304,6 +304,8 @@ procedure TDaisyToggle.UpdateSize;
 var
   LWidth, LHeight: Integer;
 begin
+  if IsUserSized then
+    Exit;
   if (not FAutoFit) or FUpdating or (csLoading in ComponentState) then
     Exit;
   LHeight := TrackHeight + 2 * Margin;

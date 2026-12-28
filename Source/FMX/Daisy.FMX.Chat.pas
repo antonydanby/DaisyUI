@@ -316,6 +316,8 @@ procedure TDaisyFmxChatBubble.UpdateHeight;
 var
   LHeight: Single;
 begin
+  if IsUserSized then
+    Exit;
   if (not FAutoHeight) or FUpdating or (csLoading in ComponentState) then
     Exit;
   LHeight := BuildLayout.Height;

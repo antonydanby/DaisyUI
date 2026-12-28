@@ -122,7 +122,7 @@ type
 implementation
 
 const
-  CFontSizes: array[TDaisySize] of Integer = (10, 11, 12, 14, 16);
+  CFontSizes: array[dzXS..dzXL] of Integer = (10, 11, 12, 14, 16);
 
 { TDaisyChart }
 
@@ -207,7 +207,7 @@ end;
 
 function TDaisyChart.ChartFontSize: Integer;
 begin
-  Result := CFontSizes[SizeKind];
+  Result := CFontSizes[DaisyMetricSize(SizeKind)];
 end;
 
 procedure TDaisyChart.PrepareEngine;

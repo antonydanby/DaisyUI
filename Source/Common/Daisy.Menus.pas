@@ -230,8 +230,9 @@ begin
     dzSM: Result := 30;
     dzMD: Result := 36;
     dzLG: Result := 44;
+    dzXL: Result := 52;
   else
-    Result := 52;
+    Result := 36;
   end;
 end;
 

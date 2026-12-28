@@ -431,9 +431,9 @@ end;
 
 function TDaisyFmxCountdown.DigitSize: Integer;
 const
-  C: array[TDaisySize] of Integer = (16, 24, 36, 48, 60);
+  C: array[dzXS..dzXL] of Integer = (16, 24, 36, 48, 60);
 begin
-  Result := C[SizeKind];
+  Result := C[DaisyMetricSize(SizeKind)];
 end;
 
 function TDaisyFmxCountdown.LabelSize: Integer;
@@ -536,6 +536,8 @@ procedure TDaisyFmxCountdown.UpdateSize;
 var
   LSize: TSizeF;
 begin
+  if IsUserSized then
+    Exit;
   if (not FAutoFit) or FUpdating or (csLoading in ComponentState) then
     Exit;
   BuildLayout(LSize);

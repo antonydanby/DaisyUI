@@ -69,7 +69,7 @@ type
 implementation
 
 const
-  CBoxSizes: array[TDaisySize] of Integer = (16, 20, 24, 28, 32);
+  CBoxSizes: array[dzXS..dzXL] of Integer = (16, 20, 24, 28, 32);
 
 { TDaisyRadio }
 
@@ -258,7 +258,7 @@ end;
 
 function TDaisyRadio.BoxSize: Integer;
 begin
-  Result := ScaleValue(CBoxSizes[SizeKind]);
+  Result := ScaleValue(CBoxSizes[DaisyMetricSize(SizeKind)]);
 end;
 
 function TDaisyRadio.Margin: Integer;
@@ -270,6 +270,8 @@ procedure TDaisyRadio.UpdateSize;
 var
   LWidth, LHeight: Integer;
 begin
+  if IsUserSized then
+    Exit;
   if (not FAutoFit) or FUpdating or (csLoading in ComponentState) then
     Exit;
   LHeight := BoxSize + 2 * Margin;

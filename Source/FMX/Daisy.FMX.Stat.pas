@@ -321,6 +321,8 @@ var
   LSize: TSizeF;
   LMargin: Single;
 begin
+  if IsUserSized then
+    Exit;
   if (not FAutoFit) or FUpdating or (csLoading in ComponentState) then
     Exit;
   BuildLayout(LSize);

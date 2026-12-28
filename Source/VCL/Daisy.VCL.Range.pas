@@ -325,6 +325,8 @@ procedure TDaisyRange.UpdateSize;
 var
   LThickness: Integer;
 begin
+  if IsUserSized then
+    Exit;
   if (not FAutoFit) or FUpdating or (csLoading in ComponentState) then
     Exit;
   LThickness := ThumbSize + TickExtent;

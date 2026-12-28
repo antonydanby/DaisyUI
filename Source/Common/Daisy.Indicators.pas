@@ -29,9 +29,9 @@ implementation
 
 function DaisyIndicatorStatusSize(ASize: TDaisySize): Integer;
 const
-  C: array[TDaisySize] of Integer = (4, 6, 8, 12, 16);
+  C: array[dzXS..dzXL] of Integer = (4, 6, 8, 12, 16);
 begin
-  Result := C[ASize];
+  Result := C[DaisyMetricSize(ASize)];
 end;
 
 procedure DaisyIndicatorLayout(const AClient: TRectF; AItemW, AItemH: Single;

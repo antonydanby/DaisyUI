@@ -44,6 +44,8 @@ end;
 
 procedure TDaisyIconButton.SizeChanged;
 begin
+  if IsUserSized then
+    Exit;
   SetBounds(Left, Top, ScaleValue(DaisyFieldHeight(SizeKind)), ScaleValue(DaisyFieldHeight(SizeKind)));
 end;
 

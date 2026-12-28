@@ -114,6 +114,8 @@ procedure TDaisyFmxLink.UpdateSize;
 var
   LW, LH: Single;
 begin
+  if IsUserSized then
+    Exit;
   if (not FAutoFit) or FUpdating or (csLoading in ComponentState) then
     Exit;
   LW := MeasureTextWidth(FText, DaisyFontSize(SizeKind), False) + 2 * 2;

@@ -1441,6 +1441,8 @@ procedure TDaisyFmxTextInput.UpdateSize;
 var
   LHeight: Single;
 begin
+  if IsUserSized then
+    Exit;
   if (not FAutoFit) or FUpdating or (csLoading in ComponentState) then
     Exit;
   LHeight := TopOffset + DaisyFieldHeight(SizeKind) + HintArea;

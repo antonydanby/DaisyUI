@@ -523,7 +523,6 @@ object PaletteDemoForm: TPaletteDemoForm
         Size.Height = 30.000000000000000000
         Size.PlatformDefault = False
         TabOrder = 1
-        Checked = True
         Text = 'Option A'
         OnChange = ed_RadioChange
       end

@@ -199,6 +199,8 @@ var
   LFont: Integer;
   LWidth, LHeight: Single;
 begin
+  if IsUserSized then
+    Exit;
   if (not FAutoFit) or FUpdating or (csLoading in ComponentState) then
     Exit;
   LFont := DaisyFontSize(SizeKind);

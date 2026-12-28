@@ -75,7 +75,7 @@ type
 implementation
 
 const
-  CItemSizes: array[TDaisySize] of Integer = (16, 20, 24, 28, 32);
+  CItemSizes: array[dzXS..dzXL] of Integer = (16, 20, 24, 28, 32);
 
 { TDaisyRating }
 
@@ -125,7 +125,7 @@ end;
 
 function TDaisyRating.ItemSize: Integer;
 begin
-  Result := ScaleValue(CItemSizes[SizeKind]);
+  Result := ScaleValue(CItemSizes[DaisyMetricSize(SizeKind)]);
 end;
 
 function TDaisyRating.Gap: Integer;
@@ -151,6 +151,8 @@ procedure TDaisyRating.UpdateSize;
 var
   LW, LH: Integer;
 begin
+  if IsUserSized then
+    Exit;
   if (not FAutoFit) or FUpdating or (csLoading in ComponentState) then
     Exit;
   LW := FCount * ItemSize + Max(0, FCount - 1) * Gap;

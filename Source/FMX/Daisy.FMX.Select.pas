@@ -694,6 +694,8 @@ var
   LLegend, LField, LHint: TRectF;
   LHeight: Single;
 begin
+  if IsUserSized then
+    Exit;
   if (not FAutoFit) or FUpdating or (csLoading in ComponentState) then
     Exit;
   GetLayout(LLegend, LField, LHint);
