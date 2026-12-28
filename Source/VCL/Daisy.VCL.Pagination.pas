@@ -523,7 +523,7 @@ begin
   if (Button <> mbLeft) or (csDesigning in ComponentState) then
     Exit;
   LCells := BuildCells;
-  LIndex := TrackedItemAt(MirrorPoint(Point(X, Y)));
+  LIndex := TrackedItemAt(Point(X, Y));
   if LIndex >= 0 then
     Activate(LCells[LIndex]);
 end;

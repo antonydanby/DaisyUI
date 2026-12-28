@@ -669,6 +669,7 @@ begin
   if FPopup = nil then
   begin
     FPopup := TDaisyFmxMenuPopup.Create(Self);
+    FPopup.ShowSubMenuMark := False;
     FPopup.OnClosed := PopupClosed;
     FPopup.OnItemClick := PopupItemClick;
     FPopup.OnOutsideMove := PopupOutsideMove;
@@ -710,7 +711,7 @@ procedure TDaisyFmxDock.PopupOutsideMove(Sender: TObject; const APoint: TPointF)
 var
   LIndex: Integer;
 begin
-  LIndex := TrackedItemAt(AbsoluteToLocal(APoint));
+  LIndex := TrackedItemAt(MirrorPoint(AbsoluteToLocal(APoint)));
   if (LIndex >= 0) and (LIndex <> FOpenIndex) then
     OpenFlyout(LIndex);
 end;
@@ -762,7 +763,7 @@ begin
   if (Button = TMouseButton.mbLeft) and not (csDesigning in ComponentState) then
   begin
     SetFocus;
-    LItem := TrackedItemAt(PointF(X, Y));
+    LItem := TrackedItemAt(MirrorPoint(PointF(X, Y)));
     if LItem = CCollapseItem then
     begin
       if Enabled and (FVisibleState > vsFullyCollapsed) then

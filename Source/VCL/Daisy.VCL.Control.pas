@@ -818,7 +818,7 @@ procedure TDaisyControl.MouseMove(Shift: TShiftState; X, Y: Integer);
 begin
   inherited MouseMove(Shift, X, Y);
   if not (csDesigning in ComponentState) then
-    SetTrackedItem(TrackedItemAt(MirrorPoint(Point(X, Y))));
+    SetTrackedItem(TrackedItemAt(Point(X, Y)));
 end;
 
 procedure TDaisyControl.SetPressed(const Value: Boolean);
@@ -1960,8 +1960,7 @@ end;
 procedure TDaisyControl.CMBiDiModeChanged(var Message: TMessage);
 begin
   inherited; // TWinControl also propagates CM_PARENTBIDIMODECHANGED to the children
-  Invalidate;
-  SizeChanged;
+  Invalidate; // the direction does not change a control's size, so SizeChanged must not run
 end;
 
 class procedure TDaisyControl.ApplyBiDiMode(AForm: TWinControl; AMode: TBiDiMode; AFlipChildren: Boolean);

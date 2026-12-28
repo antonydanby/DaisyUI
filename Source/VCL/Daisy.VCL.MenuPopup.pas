@@ -44,6 +44,7 @@ type
     FIconPx: Integer;
     FReserve: Boolean;
     FIconsOnly: Boolean;
+    FShowSubMenuMark: Boolean;
     FHot: Integer;
     FParentPopup: TDaisyMenuPopup;
     FChild: TDaisyMenuPopup;
@@ -92,6 +93,8 @@ type
     // Closes this popup and every sub menu
     procedure CloseAll;
     function IsOpen: Boolean;
+    // Rows that open a sub menu show an arrow, unless this is turned off (the dock leaves it out)
+    property ShowSubMenuMark: Boolean read FShowSubMenuMark write FShowSubMenuMark default True;
     property OnItemClick: TDaisyMenuItemEvent read FOnItemClick write FOnItemClick;
     property OnClosed: TNotifyEvent read FOnClosed write FOnClosed;
     // Mouse moves that land outside every popup (the owner may react, e.g. a menu bar)
@@ -331,6 +334,7 @@ begin
   inherited Create(AOwner);
   FShown := TList<TDaisyMenuItem>.Create;
   FHot := -1;
+  FShowSubMenuMark := True;
   ControlStyle := ControlStyle - [csParentBackground] + [csOpaque];
   Visible := False;
   TabStop := False;
@@ -511,6 +515,7 @@ begin
     FChild := TDaisyMenuPopup.Create(Self);
     FChild.FParentPopup := Self;
   end;
+  FChild.ShowSubMenuMark := FShowSubMenuMark;
   FChild.ThemeKind := ThemeKind;
   FChild.SizeKind := SizeKind;
   FChild.Font.Assign(Font);
@@ -653,7 +658,7 @@ begin
   SetLength(FRects, FShown.Count);
   for I := 0 to FShown.Count - 1 do
   begin
-    if FShown[I].HasChildren and not FShown[I].Title and not AIconsOnly then
+    if FShown[I].HasChildren and not FShown[I].Title and not AIconsOnly and FShowSubMenuMark then
       LStyle.Chevron := mcRight
     else
       LStyle.Chevron := mcNone;
@@ -773,7 +778,7 @@ begin
   for I := 0 to FShown.Count - 1 do
   begin
     LStyle.Hot := I = FHot;
-    if FShown[I].HasChildren and not FShown[I].Title and not FIconsOnly then
+    if FShown[I].HasChildren and not FShown[I].Title and not FIconsOnly and FShowSubMenuMark then
       LStyle.Chevron := mcRight
     else
       LStyle.Chevron := mcNone;

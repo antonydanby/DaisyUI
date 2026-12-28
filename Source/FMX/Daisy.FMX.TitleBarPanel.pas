@@ -420,7 +420,7 @@ var
 begin
   inherited MouseDown(Button, Shift, X, Y);
   if (Button <> TMouseButton.mbLeft) or (csDesigning in ComponentState) or not DrawsChrome
-    or (TrackedItemAt(PointF(X, Y)) <> -1) then
+    or (TrackedItemAt(MirrorPoint(PointF(X, Y))) <> -1) then
     Exit;
   LForm := ParentForm;
   if LForm = nil then
@@ -446,7 +446,7 @@ begin
   if (Button <> TMouseButton.mbLeft) or (csDesigning in ComponentState) then
     Exit;
   LForm := ParentForm;
-  LItem := TrackedItemAt(PointF(X, Y));
+  LItem := TrackedItemAt(MirrorPoint(PointF(X, Y)));
   if (LForm = nil) or (LItem = -1) then
     Exit;
   case TDaisyFmxTitleButton(LItem) of

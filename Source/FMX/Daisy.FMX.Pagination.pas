@@ -497,7 +497,7 @@ begin
     Exit;
   SetFocus;
   LCells := BuildCells;
-  LIndex := TrackedItemAt(PointF(X, Y));
+  LIndex := TrackedItemAt(MirrorPoint(PointF(X, Y)));
   if LIndex >= 0 then
     Activate(LCells[LIndex]);
 end;

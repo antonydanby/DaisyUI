@@ -186,6 +186,8 @@ type
     function BeginUpright(var ABox: TRectF; AGlyph: Boolean = False): Boolean;
     procedure EndUpright(AActive: Boolean);
     function MirrorX(AX: Single): Single;
+    // Mouse coordinates are physical; hit testing works in the logical (unmirrored) layout
+    function MirrorPoint(const APoint: TPointF): TPointF;
     function LocalToAbsoluteRect(const ARect: TRectF): TRectF;
     procedure ParentChanged; override;
     // Directional glyphs (arrows, chevrons) stay mirrored when this is True
@@ -1255,8 +1257,7 @@ procedure TDaisyControl.BiDiModeChanged;
 
 begin
   Notify(Self);
-  SizeChanged;
-  Repaint;
+  Repaint; // the direction does not change a control's size, so SizeChanged must not run
 end;
 
 class procedure TDaisyControl.ApplyBiDiMode(AForm: TCommonCustomForm; AMode: TBiDiMode;
@@ -1317,6 +1318,13 @@ end;
 function TDaisyControl.MirrorX(AX: Single): Single;
 begin
   Result := Width - AX;
+end;
+
+function TDaisyControl.MirrorPoint(const APoint: TPointF): TPointF;
+begin
+  Result := APoint;
+  if IsRTL then
+    Result.X := Width - APoint.X;
 end;
 
 function TDaisyControl.MirrorMatrix: TMatrix;
@@ -1954,7 +1962,7 @@ begin
   inherited;
   if not (csDesigning in ComponentState) then
   begin
-    SetTrackedItem(TrackedItemAt(PointF(X, Y)));
+    SetTrackedItem(TrackedItemAt(MirrorPoint(PointF(X, Y))));
     if TDaisyHintBubble.HoverShowing(Self) and not FHintCursor.Contains(PointF(X, Y)) then
       RestartHint;
   end;

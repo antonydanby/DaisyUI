@@ -782,7 +782,7 @@ object PaletteDemoForm: TPaletteDemoForm
             Width = 655
             Height = 15
             Caption = 
-              'An item showing a chevron opens a flyout. An expanded dock shows' +
+              'An item with sub-items opens a flyout. An expanded dock shows' +
               ' icons and captions; a collapsed dock shows icons only.'
             Font.Charset = DEFAULT_CHARSET
             Font.Color = 1775640
