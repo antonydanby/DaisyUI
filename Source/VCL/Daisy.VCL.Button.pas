@@ -175,7 +175,7 @@ procedure TDaisyButton.SizeChanged;
 begin
   // WordWrap can be streamed after SizeKind; keep the persisted multiline bounds.
   if not WordWrap and not (csLoading in ComponentState) then
-    Height := ScaleValue(DaisyFieldHeight(SizeKind));
+    Height := ScaleValue(DaisyFieldHeight(SizeKind)) + 2 * AuraMargin;
 end;
 
 procedure TDaisyButton.DrawContent(const AColors: TDaisyColors; const ARect: TRect);

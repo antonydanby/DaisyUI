@@ -3,7 +3,7 @@ program NavigationDemoTest;
 {$APPTYPE CONSOLE}
 
 uses
-  System.SysUtils, System.Classes, System.Types, System.UITypes,
+  System.SysUtils, System.Classes, System.Types, System.UITypes, Winapi.Windows, Winapi.Messages,
 {$IFDEF NAVIGATION_FMX}
   FMX.Forms, FMX.Types, FMX.Graphics, Daisy.FMX.MainMenu, Daisy.FMX.Menu,
   Daisy.FMX.MenuPopup, Daisy.FMX.Dock,
@@ -442,6 +442,7 @@ begin
       if F.sm_dockLeftExp.Components[I] is TTestPopup then
         LPopup := TTestPopup(F.sm_dockLeftExp.Components[I]);
     Check(LPopup <> nil, 'The second dock item did not open its flyout');
+    Check(not LPopup.ShowSubMenuMark, 'A dock flyout must not show sub-menu arrows');
     LPopup.OnItemClick(LPopup, F.sm_dockLeftExp.Items[1].Items[0]);
     Check(F.sm_dockLeftExp.ItemIndex = 1, 'A flyout item must select its dock item');
     CloseDockFlyout(F.sm_dockLeftExp);
@@ -449,6 +450,45 @@ begin
     // an item may hold sub-items that are all hidden; it then behaves as a plain item
     F.sm_dockLeftExp.Items[2].Items.Add.Visible := False;
     Check(not F.sm_dockLeftExp.Items[2].HasSubMenu, 'Hidden sub-items must not make a sub-menu');
+  finally
+    F.Free;
+  end;
+  Application.ProcessMessages;
+end;
+
+procedure ClickDock(ADock: TTestDock; X, Y: Integer);
+begin
+{$IFDEF NAVIGATION_FMX}
+  TDockAccess(ADock).MouseUp(TMouseButton.mbLeft, [], X, Y);
+{$ELSE}
+  // a real mouse message, so the control's own right-to-left mirroring is exercised
+  ADock.Perform(WM_LBUTTONUP, 0, MakeLong(X, Y));
+{$ENDIF}
+end;
+
+procedure TestDockRtlToggle;
+var
+  F: TPaletteDemoForm;
+  LDock: TTestDock;
+  LX: Integer;
+begin
+  F := TPaletteDemoForm.Create(nil);
+  try
+    F.Show;
+    F.pcMain.ActivePage := F.tabDock;
+    F.tabDockPages.ActivePage := F.tabDockSubMenus;
+    Pump;
+    LDock := F.sm_dockLeftExp;
+    LDock.BiDiMode := bdRightToLeft;
+    Pump;
+    // a left dock is mirrored to the right, so its inner-edge toggle is at the physical right
+    LX := Round(LDock.Width) - 8;
+    ClickDock(LDock, LX, 12);
+    ClickDock(LDock, LX, Round(LDock.Height) - 12);
+    Check(LDock.VisibleState = vsCollapsed, 'The dock toggle did not collapse the dock in RTL');
+    ClickDock(LDock, Round(LDock.Width) div 2, 12);
+    ClickDock(LDock, Round(LDock.Width) div 2, Round(LDock.Height) - 12);
+    Check(LDock.VisibleState = vsExpanded, 'The dock toggle did not expand the dock in RTL');
   finally
     F.Free;
   end;
@@ -463,6 +503,7 @@ begin
     TestSidebarIconsOnly;
     TestDrawerIconsFlyout;
     TestDockSubMenus;
+    TestDockRtlToggle;
     Writeln('Navigation demo appearance, drawer, sidebar, icon flyout and dock sub-menu checks passed.');
   except
     on E: Exception do

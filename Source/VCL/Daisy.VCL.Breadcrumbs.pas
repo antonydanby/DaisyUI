@@ -257,7 +257,7 @@ begin
   inherited MouseUp(Button, Shift, X, Y);
   if (Button <> mbLeft) or (csDesigning in ComponentState) then
     Exit;
-  LIndex := TrackedItemAt(MirrorPoint(Point(X, Y)));
+  LIndex := TrackedItemAt(Point(X, Y));
   if not IsLink(LIndex) then
     Exit;
   FItems[LIndex].Click;

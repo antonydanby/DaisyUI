@@ -647,6 +647,7 @@ begin
   if FPopup = nil then
   begin
     FPopup := TDaisyMenuPopup.Create(Self);
+    FPopup.ShowSubMenuMark := False;
     FPopup.OnClosed := PopupClosed;
     FPopup.OnItemClick := PopupItemClick;
     FPopup.OnOutsideMove := PopupOutsideMove;
@@ -734,7 +735,7 @@ begin
   inherited MouseUp(Button, Shift, X, Y);
   if (Button = mbLeft) and not (csDesigning in ComponentState) then
   begin
-    LItem := TrackedItemAt(MirrorPoint(Point(X, Y)));
+    LItem := TrackedItemAt(Point(X, Y));
     if LItem = CCollapseItem then
     begin
       if Enabled and (FVisibleState > vsFullyCollapsed) then

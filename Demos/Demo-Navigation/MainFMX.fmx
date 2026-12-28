@@ -769,7 +769,7 @@ object PaletteDemoForm: TPaletteDemoForm
             Size.PlatformDefault = False
             TextSettings.FontColor = xFF18181B
             Text = 
-              'An item showing a chevron opens a flyout. An expanded dock shows' +
+              'An item with sub-items opens a flyout. An expanded dock shows' +
               ' icons and captions; a collapsed dock shows icons only.'
             TabOrder = 1
           end

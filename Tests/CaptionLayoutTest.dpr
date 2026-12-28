@@ -15,7 +15,7 @@ uses
   Daisy.VCL.LoadingButton, Daisy.VCL.Loading, Daisy.VCL.CheckBox, Daisy.VCL.Radio, Daisy.VCL.Toggle,
   Daisy.VCL.ThemeController, Daisy.VCL.Pagination, Daisy.VCL.Range, Daisy.VCL.Alert,
 {$ENDIF}
-  Daisy.Theme, Daisy.Theme.Controller, Daisy.Items, Daisy.Animation;
+  Daisy.Theme, Daisy.Theme.Controller, Daisy.Items, Daisy.Animation, Daisy.Aura;
 
 type
   TCaptionAccess = class(TDaisyControl)
@@ -415,6 +415,33 @@ begin
   finally
     Stream.Free;
     Copy.Free;
+    B.Free;
+  end;
+end;
+
+procedure TestAuraButtonRtl(Form: TForm);
+var
+  B: TButton;
+  Plain, WithAura: Integer;
+begin
+  B := TButton.Create(Form);
+  try
+    B.Parent := Form;
+    B.SizeKind := dzLG;
+    B.SizeKind := dzMD;
+    Plain := Round(B.Height);
+    B.Aura := akDefault;
+    B.SizeKind := dzLG;
+    B.SizeKind := dzMD;
+    WithAura := Round(B.Height);
+    Check(WithAura > Plain, 'An aura did not add to the button height');
+    B.BiDiMode := bdRightToLeft;
+    Check(Round(B.Height) = WithAura, 'Changing RTL collapsed the height of a button with an aura');
+    B.BiDiMode := bdLeftToRight;
+    Check(Round(B.Height) = WithAura, 'Leaving RTL changed the height of a button with an aura');
+    B.SizeKind := dzMD;
+    Check(Round(B.Height) = WithAura, 'Setting the size dropped the aura from the button height');
+  finally
     B.Free;
   end;
 end;
@@ -1254,6 +1281,7 @@ begin
       Pump;
 {$IFNDEF ALERT_ONLY}
       TestButton(Form);
+      TestAuraButtonRtl(Form);
       TestPastelButtonColors(Form);
       TestPastelLoadingContrast(Form);
       TestPastelDropdownHighlight(Form);
