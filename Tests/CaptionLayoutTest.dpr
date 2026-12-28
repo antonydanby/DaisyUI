@@ -1,4 +1,4 @@
-program CaptionLayoutTest;
+﻿program CaptionLayoutTest;
 
 {$APPTYPE CONSOLE}
 
@@ -10,7 +10,7 @@ uses
   Daisy.FMX.LoadingButton, Daisy.FMX.Loading, Daisy.FMX.CheckBox, Daisy.FMX.Radio, Daisy.FMX.Toggle,
   Daisy.FMX.ThemeController, Daisy.FMX.Pagination, Daisy.FMX.Range, Daisy.FMX.Alert,
 {$ELSE}
-  Vcl.Forms, Vcl.Controls, Vcl.Graphics, Vcl.ActnList,
+  Vcl.Forms, Vcl.Controls, Vcl.Graphics, Vcl.ActnList, Winapi.Messages,
   Daisy.VCL.Control, Daisy.VCL.Button, Daisy.VCL.Badge, Daisy.VCL.Dropdown,
   Daisy.VCL.LoadingButton, Daisy.VCL.Loading, Daisy.VCL.CheckBox, Daisy.VCL.Radio, Daisy.VCL.Toggle,
   Daisy.VCL.ThemeController, Daisy.VCL.Pagination, Daisy.VCL.Range, Daisy.VCL.Alert,
@@ -52,6 +52,13 @@ type
     function ColorsFor(AState: TDaisyState): TDaisyColors;
     procedure SimulateHover;
   end;
+
+{$IFDEF CAPTION_FMX}
+  TButtonMouse = class(TButton)
+  public
+    procedure DoublePress;
+  end;
+{$ENDIF}
 
   TDropdownAccess = class(TDropdown)
   public
@@ -124,6 +131,14 @@ procedure TActionCounts.ButtonClicked(Sender: TObject);
 begin
   Inc(ClickCalls);
 end;
+
+{$IFDEF CAPTION_FMX}
+procedure TButtonMouse.DoublePress;
+begin
+  MouseDown(TMouseButton.mbLeft, [ssLeft, ssDouble], 5, 5);
+  MouseUp(TMouseButton.mbLeft, [], 5, 5);
+end;
+{$ENDIF}
 
 function TAlertAccess.ColorsFor(AState: TDaisyState): TDaisyColors;
 begin
@@ -475,6 +490,34 @@ begin
     Check(Round(L.Width) < 120, 'A named size no longer snaps a loading control back');
   finally
     L.Free;
+    B.Free;
+  end;
+end;
+
+procedure TestFastClicks(Form: TForm);
+var
+  B: TButton;
+  Counts: TActionCounts;
+  I: Integer;
+begin
+  B := TButton.Create(Form);
+  Counts := TActionCounts.Create;
+  try
+    B.Parent := Form;
+    B.SetBounds(20, 20, 120, 40);
+    B.OnClick := Counts.ButtonClicked;
+    for I := 1 to 3 do
+    begin
+{$IFDEF CAPTION_FMX}
+      TButtonMouse(B).DoublePress;
+{$ELSE}
+      B.Perform(WM_LBUTTONDBLCLK, MK_LBUTTON, MakeLong(5, 5));
+      B.Perform(WM_LBUTTONUP, 0, MakeLong(5, 5));
+{$ENDIF}
+    end;
+    Check(Counts.ClickCalls = 3, 'A fast second click on a button did not raise OnClick');
+  finally
+    Counts.Free;
     B.Free;
   end;
 end;
@@ -1316,6 +1359,7 @@ begin
       TestButton(Form);
       TestAuraButtonRtl(Form);
       TestUserDefinedSize(Form);
+      TestFastClicks(Form);
       TestPastelButtonColors(Form);
       TestPastelLoadingContrast(Form);
       TestPastelDropdownHighlight(Form);

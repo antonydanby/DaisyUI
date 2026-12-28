@@ -2007,6 +2007,9 @@ begin
   begin
     FShowFocus := False; // focus ring is for keyboard focus only
     SetPressed(True);
+    // FMX raises only OnDblClick for the second of two fast clicks, so the click was lost
+    if (ssDouble in Shift) and AbsoluteEnabled then
+      Click;
   end;
 end;
 

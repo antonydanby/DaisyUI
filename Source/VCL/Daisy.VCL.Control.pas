@@ -95,6 +95,7 @@ type
     procedure GlobalThemeChanged(Sender: TObject);
     procedure WMEraseBkgnd(var Message: TWMEraseBkgnd); message WM_ERASEBKGND;
     procedure WMSetFocus(var Message: TWMSetFocus); message WM_SETFOCUS;
+    procedure WMLButtonDblClk(var Message: TWMLButtonDblClk); message WM_LBUTTONDBLCLK;
     procedure CMMouseEnter(var Message: TMessage); message CM_MOUSEENTER;
     procedure CMMouseLeave(var Message: TMessage); message CM_MOUSELEAVE;
     procedure CMEnabledChanged(var Message: TMessage); message CM_ENABLEDCHANGED;
@@ -1930,6 +1931,15 @@ begin
   // Only show the focus ring when focus arrived via Tab, not a click or the initial form focus
   FShowFocus := GetKeyState(VK_TAB) < 0;
   Invalidate;
+end;
+
+// The VCL turns a fast second click into WM_LBUTTONDBLCLK, which raises OnDblClick but
+// never OnClick, so rapid clicks were silently lost. Treat it as a normal click as well.
+procedure TDaisyControl.WMLButtonDblClk(var Message: TWMLButtonDblClk);
+begin
+  inherited;
+  if csClickEvents in ControlStyle then
+    ControlState := ControlState + [csClicked];
 end;
 
 procedure TDaisyControl.WMKillFocus(var Message: TWMKillFocus);
