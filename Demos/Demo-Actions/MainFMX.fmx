@@ -1934,6 +1934,59 @@ object PaletteDemoForm: TPaletteDemoForm
         Size.PlatformDefault = False
         Kind = dlBars
       end
+      object DaisyFmxLoading1: TDaisyFmxLoading
+        Variant = dvPrimary
+        SizeKind = dzXL
+        Position.X = -231.000000000000000000
+        Position.Y = 464.000000000000000000
+        Size.Width = 40.000000000000000000
+        Size.Height = 40.000000000000000000
+        Size.PlatformDefault = False
+        TabOrder = 0
+      end
+      object load_XXL_02: TDaisyFmxLoading
+        Variant = dvSecondary
+        SizeKind = dzUserDefined
+        Position.X = 168.000000000000000000
+        Position.Y = 464.000000000000000000
+        Size.Width = 100.000000000000000000
+        Size.Height = 100.000000000000000000
+        Size.PlatformDefault = False
+        TabOrder = 1
+        Kind = dlBars
+      end
+      object load_XXL_03: TDaisyFmxLoading
+        Variant = dvPrimary
+        SizeKind = dzUserDefined
+        Position.X = 328.000000000000000000
+        Position.Y = 464.000000000000000000
+        Size.Width = 100.000000000000000000
+        Size.Height = 100.000000000000000000
+        Size.PlatformDefault = False
+        TabOrder = 2
+        Kind = dlBall
+      end
+      object load_XXL_01: TDaisyFmxLoading
+        Variant = dvPrimary
+        SizeKind = dzUserDefined
+        Position.X = 23.000000000000000000
+        Position.Y = 464.000000000000000000
+        Size.Width = 100.000000000000000000
+        Size.Height = 100.000000000000000000
+        Size.PlatformDefault = False
+        TabOrder = 3
+      end
+      object load_XXL_04: TDaisyFmxLoading
+        Variant = dvPrimary
+        SizeKind = dzUserDefined
+        Position.X = 466.000000000000000000
+        Position.Y = 464.000000000000000000
+        Size.Width = 100.000000000000000000
+        Size.Height = 100.000000000000000000
+        Size.PlatformDefault = False
+        TabOrder = 4
+        Kind = dlInfinity
+      end
     end
     object tabSwap: TDaisyFmxTabSheet
       Position.X = 1.000000000000000000

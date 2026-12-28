@@ -1918,6 +1918,8 @@ procedure TDaisyTextInput.UpdateSize;
 var
   LHeight: Integer;
 begin
+  if IsUserSized then
+    Exit;
   if (not FAutoFit) or FUpdating or (csLoading in ComponentState) then
     Exit;
   LHeight := TopOffset + ScaleValue(DaisyFieldHeight(SizeKind)) + HintArea;

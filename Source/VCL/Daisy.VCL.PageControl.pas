@@ -176,8 +176,8 @@ type
 implementation
 
 const
-  CTabHeights: array[TDaisySize] of Integer = (24, 32, 40, 48, 56);
-  CTabPadding: array[TDaisySize] of Integer = (8, 12, 16, 20, 24);
+  CTabHeights: array[dzXS..dzXL] of Integer = (24, 32, 40, 48, 56);
+  CTabPadding: array[dzXS..dzXL] of Integer = (8, 12, 16, 20, 24);
 
 function VclToAlpha(AColor: TColor): TAlphaColor;
 var
@@ -675,7 +675,7 @@ end;
 
 function TDaisyPageControl.TabHeight: Integer;
 begin
-  Result := ScaleValue(CTabHeights[SizeKind]);
+  Result := ScaleValue(CTabHeights[DaisyMetricSize(SizeKind)]);
 end;
 
 function TDaisyPageControl.StripGap: Integer;
@@ -780,7 +780,7 @@ begin
       FTabRects[I] := Rect(0, 0, 0, 0);
       Continue;
     end;
-    FTabRects[I] := Rect(LX, LTop, LX + TabContentWidth(LSheet) + 2 * ScaleValue(CTabPadding[SizeKind]),
+    FTabRects[I] := Rect(LX, LTop, LX + TabContentWidth(LSheet) + 2 * ScaleValue(CTabPadding[DaisyMetricSize(SizeKind)]),
       LBottom);
     LX := FTabRects[I].Right;
   end;
@@ -1046,7 +1046,7 @@ begin
           begin
             // Only as wide as the caption, directly beside the text
             LExt := Max(2, ScaleValue(3));
-            LX := LTab.Left + ScaleValue(CTabPadding[SizeKind]);
+            LX := LTab.Left + ScaleValue(CTabPadding[DaisyMetricSize(SizeKind)]);
             LHalf := ScaleValue(LFont) * 0.55 + ScaleValue(2);
             if LTop then
             begin
@@ -1058,7 +1058,7 @@ begin
               T := (LTab.Top + LTab.Bottom) / 2 - LHalf - LExt;
               T := Max(T, LTab.Top);
             end;
-            FillRoundRect(LGraphics, RectF(LX, T, LTab.Right - ScaleValue(CTabPadding[SizeKind]), T + LExt),
+            FillRoundRect(LGraphics, RectF(LX, T, LTab.Right - ScaleValue(CTabPadding[DaisyMetricSize(SizeKind)]), T + LExt),
               LExt / 2, DaisyWithAlpha(LTabTint, LFade));
           end;
         dtsLift:
@@ -1141,7 +1141,7 @@ begin
     if (not LSheet.Enabled) or (not Enabled) then
       LTextColor := DaisyWithAlpha(Theme.BaseContent, 0.25);
 
-    LX := LTab.Left + ScaleValue(CTabPadding[SizeKind]);
+    LX := LTab.Left + ScaleValue(CTabPadding[DaisyMetricSize(SizeKind)]);
     if not LSheet.Icon.IsEmpty then
     begin
       LIconBox := Rect(LX, (LTab.Top + LTab.Bottom - LIconSize) div 2, LX + LIconSize,
@@ -1153,7 +1153,7 @@ begin
     end;
     if LSheet.Caption <> '' then
     begin
-      LText := Rect(LX, LTab.Top, LTab.Right - ScaleValue(CTabPadding[SizeKind]) + ScaleValue(4), LTab.Bottom);
+      LText := Rect(LX, LTab.Top, LTab.Right - ScaleValue(CTabPadding[DaisyMetricSize(SizeKind)]) + ScaleValue(4), LTab.Bottom);
       DrawRichText(LSheet.Caption, LText, LTextColor, LFont, False,
         DT_LEFT or DT_VCENTER or DT_SINGLELINE);
     end;

@@ -154,6 +154,8 @@ type
     property AuraAnimated: Boolean read FAuraAnimated write SetAuraAnimated default True;
     // Milliseconds for one turn; 0 = the style default (6 s, 20 s for holo)
     property AuraDuration: Integer read FAuraDuration write SetAuraDuration default 0;
+    // dzUserDefined: the user sets the bounds, so nothing may resize the control to fit its size
+    function IsUserSized: Boolean;
     function AuraMargin: Integer;
 
     { Hooks for descendants }
@@ -1044,6 +1046,11 @@ begin
 end;
 
 { Aura }
+
+function TDaisyControl.IsUserSized: Boolean;
+begin
+  Result := FSizeKind = dzUserDefined;
+end;
 
 function TDaisyControl.AuraMargin: Integer;
 begin

@@ -71,7 +71,7 @@ All visual components descend from `TDaisyControl` (VCL) or `TDaisyFmxControl` (
 | `ThemeKind` | Theme to use. `dtInherit` (default) takes the theme from the parent control, then from the form's `TDaisyFormStyler`. Others: light, dark, cupcake, dracula, corporate, pastel, wireframe, cmyk, winter, dim, nord, silk, bumblebee, emerald, halloween, garden, forest, lofi, fantasy, autumn, professional, grass green, enterprise, minimal, soft grey. |
 | `Variant` | Colour role: `dvDefault`, `dvNeutral`, `dvPrimary`, `dvSecondary`, `dvAccent`, `dvInfo`, `dvSuccess`, `dvWarning`, `dvError`. |
 | `Style` | `dsSolid`, `dsOutline`, `dsDash`, `dsSoft`, `dsGhost`. Only on the components that have these looks: buttons (`TDaisyButton` and its variants), `TDaisyBadge`, `TDaisyAlert`, `TDaisyPanel`/`TDaisyCard`, `TDaisyFieldSet`, `TDaisyTextInput`/`TDaisyTextArea`/`TDaisyDatePicker`, `TDaisySelect`, `TDaisyPagination`, `TDaisyToast` and `TDaisyFloatingActionButton`. Other components follow `Variant` and the theme only and have no `Style`. |
-| `SizeKind` | `dzXS`, `dzSM`, `dzMD` (default), `dzLG`, `dzXL`. Controls fonts and default metrics. |
+| `SizeKind` | `dzXS`, `dzSM`, `dzMD` (default), `dzLG`, `dzXL`, `dzUserDefined`. Controls fonts and default metrics, and a named size snaps the control back to its size when you resize it. `dzUserDefined` never resizes the control, so it keeps the bounds you give it (fonts and paddings then follow `dzMD`). |
 | `ContentPadding` | Inner padding in pixels. `-1` uses the theme/size default. |
 | `CornerRadius` | Corner radius in pixels. `-1` uses the theme/size default. |
 | `ShadowSize` | Shadow size in pixels. `-1` uses the default for the component. |

@@ -56,7 +56,7 @@ type
 implementation
 
 const
-  CBarHeights: array[TDaisySize] of Integer = (2, 4, 8, 12, 16);
+  CBarHeights: array[dzXS..dzXL] of Integer = (2, 4, 8, 12, 16);
 
 { TDaisyFmxProgress }
 
@@ -146,11 +146,13 @@ end;
 
 function TDaisyFmxProgress.BarHeight: Single;
 begin
-  Result := CBarHeights[SizeKind];
+  Result := CBarHeights[DaisyMetricSize(SizeKind)];
 end;
 
 procedure TDaisyFmxProgress.UpdateSize;
 begin
+  if IsUserSized then
+    Exit;
   if (not FAutoFit) or FUpdating or (csLoading in ComponentState) then
     Exit;
   if SameValue(Height, BarHeight) then

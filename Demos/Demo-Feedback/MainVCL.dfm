@@ -650,6 +650,45 @@ object PaletteDemoForm: TPaletteDemoForm
         TabOrder = 30
         Kind = dlBars
       end
+      object load_XXL_01: TDaisyLoading
+        Left = 16
+        Top = 436
+        Width = 100
+        Height = 100
+        Variant = dvPrimary
+        SizeKind = dzUserDefined
+        TabOrder = 31
+      end
+      object load_XXL_02: TDaisyLoading
+        Left = 188
+        Top = 436
+        Width = 100
+        Height = 100
+        Variant = dvInfo
+        SizeKind = dzUserDefined
+        TabOrder = 32
+        Kind = dlBars
+      end
+      object load_XXL_03: TDaisyLoading
+        Left = 360
+        Top = 436
+        Width = 100
+        Height = 100
+        Variant = dvPrimary
+        SizeKind = dzUserDefined
+        TabOrder = 33
+        Kind = dlInfinity
+      end
+      object load_XXL_04: TDaisyLoading
+        Left = 543
+        Top = 436
+        Width = 100
+        Height = 100
+        Variant = dvPrimary
+        SizeKind = dzUserDefined
+        TabOrder = 34
+        Kind = dlBall
+      end
     end
     object tabProgress: TDaisyTabSheet
       Left = 1
@@ -803,6 +842,8 @@ object PaletteDemoForm: TPaletteDemoForm
         Height = 16
         Variant = dvPrimary
         SizeKind = dzXL
+        ParentShowHint = False
+        ShowHint = False
         TabOrder = 14
         Max = 100.000000000000000000
         Value = 60.000000000000000000
@@ -1000,9 +1041,10 @@ object PaletteDemoForm: TPaletteDemoForm
       object b4_radLive: TDaisyRadialProgress
         Left = 344
         Top = 288
-        Width = 100
-        Height = 100
+        Width = 160
+        Height = 160
         Variant = dvSuccess
+        SizeKind = dzUserDefined
         TabOrder = 13
         Max = 100.000000000000000000
         Value = 25.000000000000000000
@@ -1029,6 +1071,18 @@ object PaletteDemoForm: TPaletteDemoForm
         TabStop = True
         OnClick = b4_ProgressResetClick
         Caption = 'Reset'
+      end
+      object progress_XXL_02: TDaisyRadialProgress
+        Left = 535
+        Top = 288
+        Width = 200
+        Height = 200
+        Variant = dvInfo
+        SizeKind = dzUserDefined
+        TabOrder = 16
+        Max = 100.000000000000000000
+        Value = 65.000000000000000000
+        Filled = True
       end
     end
     object tabToast: TDaisyTabSheet

@@ -61,7 +61,7 @@ type
 implementation
 
 const
-  CBoxSizes: array[TDaisySize] of Integer = (16, 20, 24, 28, 32);
+  CBoxSizes: array[dzXS..dzXL] of Integer = (16, 20, 24, 28, 32);
   CMargin = 3;
   CCheckPath = 'M5 12.5l4.5 4.5l9.5 -10';
   CDashPath = 'M6 12h12';
@@ -193,13 +193,15 @@ end;
 
 function TDaisyFmxCheckBox.BoxSize: Single;
 begin
-  Result := CBoxSizes[SizeKind];
+  Result := CBoxSizes[DaisyMetricSize(SizeKind)];
 end;
 
 procedure TDaisyFmxCheckBox.UpdateSize;
 var
   LWidth, LHeight: Single;
 begin
+  if IsUserSized then
+    Exit;
   if (not FAutoFit) or FUpdating or (csLoading in ComponentState) then
     Exit;
   LHeight := BoxSize + 2 * CMargin;

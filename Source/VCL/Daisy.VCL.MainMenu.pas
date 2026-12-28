@@ -130,7 +130,7 @@ end;
 
 procedure TDaisyMainMenu.SizeChanged;
 begin
-  if csLoading in ComponentState then
+  if (csLoading in ComponentState) or IsUserSized then
     Exit;
   if Height <> BarHeight then
     Height := BarHeight;

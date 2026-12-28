@@ -416,6 +416,8 @@ var
   LW, LH: Single;
   LCells: TArray<TCell>;
 begin
+  if IsUserSized then
+    Exit;
   if FUpdating or (csLoading in ComponentState) then
     Exit;
   LH := DaisyFieldHeight(SizeKind);

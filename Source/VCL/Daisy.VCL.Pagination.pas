@@ -445,6 +445,8 @@ var
   LW, LH: Integer;
   LCells: TArray<TCell>;
 begin
+  if IsUserSized then
+    Exit;
   if FUpdating or (csLoading in ComponentState) then
     Exit;
   LH := ScaleValue(DaisyFieldHeight(SizeKind));

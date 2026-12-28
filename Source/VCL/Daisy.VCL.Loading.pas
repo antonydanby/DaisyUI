@@ -51,7 +51,7 @@ type
 implementation
 
 const
-  CIndicatorSizes: array[TDaisySize] of Integer = (16, 20, 24, 32, 40);
+  CIndicatorSizes: array[dzXS..dzXL] of Integer = (16, 20, 24, 32, 40);
 
 { TDaisyLoading }
 
@@ -126,11 +126,13 @@ end;
 
 function TDaisyLoading.IndicatorSize: Integer;
 begin
-  Result := ScaleValue(CIndicatorSizes[SizeKind]);
+  Result := ScaleValue(CIndicatorSizes[DaisyMetricSize(SizeKind)]);
 end;
 
 procedure TDaisyLoading.UpdateSize;
 begin
+  if IsUserSized then
+    Exit;
   if (not FAutoFit) or FUpdating or (csLoading in ComponentState) then
     Exit;
   FUpdating := True;

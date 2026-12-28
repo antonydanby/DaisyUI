@@ -39,16 +39,16 @@ end;
 
 function DaisyRangeThumb(ASize: TDaisySize): Integer;
 const
-  C: array[TDaisySize] of Integer = (16, 20, 24, 28, 32);
+  C: array[dzXS..dzXL] of Integer = (16, 20, 24, 28, 32);
 begin
-  Result := C[ASize];
+  Result := C[DaisyMetricSize(ASize)];
 end;
 
 function DaisyRangeTrack(ASize: TDaisySize): Integer;
 const
-  C: array[TDaisySize] of Integer = (4, 6, 8, 10, 12);
+  C: array[dzXS..dzXL] of Integer = (4, 6, 8, 10, 12);
 begin
-  Result := C[ASize];
+  Result := C[DaisyMetricSize(ASize)];
 end;
 
 function DaisyRangeFraction(AValue, AMin, AMax: Double): Double;

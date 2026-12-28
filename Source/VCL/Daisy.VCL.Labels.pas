@@ -188,6 +188,8 @@ var
   LBold: Boolean;
   LWidth, LHeight, LFont: Integer;
 begin
+  if IsUserSized then
+    Exit;
   if (not FAutoFit) or FUpdating or (csLoading in ComponentState) then
     Exit;
   LFont := DaisyFontSize(SizeKind);

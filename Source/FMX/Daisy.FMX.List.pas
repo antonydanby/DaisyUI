@@ -273,6 +273,8 @@ var
   LBodyH, LHeight: Single;
   LHeader: TRectF;
 begin
+  if IsUserSized then
+    Exit;
   if (not FAutoHeight) or FUpdating or (csLoading in ComponentState) then
     Exit;
   BuildLayout(LBodyH, LHeader);

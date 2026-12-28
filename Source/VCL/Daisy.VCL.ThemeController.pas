@@ -97,7 +97,7 @@ type
 implementation
 
 const
-  CTrackHeights: array[TDaisySize] of Integer = (16, 20, 24, 28, 32);
+  CTrackHeights: array[dzXS..dzXL] of Integer = (16, 20, 24, 28, 32);
   CSlideSeconds = 0.18;
   CCheckPath = 'M5 12l5 5l10 -10';
 
@@ -331,7 +331,7 @@ end;
 
 function TDaisyThemeController.TrackHeight: Integer;
 begin
-  Result := ScaleValue(CTrackHeights[SizeKind]);
+  Result := ScaleValue(CTrackHeights[DaisyMetricSize(SizeKind)]);
 end;
 
 function TDaisyThemeController.TrackWidth: Integer;
@@ -394,6 +394,8 @@ procedure TDaisyThemeController.UpdateSize;
 var
   LWidth, LHeight: Integer;
 begin
+  if IsUserSized then
+    Exit;
   if (not FAutoFit) or FUpdating or (csLoading in ComponentState) then
     Exit;
   LHeight := TrackHeight + 2 * Margin;

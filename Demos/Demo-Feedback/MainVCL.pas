@@ -164,6 +164,11 @@ type
     b4_actProgReset: TAction;
     Styler: TDaisyFormStyler;
     BaseColourSelect: TDaisySelect;
+    progress_XXL_02: TDaisyRadialProgress;
+    load_XXL_01: TDaisyLoading;
+    load_XXL_02: TDaisyLoading;
+    load_XXL_03: TDaisyLoading;
+    load_XXL_04: TDaisyLoading;
     procedure b2_AnimationFinished(Sender: TObject);
     procedure b2_ToastClearClick(Sender: TObject);
     procedure b2_ToastDurationChange(Sender: TObject);

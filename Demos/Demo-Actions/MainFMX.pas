@@ -193,6 +193,11 @@ type
     b3_actNotify: TAction;
     Styler: TDaisyFmxFormStyler;
     BaseColourSelect: TDaisyFmxSelect;
+    DaisyFmxLoading1: TDaisyFmxLoading;
+    load_XXL_02: TDaisyFmxLoading;
+    load_XXL_03: TDaisyFmxLoading;
+    load_XXL_01: TDaisyFmxLoading;
+    load_XXL_04: TDaisyFmxLoading;
     procedure b1_SwapChange(Sender: TObject);
     procedure b2_AnimationFinished(Sender: TObject);
     procedure b2_DropdownItemClick(Sender: TObject; AItem: TDaisyItem);

@@ -145,7 +145,7 @@ procedure TDaisyFloatingActionButton.SizeChanged;
 var
   LSize: Integer;
 begin
-  if FOpen then
+  if FOpen or IsUserSized then
     Exit;
   LSize := Diameter + 2 * ResolvedShadowSize;
   SetBounds(Left, Top, LSize, LSize);

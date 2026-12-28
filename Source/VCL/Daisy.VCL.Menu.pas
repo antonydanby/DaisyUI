@@ -351,7 +351,7 @@ begin
       FRects[I].Left := Pad + FRows[I].Level * LIndent;
   end;
 
-  if FAutoFit and ((LWidth <> Width) or (LHeight <> Height)) and (Align = alNone) then
+  if FAutoFit and not IsUserSized and ((LWidth <> Width) or (LHeight <> Height)) and (Align = alNone) then
   begin
     FUpdating := True;
     try

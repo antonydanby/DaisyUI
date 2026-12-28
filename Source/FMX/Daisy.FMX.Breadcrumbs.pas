@@ -196,7 +196,7 @@ begin
   if FUpdating or (csLoading in ComponentState) then
     Exit;
   Measure(LLayout);
-  if FAutoFit then
+  if FAutoFit and not IsUserSized then
   begin
     LW := LLayout.Width;
     LH := LLayout.RowHeight + 2 * 8;

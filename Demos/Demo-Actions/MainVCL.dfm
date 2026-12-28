@@ -1990,6 +1990,46 @@ object PaletteDemoForm: TPaletteDemoForm
         TabOrder = 30
         Kind = dlBars
       end
+      object load_XXL_01: TDaisyLoading
+        Left = 23
+        Top = 460
+        Width = 100
+        Height = 100
+        Variant = dvPrimary
+        SizeKind = dzUserDefined
+        TabOrder = 31
+        Kind = dlDots
+      end
+      object load_XXL_02: TDaisyLoading
+        Left = 156
+        Top = 460
+        Width = 100
+        Height = 100
+        Variant = dvSecondary
+        SizeKind = dzUserDefined
+        TabOrder = 32
+        Kind = dlBars
+      end
+      object load_XXL_03: TDaisyLoading
+        Left = 296
+        Top = 460
+        Width = 100
+        Height = 100
+        Variant = dvPrimary
+        SizeKind = dzUserDefined
+        TabOrder = 33
+        Kind = dlBall
+      end
+      object load_XXL_04: TDaisyLoading
+        Left = 436
+        Top = 460
+        Width = 100
+        Height = 100
+        Variant = dvPrimary
+        SizeKind = dzUserDefined
+        TabOrder = 34
+        Kind = dlInfinity
+      end
     end
     object tabSwap: TDaisyTabSheet
       Left = 1

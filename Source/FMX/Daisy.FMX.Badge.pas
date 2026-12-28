@@ -183,6 +183,8 @@ procedure TDaisyFmxBadge.UpdateWidth;
 var
   LWidth: Single;
 begin
+  if IsUserSized then
+    Exit;
   if (not FAutoWidth) or FUpdating or (csLoading in ComponentState) then
     Exit;
   LWidth := BadgeWidth(FText, SizeKind, ResolvedIcon, FIconPath);
@@ -211,6 +213,8 @@ end;
 
 procedure TDaisyFmxBadge.SizeChanged;
 begin
+  if IsUserSized then
+    Exit;
   Height := DaisyBadgeHeight(SizeKind);
   UpdateWidth;
 end;

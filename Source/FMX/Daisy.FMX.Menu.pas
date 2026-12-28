@@ -336,7 +336,7 @@ begin
       FRects[I].Left := CPad + FRows[I].Level * CIndent;
   end;
 
-  if FAutoFit and (Align = TAlignLayout.None) and
+  if FAutoFit and not IsUserSized and (Align = TAlignLayout.None) and
     (not SameValue(LWidth, Width) or not SameValue(LHeight, Height)) then
   begin
     FUpdating := True;

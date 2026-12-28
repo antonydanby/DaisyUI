@@ -182,7 +182,7 @@ end;
 procedure TDaisyFmxButton.SizeChanged;
 begin
   // WordWrap can be streamed after SizeKind; keep the persisted multiline bounds.
-  if not WordWrap and not (csLoading in ComponentState) then
+  if not WordWrap and not IsUserSized and not (csLoading in ComponentState) then
     Height := DaisyFieldHeight(SizeKind) + 2 * AuraMargin;
 end;
 

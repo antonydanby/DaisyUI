@@ -26,7 +26,8 @@ type
 
   TDaisyBackground = (dbBase100, dbBase200, dbBase300);
 
-  TDaisySize = (dzXS, dzSM, dzMD, dzLG, dzXL);
+  // dzUserDefined stops a control following its size: it keeps the bounds the user gave it
+  TDaisySize = (dzXS, dzSM, dzMD, dzLG, dzXL, dzUserDefined);
 
   TDaisyState = (dstNormal, dstHover, dstPressed, dstDisabled);
 
@@ -115,6 +116,8 @@ function DaisyPastelButtonColors(const ATheme: TDaisyTheme; AVariant: TDaisyVari
 function DaisyResolveColors(const ATheme: TDaisyTheme; AVariant: TDaisyVariant;
   AStyle: TDaisyStyle; AState: TDaisyState): TDaisyColors;
 
+// The size whose metrics (fonts, paddings, glyphs) a size uses; dzUserDefined falls back to dzMD
+function DaisyMetricSize(ASize: TDaisySize): TDaisySize;
 function DaisyFieldHeight(ASize: TDaisySize): Integer;
 function DaisyFieldPaddingX(ASize: TDaisySize): Integer;
 function DaisyFontSize(ASize: TDaisySize): Integer;
@@ -1379,53 +1382,61 @@ end;
 
 { Metrics }
 
+function DaisyMetricSize(ASize: TDaisySize): TDaisySize;
+begin
+  if ASize = dzUserDefined then
+    Result := dzMD
+  else
+    Result := ASize;
+end;
+
 function DaisyFieldHeight(ASize: TDaisySize): Integer;
 const
-  C: array[TDaisySize] of Integer = (24, 32, 40, 48, 56);
+  C: array[dzXS..dzXL] of Integer = (24, 32, 40, 48, 56);
 begin
-  Result := C[ASize];
+  Result := C[DaisyMetricSize(ASize)];
 end;
 
 function DaisyFieldPaddingX(ASize: TDaisySize): Integer;
 const
-  C: array[TDaisySize] of Integer = (8, 12, 16, 20, 24);
+  C: array[dzXS..dzXL] of Integer = (8, 12, 16, 20, 24);
 begin
-  Result := C[ASize];
+  Result := C[DaisyMetricSize(ASize)];
 end;
 
 function DaisyFontSize(ASize: TDaisySize): Integer;
 const
-  C: array[TDaisySize] of Integer = (11, 12, 14, 18, 22);
+  C: array[dzXS..dzXL] of Integer = (11, 12, 14, 18, 22);
 begin
-  Result := C[ASize];
+  Result := C[DaisyMetricSize(ASize)];
 end;
 
 function DaisyCardPadding(ASize: TDaisySize): Integer;
 const
-  C: array[TDaisySize] of Integer = (8, 16, 24, 32, 40);
+  C: array[dzXS..dzXL] of Integer = (8, 16, 24, 32, 40);
 begin
-  Result := C[ASize];
+  Result := C[DaisyMetricSize(ASize)];
 end;
 
 function DaisyCardTitleSize(ASize: TDaisySize): Integer;
 const
-  C: array[TDaisySize] of Integer = (14, 16, 20, 24, 28);
+  C: array[dzXS..dzXL] of Integer = (14, 16, 20, 24, 28);
 begin
-  Result := C[ASize];
+  Result := C[DaisyMetricSize(ASize)];
 end;
 
 function DaisyBadgeHeight(ASize: TDaisySize): Integer;
 const
-  C: array[TDaisySize] of Integer = (16, 20, 24, 28, 32);
+  C: array[dzXS..dzXL] of Integer = (16, 20, 24, 28, 32);
 begin
-  Result := C[ASize];
+  Result := C[DaisyMetricSize(ASize)];
 end;
 
 function DaisyBadgeFontSize(ASize: TDaisySize): Integer;
 const
-  C: array[TDaisySize] of Integer = (10, 12, 14, 16, 18);
+  C: array[dzXS..dzXL] of Integer = (10, 12, 14, 16, 18);
 begin
-  Result := C[ASize];
+  Result := C[DaisyMetricSize(ASize)];
 end;
 
 function DaisyBadgeColors(const ATheme: TDaisyTheme; AVariant: TDaisyVariant;

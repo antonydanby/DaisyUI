@@ -494,6 +494,17 @@ object PaletteDemoForm: TPaletteDemoForm
         Size.Height = 40.000000000000000000
         Size.PlatformDefault = False
         Kind = dlBall
+        object load_XXL_04: TDaisyFmxLoading
+          Variant = dvPrimary
+          SizeKind = dzUserDefined
+          Position.X = 173.000000000000000000
+          Position.Y = 168.000000000000000000
+          Size.Width = 100.000000000000000000
+          Size.Height = 100.000000000000000000
+          Size.PlatformDefault = False
+          TabOrder = 0
+          Kind = dlBall
+        end
       end
       object b2_ldInfinity: TDaisyFmxLoading
         Variant = dvPrimary
@@ -627,6 +638,38 @@ object PaletteDemoForm: TPaletteDemoForm
         Size.Width = 32.000000000000000000
         Size.Height = 32.000000000000000000
         Size.PlatformDefault = False
+        Kind = dlBars
+      end
+      object load_XXL_01: TDaisyFmxLoading
+        Variant = dvPrimary
+        SizeKind = dzUserDefined
+        Position.X = 23.000000000000000000
+        Position.Y = 504.000000000000000000
+        Size.Width = 100.000000000000000000
+        Size.Height = 100.000000000000000000
+        Size.PlatformDefault = False
+        TabOrder = 0
+      end
+      object load_XXL_02: TDaisyFmxLoading
+        Variant = dvPrimary
+        SizeKind = dzUserDefined
+        Position.X = 160.000000000000000000
+        Position.Y = 504.000000000000000000
+        Size.Width = 100.000000000000000000
+        Size.Height = 100.000000000000000000
+        Size.PlatformDefault = False
+        TabOrder = 1
+        Kind = dlInfinity
+      end
+      object load_XXL_03: TDaisyFmxLoading
+        Variant = dvAccent
+        SizeKind = dzUserDefined
+        Position.X = 296.000000000000000000
+        Position.Y = 504.000000000000000000
+        Size.Width = 100.000000000000000000
+        Size.Height = 100.000000000000000000
+        Size.PlatformDefault = False
+        TabOrder = 2
         Kind = dlBars
       end
     end
@@ -978,7 +1021,7 @@ object PaletteDemoForm: TPaletteDemoForm
       object b4_radFilled: TDaisyFmxRadialProgress
         Variant = dvPrimary
         HitTest = False
-        Position.X = 24.000000000000000000
+        Position.X = 23.000000000000000000
         Position.Y = 288.000000000000000000
         Size.Width = 80.000000000000000000
         Size.Height = 80.000000000000000000
@@ -986,6 +1029,19 @@ object PaletteDemoForm: TPaletteDemoForm
         Max = 100.000000000000000000
         Value = 65.000000000000000000
         Filled = True
+        object progress_XXL_02: TDaisyFmxRadialProgress
+          Variant = dvInfo
+          SizeKind = dzUserDefined
+          HitTest = False
+          Position.X = 539.000000000000000000
+          Size.Width = 200.000000000000000000
+          Size.Height = 200.000000000000000000
+          Size.PlatformDefault = False
+          TabOrder = 0
+          Max = 100.000000000000000000
+          Value = 65.000000000000000000
+          Filled = True
+        end
       end
       object b4_radThick: TDaisyFmxRadialProgress
         Variant = dvSuccess
@@ -1012,18 +1068,6 @@ object PaletteDemoForm: TPaletteDemoForm
         Thickness = 12
         DisplayText = '3 of 4'
       end
-      object b4_radLive: TDaisyFmxRadialProgress
-        Variant = dvSuccess
-        HitTest = False
-        Position.X = 344.000000000000000000
-        Position.Y = 288.000000000000000000
-        Size.Width = 100.000000000000000000
-        Size.Height = 100.000000000000000000
-        Size.PlatformDefault = False
-        Max = 100.000000000000000000
-        Value = 25.000000000000000000
-        Thickness = 10
-      end
       object btnRadialAdd: TDaisyFmxButton
         Cursor = crHandPoint
         Position.X = 24.000000000000000000
@@ -1043,6 +1087,19 @@ object PaletteDemoForm: TPaletteDemoForm
         Size.PlatformDefault = False
         OnClick = b4_ProgressResetClick
         Text = 'Reset'
+      end
+      object b4_radLive: TDaisyFmxRadialProgress
+        Variant = dvAccent
+        SizeKind = dzUserDefined
+        HitTest = False
+        Position.X = 359.000000000000000000
+        Position.Y = 288.000000000000000000
+        Size.Width = 160.000000000000000000
+        Size.Height = 160.000000000000000000
+        Size.PlatformDefault = False
+        TabOrder = 30
+        Max = 100.000000000000000000
+        Value = 25.000000000000000000
       end
     end
     object tabToast: TDaisyFmxTabSheet

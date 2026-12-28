@@ -377,16 +377,16 @@ end;
 
 function TDaisyTable.PadX: Integer;
 const
-  C: array[TDaisySize] of Integer = (8, 12, 16, 20, 24);
+  C: array[dzXS..dzXL] of Integer = (8, 12, 16, 20, 24);
 begin
-  Result := ScaleValue(C[SizeKind]);
+  Result := ScaleValue(C[DaisyMetricSize(SizeKind)]);
 end;
 
 function TDaisyTable.PadY: Integer;
 const
-  C: array[TDaisySize] of Integer = (4, 8, 12, 16, 20);
+  C: array[dzXS..dzXL] of Integer = (4, 8, 12, 16, 20);
 begin
-  Result := ScaleValue(C[SizeKind]);
+  Result := ScaleValue(C[DaisyMetricSize(SizeKind)]);
 end;
 
 function TDaisyTable.LineHeight: Integer;
@@ -732,6 +732,8 @@ procedure TDaisyTable.UpdateSize;
 var
   LHeight: Integer;
 begin
+  if IsUserSized then
+    Exit;
   if (not FAutoHeight) or FUpdating or (csLoading in ComponentState) then
     Exit;
   LHeight := ContentHeight + 2 * Inset;

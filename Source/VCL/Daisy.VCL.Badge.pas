@@ -184,6 +184,8 @@ procedure TDaisyBadge.UpdateWidth;
 var
   LWidth: Integer;
 begin
+  if IsUserSized then
+    Exit;
   if (not FAutoWidth) or FUpdating or (csLoading in ComponentState) then
     Exit;
   LWidth := BadgeWidth(Caption, SizeKind, ResolvedIcon, FIconPath);
@@ -224,6 +226,8 @@ end;
 
 procedure TDaisyBadge.SizeChanged;
 begin
+  if IsUserSized then
+    Exit;
   Height := ScaleValue(DaisyBadgeHeight(SizeKind));
   UpdateWidth;
 end;
