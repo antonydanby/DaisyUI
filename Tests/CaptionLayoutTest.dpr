@@ -15,7 +15,8 @@ uses
   Daisy.VCL.LoadingButton, Daisy.VCL.Loading, Daisy.VCL.CheckBox, Daisy.VCL.Radio, Daisy.VCL.Toggle,
   Daisy.VCL.ThemeController, Daisy.VCL.Pagination, Daisy.VCL.Range, Daisy.VCL.Alert,
 {$ENDIF}
-  Daisy.Theme, Daisy.Theme.Controller, Daisy.Items, Daisy.Animation, Daisy.Aura;
+  Daisy.Theme, Daisy.Theme.Controller, Daisy.Items, Daisy.Animation, Daisy.Aura,
+  Daisy.SVG, Daisy.SVG.Animated;
 
 type
   TCaptionAccess = class(TDaisyControl)
@@ -491,6 +492,64 @@ begin
   finally
     L.Free;
     B.Free;
+  end;
+end;
+
+procedure TestAnimatedSvgSymbols;
+const
+  CSun = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><defs>' +
+    '<linearGradient id="g1" x1="0" x2="1" y1="0" y2="1"><stop offset="0" stop-color="#fbbf24"/></linearGradient>' +
+    '<symbol id="s1" viewBox="0 0 384 384"><circle cx="192" cy="192" r="84" fill="url(#g1)"/>' +
+    '<path fill="none" stroke="#fbbf24" stroke-width="24" d="M192 61.7V12m0 360v-49.7">' +
+    '<animateTransform additive="sum" attributeName="transform" dur="6s" repeatCount="indefinite" ' +
+    'type="rotate" values="0 192 192; 45 192 192"/></path></symbol></defs>' +
+    '<use width="384" height="384" href="#s1" transform="translate(64 64)"/></svg>';
+  CDrop = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><defs>' +
+    '<linearGradient id="a" x1="0" x2="1" y1="0" y2="1"><stop offset="0" stop-color="#0b65ed"/></linearGradient>' +
+    '<linearGradient id="b" href="#a"/><linearGradient id="c" href="#b"/></defs>' +
+    '<path fill="url(#c)" d="M200 376a8 8 0 0 1-8-8v-12a8 8 0 0 1 16 0v12a8 8 0 0 1-8 8Z"/></svg>';
+  CWind = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><defs><symbol id="w" viewBox="0 0 348 240">' +
+    '<path fill="none" stroke="#d4d7dd" stroke-dasharray="40" stroke-width="24" d="M12 92H296">' +
+    '<animate attributeName="stroke-dashoffset" dur="6s" repeatCount="indefinite" values="0; 2960"/>' +
+    '</path></symbol></defs><use width="348" height="240" href="#w" transform="translate(83 136)"/></svg>';
+var
+  LSvg: TDaisyAnimatedSVG;
+  LStart, LLater: TDaisySVGLayers;
+begin
+  LSvg := TDaisyAnimatedSVG.Create(CSun);
+  try
+    LStart := LSvg.LayersAt(0);
+    LLater := LSvg.LayersAt(1.5);
+    Check(Length(LStart) = 2, 'A <use> of a <symbol> did not draw its shapes: ' + IntToStr(Length(LStart)));
+    Check(LSvg.Animated, 'An animation inside a <symbol> did not start');
+    Check(LStart[0].FillColor = TAlphaColor($FFFBBF24), 'A gradient fill did not use its first stop');
+    Check(not SameValue(LStart[1].Paths[0][0].X, LLater[1].Paths[0][0].X, 0.001),
+      'The rotation inside a <symbol> did not move the rays');
+    Check((LStart[0].Paths[0][0].X > 8) and (LStart[0].Paths[0][0].X < 20),
+      'A <use> was not placed with its transform and the symbol viewBox');
+  finally
+    LSvg.Free;
+  end;
+
+  LSvg := TDaisyAnimatedSVG.Create(CDrop);
+  try
+    LStart := LSvg.LayersAt(0);
+    Check((Length(LStart) = 1) and LStart[0].HasFill and (LStart[0].FillColor = TAlphaColor($FF0B65ED)),
+      'A gradient that points at another gradient did not find the stops');
+  finally
+    LSvg.Free;
+  end;
+
+  LSvg := TDaisyAnimatedSVG.Create(CWind);
+  try
+    LStart := LSvg.LayersAt(0);
+    LLater := LSvg.LayersAt(0.5);
+    Check((Length(LStart) = 1) and (Length(LStart[0].Paths) > 1), 'A dashed stroke was drawn solid');
+    Check((Length(LLater) = 1) and not SameValue(LStart[0].Paths[0][High(LStart[0].Paths[0])].X,
+      LLater[0].Paths[0][High(LLater[0].Paths[0])].X, 0.001),
+      'An animated stroke-dashoffset did not move the dashes');
+  finally
+    LSvg.Free;
   end;
 end;
 
@@ -1360,6 +1419,7 @@ begin
       TestAuraButtonRtl(Form);
       TestUserDefinedSize(Form);
       TestFastClicks(Form);
+      TestAnimatedSvgSymbols;
       TestPastelButtonColors(Form);
       TestPastelLoadingContrast(Form);
       TestPastelDropdownHighlight(Form);

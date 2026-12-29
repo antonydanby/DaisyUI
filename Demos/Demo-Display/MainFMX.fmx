@@ -362,6 +362,282 @@ object PaletteDemoForm: TPaletteDemoForm
         Size.PlatformDefault = False
         Text = 'Blocks (chained .end events)'
       end
+      object b5_svgDrizzle: TDaisyFmxAnimatedSVG
+        HitTest = False
+        Position.X = 536.000000000000000000
+        Position.Y = 72.000000000000000000
+        Size.Width = 200.000000000000000000
+        Size.Height = 200.000000000000000000
+        Size.PlatformDefault = False
+        SVG.Strings = (
+          
+            '<svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em"' +
+            ' viewBox="0 0 512 512">'
+          '<title>'
+          'drizzle-fill</title>'
+          '<defs>'
+          
+            '<linearGradient id="SVGALai0ckp" x1="99.5" x2="232.6" y1="30.7" ' +
+            'y2="261.4" gradientUnits="userSpaceOnUse">'
+          '<stop offset="0" stop-color="#f3f7fe"/>'
+          '<stop offset=".5" stop-color="#f3f7fe"/>'
+          '<stop offset="1" stop-color="#deeafb"/>'
+          '</linearGradient>'
+          
+            '<linearGradient id="SVGBnS6x0wc" x1="1314.8" x2="1324.2" y1="-73' +
+            '9.9" y2="-715.3" gradientTransform="rotate(-9 7682.04 6929.539)"' +
+            ' gradientUnits="userSpaceOnUse">'
+          '<stop offset="0" stop-color="#0b65ed"/>'
+          '<stop offset=".5" stop-color="#0a5ad4"/>'
+          '<stop offset="1" stop-color="#0950bc"/>'
+          '</linearGradient>'
+          
+            '<linearGradient id="SVGBLKP0v9n" x1="1370.1" x2="1379.5" y1="-73' +
+            '1.1" y2="-706.5" href="#SVGBnS6x0wc"/>'
+          
+            '<linearGradient id="SVGFD3o1dzx" x1="1425.4" x2="1434.9" y1="-72' +
+            '2.4" y2="-697.8" href="#SVGBnS6x0wc"/>'
+          '<symbol id="SVGuyKkudqm" viewBox="0 0 350 222">'
+          
+            '<path fill="url(#SVGALai0ckp)" stroke="#e6effc" stroke-miterlimi' +
+            't="10" stroke-width="6" d="m291 107l-2.5.1A83.9 83.9 0 0 0 135.6' +
+            ' 43A56 56 0 0 0 51 91a56.6 56.6 0 0 0 .8 9A60 60 0 0 0 63 219l4-' +
+            '.2v.2h224a56 56 0 0 0 0-112Z"/>'
+          '</symbol>'
+          '</defs>'
+          
+            '<use width="350" height="222" href="#SVGuyKkudqm" transform="tra' +
+            'nslate(81 145)"/>'
+          
+            '<path fill="url(#SVGBnS6x0wc)" stroke="#0a5ad4" stroke-miterlimi' +
+            't="10" d="M200 376a8 8 0 0 1-8-8v-12a8 8 0 0 1 16 0v12a8 8 0 0 1' +
+            '-8 8Z" opacity="0">'
+          
+            '<animateTransform id="SVGVzvd4bfb" additive="sum" attributeName=' +
+            '"transform" begin="0s;SVGVzvd4bfb.end+1s" dur="1s" keyTimes="0; ' +
+            '.25; 1" type="translate" values="0 -32; 0 -32; 0 120;"/>'
+          
+            '<animate id="SVGpBEm5cBo" attributeName="opacity" begin="0s;SVGp' +
+            'BEm5cBo.end+1s" dur="1s" keyTimes="0; .25; 1" values="0; 1; 0"/>'
+          '</path>'
+          
+            '<path fill="url(#SVGBLKP0v9n)" stroke="#0a5ad4" stroke-miterlimi' +
+            't="10" d="M256 376a8 8 0 0 1-8-8v-12a8 8 0 0 1 16 0v12a8 8 0 0 1' +
+            '-8 8Z" opacity="0">'
+          
+            '<animateTransform id="SVGNQU6FcuV" additive="sum" attributeName=' +
+            '"transform" begin="1.34s;SVGNQU6FcuV.end+1s" dur="1s" keyTimes="' +
+            '0; .25; 1" type="translate" values="0 -32; 0 -32; 0 120;"/>'
+          
+            '<animate id="SVGGDdZTDJA" attributeName="opacity" begin="1.34s;S' +
+            'VGGDdZTDJA.end+1s" dur="1s" keyTimes="0; .25; 1" values="0; 1; 0' +
+            '"/>'
+          '</path>'
+          
+            '<path fill="url(#SVGFD3o1dzx)" stroke="#0a5ad4" stroke-miterlimi' +
+            't="10" d="M312 376a8 8 0 0 1-8-8v-12a8 8 0 0 1 16 0v12a8 8 0 0 1' +
+            '-8 8Z" opacity="0">'
+          
+            '<animateTransform id="SVGOOSjQb9A" additive="sum" attributeName=' +
+            '"transform" begin=".67s;SVGOOSjQb9A.end+1s" dur="1s" keyTimes="0' +
+            '; .25; 1" type="translate" values="0 -32; 0 -32; 0 120;"/>'
+          
+            '<animate id="SVGpSlCLbXV" attributeName="opacity" begin=".67s;SV' +
+            'GpSlCLbXV.end+1s" dur="1s" keyTimes="0; .25; 1" values="0; 1; 0"' +
+            '/>'
+          '</path>'
+          '</svg>')
+        Colored = True
+      end
+      object b5_lblDrizzle: TDaisyFmxLabel
+        HitTest = False
+        Position.X = 536.000000000000000000
+        Position.Y = 280.000000000000000000
+        Size.Width = 206.000000000000000000
+        Size.Height = 19.000000000000000000
+        Size.PlatformDefault = False
+        Text = 'Drizzle (cloud, gradient href, use)'
+      end
+      object b5_svgDustWind: TDaisyFmxAnimatedSVG
+        HitTest = False
+        Position.X = 792.000000000000000000
+        Position.Y = 72.000000000000000000
+        Size.Width = 200.000000000000000000
+        Size.Height = 200.000000000000000000
+        Size.PlatformDefault = False
+        SVG.Strings = (
+          
+            '<svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em"' +
+            ' viewBox="0 0 512 512">'
+          '<title>'
+          'dust-wind-fill</title>'
+          '<defs>'
+          
+            '<linearGradient id="SVGXkmP4I8j" x1="138.5" x2="224.2" y1="5.1" ' +
+            'y2="153.5" gradientUnits="userSpaceOnUse">'
+          '<stop offset="0" stop-color="#d4d7dd"/>'
+          '<stop offset=".5" stop-color="#d4d7dd"/>'
+          '<stop offset="1" stop-color="#bec1c6"/>'
+          '</linearGradient>'
+          
+            '<linearGradient id="SVGASYUMJpX" x1="77.7" x2="169" y1="96.2" y2' +
+            '="254.4" href="#SVGXkmP4I8j"/>'
+          
+            '<linearGradient id="SVGDTi7LmfI" x1="90" x2="102" y1="185.6" y2=' +
+            '"206.4" gradientUnits="userSpaceOnUse">'
+          '<stop offset="0" stop-color="#fde68a"/>'
+          '<stop offset=".5" stop-color="#fde68a"/>'
+          '<stop offset="1" stop-color="#fde171"/>'
+          '</linearGradient>'
+          
+            '<linearGradient id="SVGcGGeeber" x1="174" x2="186" y1="185.6" y2' +
+            '="206.4" href="#SVGDTi7LmfI"/>'
+          
+            '<linearGradient id="SVGKWr0reFy" x1="258" x2="270" y1="185.6" y2' +
+            '="206.4" href="#SVGDTi7LmfI"/>'
+          
+            '<linearGradient id="SVGyD0NHbnb" x1="216" x2="228" y1="245.6" y2' +
+            '="266.4" href="#SVGDTi7LmfI"/>'
+          
+            '<linearGradient id="SVG60NZYcXk" x1="300" x2="312" y1="245.6" y2' +
+            '="266.4" href="#SVGDTi7LmfI"/>'
+          
+            '<linearGradient id="SVGBTRqfcDz" x1="384" x2="396" y1="245.6" y2' +
+            '="266.4" href="#SVGDTi7LmfI"/>'
+          
+            '<linearGradient id="SVGoBHWrdfg" x1="166" x2="178" y1="305.6" y2' +
+            '="326.4" href="#SVGDTi7LmfI"/>'
+          
+            '<linearGradient id="SVG3Zt6GdXo" x1="250" x2="262" y1="305.6" y2' +
+            '="326.4" href="#SVGDTi7LmfI"/>'
+          
+            '<linearGradient id="SVGJiEVTbKl" x1="334" x2="346" y1="305.6" y2' +
+            '="326.4" href="#SVGDTi7LmfI"/>'
+          '<symbol id="SVGSzZ3ScHA" viewBox="0 0 348 240">'
+          
+            '<path fill="none" stroke="url(#SVGXkmP4I8j)" stroke-dasharray="1' +
+            '48" stroke-linecap="round" stroke-miterlimit="10" stroke-width="' +
+            '24" d="M267.2 24.3A40 40 0 1 1 296 92H12">'
+          
+            '<animate attributeName="stroke-dashoffset" dur="6s" repeatCount=' +
+            '"indefinite" values="0; 2960"/>'
+          '</path>'
+          
+            '<path fill="none" stroke="url(#SVGASYUMJpX)" stroke-dasharray="1' +
+            '10" stroke-linecap="round" stroke-miterlimit="10" stroke-width="' +
+            '24" d="M151.2 215.7A40 40 0 1 0 180 148H12">'
+          
+            '<animate attributeName="stroke-dashoffset" dur="6s" repeatCount=' +
+            '"indefinite" values="0; 1540"/>'
+          '</path>'
+          '</symbol>'
+          '</defs>'
+          '<g opacity="0">'
+          '<circle cx="96" cy="196" r="12" fill="url(#SVGDTi7LmfI)"/>'
+          '<circle cx="222" cy="256" r="12" fill="url(#SVGyD0NHbnb)"/>'
+          '<circle cx="172" cy="316" r="12" fill="url(#SVGoBHWrdfg)"/>'
+          
+            '<animateTransform id="SVGjsL5d6Iu" additive="sum" attributeName=' +
+            '"transform" begin="1s;SVGjsL5d6Iu.end+1.17s" dur=".83s" type="tr' +
+            'anslate" values="-24 0; 24 0"/>'
+          
+            '<animate id="SVG690EScmv" attributeName="opacity" begin="1s;SVG6' +
+            '90EScmv.end+1.17s" dur=".83s" keyTimes="0; .17; .83; 1" values="' +
+            '0; 1; 1; 0"/>'
+          '</g>'
+          '<g opacity="0">'
+          '<circle cx="180" cy="196" r="12" fill="url(#SVGcGGeeber)"/>'
+          '<circle cx="306" cy="256" r="12" fill="url(#SVG60NZYcXk)"/>'
+          '<circle cx="256" cy="316" r="12" fill="url(#SVG3Zt6GdXo)"/>'
+          
+            '<animateTransform id="SVGhkautbMM" additive="sum" attributeName=' +
+            '"transform" begin=".5s;SVGhkautbMM.end+1.17s" dur=".83s" type="t' +
+            'ranslate" values="-24 0; 24 0"/>'
+          
+            '<animate id="SVG5H71ycek" attributeName="opacity" begin=".5s;SVG' +
+            '5H71ycek.end+1.17s" dur=".83s" keyTimes="0; .17; .83; 1" values=' +
+            '"0; 1; 1; 0"/>'
+          '</g>'
+          '<g opacity="0">'
+          '<circle cx="264" cy="196" r="12" fill="url(#SVGKWr0reFy)"/>'
+          '<circle cx="390" cy="256" r="12" fill="url(#SVGBTRqfcDz)"/>'
+          '<circle cx="340" cy="316" r="12" fill="url(#SVGJiEVTbKl)"/>'
+          
+            '<animateTransform id="SVGp5VCNcZt" additive="sum" attributeName=' +
+            '"transform" begin="0s;SVGp5VCNcZt.end+1.17s" dur=".83s" type="tr' +
+            'anslate" values="-24 0; 24 0"/>'
+          
+            '<animate id="SVGtCVt6dJR" attributeName="opacity" begin="0s;SVGt' +
+            'CVt6dJR.end+1.17s" dur=".83s" keyTimes="0; .17; .83; 1" values="' +
+            '0; 1; 1; 0"/>'
+          '</g>'
+          
+            '<use width="348" height="240" href="#SVGSzZ3ScHA" transform="tra' +
+            'nslate(83 136)"/>'
+          '</svg>')
+        Colored = True
+      end
+      object b5_lblDustWind: TDaisyFmxLabel
+        HitTest = False
+        Position.X = 792.000000000000000000
+        Position.Y = 280.000000000000000000
+        Size.Width = 147.000000000000000000
+        Size.Height = 19.000000000000000000
+        Size.PlatformDefault = False
+        Text = 'Dust wind (dashes, use)'
+      end
+      object b5_svgClearDay: TDaisyFmxAnimatedSVG
+        HitTest = False
+        Position.X = 1048.000000000000000000
+        Position.Y = 72.000000000000000000
+        Size.Width = 200.000000000000000000
+        Size.Height = 200.000000000000000000
+        Size.PlatformDefault = False
+        SVG.Strings = (
+          
+            '<svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em"' +
+            ' viewBox="0 0 512 512">'
+          '<title>'
+          'clear-day-fill</title>'
+          '<defs>'
+          
+            '<linearGradient id="SVGJ7o51c0h" x1="150" x2="234" y1="119.2" y2' +
+            '="264.8" gradientUnits="userSpaceOnUse">'
+          '<stop offset="0" stop-color="#fbbf24"/>'
+          '<stop offset=".5" stop-color="#fbbf24"/>'
+          '<stop offset="1" stop-color="#f59e0b"/>'
+          '</linearGradient>'
+          '<symbol id="SVGdsIlseCu" viewBox="0 0 384 384">'
+          
+            '<circle cx="192" cy="192" r="84" fill="url(#SVGJ7o51c0h)" stroke' +
+            '="#f8af18" stroke-miterlimit="10" stroke-width="6"/>'
+          
+            '<path fill="none" stroke="#fbbf24" stroke-linecap="round" stroke' +
+            '-miterlimit="10" stroke-width="24" d="M192 61.7V12m0 360v-49.7m9' +
+            '2.2-222.5l35-35M64.8 319.2l35.1-35.1m0-184.4l-35-35m254.5 254.5l' +
+            '-35.1-35.1M61.7 192H12m360 0h-49.7">'
+          
+            '<animateTransform additive="sum" attributeName="transform" dur="' +
+            '6s" repeatCount="indefinite" type="rotate" values="0 192 192; 45' +
+            ' 192 192"/>'
+          '</path>'
+          '</symbol>'
+          '</defs>'
+          
+            '<use width="384" height="384" href="#SVGdsIlseCu" transform="tra' +
+            'nslate(64 64)"/>'
+          '</svg>')
+        Colored = True
+      end
+      object b5_lblClearDay: TDaisyFmxLabel
+        HitTest = False
+        Position.X = 1048.000000000000000000
+        Position.Y = 280.000000000000000000
+        Size.Width = 175.000000000000000000
+        Size.Height = 19.000000000000000000
+        Size.PlatformDefault = False
+        Text = 'Clear day (rotating sun, use)'
+      end
       object b5_chkSVGActive: TDaisyFmxCheckBox
         Cursor = crHandPoint
         Position.X = 24.000000000000000000

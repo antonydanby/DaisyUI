@@ -18,7 +18,9 @@ unit Daisy.SVG.Animated;
                    nonnegative offsets), repeatCount, repeatDur, fill="freeze"
 
   Not supported: CSS @keyframes and style blocks, <animateMotion>, begin / end driven by
-  user events or negative syncbase offsets, "by", <use>, clip paths and masks.
+  user events or negative syncbase offsets, "by", clip paths and masks. <use> is supported for
+  <symbol> and any element with an id; gradients follow href chains; stroke-dasharray and
+  stroke-dashoffset (also animated) are honoured.
 
   Markup that is bare path data or has no animation is handled too: it is simply static.
 }
@@ -90,6 +92,9 @@ type
     class function DefaultTransform(const AKind: string): string; static;
     class function SkipAttribute(const ANode, AAttr: string): Boolean; static;
     class procedure ApplyMatrix(var ALayer: TDaisySVGLayer; const AMat: TMat); static;
+    class function FindElement(const AText, AId: string; out AOpen, AInner, AWhole,
+      AName: string): Boolean; static;
+    class function ExpandUse(const AText: string): string; static;
   strict private
     FNodes: TObjectList<TNode>;
     FAnims: TObjectList<TAnim>;
@@ -589,6 +594,187 @@ end;
 
 { TDaisyAnimatedSVG }
 
+class function TDaisyAnimatedSVG.FindElement(const AText, AId: string; out AOpen, AInner, AWhole,
+  AName: string): Boolean;
+var
+  P, LStart, LInner, LAt, LDepth: Integer;
+  LClosed: Boolean;
+  LTag, LTagName: string;
+begin
+  Result := False;
+  P := Pos('id="' + AId + '"', AText);
+  if P = 0 then
+    P := Pos('id=''' + AId + '''', AText);
+  if P = 0 then
+    Exit;
+  while (P > 1) and (AText[P] <> '<') do
+    Dec(P);
+  LStart := P;
+  if not TDaisySVG.NextTag(AText, P, AOpen) then
+    Exit;
+  ParseTag(AOpen, AName, LClosed);
+  if LClosed then
+  begin
+    AInner := '';
+    AWhole := Copy(AText, LStart, P - LStart);
+    Exit(True);
+  end;
+  LInner := P;
+  LDepth := 1;
+  while TDaisySVG.NextTag(AText, P, LTag) do
+  begin
+    LAt := P - 1;
+    while (LAt > 1) and (AText[LAt] <> '<') do
+      Dec(LAt);
+    if LTag[1] = '/' then
+    begin
+      if LowerCase(Trim(Copy(LTag, 2, MaxInt))) = AName then
+      begin
+        Dec(LDepth);
+        if LDepth = 0 then
+        begin
+          AInner := Copy(AText, LInner, LAt - LInner);
+          AWhole := Copy(AText, LStart, P - LStart);
+          Exit(True);
+        end;
+      end;
+    end
+    else
+    begin
+      ParseTag(LTag, LTagName, LClosed);
+      if (LTagName = AName) and not LClosed then
+        Inc(LDepth);
+    end;
+  end;
+end;
+
+// <use> is replaced by a group holding a copy of what it points at, so the rest of the parser
+// (shapes, transforms and animations) never has to know about it
+class function TDaisyAnimatedSVG.ExpandUse(const AText: string): string;
+const
+  CDropped: array[0..7] of string = ('href', 'xlink:href', 'x', 'y', 'width', 'height',
+    'transform', 'id');
+var
+  LBuilder: TStringBuilder;
+  LAttrs, LTarget: TArray<TAttr>;
+  LAttr: TAttr;
+  LTag, LName, LRef, LOpen, LInner, LWhole, LTargetName, LTransform, LQuote: string;
+  LClosed, LChanged: Boolean;
+  P, LStart, LPass: Integer;
+  LX, LY, LW, LH, LVX, LVY, LVW, LVH, LFit: Double;
+  LParts: TArray<string>;
+
+  function Number(const AValue: string; ADefault: Double): Double;
+  begin
+    if not TryStrToFloat(Trim(AValue), Result, TFormatSettings.Invariant) then
+      Result := ADefault;
+  end;
+
+  function Fmt(AValue: Double): string;
+  begin
+    Result := FormatFloat('0.######', AValue, TFormatSettings.Invariant);
+  end;
+
+begin
+  Result := AText;
+  for LPass := 1 to 8 do
+  begin
+    if PosEx('<use', Result, 1) = 0 then
+      Exit;
+    LChanged := False;
+    LBuilder := TStringBuilder.Create;
+    try
+      P := 1;
+      while True do
+      begin
+        LStart := PosEx('<use', Result, P);
+        if (LStart = 0) or (LStart + 4 > Length(Result)) or
+          not CharInSet(Result[LStart + 4], [' ', #9, #10, #13, '/', '>']) then
+        begin
+          if LStart = 0 then
+            Break;
+          LBuilder.Append(Copy(Result, P, LStart + 4 - P));
+          P := LStart + 4;
+          Continue;
+        end;
+        LBuilder.Append(Copy(Result, P, LStart - P));
+        P := LStart;
+        if not TDaisySVG.NextTag(Result, P, LTag) then
+        begin
+          LBuilder.Append(Copy(Result, LStart, MaxInt));
+          P := Length(Result) + 1;
+          Break;
+        end;
+        LAttrs := ParseTag(LTag, LName, LClosed);
+        LRef := Trim(Find(LAttrs, 'href'));
+        if LRef = '' then
+          LRef := Trim(Find(LAttrs, 'xlink:href'));
+        if (LRef = '') or (LRef[1] <> '#') or
+          not FindElement(Result, Copy(LRef, 2, MaxInt), LOpen, LInner, LWhole, LTargetName) then
+        begin
+          LBuilder.Append(Copy(Result, LStart, P - LStart));
+          Continue;
+        end;
+        if not LClosed then
+        begin
+          // <use ...></use>: step over the closing tag
+          LStart := PosEx('</use>', Result, P);
+          if LStart > 0 then
+            P := LStart + Length('</use>');
+        end;
+
+        LX := Number(Find(LAttrs, 'x'), 0);
+        LY := Number(Find(LAttrs, 'y'), 0);
+        LTransform := Trim(Find(LAttrs, 'transform'));
+        LTransform := Trim(LTransform + ' translate(' + Fmt(LX) + ' ' + Fmt(LY) + ')');
+        if (LTargetName = 'symbol') or (LTargetName = 'svg') then
+        begin
+          LTarget := ParseTag(LOpen, LTargetName, LClosed);
+          LParts := Find(LTarget, 'viewBox').Replace(',', ' ').Split([' ', #9, #10, #13],
+            TStringSplitOptions.ExcludeEmpty);
+          if Length(LParts) = 4 then
+          begin
+            LVX := Number(LParts[0], 0);
+            LVY := Number(LParts[1], 0);
+            LVW := Number(LParts[2], 0);
+            LVH := Number(LParts[3], 0);
+            LW := Number(Find(LAttrs, 'width'), LVW);
+            LH := Number(Find(LAttrs, 'height'), LVH);
+            if (LVW > 0) and (LVH > 0) and (LW > 0) and (LH > 0) then
+            begin
+              // preserveAspectRatio "xMidYMid meet", the default
+              LFit := Min(LW / LVW, LH / LVH);
+              LTransform := LTransform + ' translate(' + Fmt((LW - LVW * LFit) / 2 - LVX * LFit) +
+                ' ' + Fmt((LH - LVH * LFit) / 2 - LVY * LFit) + ') scale(' + Fmt(LFit) + ')';
+            end;
+          end;
+          LWhole := LInner;
+        end;
+
+        LBuilder.Append('<g');
+        for LAttr in LAttrs do
+          if not MatchStr(LAttr.Name, CDropped) then
+          begin
+            if Pos('"', LAttr.Value) > 0 then
+              LQuote := ''''
+            else
+              LQuote := '"';
+            LBuilder.Append(' ').Append(LAttr.Name).Append('=').Append(LQuote).Append(LAttr.Value).Append(LQuote);
+          end;
+        LBuilder.Append(' transform="').Append(LTransform).Append('">');
+        LBuilder.Append(LWhole).Append('</g>');
+        LChanged := True;
+      end;
+      LBuilder.Append(Copy(Result, P, MaxInt));
+      if not LChanged then
+        Exit;
+      Result := LBuilder.ToString;
+    finally
+      LBuilder.Free;
+    end;
+  end;
+end;
+
 constructor TDaisyAnimatedSVG.Create(const ASVG: string);
 var
   LText: string;
@@ -611,7 +797,7 @@ begin
     FPlainOnly := True;
     Exit;
   end;
-  Parse(LText);
+  Parse(ExpandUse(LText));
   BuildTiming;
 end;
 

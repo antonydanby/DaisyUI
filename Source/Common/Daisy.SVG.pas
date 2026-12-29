@@ -44,6 +44,7 @@ type
     type
       TStyle = record
         Fill, Stroke, StrokeWidth, FillOpacity, StrokeOpacity, FillRule: string;
+        DashArray, DashOffset: string;
         Opacity: Double;
       end;
     class function Attr(const ATag, AName: string): string; static;
@@ -55,6 +56,8 @@ type
     class function PointsPath(const APoints: string; AClose: Boolean): string; static;
     class function Prop(const ATag, AName: string): string; static;
     class procedure ApplyStyle(var AStyle: TStyle; const ATag: string); static;
+    class function DashPaths(const APaths: TDaisyIconPaths; const ADashArray, ADashOffset: string;
+      AScale: Double): TDaisyIconPaths; static;
     class function NamedColor(const AName: string; out AColor: TAlphaColor): Boolean; static;
   public
     // Building blocks Daisy.SVG.Animated shares with this unit
@@ -83,7 +86,7 @@ type
 implementation
 
 uses
-  System.Math, System.StrUtils;
+  System.Math, System.StrUtils, System.Generics.Collections;
 
 const
   CFilledMark = '!';
@@ -434,9 +437,131 @@ begin
   LValue := Prop(ATag, 'fill-rule');
   if LValue <> '' then
     AStyle.FillRule := LValue;
+  LValue := Prop(ATag, 'stroke-dasharray');
+  if LValue <> '' then
+    AStyle.DashArray := LValue;
+  LValue := Prop(ATag, 'stroke-dashoffset');
+  if LValue <> '' then
+    AStyle.DashOffset := LValue;
   LValue := Prop(ATag, 'opacity');
   if LValue <> '' then
     AStyle.Opacity := AStyle.Opacity * EnsureRange(Num(LValue, 1), 0, 1);
+end;
+
+// Cuts each polyline into the "on" stretches of a stroke-dasharray, starting AOffset into the pattern
+class function TDaisySVG.DashPaths(const APaths: TDaisyIconPaths; const ADashArray,
+  ADashOffset: string; AScale: Double): TDaisyIconPaths;
+const
+  CMaxDashes = 20000;
+var
+  LParts: TArray<string>;
+  LPattern: TArray<Double>;
+  LDashes: TList<TDaisyPolyline>;
+  LCurrent: TList<TPointF>;
+  LTotal, LPhase, LRemaining, LSegment, LPos, LValue: Double;
+  LIndex, I, J, K, LCount: Integer;
+  LOn: Boolean;
+  LFrom, LTo, LPoint: TPointF;
+
+  procedure Flush;
+  begin
+    if LCurrent.Count > 1 then
+      LDashes.Add(LCurrent.ToArray);
+    LCurrent.Clear;
+  end;
+
+  procedure Advance;
+  begin
+    LIndex := (LIndex + 1) mod Length(LPattern);
+    LRemaining := LPattern[LIndex];
+    LOn := not LOn;
+  end;
+
+begin
+  Result := APaths;
+  LParts := ADashArray.Replace(',', ' ').Split([' ', #9, #10, #13], TStringSplitOptions.ExcludeEmpty);
+  if (Length(LParts) = 0) or SameText(Trim(ADashArray), 'none') then
+    Exit;
+  SetLength(LPattern, Length(LParts));
+  LTotal := 0;
+  for I := 0 to High(LParts) do
+  begin
+    LValue := Num(LParts[I], -1);
+    if LValue < 0 then
+      Exit;
+    LPattern[I] := LValue * AScale;
+    LTotal := LTotal + LPattern[I];
+  end;
+  if LTotal <= 1E-6 then
+    Exit;
+  if Odd(Length(LPattern)) then
+    LPattern := LPattern + LPattern;
+  LTotal := 0;
+  for I := 0 to High(LPattern) do
+    LTotal := LTotal + LPattern[I];
+
+  LDashes := TList<TDaisyPolyline>.Create;
+  LCurrent := TList<TPointF>.Create;
+  try
+    for I := 0 to High(APaths) do
+    begin
+      if Length(APaths[I]) < 2 then
+        Continue;
+      LPhase := Num(ADashOffset, 0) * AScale;
+      LPhase := LPhase - Floor(LPhase / LTotal) * LTotal;
+      LIndex := 0;
+      LOn := True;
+      K := 0;
+      while (LPhase >= LPattern[LIndex]) and (K <= Length(LPattern)) do
+      begin
+        LPhase := LPhase - LPattern[LIndex];
+        LIndex := (LIndex + 1) mod Length(LPattern);
+        LOn := not LOn;
+        Inc(K);
+      end;
+      LRemaining := LPattern[LIndex] - LPhase;
+      LCurrent.Clear;
+      if LOn then
+        LCurrent.Add(APaths[I][0]);
+      for J := 1 to High(APaths[I]) do
+      begin
+        LFrom := APaths[I][J - 1];
+        LTo := APaths[I][J];
+        LSegment := Sqrt(Sqr(LTo.X - LFrom.X) + Sqr(LTo.Y - LFrom.Y));
+        if LSegment < 1E-9 then
+          Continue;
+        LPos := 0;
+        while LSegment - LPos > LRemaining do
+        begin
+          LPos := LPos + LRemaining;
+          LPoint := PointF(LFrom.X + (LTo.X - LFrom.X) * LPos / LSegment,
+            LFrom.Y + (LTo.Y - LFrom.Y) * LPos / LSegment);
+          if LOn then
+          begin
+            LCurrent.Add(LPoint);
+            Flush;
+          end
+          else
+            LCurrent.Add(LPoint);
+          Advance;
+          if LDashes.Count > CMaxDashes then
+            Exit; // far too fine a pattern to be worth drawing: keep the solid stroke
+        end;
+        LRemaining := LRemaining - (LSegment - LPos);
+        if LOn then
+          LCurrent.Add(LTo);
+      end;
+      if LOn then
+        Flush;
+    end;
+    LCount := LDashes.Count;
+    SetLength(Result, LCount);
+    for I := 0 to LCount - 1 do
+      Result[I] := LDashes[I];
+  finally
+    LCurrent.Free;
+    LDashes.Free;
+  end;
 end;
 
 class function TDaisySVG.NextTag(const AText: string; var P: Integer; out ATag: string): Boolean;
@@ -520,6 +645,7 @@ var
   LValue, LId, LStop: string;
   LParts: TArray<string>;
   LHex: Integer;
+  LDepth, LNext, LClose: Integer;
   P, Q, R, G, B: Integer;
   LAlpha: Double;
 begin
@@ -536,20 +662,39 @@ begin
   end;
   if LValue.StartsWith('url(') then
   begin
-    // a gradient is drawn as its first stop colour
+    // a gradient is drawn as its first stop colour; one without stops of its own takes them
+    // from the gradient its href points at
     P := Pos('#', LValue);
     Q := Pos(')', LValue);
     if (AText = '') or (P = 0) or (Q <= P) then
       Exit;
     LId := Trim(Copy(AValue, P + 1, Q - P - 1)).Trim(['''', '"']);
-    P := Pos('id="' + LId + '"', AText);
-    if P = 0 then
-      P := Pos('id=''' + LId + '''', AText);
-    if P = 0 then
+    for LDepth := 1 to 8 do
+    begin
+      P := Pos('id="' + LId + '"', AText);
+      if P = 0 then
+        P := Pos('id=''' + LId + '''', AText);
+      if P = 0 then
+        Exit;
+      while (P > 1) and (AText[P] <> '<') do
+        Dec(P);
+      if not NextTag(AText, P, LStop) then
+        Exit;
+      LNext := PosEx('<stop', AText, P);
+      LClose := PosEx('</', AText, P);
+      if (not LStop.EndsWith('/')) and (LNext > 0) and ((LClose = 0) or (LNext < LClose)) then
+        Break;
+      LId := Trim(Attr(LStop, 'href'));
+      if LId = '' then
+        LId := Trim(Attr(LStop, 'xlink:href'));
+      if (LId = '') or (LId[1] <> '#') then
+        Exit;
+      LId := Copy(LId, 2, MaxInt);
+      LNext := 0;
+    end;
+    if LNext = 0 then
       Exit;
-    P := PosEx('<stop', AText, P);
-    if P = 0 then
-      Exit;
+    P := LNext;
     if not NextTag(AText, P, LStop) then
       Exit;
     LValue := Prop(LStop, 'stop-color');
@@ -745,6 +890,11 @@ begin
         LLayer.Paths[I][J] := PointF(LParsed[I][J].X * LScale + LOffX,
           LParsed[I][J].Y * LScale + LOffY);
     end;
+    // only a stroke can be dashed; a layer that is also filled keeps its solid outline
+    if (LStyle.DashArray <> '') and LLayer.HasStroke and not LLayer.HasFill then
+      LLayer.Paths := DashPaths(LLayer.Paths, LStyle.DashArray, LStyle.DashOffset, LScale);
+    if Length(LLayer.Paths) = 0 then
+      Continue;
 
     if LCount >= Length(Result) then
       SetLength(Result, LCount + 8);
