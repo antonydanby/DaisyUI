@@ -917,7 +917,7 @@ begin
       end;
       FillRound(LBar, CBarThickness / 2, AColors.Text);
     end;
-    if IsFocused and (I = FItemIndex) then
+    if ShowFocusCue and IsFocused and (I = FItemIndex) then
       DrawItemFocus(RectF(LRect.Left + 4, LRect.Top + 4, LRect.Right - 4, LRect.Bottom - 4), 8);
   end;
 

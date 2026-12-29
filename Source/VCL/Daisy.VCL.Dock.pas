@@ -917,7 +917,7 @@ begin
         if ItemEnabled(I) then
           FillRoundRect(LGraphics, LBar, ScaleValue(CBarThickness) / 2, AColors.Text);
       end;
-      if Focused and (I = FItemIndex) then
+      if ShowFocusCue and Focused and (I = FItemIndex) then
         DrawItemFocus(LGraphics, RectF(LRect.Left + ScaleValue(4), LRect.Top + ScaleValue(4),
           LRect.Right - ScaleValue(4), LRect.Bottom - ScaleValue(4)), ScaleValue(8));
     end;
