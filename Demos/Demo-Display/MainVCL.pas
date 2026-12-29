@@ -65,6 +65,12 @@ type
     b5_lblClock: TDaisyLabel;
     b5_svgBlocks: TDaisyAnimatedSVG;
     b5_lblBlocks: TDaisyLabel;
+    b5_svgDrizzle: TDaisyAnimatedSVG;
+    b5_lblDrizzle: TDaisyLabel;
+    b5_svgDustWind: TDaisyAnimatedSVG;
+    b5_lblDustWind: TDaisyLabel;
+    b5_svgClearDay: TDaisyAnimatedSVG;
+    b5_lblClearDay: TDaisyLabel;
     b5_chkSVGActive: TDaisyCheckBox;
     b5_btnSVGRestart: TDaisyButton;
     tabBadge: TDaisyTabSheet;
@@ -375,12 +381,18 @@ procedure TPaletteDemoForm.b5_SVGActiveChange(Sender: TObject);
 begin
   b5_svgClock.Active := b5_chkSVGActive.Checked;
   b5_svgBlocks.Active := b5_chkSVGActive.Checked;
+  b5_svgDrizzle.Active := b5_chkSVGActive.Checked;
+  b5_svgDustWind.Active := b5_chkSVGActive.Checked;
+  b5_svgClearDay.Active := b5_chkSVGActive.Checked;
 end;
 
 procedure TPaletteDemoForm.b5_SVGRestartClick(Sender: TObject);
 begin
   b5_svgClock.Restart;
   b5_svgBlocks.Restart;
+  b5_svgDrizzle.Restart;
+  b5_svgDustWind.Restart;
+  b5_svgClearDay.Restart;
 end;
 
 procedure TPaletteDemoForm.b5_TableButtonClick(Sender: TObject; ARow, ACol: Integer);
