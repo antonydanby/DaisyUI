@@ -462,6 +462,45 @@ begin
   end;
 end;
 
+procedure TestFormFlip(Form: TForm);
+var
+  B, C: TButton;
+begin
+  B := TButton.Create(Form);
+  C := TButton.Create(Form);
+  try
+    B.Parent := Form;
+    C.Parent := Form;
+{$IFDEF CAPTION_FMX}
+    B.Position.X := 10;
+    B.Width := 50;
+    C.Align := TAlignLayout.Left;
+{$ELSE}
+    B.SetBounds(10, 10, 50, 30);
+    C.Align := alLeft;
+{$ENDIF}
+    TDaisyControl.ApplyBiDiMode(Form, bdRightToLeft);
+{$IFDEF CAPTION_FMX}
+    Check(Abs(B.Position.X - (Form.ClientWidth - 60)) < 0.5, 'Applying RTL did not mirror a control');
+    Check(C.Align = TAlignLayout.Right, 'Applying RTL did not mirror an aligned control');
+{$ELSE}
+    Check(B.Left = Form.ClientWidth - 60, 'Applying RTL did not mirror a control');
+    Check(C.Align = alRight, 'Applying RTL did not mirror an aligned control');
+{$ENDIF}
+    TDaisyControl.ApplyBiDiMode(Form, bdLeftToRight);
+{$IFDEF CAPTION_FMX}
+    Check(Abs(B.Position.X - 10) < 0.5, 'Leaving RTL did not restore a control');
+    Check(C.Align = TAlignLayout.Left, 'Leaving RTL did not restore an aligned control');
+{$ELSE}
+    Check(B.Left = 10, 'Leaving RTL did not restore a control');
+    Check(C.Align = alLeft, 'Leaving RTL did not restore an aligned control');
+{$ENDIF}
+  finally
+    C.Free;
+    B.Free;
+  end;
+end;
+
 procedure TestUserDefinedSize(Form: TForm);
 var
   B: TButton;
@@ -1417,6 +1456,7 @@ begin
 {$IFNDEF ALERT_ONLY}
       TestButton(Form);
       TestAuraButtonRtl(Form);
+      TestFormFlip(Form);
       TestUserDefinedSize(Form);
       TestFastClicks(Form);
       TestAnimatedSvgSymbols;

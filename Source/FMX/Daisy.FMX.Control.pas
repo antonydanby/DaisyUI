@@ -1290,6 +1290,38 @@ class procedure TDaisyControl.ApplyBiDiMode(AForm: TCommonCustomForm; AMode: TBi
     end;
   end;
 
+  // Mirrors every level of controls under AParent. FlipChildren is not in the FMX of older
+  // Delphi versions, so the same work is done here
+  procedure Flip(AParent: TFmxObject; AParentWidth: Single);
+  var
+    I: Integer;
+    LControl: TControl;
+  begin
+    if AParent.Children = nil then
+      Exit;
+    for I := 0 to AParent.Children.Count - 1 do
+      if AParent.Children[I] is TControl then
+      begin
+        LControl := TControl(AParent.Children[I]);
+        LControl.Position.X := AParentWidth - LControl.Width - LControl.Position.X;
+        case LControl.Align of
+          TAlignLayout.Left: LControl.Align := TAlignLayout.Right;
+          TAlignLayout.LeftTop: LControl.Align := TAlignLayout.RightTop;
+          TAlignLayout.LeftCenter: LControl.Align := TAlignLayout.RightCenter;
+          TAlignLayout.LeftBottom: LControl.Align := TAlignLayout.RightBottom;
+          TAlignLayout.Right: LControl.Align := TAlignLayout.Left;
+          TAlignLayout.RightTop: LControl.Align := TAlignLayout.LeftTop;
+          TAlignLayout.RightCenter: LControl.Align := TAlignLayout.LeftCenter;
+          TAlignLayout.RightBottom: LControl.Align := TAlignLayout.LeftBottom;
+          TAlignLayout.MostLeft: LControl.Align := TAlignLayout.MostRight;
+          TAlignLayout.MostRight: LControl.Align := TAlignLayout.MostLeft;
+          TAlignLayout.FitLeft: LControl.Align := TAlignLayout.FitRight;
+          TAlignLayout.FitRight: LControl.Align := TAlignLayout.FitLeft;
+        end;
+        Flip(LControl, LControl.Width);
+      end;
+  end;
+
 begin
   if AForm.BiDiMode = AMode then
     Exit;
@@ -1297,7 +1329,7 @@ begin
   try
     AForm.BiDiMode := AMode;
     if AFlipChildren then
-      AForm.FlipChildren(True);
+      Flip(AForm, AForm.ClientWidth);
     Notify(AForm);
   finally
     AForm.EndUpdate;
