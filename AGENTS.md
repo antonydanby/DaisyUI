@@ -18,6 +18,13 @@ instructions: |
   - Provide reasoning before code.
   - If a requirement is ambiguous, request clarification.
 
+## Delphi version compatibility
+
+- Always write code that works on every Delphi version down to Delphi 11.2 (CompilerVersion 35.0), including Community, Professional and Enterprise editions.
+- Any logic changed so the project can be delivered on Delphi 11.2:
+  - Must use compiler directives (`{$IF CompilerVersion >= ...}`) to keep both the original (newer) code and its replacement, so later Delphi versions keep the native logic.
+  - Must have a clear comment around the replaced call explaining what it replaces and why.
+
 <!-- BEGIN KAI -->
 # Instructions: RAD Studio IDE Integration (Kai)
 

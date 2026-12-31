@@ -6,7 +6,9 @@ Author: Antony (Delphi programmer, 35+ years experience)
 
 ## 🧩 Coding Language & Version
 - Always generate **Delphi 13.1 Enterprise–compatible** code.
-  - The code should be backwards compatible to Delphi 11 where possible
+  - The code MUST work on every Delphi version down to Delphi 11.2 (CompilerVersion 35.0)
+  - Any logic changed for Delphi 11.2 must use compiler directives to keep both the original and the replacement,
+    and have a clear comment around the replaced call explaining why
 - Use **modern Delphi syntax** (generics, anonymous methods, RTTI, attributes).
 - No interfaces unless requested
 - Use **Threading via TTask or TThread** to avoid potential UI block
