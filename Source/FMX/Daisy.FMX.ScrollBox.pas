@@ -10,7 +10,7 @@ uses
 type
   TDaisyFmxScrollBox = class;
 
-  TDaisyFmxScrollSurface = class(TDaisyControl, IContentObserver)
+  TDaisyFmxScrollSurface = class(TDaisyControl, IDaisyContentObserver)
   private
     FScrollBox: TDaisyFmxScrollBox;
     procedure Changed(const AChild: TFmxObject);

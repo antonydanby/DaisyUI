@@ -9,6 +9,7 @@ uses
   Daisy.FMX.Control, Daisy.FMX.Button, Daisy.FMX.Badge, Daisy.FMX.Dropdown,
   Daisy.FMX.LoadingButton, Daisy.FMX.Loading, Daisy.FMX.CheckBox, Daisy.FMX.Radio, Daisy.FMX.Toggle,
   Daisy.FMX.ThemeController, Daisy.FMX.Pagination, Daisy.FMX.Range, Daisy.FMX.Alert,
+  Daisy.FMX.Join, Daisy.FMX.ScrollBox,
 {$ELSE}
   Vcl.Forms, Vcl.Controls, Vcl.Graphics, Vcl.ActnList, Winapi.Messages,
   Daisy.VCL.Control, Daisy.VCL.Button, Daisy.VCL.Badge, Daisy.VCL.Dropdown,
@@ -461,6 +462,28 @@ begin
     B.Free;
   end;
 end;
+
+{$IFDEF CAPTION_FMX}
+// FMX finds the parent's content observer by GUID, so the Daisy copy of the interface must be found
+procedure TestContentObserver(Form: TForm);
+var
+  J: TDaisyFmxJoin;
+  S: TDaisyFmxScrollBox;
+  O: IContentObserver;
+begin
+  J := TDaisyFmxJoin.Create(Form);
+  S := TDaisyFmxScrollBox.Create(Form);
+  try
+    Check(Supports(J, IContentObserver, O), 'A join is not seen as a content observer by FMX');
+    O := nil;
+    Check(Supports(S.Content, IContentObserver, O), 'A scroll box surface is not seen as a content observer by FMX');
+    O := nil;
+  finally
+    S.Free;
+    J.Free;
+  end;
+end;
+{$ENDIF}
 
 procedure TestFormFlip(Form: TForm);
 var
@@ -1463,6 +1486,9 @@ begin
       TestButton(Form);
       TestAuraButtonRtl(Form);
       TestFormFlip(Form);
+{$IFDEF CAPTION_FMX}
+      TestContentObserver(Form);
+{$ENDIF}
       TestUserDefinedSize(Form);
       TestFastClicks(Form);
       TestAnimatedSvgSymbols;

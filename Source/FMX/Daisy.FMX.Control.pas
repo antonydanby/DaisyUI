@@ -25,6 +25,14 @@ uses
   Daisy.Tooltips, Daisy.FMX.Hint, Daisy.Containers, Daisy.Aura;
 
 type
+  // FMX.Types.IContentObserver does not exist in Delphi 11. FMX finds this interface by its GUID,
+  // so this copy (same GUID) works on every version. FMX calls Changed on a parent when one of
+  // its child controls changes.
+  IDaisyContentObserver = interface
+    ['{F75361BC-73E2-4DC1-9BA0-C5FC711E34D2}']
+    procedure Changed(const AChild: TFmxObject);
+  end;
+
   TDaisyControl = class(TControl)
   strict private
     FThemeKind: TDaisyThemeKind;
