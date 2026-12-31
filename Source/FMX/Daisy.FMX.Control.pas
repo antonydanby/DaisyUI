@@ -12,6 +12,12 @@ unit Daisy.FMX.Control;
 
 interface
 
+// TCommonCustomForm.FlipChildren exists from Delphi 12 (CompilerVersion 36.0); Delphi 11 gets
+// an equivalent routine. Define DAISY_FMX_OWN_FLIP to force the routine on any version.
+{$IF (CompilerVersion >= 36.0) AND NOT DEFINED(DAISY_FMX_OWN_FLIP)}
+  {$DEFINE DAISY_FMX_NATIVE_FLIP}
+{$IFEND}
+
 uses
   System.SysUtils, System.Classes, System.Types, System.UITypes, System.Math, System.Math.Vectors,
   System.TypInfo,
@@ -1290,6 +1296,7 @@ class procedure TDaisyControl.ApplyBiDiMode(AForm: TCommonCustomForm; AMode: TBi
     end;
   end;
 
+{$IFNDEF DAISY_FMX_NATIVE_FLIP}
   // The horizontally mirrored alignment ('LeftTop' -> 'RightTop'); False when it has none.
   // Looked up by name because older Delphi versions lack some TAlignLayout members.
   function MirroredAlign(AAlign: TAlignLayout; out AMirror: TAlignLayout): Boolean;
@@ -1310,8 +1317,7 @@ class procedure TDaisyControl.ApplyBiDiMode(AForm: TCommonCustomForm; AMode: TBi
       AMirror := TAlignLayout(LValue);
   end;
 
-  // Mirrors every level of controls under AParent. FlipChildren is not in the FMX of older
-  // Delphi versions, so the same work is done here
+  // Mirrors every level of controls under AParent, as FlipChildren does
   procedure Flip(AParent: TFmxObject; AParentWidth: Single);
   var
     I: Integer;
@@ -1330,6 +1336,7 @@ class procedure TDaisyControl.ApplyBiDiMode(AForm: TCommonCustomForm; AMode: TBi
         Flip(LControl, LControl.Width);
       end;
   end;
+{$ENDIF}
 
 begin
   if AForm.BiDiMode = AMode then
@@ -1338,7 +1345,11 @@ begin
   try
     AForm.BiDiMode := AMode;
     if AFlipChildren then
+{$IFDEF DAISY_FMX_NATIVE_FLIP}
+      AForm.FlipChildren(True);
+{$ELSE}
       Flip(AForm, AForm.ClientWidth);
+{$ENDIF}
     Notify(AForm);
   finally
     AForm.EndUpdate;
