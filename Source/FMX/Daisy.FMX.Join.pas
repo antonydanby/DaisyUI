@@ -7,7 +7,7 @@ uses
   FMX.Types, FMX.Controls, Daisy.Theme, Daisy.Containers, Daisy.FMX.Control;
 
 type
-  TDaisyFmxJoin = class(TDaisyControl, IContentObserver)
+  TDaisyFmxJoin = class(TDaisyControl, IDaisyContentObserver)
   strict private
     FDirection: TDaisyJoinDirection;
     FResponsive: Boolean;

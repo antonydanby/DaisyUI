@@ -12,6 +12,12 @@ unit Daisy.FMX.Control;
 
 interface
 
+// TCommonCustomForm.FlipChildren exists from Delphi 12 (CompilerVersion 36.0); Delphi 11 gets
+// an equivalent routine. Define DAISY_FMX_OWN_FLIP to force the routine on any version.
+{$IF (CompilerVersion >= 36.0) AND NOT DEFINED(DAISY_FMX_OWN_FLIP)}
+  {$DEFINE DAISY_FMX_NATIVE_FLIP}
+{$IFEND}
+
 uses
   System.SysUtils, System.Classes, System.Types, System.UITypes, System.Math, System.Math.Vectors,
   System.TypInfo,
@@ -19,6 +25,17 @@ uses
   Daisy.Tooltips, Daisy.FMX.Hint, Daisy.Containers, Daisy.Aura;
 
 type
+{$IF CompilerVersion >= 36.0}
+  // Delphi 12+ declares the interface in FMX.Types, so use the native one
+  IDaisyContentObserver = IContentObserver;
+{$ELSE}
+  // Delphi 11 has no FMX.Types.IContentObserver; same GUID, so FMX finds it by GUID if it ever looks
+  IDaisyContentObserver = interface
+    ['{F75361BC-73E2-4DC1-9BA0-C5FC711E34D2}']
+    procedure Changed(const AChild: TFmxObject);
+  end;
+{$IFEND}
+
   TDaisyControl = class(TControl)
   strict private
     FThemeKind: TDaisyThemeKind;
@@ -1290,6 +1307,48 @@ class procedure TDaisyControl.ApplyBiDiMode(AForm: TCommonCustomForm; AMode: TBi
     end;
   end;
 
+{$IFNDEF DAISY_FMX_NATIVE_FLIP}
+  // The horizontally mirrored alignment ('LeftTop' -> 'RightTop'); False when it has none.
+  // Looked up by name because older Delphi versions lack some TAlignLayout members.
+  function MirroredAlign(AAlign: TAlignLayout; out AMirror: TAlignLayout): Boolean;
+  var
+    LName: string;
+    LValue: Integer;
+  begin
+    LName := GetEnumName(TypeInfo(TAlignLayout), Ord(AAlign));
+    if LName.Contains('Left') then
+      LName := LName.Replace('Left', 'Right')
+    else if LName.Contains('Right') then
+      LName := LName.Replace('Right', 'Left')
+    else
+      Exit(False);
+    LValue := GetEnumValue(TypeInfo(TAlignLayout), LName);
+    Result := LValue >= 0;
+    if Result then
+      AMirror := TAlignLayout(LValue);
+  end;
+
+  // Mirrors every level of controls under AParent, as FlipChildren does
+  procedure Flip(AParent: TFmxObject; AParentWidth: Single);
+  var
+    I: Integer;
+    LControl: TControl;
+    LMirror: TAlignLayout;
+  begin
+    if AParent.Children = nil then
+      Exit;
+    for I := 0 to AParent.Children.Count - 1 do
+      if AParent.Children[I] is TControl then
+      begin
+        LControl := TControl(AParent.Children[I]);
+        LControl.Position.X := AParentWidth - LControl.Width - LControl.Position.X;
+        if MirroredAlign(LControl.Align, LMirror) then
+          LControl.Align := LMirror;
+        Flip(LControl, LControl.Width);
+      end;
+  end;
+{$ENDIF}
+
 begin
   if AForm.BiDiMode = AMode then
     Exit;
@@ -1297,7 +1356,11 @@ begin
   try
     AForm.BiDiMode := AMode;
     if AFlipChildren then
+{$IFDEF DAISY_FMX_NATIVE_FLIP}
       AForm.FlipChildren(True);
+{$ELSE}
+      Flip(AForm, AForm.ClientWidth);
+{$ENDIF}
     Notify(AForm);
   finally
     AForm.EndUpdate;

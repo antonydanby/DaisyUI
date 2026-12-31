@@ -9,6 +9,7 @@ uses
   Daisy.FMX.Control, Daisy.FMX.Button, Daisy.FMX.Badge, Daisy.FMX.Dropdown,
   Daisy.FMX.LoadingButton, Daisy.FMX.Loading, Daisy.FMX.CheckBox, Daisy.FMX.Radio, Daisy.FMX.Toggle,
   Daisy.FMX.ThemeController, Daisy.FMX.Pagination, Daisy.FMX.Range, Daisy.FMX.Alert,
+  Daisy.FMX.Join, Daisy.FMX.ScrollBox,
 {$ELSE}
   Vcl.Forms, Vcl.Controls, Vcl.Graphics, Vcl.ActnList, Winapi.Messages,
   Daisy.VCL.Control, Daisy.VCL.Button, Daisy.VCL.Badge, Daisy.VCL.Dropdown,
@@ -458,6 +459,73 @@ begin
     B.SizeKind := dzMD;
     Check(Round(B.Height) = WithAura, 'Setting the size dropped the aura from the button height');
   finally
+    B.Free;
+  end;
+end;
+
+{$IFDEF CAPTION_FMX}
+// FMX finds the parent's content observer by GUID, so the Daisy copy of the interface must be found
+procedure TestContentObserver(Form: TForm);
+var
+  J: TDaisyFmxJoin;
+  S: TDaisyFmxScrollBox;
+  O: IContentObserver;
+begin
+  J := TDaisyFmxJoin.Create(Form);
+  S := TDaisyFmxScrollBox.Create(Form);
+  try
+    Check(Supports(J, IContentObserver, O), 'A join is not seen as a content observer by FMX');
+    O := nil;
+    Check(Supports(S.Content, IContentObserver, O), 'A scroll box surface is not seen as a content observer by FMX');
+    O := nil;
+  finally
+    S.Free;
+    J.Free;
+  end;
+end;
+{$ENDIF}
+
+procedure TestFormFlip(Form: TForm);
+var
+  B, C, D: TButton;
+begin
+  B := TButton.Create(Form);
+  C := TButton.Create(Form);
+  D := TButton.Create(Form);
+  try
+    B.Parent := Form;
+    C.Parent := Form;
+    D.Parent := Form;
+{$IFDEF CAPTION_FMX}
+    B.Position.X := 10;
+    B.Width := 50;
+    C.Align := TAlignLayout.Left;
+    D.Align := TAlignLayout.MostLeft;
+{$ELSE}
+    B.SetBounds(10, 10, 50, 30);
+    C.Align := alLeft;
+{$ENDIF}
+    TDaisyControl.ApplyBiDiMode(Form, bdRightToLeft);
+{$IFDEF CAPTION_FMX}
+    Check(Abs(B.Position.X - (Form.ClientWidth - 60)) < 0.5, 'Applying RTL did not mirror a control');
+    Check(C.Align = TAlignLayout.Right, 'Applying RTL did not mirror an aligned control');
+    Check(D.Align = TAlignLayout.MostRight, 'Applying RTL did not mirror a MostLeft control');
+{$ELSE}
+    Check(B.Left = Form.ClientWidth - 60, 'Applying RTL did not mirror a control');
+    Check(C.Align = alRight, 'Applying RTL did not mirror an aligned control');
+{$ENDIF}
+    TDaisyControl.ApplyBiDiMode(Form, bdLeftToRight);
+{$IFDEF CAPTION_FMX}
+    Check(Abs(B.Position.X - 10) < 0.5, 'Leaving RTL did not restore a control');
+    Check(C.Align = TAlignLayout.Left, 'Leaving RTL did not restore an aligned control');
+    Check(D.Align = TAlignLayout.MostLeft, 'Leaving RTL did not restore a MostLeft control');
+{$ELSE}
+    Check(B.Left = 10, 'Leaving RTL did not restore a control');
+    Check(C.Align = alLeft, 'Leaving RTL did not restore an aligned control');
+{$ENDIF}
+  finally
+    D.Free;
+    C.Free;
     B.Free;
   end;
 end;
@@ -1417,6 +1485,10 @@ begin
 {$IFNDEF ALERT_ONLY}
       TestButton(Form);
       TestAuraButtonRtl(Form);
+      TestFormFlip(Form);
+{$IFDEF CAPTION_FMX}
+      TestContentObserver(Form);
+{$ENDIF}
       TestUserDefinedSize(Form);
       TestFastClicks(Form);
       TestAnimatedSvgSymbols;
