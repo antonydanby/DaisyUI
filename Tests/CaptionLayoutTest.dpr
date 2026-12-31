@@ -464,17 +464,20 @@ end;
 
 procedure TestFormFlip(Form: TForm);
 var
-  B, C: TButton;
+  B, C, D: TButton;
 begin
   B := TButton.Create(Form);
   C := TButton.Create(Form);
+  D := TButton.Create(Form);
   try
     B.Parent := Form;
     C.Parent := Form;
+    D.Parent := Form;
 {$IFDEF CAPTION_FMX}
     B.Position.X := 10;
     B.Width := 50;
     C.Align := TAlignLayout.Left;
+    D.Align := TAlignLayout.MostLeft;
 {$ELSE}
     B.SetBounds(10, 10, 50, 30);
     C.Align := alLeft;
@@ -483,6 +486,7 @@ begin
 {$IFDEF CAPTION_FMX}
     Check(Abs(B.Position.X - (Form.ClientWidth - 60)) < 0.5, 'Applying RTL did not mirror a control');
     Check(C.Align = TAlignLayout.Right, 'Applying RTL did not mirror an aligned control');
+    Check(D.Align = TAlignLayout.MostRight, 'Applying RTL did not mirror a MostLeft control');
 {$ELSE}
     Check(B.Left = Form.ClientWidth - 60, 'Applying RTL did not mirror a control');
     Check(C.Align = alRight, 'Applying RTL did not mirror an aligned control');
@@ -491,11 +495,13 @@ begin
 {$IFDEF CAPTION_FMX}
     Check(Abs(B.Position.X - 10) < 0.5, 'Leaving RTL did not restore a control');
     Check(C.Align = TAlignLayout.Left, 'Leaving RTL did not restore an aligned control');
+    Check(D.Align = TAlignLayout.MostLeft, 'Leaving RTL did not restore a MostLeft control');
 {$ELSE}
     Check(B.Left = 10, 'Leaving RTL did not restore a control');
     Check(C.Align = alLeft, 'Leaving RTL did not restore an aligned control');
 {$ENDIF}
   finally
+    D.Free;
     C.Free;
     B.Free;
   end;

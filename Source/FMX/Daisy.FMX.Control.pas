@@ -1290,12 +1290,33 @@ class procedure TDaisyControl.ApplyBiDiMode(AForm: TCommonCustomForm; AMode: TBi
     end;
   end;
 
+  // The horizontally mirrored alignment ('LeftTop' -> 'RightTop'); False when it has none.
+  // Looked up by name because older Delphi versions lack some TAlignLayout members.
+  function MirroredAlign(AAlign: TAlignLayout; out AMirror: TAlignLayout): Boolean;
+  var
+    LName: string;
+    LValue: Integer;
+  begin
+    LName := GetEnumName(TypeInfo(TAlignLayout), Ord(AAlign));
+    if LName.Contains('Left') then
+      LName := LName.Replace('Left', 'Right')
+    else if LName.Contains('Right') then
+      LName := LName.Replace('Right', 'Left')
+    else
+      Exit(False);
+    LValue := GetEnumValue(TypeInfo(TAlignLayout), LName);
+    Result := LValue >= 0;
+    if Result then
+      AMirror := TAlignLayout(LValue);
+  end;
+
   // Mirrors every level of controls under AParent. FlipChildren is not in the FMX of older
   // Delphi versions, so the same work is done here
   procedure Flip(AParent: TFmxObject; AParentWidth: Single);
   var
     I: Integer;
     LControl: TControl;
+    LMirror: TAlignLayout;
   begin
     if AParent.Children = nil then
       Exit;
@@ -1304,20 +1325,8 @@ class procedure TDaisyControl.ApplyBiDiMode(AForm: TCommonCustomForm; AMode: TBi
       begin
         LControl := TControl(AParent.Children[I]);
         LControl.Position.X := AParentWidth - LControl.Width - LControl.Position.X;
-        case LControl.Align of
-          TAlignLayout.Left: LControl.Align := TAlignLayout.Right;
-          TAlignLayout.LeftTop: LControl.Align := TAlignLayout.RightTop;
-          TAlignLayout.LeftCenter: LControl.Align := TAlignLayout.RightCenter;
-          TAlignLayout.LeftBottom: LControl.Align := TAlignLayout.RightBottom;
-          TAlignLayout.Right: LControl.Align := TAlignLayout.Left;
-          TAlignLayout.RightTop: LControl.Align := TAlignLayout.LeftTop;
-          TAlignLayout.RightCenter: LControl.Align := TAlignLayout.LeftCenter;
-          TAlignLayout.RightBottom: LControl.Align := TAlignLayout.LeftBottom;
-          TAlignLayout.MostLeft: LControl.Align := TAlignLayout.MostRight;
-          TAlignLayout.MostRight: LControl.Align := TAlignLayout.MostLeft;
-          TAlignLayout.FitLeft: LControl.Align := TAlignLayout.FitRight;
-          TAlignLayout.FitRight: LControl.Align := TAlignLayout.FitLeft;
-        end;
+        if MirroredAlign(LControl.Align, LMirror) then
+          LControl.Align := LMirror;
         Flip(LControl, LControl.Width);
       end;
   end;
